@@ -15,6 +15,14 @@ class ImageOriginalsTest < Minitest::Test
   PREVIEW_PATH = "/assets/images/previews/hm-tt-abc/diagram-01.png-1.png"
   PNG = Base64.decode64("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j/pkAAAAASUVORK5CYII=")
 
+  def test_caption_math_uses_the_reader_markup_and_escapes_text_and_tex
+    filter = Object.new.extend(HistoryMath::ImageAssets)
+    caption = 'Square <A> of side $a+b$ with $x<y$.'
+    html = filter.figure_caption_html(caption, true)
+    assert_equal 'Square &lt;A&gt; of side <span class="math-source" data-display="false" data-tex="a+b">a+b</span> with <span class="math-source" data-display="false" data-tex="x&lt;y">x&lt;y</span>.', html
+    assert_equal CGI.escapeHTML(caption), filter.figure_caption_html(caption, false)
+  end
+
   def test_visible_credit_preserves_explicit_labels_and_formats_the_source_fallback
     filter = Object.new.extend(HistoryMath::ImageAssets)
     figure = {"source" => "Archive. Shelf 12."}

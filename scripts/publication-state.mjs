@@ -1,5 +1,5 @@
 import {execFileSync} from 'node:child_process';
-import {existsSync, readFileSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {basename, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -73,6 +73,18 @@ export function editionChanges(root, revision, head) {
   git(['merge-base', '--is-ancestor', revision, head]);
   const paths = git(['diff', '--name-only', '--no-renames', '-z', revision, head, '--', 'site']).split('\0').filter(Boolean);
   const articles = new Set(), images = new Set();
+  // Caption math is rendered from figure metadata and can change without an article edit.
+  if (paths.includes('site/_includes/article-figure.html') || paths.includes('site/_plugins/image_assets.rb')) {
+    const directory = resolve(root, 'site/_articles');
+    for (const name of readdirSync(directory).filter(name => name.endsWith('.md'))) {
+      const text = readFileSync(resolve(directory, name), 'utf8');
+      if (!text.includes('$')) continue;
+      const {data} = parseArticle(text);
+      if (data.math && data.figures?.some(figure => figure.caption?.includes('$'))) {
+        articles.add(articleUrl(data.permalink, data.lang));
+      }
+    }
+  }
   for (const path of paths) {
     if (path.startsWith('site/_articles/') && path.endsWith('.md') && existsSync(resolve(root, path))) {
       const {data} = parseArticle(readFileSync(resolve(root, path), 'utf8'));
