@@ -367,14 +367,24 @@ questions:
     edition_source_id: br-2023-09-30-q02
     topic: arithmetic
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: |-
       How many beats will a clock make in a day if it beats a whole number of hours and marks the middle of each hour with another blow?
     answer:
-      solution: (1 + 2 + … + 12) 2 + 24 = 180
-    answer_text: (1 + 2 + … + 12) 2 + 24 = 180
+      options:
+        - id: option-1
+          text: '180'
+        - id: option-2
+          text: '144'
+        - id: option-3
+          text: '156'
+        - id: option-4
+          text: '168'
+      correct: option-1
+    answer_text: '180'
     digest: The hour strikes add up to 2 × (1 + 2 + … + 12) = 156. The 24 half-hour strikes bring the total to 180.
     links: []
+    choice_kind: worked_answer
   - id: br-2023-09-30-q03-en
     source_id: br-2023-09-30-q03
     source_ids:
@@ -405,15 +415,29 @@ questions:
     edition_source_id: br-2023-10-07-q01
     topic: arithmetic
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: |-
-      A positive integer is written using 123 digits equal to 1, with all its other digits equal to 0. Could it be a perfect square? Explain.
+      A positive integer is written using 123 digits equal to 1, with all its other digits equal to 0. Could it be a perfect square?
     answer:
-      solution: No. Divided by 3, not divided by 9
-    answer_text: No. Divided by 3, not divided by 9
+      options:
+        - id: option-1
+          text: No, it is divisible by 3 but not by 9
+        - id: option-2
+          text: Yes, its digit sum is divisible by 3
+        - id: option-3
+          text: No, it is odd
+        - id: option-4
+          text: Yes, it can end in 1
+        - id: option-5
+          text: No, it contains zeros
+        - id: option-6
+          text: Yes, it is enough to put every zero at the end
+      correct: option-1
+    answer_text: No, it is divisible by 3 but not by 9
     digest: The digits add up to 123, so the number is divisible by 3 but not by 9. Every square divisible by 3 is also divisible
       by 9.
     links: []
+    choice_kind: worked_answer
   - id: br-2023-10-07-q02-en
     source_id: br-2023-10-07-q02
     source_ids:
@@ -489,7 +513,7 @@ questions:
     edition_source_id: br-2023-10-14-q03
     topic: history
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: |-
       In one book, the following 100 statements were written:
       (1) “There is exactly one erroneous statement in this book.”
@@ -499,11 +523,25 @@ questions:
 
       Which of these claims is true?
     answer:
-      solution: '99: "There are exactly 99 false statements in this book."'
-    answer_text: '99: "There are exactly 99 false statements in this book."'
+      options:
+        - id: option-1
+          text: The 99th
+        - id: option-2
+          text: The 100th
+        - id: option-3
+          text: The 98th
+        - id: option-4
+          text: The 50th
+        - id: option-5
+          text: The 1st
+        - id: option-6
+          text: None
+      correct: option-1
+    answer_text: The 99th
     digest: |-
       A maximum of one statement can be true because they name different numbers. If all were false, all would be true. So 99 claims are false.
     links: []
+    choice_kind: worked_answer
   - id: br-2023-10-21-q01-en
     source_id: br-2023-10-21-q01
     source_ids:
@@ -989,15 +1027,27 @@ questions:
     edition_source_id: br-2023-12-16-q01
     topic: geometry
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Is an 8 x 5 rectangle pleasing to the eyes and why?
     answer:
-      solution: |-
-        The ancient Greeks considered a rectangle pleasant for the eyes, the sides of which form the golden ratio (x + y):x = x:y, the ratio is approximately 1.618.
-    answer_text: |-
-      The ancient Greeks considered a rectangle pleasant for the eyes, the sides of which form the golden ratio (x + y):x = x:y, the ratio is approximately 1.618.
+      options:
+        - id: option-1
+          text: Yes, 8:5 is close to the golden ratio
+        - id: option-2
+          text: Yes, the longer side is exactly twice the shorter
+        - id: option-3
+          text: No, the golden ratio is close to 5:4
+        - id: option-4
+          text: No, the golden ratio is 2:1
+        - id: option-5
+          text: Yes, the sides are equal
+        - id: option-6
+          text: No, the sides are in the ratio 5:3
+      correct: option-1
+    answer_text: Yes, 8:5 is close to the golden ratio
     digest: For parties 8 and 5, the ratio is 1.6. This is close to the golden ratio (1 + √5)/2 ≈ 1.618.
     links: []
+    choice_kind: worked_answer
   - id: br-2023-12-16-q03-en
     source_id: br-2023-12-16-q03
     source_ids:
@@ -1065,13 +1115,27 @@ questions:
     edition_source_id: br-2023-12-23-q03
     topic: language
     difficulty: intermediate
-    format: self_check
-    prompt: Can you use six copies of the digit 6 and arithmetic signs to make an expression equal to 100?
+    format: single_choice
+    prompt: Which expression made from six sixes equals 100?
     answer:
-      solution: (666 − 66) ÷ 6 = 100.
-    answer_text: (666 − 66) ÷ 6 = 100.
+      options:
+        - id: option-1
+          text: (666 − 66) ÷ 6
+        - id: option-2
+          text: (666 + 66) ÷ 6
+        - id: option-3
+          text: (666 − 6) ÷ 66
+        - id: option-4
+          text: (666 + 6) ÷ 66
+        - id: option-5
+          text: (66 + 66) − (6 + 6)
+        - id: option-6
+          text: (66 + 6) + (66 ÷ 6) + 6
+      correct: option-1
+    answer_text: (666 − 66) ÷ 6
     digest: In the numerator 666 - 66 = 600. Dividing by the last six gives you 100.
     links: []
+    choice_kind: worked_answer
   - id: br-2023-12-30-q01-en
     source_id: br-2023-12-30-q01
     source_ids:
@@ -1079,18 +1143,32 @@ questions:
     edition_source_id: br-2023-12-30-q01
     topic: history
     difficulty: expert
-    format: short_input
+    format: single_choice
     prompt: |-
       In the nineteenth century, a village boy read an algebra textbook and independently worked out formulas of differential calculus. In his own terminology he used “tipitit” and “takhitit”. What did these two terms mean?
     answer:
-      accepted:
-        - Minimum and maximum, respectively
-        - minimum and maximum
-        - minimum, maximum
-        - min and max
-    answer_text: Minimum and maximum, respectively
+      options:
+        - id: option-1
+          text: Minimum and maximum
+        - id: option-2
+          text: Maximum and minimum
+        - id: option-3
+          text: Derivative and integral
+        - id: option-4
+          text: Integral and derivative
+        - id: option-5
+          text: Argument and function
+        - id: option-6
+          text: Limit and increment
+        - id: option-7
+          text: Increase and decrease
+        - id: option-8
+          text: Zero and infinity
+      correct: option-1
+    answer_text: Minimum and maximum
     digest: In the question, the minimum and maximum are called - two types of extremes of a function.
     links: []
+    choice_kind: worked_answer
   - id: br-2023-12-30-q02-en
     source_id: br-2023-12-30-q02
     source_ids:
@@ -1147,15 +1225,32 @@ questions:
     edition_source_id: br-2024-01-13-q02
     topic: geometry
     difficulty: expert
-    format: self_check
-    prompt: A triangle has a perimeter of 1 mm. Could the radius of its circumcircle exceed 1 km? Explain.
+    format: single_choice
+    prompt: A triangle has a perimeter of 1 mm. Could the radius of its circumcircle exceed 1 km?
     answer:
-      solution: |-
-        Yes. As one angle approaches 180°, the perpendicular bisectors of the sides approach parallel lines and the circumcentre can be arbitrarily far away.
-    answer_text: Yes.
+      options:
+        - id: option-1
+          text: Yes, if an angle is sufficiently close to 180°
+        - id: option-2
+          text: No, the perimeter bounds the radius
+        - id: option-3
+          text: Yes, if the triangle is equilateral
+        - id: option-4
+          text: No, a side is always a diameter
+        - id: option-5
+          text: Yes, if an angle is exactly 90°
+        - id: option-6
+          text: No, the radius can never exceed twice the length of a side
+        - id: option-7
+          text: Yes, if the angles are 45°, 45° and 90°
+        - id: option-8
+          text: No, only the perimeter determines the radius
+      correct: option-1
+    answer_text: Yes, if an angle is sufficiently close to 180°
     digest: |-
       For side a opposite angle A, the circumradius is a/(2 sin A). If A approaches 180°, the denominator tends to zero, so the radius can become arbitrarily large even when the perimeter is fixed.
     links: []
+    choice_kind: worked_answer
   - id: br-2024-01-13-q03-en
     source_id: br-2024-01-13-q03
     source_ids:
@@ -1334,17 +1429,23 @@ questions:
     edition_source_id: br-2024-02-03-q03
     topic: arithmetic
     difficulty: beginner
-    format: short_input
-    prompt: Move one digit in the equation 101 − 102 = 1 to make it true.
+    format: single_choice
+    prompt: One digit in 101 − 102 = 1 was moved. Which true equation did it produce?
     answer:
-      accepted:
-        - 101 − 10² = 1
-        - 101-10^2=1
-        - 101 minus 10 squared equals 1
-      input: formula
+      options:
+        - id: option-1
+          text: 101 − 10² = 1
+        - id: option-2
+          text: 101 − 12⁰ = 1
+        - id: option-3
+          text: 10² − 101 = 1
+        - id: option-4
+          text: 101 − 10 = 1²
+      correct: option-1
     answer_text: 101 − 10² = 1
     digest: Move the 2 into the exponent. The square of 10 is 100, leaving 1.
     links: []
+    choice_kind: worked_answer
   - id: br-2024-02-10-q01-en
     source_id: br-2024-02-10-q01
     source_ids:
@@ -1414,14 +1515,24 @@ questions:
     edition_source_id: br-2024-02-17-q01
     topic: history
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: We look at 3 and we say 15. What did they ask us?
     answer:
-      solution: How many minutes has it been since the beginning of the hour?
-    answer_text: How many minutes has it been since the beginning of the hour?
-    digest: On the hourly dial, the marks are separated by intervals of five minutes. The minute arrow on the three shows
-      15 minutes.
+      options:
+        - id: option-1
+          text: How many minutes past the hour is it?
+        - id: option-2
+          text: What is the current local hour?
+        - id: option-3
+          text: How many minutes remain until the next hour?
+        - id: option-4
+          text: How many seconds does one turn of the minute hand take?
+      correct: option-1
+    answer_text: How many minutes past the hour is it?
+    digest: On the hourly dial, the marks are separated by intervals of five minutes. The minute arrow on the three shows 15
+      minutes.
     links: []
+    choice_kind: worked_answer
   - id: br-2024-02-17-q02-en
     source_id: br-2024-02-17-q02
     source_ids:
@@ -1839,16 +1950,26 @@ questions:
     edition_source_id: br-2024-04-06-q02
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: The geometric locus of the points on the plane, from which this segment is visible at right angles, is ...
     answer:
-      solution: The circle for which this segment is the diameter. The ends of the segment are not included in this GMT.
-    answer_text: The circle for which this segment is the diameter. The ends of the segment are not included in this GMT.
+      options:
+        - id: option-1
+          text: The circle with the segment as diameter, excluding its endpoints
+        - id: option-2
+          text: The circle with the segment as radius
+        - id: option-3
+          text: The perpendicular bisector of the segment
+        - id: option-4
+          text: Two lines parallel to the segment
+      correct: option-1
+    answer_text: The circle with the segment as diameter, excluding its endpoints
     digest: |-
       By Thales' theorem, an angle subtended by a diameter is a right angle. The two endpoints themselves are excluded because they do not define such an angle.
     links:
       - title: A Geometric Locus, Explained with Goats
         url: /publications/hm-tt-566fdd46b3b8-en/
+    choice_kind: worked_answer
   - id: br-2024-04-06-q03-en
     source_id: br-2024-04-06-q03
     source_ids:
@@ -1856,16 +1977,26 @@ questions:
     edition_source_id: br-2024-04-06-q03
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: The geometric locus of points on the plane equidistant from a pair of data intersecting lines is ...
     answer:
-      solution: Two perpendicular straight lines, namely, bisectrises of angles formed by these straight lines
-    answer_text: Two perpendicular straight lines, namely, bisectrises of angles formed by these straight lines
+      options:
+        - id: option-1
+          text: The two angle bisectors of the intersecting lines
+        - id: option-2
+          text: One ray starting at the intersection
+        - id: option-3
+          text: A circle centred at the intersection
+        - id: option-4
+          text: Two parallel lines
+      correct: option-1
+    answer_text: The two angle bisectors of the intersecting lines
     digest: |-
       In each area, equal distances between straight lines are obtained on the bisector. The bisectors of two adjacent angles form a right angle.
     links:
       - title: A Geometric Locus, Explained with Goats
         url: /publications/hm-tt-566fdd46b3b8-en/
+    choice_kind: worked_answer
   - id: br-2024-04-13-q01-en
     source_id: br-2024-04-13-q01
     source_ids:
@@ -1873,18 +2004,26 @@ questions:
     edition_source_id: br-2024-04-13-q01
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: The geometric locus of the points on the plane, from which this segment is visible at a given angle, is ...
     answer:
-      solution: |-
-        Two arcs of circles of the same radius, for which this segment is a common chord, and the ends of the segment are excluded from the arcs. The inscribed corners resting on this chord are equal to this angle.
-    answer_text: |-
-      Two arcs of circles of the same radius, for which this segment is a common chord, and the ends of the segment are excluded from the arcs. The inscribed corners resting on this chord are equal to this angle.
+      options:
+        - id: option-1
+          text: Two circular arcs sharing the segment as a chord, excluding its endpoints
+        - id: option-2
+          text: Two rays from the midpoint of the segment
+        - id: option-3
+          text: Two circles centred at the endpoints
+        - id: option-4
+          text: The perpendicular bisector of the segment
+      correct: option-1
+    answer_text: Two circular arcs sharing the segment as a chord, excluding its endpoints
     digest: |-
       The inscribed angles above one chord are constant on each corresponding arc. Two arcs for a given angle are symmetrical with respect to a straight line containing a segment.
     links:
       - title: A Geometric Locus, Explained with Goats
         url: /publications/hm-tt-566fdd46b3b8-en/
+    choice_kind: worked_answer
   - id: br-2024-04-13-q02-en
     source_id: br-2024-04-13-q02
     source_ids:
@@ -2178,16 +2317,29 @@ questions:
     edition_source_id: br-2024-05-18-q02
     topic: history
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: |-
       Vasya said: 'The day before yesterday I was 10 full years old. I will be 13 years old next year”. Could that be the case? When is your birthday?
     answer:
-      solution: |-
-        Yes. December 31. Solution: Vasya is telling the truth, if he makes this statement on the first of January, his birthday falls on December 31, and he is 11 years old at that point. In this case, the day before yesterday, that is, December 30, Vasa was 10 years old. December 31 last year, Vasa turned 11 years old, 12 years old he will turn 31 December this year, and December 31 next year he will be 13 years old.
-    answer_text: Yes, 31 December.
+      options:
+        - id: option-1
+          text: 31 December
+        - id: option-2
+          text: 1 January
+        - id: option-3
+          text: 30 December
+        - id: option-4
+          text: 2 January
+        - id: option-5
+          text: 28 December
+        - id: option-6
+          text: 29 February
+      correct: option-1
+    answer_text: 31 December
     digest: |-
       Vasya speaks on January 1, the day after her eleventh birthday. The day before yesterday, he was 10. He will be 12 at the end of this year and 13 next year.
     links: []
+    choice_kind: worked_answer
   - id: br-2024-05-18-q03-en
     source_id: br-2024-05-18-q03
     source_ids:
@@ -2934,11 +3086,13 @@ questions:
     edition_source_id: br-2024-09-28-q02
     topic: history
     difficulty: intermediate
-    format: self_check
+    format: short_input
     prompt: |-
       Doctor of Physical and Mathematical Sciences Sergey Borisovich Popov in his book “All the Formulas of the World” deftly manages without them. Without what?
     answer:
-      solution: No formulas.
+      accepted:
+        - formulas
+        - formulae
     answer_text: No formulas.
     digest: |-
       The title sets the context of the joke. The answer is reconstructed from the contrast between the promise of a book about all formulas and the story of a book without formulas.
@@ -3323,14 +3477,24 @@ questions:
     edition_source_id: br-2024-11-30-q01
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: Is it true that the center of the circle described near the isosceles right triangle is the middle of the hypotenuse?
     answer:
-      solution: Yes.
-    answer_text: Yes.
+      options:
+        - id: option-1
+          text: Yes, the vertices are equidistant from the midpoint of the hypotenuse
+        - id: option-2
+          text: No, the centre is the right-angle vertex
+        - id: option-3
+          text: No, the centre is a leg’s midpoint
+        - id: option-4
+          text: No, the centre is the intersection of the medians
+      correct: option-1
+    answer_text: Yes, the vertices are equidistant from the midpoint of the hypotenuse
     digest: |-
       The angle, based on the diameter, is straight. Therefore, the hypotenuse is the diameter of the described circle, and its middle is the center.
     links: []
+    choice_kind: worked_answer
   - id: br-2024-11-30-q02-en
     source_id: br-2024-11-30-q02
     source_ids:
@@ -3626,14 +3790,24 @@ questions:
     edition_source_id: br-2025-01-25-q02
     topic: arithmetic
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: If you multiply a two-digit number (like your age) by 7, then multiply by 1443, the result is... What happens?
     answer:
-      solution: That's the same number written three times in a row.
-    answer_text: That's the same number written three times in a row.
+      options:
+        - id: option-1
+          text: The original number written three times in a row
+        - id: option-2
+          text: The original number written twice in a row
+        - id: option-3
+          text: The original number followed by three zeros
+        - id: option-4
+          text: The original digits reversed
+      correct: option-1
+    answer_text: The original number written three times in a row
     digest: |-
       7 × 1443 = 10101 = 10,000 + 100 + 1. Multiplying a two-digit number by these three terms gives three adjacent blocks of the same two digits.
     links: []
+    choice_kind: worked_answer
   - id: br-2025-01-25-q03-en
     source_id: br-2025-01-25-q03
     source_ids:
@@ -3778,14 +3952,24 @@ questions:
     edition_source_id: br-2025-02-15-q01
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: |-
       Three bees simultaneously took off from the shelf of their hive. Will they be in the same plane again before they return to the hive?
     answer:
-      solution: 'And from it never flew: through three points always passes one plane.'
-    answer_text: 'And from it never flew: through three points always passes one plane.'
+      options:
+        - id: option-1
+          text: Yes, at every instant a plane can pass through the three points
+        - id: option-2
+          text: Only when they return
+        - id: option-3
+          text: Only if none has changed height
+        - id: option-4
+          text: No, three points always form a solid
+      correct: option-1
+    answer_text: Yes, at every instant a plane can pass through the three points
     digest: Three points always lie in at least one plane. Over time, the plane with the three bees changes.
     links: []
+    choice_kind: worked_answer
   - id: br-2025-02-15-q02-en
     source_id: br-2025-02-15-q02
     source_ids:
@@ -4084,15 +4268,29 @@ questions:
     edition_source_id: br-2025-04-12-q01
     topic: arithmetic
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: |-
       Increase the number of the beast 666 by one and a half times, without producing any arithmetic actions on it. How do you do that?
     answer:
-      solution: Write this number and then turn the paper “upside down”
-    answer_text: Write this number and then turn the paper “upside down”
-    digest: Turn the written 666 upside down in a typeface where the rotated six looks like a nine. It reads 999, which is
-      1.5 × 666.
+      options:
+        - id: option-1
+          text: Turn the written 666 upside down
+        - id: option-2
+          text: Reflect the written 666 in a vertical mirror
+        - id: option-3
+          text: Rotate the written 666 by 90°
+        - id: option-4
+          text: Swap its first and last digits
+        - id: option-5
+          text: Remove the middle digit
+        - id: option-6
+          text: Turn only the first digit upside down
+      correct: option-1
+    answer_text: Turn the written 666 upside down
+    digest: Turn the written 666 upside down in a typeface where the rotated six looks like a nine. It reads 999, which is 1.5
+      × 666.
     links: []
+    choice_kind: worked_answer
   - id: br-2025-04-12-q02-en
     source_id: br-2025-04-12-q02
     source_ids:
@@ -4348,22 +4546,32 @@ questions:
     edition_source_id: br-2025-05-24-q03
     topic: arithmetic
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: |-
-      Twenty-two owls missed
-      Big dry bitches.
+      Twenty-two owls sat
+      On tall, dry boughs.
       Twenty-two owls dreamed
-      Seven big mice.
+      Of seven big mice.
 
-      What number is encrypted in this poem and what does it express?
+      What number is hidden in the verse, and what does it approximate?
     answer:
-      solution: 22/7 – Archimedes number – a rational approximation to pi
-    answer_text: 22/7 – Archimedes number – a rational approximation to pi
+      options:
+        - id: option-1
+          text: 22/7, an approximation to π
+        - id: option-2
+          text: 7/22, an approximation to e
+        - id: option-3
+          text: 22/7, an approximation to √2
+        - id: option-4
+          text: 7/22, an approximation to π
+      correct: option-1
+    answer_text: 22/7, an approximation to π
     digest: |-
       In the poem, 22 owls and 7 mice are compared. The fraction 22/7 ≈ 3.142857 is an approximation to π. Archimedes showed that π is strictly less than 22/7.
     links:
       - title: Archimedes of Syracuse (287–212 BCE)
         url: /publications/hm-10e7ce21d4ee-en/
+    choice_kind: worked_answer
   - id: br-2025-05-31-q01-en
     source_id: br-2025-05-31-q01
     source_ids:
@@ -4452,15 +4660,29 @@ questions:
     edition_source_id: br-2025-06-14-q03
     topic: arithmetic
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: The number of days in a year is 365 = 5 • 73. Can it be represented as the sum of two exact squares?
     answer:
-      solution: Yes, in two ways. 365 = 13² + 14² = 19² + 2².
-    answer_text: Yes, in two ways. 365 = 13² + 14² = 19² + 2².
+      options:
+        - id: option-1
+          text: Yes, 13² + 14² or 19² + 2²
+        - id: option-2
+          text: No, odd numbers cannot be sums of two squares
+        - id: option-3
+          text: Yes, 11² + 16²
+        - id: option-4
+          text: Yes, 15² + 12²
+        - id: option-5
+          text: No, 365 is not divisible by 4
+        - id: option-6
+          text: Yes, 18² + 7²
+      correct: option-1
+    answer_text: Yes, 13² + 14² or 19² + 2²
     digest: Two examples are written as 169 + 196 and 361 + 4. Both are equal to 365.
     links:
       - title: A sum of two squares
         url: /publications/hm-0114ac488785-en/
+    choice_kind: worked_answer
   - id: br-2025-06-21-q01-en
     source_id: br-2025-06-21-q01
     source_ids:
@@ -4468,17 +4690,27 @@ questions:
     edition_source_id: br-2025-06-21-q01
     topic: measurement
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: If you use only a compass and a ruler, can you build an angle of 1 degree?
     answer:
-      accepted:
-        - You can't
-        - You can’t
-        - 'no'
-        - not possible
-    answer_text: You can't
+      options:
+        - id: option-1
+          text: No, a regular 360-gon is not constructible
+        - id: option-2
+          text: Yes, bisect 60° several times
+        - id: option-3
+          text: Yes, bisect 45° several times
+        - id: option-4
+          text: No, no acute angle is constructible
+        - id: option-5
+          text: Yes, 360 is divisible by 2
+        - id: option-6
+          text: No, polygons with an even number of sides are never constructible
+      correct: option-1
+    answer_text: No, a regular 360-gon is not constructible
     digest: You cannot divide a circle into 360 equal parts with a compass and a ruler
     links: []
+    choice_kind: worked_answer
   - id: br-2025-06-21-q02-en
     source_id: br-2025-06-21-q02
     source_ids:
@@ -4702,15 +4934,25 @@ questions:
     edition_source_id: br-2025-07-12-q03
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: |-
       To ensure the safety of cyclists, a corner reflector is installed on the spokes of the bicycle wheels - the simplest type of cataphot, a mesh mirror. What is its enhanced reflective effect based on?
     answer:
-      solution: The cells have three mutually perpendicular mirrors, not two.
-    answer_text: The cells have three mutually perpendicular mirrors, not two.
+      options:
+        - id: option-1
+          text: Three mutually perpendicular mirrors
+        - id: option-2
+          text: Two parallel mirrors
+        - id: option-3
+          text: Four mirrors in the same plane
+        - id: option-4
+          text: One flat mirror
+      correct: option-1
+    answer_text: Three mutually perpendicular mirrors
     digest: |-
       Three reflections in planes perpendicular in pairs change the sign of all three components of the direction of the beam. The beam returns parallel to the original direction, in the opposite direction.
     links: []
+    choice_kind: worked_answer
   - id: br-2025-07-19-q01-en
     source_id: br-2025-07-19-q01
     source_ids:
@@ -4837,18 +5079,32 @@ questions:
     edition_source_id: br-2025-08-02-q03
     topic: algebra
     difficulty: expert
-    format: short_input
+    format: single_choice
     prompt: What is the area under the hyperbola y = 1/x from x = 1 to x = a, assuming a > 1?
     answer:
-      accepted:
-        - ln a
-        - ln(a)
-        - natural logarithm of a
-        - the natural logarithm of a
+      options:
+        - id: option-1
+          text: ln a
+        - id: option-2
+          text: a − 1
+        - id: option-3
+          text: 1 − 1/a
+        - id: option-4
+          text: 1/a
+        - id: option-5
+          text: a ln a
+        - id: option-6
+          text: ln(a − 1)
+        - id: option-7
+          text: (a − 1)/a²
+        - id: option-8
+          text: 2 ln a
+      correct: option-1
     answer_text: ln a
     digest: |-
       For a ≥ 1, the desired area is equal to the integral from 1/x in the segment from 1 to a. The primordial on the positive semi-axis is ln x, and ln 1 = 0.
     links: []
+    choice_kind: worked_answer
   - id: br-2025-08-09-q01-en
     source_id: br-2025-08-09-q01
     source_ids:
@@ -4931,14 +5187,24 @@ questions:
     edition_source_id: br-2025-09-20-q02
     topic: logic
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: “If a dog barks, it does not bite. Our dog doesn't bark. Is it logically true that “does not bark” entails “biting”?
     answer:
-      solution: No. From "p entails q" it does not follow that from "not p entails not q"
-    answer_text: No.
+      options:
+        - id: option-1
+          text: No, the dog may neither bark nor bite
+        - id: option-2
+          text: Yes, not barking proves that it bites
+        - id: option-3
+          text: Yes, a dog is always more dangerous if it is silent
+        - id: option-4
+          text: No, not barking proves that it does not bite
+      correct: option-1
+    answer_text: No, the dog may neither bark nor bite
     digest: |-
       From “barking ⇒ does not bite” follows “biting ⇒ does not bark”. The absence of barking does not say anything about whether the dog is biting.
     links: []
+    choice_kind: worked_answer
   - id: br-2025-09-20-q03-en
     source_id: br-2025-09-20-q03
     source_ids:
@@ -4963,16 +5229,32 @@ questions:
     edition_source_id: br-2025-09-27-q01
     topic: history
     difficulty: expert
-    format: self_check
+    format: single_choice
     prompt: |-
       The Hilbert Hotel has infinitely many apartments numbered with the numbers 1, 2, 3, .... On the weekend, the hotel is full. A guest arrives late at night and demands a room. This problem has a solution! What is it?
     answer:
-      solution: |-
-        The guest from room 1 moves to room 2, the guest from room 2 moves to room 3, etc. Now number 1 is vacant, and a place to sleep is for everyone. Another option: each guest moves to an apartment with a room twice as much as he was.
-    answer_text: |-
-      The guest from room 1 moves to room 2, the guest from room 2 moves to room 3, etc. Now number 1 is vacant, and a place to sleep is for everyone. Another option: each guest moves to an apartment with a room twice as much as he was.
+      options:
+        - id: option-1
+          text: Move every guest from room n to room n + 1
+        - id: option-2
+          text: Move every guest from room n to room n − 1
+        - id: option-3
+          text: Swap guests in adjacent pairs
+        - id: option-4
+          text: Move only the guest in room 1 to room 2
+        - id: option-5
+          text: Move every guest from room n to room n
+        - id: option-6
+          text: Place the new guest in the last natural-numbered room
+        - id: option-7
+          text: Swap only the first and second guests
+        - id: option-8
+          text: Ask every guest to stay put
+      correct: option-1
+    answer_text: Move every guest from room n to room n + 1
     digest: We move the guest from room n to room n + 1. Everyone has a new number and number 1 is vacant.
     links: []
+    choice_kind: worked_answer
   - id: br-2025-09-27-q02-en
     source_id: br-2025-09-27-q02
     source_ids:
@@ -5239,16 +5521,28 @@ questions:
     edition_source_id: br-2025-11-08-q02
     topic: geometry
     difficulty: intermediate
-    format: self_check
-    prompt: Why is a rectangle also considered a trapezoid?
+    format: single_choice
+    prompt: Why is a rectangle a trapezoid under the inclusive definition?
     answer:
-      solution: |-
-        By virtue of conventional agreement, a trapezoid has at least one pair of parallel sides, rather than exactly one pair. In mathematics, a trapezoid is called a quadrangle with a pair of parallel sides.
-    answer_text: |-
-      By virtue of conventional agreement, a trapezoid has at least one pair of parallel sides, rather than exactly one pair. In mathematics, a trapezoid is called a quadrangle with a pair of parallel sides.
+      options:
+        - id: option-1
+          text: The inclusive definition requires at least one pair of parallel sides
+        - id: option-2
+          text: A trapezoid has exactly one pair of parallel sides
+        - id: option-3
+          text: Every trapezoid has four right angles
+        - id: option-4
+          text: Every trapezoid is a parallelogram
+        - id: option-5
+          text: All sides of a rectangle are always equal in length
+        - id: option-6
+          text: A rectangle has no parallel sides
+      correct: option-1
+    answer_text: The inclusive definition requires at least one pair of parallel sides
     digest: |-
       When including the definition of a trapezoid, at least one pair of parallel sides is sufficient. A rectangle has two pairs and satisfies this definition. In textbooks, there is a definition with exactly one pair.
     links: []
+    choice_kind: worked_answer
   - id: br-2025-11-08-q03-en
     source_id: br-2025-11-08-q03
     source_ids:
@@ -5480,18 +5774,35 @@ questions:
     edition_source_id: br-2025-12-06-q02
     topic: geometry
     difficulty: expert
-    format: self_check
+    format: single_choice
     prompt: |-
       According to an anecdote, a graduate student was asked to construct a regular polygon with 65,537 sides. Is such a polygon constructible with an unmarked straightedge and compass?
     answer:
-      solution: |-
-        Yes. By the Gauss–Wantzel theorem, a regular n-gon is constructible exactly when n is a power of two times a product of distinct Fermat primes. Here 65,537 = 2¹⁶ + 1 is a Fermat prime.
-    answer_text: Yes.
+      options:
+        - id: option-1
+          text: Yes, 65,537 is a Fermat prime
+        - id: option-2
+          text: No, 65,537 is odd
+        - id: option-3
+          text: Yes, 65,537 is a power of two
+        - id: option-4
+          text: No, 65,537 is composite
+        - id: option-5
+          text: Yes, every prime works
+        - id: option-6
+          text: No, 65,537 is divisible by 3
+        - id: option-7
+          text: No, 65,537 exceeds 17
+        - id: option-8
+          text: Yes, because 65,537 is divisible by 5
+      correct: option-1
+    answer_text: Yes, 65,537 is a Fermat prime
     digest: |-
       65537 = 2¹⁶ + 1 is a Fermat prime. The Gauss–Wantzel criterion therefore makes the regular 65537-gon constructible with compass and straightedge.
     links:
       - title: Johann Carl Friedrich Gauss (1777–1855)
         url: /publications/hm-0d1a666f8783-en/
+    choice_kind: worked_answer
   - id: br-2025-12-06-q03-en
     source_id: br-2025-12-06-q03
     source_ids:
@@ -5881,16 +6192,28 @@ questions:
     edition_source_id: br-2026-01-31-q03
     topic: geometry
     difficulty: intermediate
-    format: self_check
-    prompt: Is it possible to cut a square into seven (not necessarily equal) squares? If possible, draw or describe the cutting
-      option.
+    format: single_choice
+    prompt: How can a square be cut into seven squares of possibly different sizes?
     answer:
-      solution: Yes, you can. For example, cut a square into four equal squares, then one of them into another four equal
-        squares.
-    answer_text: Yes.
-    digest: The first division gives four equal squares. If one of the four is replaced by four smaller ones, we get 4 − 1
-      + 4 = 7.
+      options:
+        - id: option-1
+          text: Yes, split it into four squares and split one of those into four again
+        - id: option-2
+          text: Yes, split it into seven equal strips
+        - id: option-3
+          text: No, the number of pieces must be even
+        - id: option-4
+          text: No, square pieces must all be the same size
+        - id: option-5
+          text: Yes, draw only the two diagonals
+        - id: option-6
+          text: Yes, split it into four squares and combine any two
+      correct: option-1
+    answer_text: Yes, split it into four squares and split one of those into four again
+    digest: The first division gives four equal squares. If one of the four is replaced by four smaller ones, we get 4 − 1 +
+      4 = 7.
     links: []
+    choice_kind: worked_answer
   - id: br-2026-02-07-q01-en
     source_id: br-2026-02-07-q01
     source_ids:
@@ -5960,15 +6283,29 @@ questions:
     edition_source_id: br-2026-02-14-q01
     topic: history
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: |-
       The rules of decency prohibit a man from standing in line in front of a woman. In the queue of a hundred people, the first man. Are there any women in this line?
     answer:
-      solution: No.
-    answer_text: No.
+      options:
+        - id: option-1
+          text: No, the first man would otherwise be in front of a woman
+        - id: option-2
+          text: Yes, if a woman is second
+        - id: option-3
+          text: Yes, if a woman is last
+        - id: option-4
+          text: Yes, if more than half are women
+        - id: option-5
+          text: No, because 100 is even
+        - id: option-6
+          text: Only the final person’s gender can determine it
+      correct: option-1
+    answer_text: No, the first man would otherwise be in front of a woman
     digest: |-
       If there was a woman in line, the first man would be standing in front of her. Under the condition, such a procedure is prohibited.
     links: []
+    choice_kind: worked_answer
   - id: br-2026-02-14-q02-en
     source_id: br-2026-02-14-q02
     source_ids:
@@ -6027,16 +6364,25 @@ questions:
     edition_source_id: br-2026-02-21-q01
     topic: arithmetic
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: |-
-      At the ball, each gentleman danced with three ladies, and each lady danced with three gentlemen. Is the number equal to the number of knights?
+      At a ball, each gentleman danced with three ladies, and each lady danced with three gentlemen. Are there equally many ladies and gentlemen?
     answer:
-      solution: |-
-        Yes. Find out the number of different dance pairs. If we take the number of gentlemen as k, the number of pairs was 3k; if we take the number of ladies as m, the number of pairs was 3m. Since 3k = 3m, then k = m.
-    answer_text: Yes.
+      options:
+        - id: option-1
+          text: Yes, the number of dancing pairs is three times the size of either group
+        - id: option-2
+          text: Yes, each group has exactly three people
+        - id: option-3
+          text: No, there are three times as many ladies
+        - id: option-4
+          text: No, there are three times as many gentlemen
+      correct: option-1
+    answer_text: Yes, the number of dancing pairs is three times the size of either group
     digest: |-
       The number of dance pairs can be counted as 3k for the cavaliers and 3d for the ladies. Because the pairs are the same, 3k = 3d.
     links: []
+    choice_kind: worked_answer
   - id: br-2026-02-21-q02-en
     source_id: br-2026-02-21-q02
     source_ids:
@@ -6100,16 +6446,28 @@ questions:
     edition_source_id: br-2026-02-28-q01
     topic: history
     difficulty: intermediate
-    format: self_check
-    prompt: '"Let''s fight to make sure that every student''s academic performance is above average!" Will this slogan be
-      upheld?'
+    format: single_choice
+    prompt: '"Let''s fight to make sure that every student''s academic performance is above average!" Will this slogan be upheld?'
     answer:
-      solution: |-
-        No. The arithmetic mean lies between the minimum and the maximum values. Therefore, if the values are not all equal, then there will be at least one below the average. And if they are all the same, then each is equal to the average, but not above it. Therefore, the slogan is impossible to fulfill by the definition of the average.
-    answer_text: No.
+      options:
+        - id: option-1
+          text: No, at least one score cannot exceed the mean
+        - id: option-2
+          text: Yes, by adding the same point to each score
+        - id: option-3
+          text: Yes, if all scores are identical
+        - id: option-4
+          text: Yes, if the class has an odd number of students
+        - id: option-5
+          text: No, the mean always equals the lowest score
+        - id: option-6
+          text: Yes, by comparing with the highest score
+      correct: option-1
+    answer_text: No, at least one score cannot exceed the mean
     digest: |-
       The average is always between minimum and maximum. Therefore, a student with a minimum result cannot have a result strictly above the average.
     links: []
+    choice_kind: worked_answer
   - id: br-2026-02-28-q03-en
     source_id: br-2026-02-28-q03
     source_ids:
@@ -6117,19 +6475,33 @@ questions:
     edition_source_id: br-2026-02-28-q03
     topic: history
     difficulty: expert
-    format: short_input
+    format: single_choice
     prompt: |-
       Once to Academician N. N. Luzin was brought by a fifteen-year-old boy, Lev Schnirelman, who had exceptional mathematical abilities. Subsequently, he became one of the most prominent Soviet mathematicians, a corresponding member of the Academy of Sciences of the USSR. In order to test the young mathematician’s abilities, Luzin presented him with thirty most difficult problems. He knew the solutions to 29 problems. But, alas, a week later, a young mathematician came to the academician and sadly said: “One problem for some reason does not work out.” Do you know what 30th problem Schnierelman failed to solve?
     answer:
-      accepted:
-        - The continuum problem
-        - continuum problem
-        - the continuum hypothesis
-        - continuum hypothesis
+      options:
+        - id: option-1
+          text: The continuum problem
+        - id: option-2
+          text: The four-colour problem
+        - id: option-3
+          text: Goldbach's conjecture
+        - id: option-4
+          text: Fermat's Last Theorem
+        - id: option-5
+          text: Doubling the cube
+        - id: option-6
+          text: The Riemann hypothesis
+        - id: option-7
+          text: The odd Goldbach conjecture
+        - id: option-8
+          text: The twin prime conjecture
+      correct: option-1
     answer_text: The continuum problem
     digest: |-
       In set theory, the question arose, is there not an “intermediate” set that has more elements than the set of natural numbers and less than the set of points in a straight line? This question is called the continuum problem. The continuum hypothesis was the first of twenty-three mathematical problems reported by Hilbert at the International Congress of Mathematicians in Paris in 1900. The continuum hypothesis is also known as Hilbert’s first problem. In the 1930s and 1960s, Kurt Gödel and Paul Cohen independently proved that the continuum hypothesis and its negation cannot be proved or disproved in the standard system of set theory axioms (Zermelo-Frenkel with the axiom of choice). This means that the continuum hypothesis is independent of these axioms. That is, you can build a mathematical system in which the hypothesis is true, or another in which it is false.
     links: []
+    choice_kind: worked_answer
   - id: br-2026-03-07-q02-en
     source_id: br-2026-03-07-q02
     source_ids:
@@ -6613,15 +6985,29 @@ questions:
     edition_source_id: br-2026-05-02-q02
     topic: arithmetic
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: |-
-      The first digit of a ten-digit number on the left is the number of units in the record of this number, the second is the number of twos, the third is the number of threes, ..., the ninth is the number of nines, the tenth is the number of zeros. Are there any such numbers? If so, can you think of that number?
+      The first digit of a ten-digit number on the left is the number of units in the record of this number, the second is the number of twos, the third is the number of threes, ..., the ninth is the number of nines, the tenth is the number of zeros. Which number fits?
     answer:
-      solution: Yes, they do. For example, 2100010006
-    answer_text: Yes, they do. For example, 2100010006
+      options:
+        - id: option-1
+          text: '2100010006'
+        - id: option-2
+          text: '1200010006'
+        - id: option-3
+          text: '2100100005'
+        - id: option-4
+          text: '1000000009'
+        - id: option-5
+          text: '2110010005'
+        - id: option-6
+          text: '2100000007'
+      correct: option-1
+    answer_text: '2100010006'
     digest: |-
       In the number of 2100010006, one deuce, two units, one six and six zeros. There are no other figures, which shows the relevant positions.
     links: []
+    choice_kind: worked_answer
   - id: br-2026-05-02-q03-en
     source_id: br-2026-05-02-q03
     source_ids:
@@ -7535,13 +7921,27 @@ questions:
     edition_source_id: br-2026-08-08-q03
     topic: geometry
     difficulty: intermediate
-    format: self_check
-    prompt: At the convex quadrangle, the three corners were straight. Can the fourth corner not be straight?
+    format: single_choice
+    prompt: Three angles of a convex quadrilateral are right angles. Could the fourth angle fail to be right?
     answer:
-      solution: No. The sum of the angles of the quadrangle is 360°, so the fourth angle will also be straight.
-    answer_text: No.
+      options:
+        - id: option-1
+          text: No, the fourth angle is 90°
+        - id: option-2
+          text: Yes, it can be 60°
+        - id: option-3
+          text: Yes, it can be 135°
+        - id: option-4
+          text: Yes, it can be any acute angle
+        - id: option-5
+          text: Yes, it can be 120°
+        - id: option-6
+          text: Yes, it can be a straight angle
+      correct: option-1
+    answer_text: No, the fourth angle is 90°
     digest: Three straight angles give 270 degrees. Of the sum of 360° on the fourth corner remains 90°.
     links: []
+    choice_kind: worked_answer
   - id: br-2026-08-15-q01-en
     source_id: br-2026-08-15-q01
     source_ids:
@@ -8259,18 +8659,34 @@ questions:
     edition_source_id: br-2026-10-31-q01
     topic: arithmetic
     difficulty: expert
-    format: short_input
+    format: single_choice
     prompt: |-
       This famous hypothesis states that any even number greater than 2 is conceivable as the sum of two prime numbers. What's it called?
     answer:
-      accepted:
-        - Goldbach's hypothesis
-        - Goldbach’s hypothesis
-    answer_text: Goldbach's hypothesis
+      options:
+        - id: option-1
+          text: Goldbach's conjecture
+        - id: option-2
+          text: The Riemann hypothesis
+        - id: option-3
+          text: The Collatz conjecture
+        - id: option-4
+          text: The Birch and Swinnerton-Dyer conjecture
+        - id: option-5
+          text: Legendre's conjecture
+        - id: option-6
+          text: The twin prime conjecture
+        - id: option-7
+          text: Polignac's conjecture
+        - id: option-8
+          text: The Poincaré conjecture
+      correct: option-1
+    answer_text: Goldbach's conjecture
     digest: It has not yet been fully proven.
     links:
       - title: 'Prime Numbers: A History Across the Centuries'
         url: /publications/hm-tt-1c23e0d766d2-en/
+    choice_kind: worked_answer
   - id: br-2026-10-31-q02-en
     source_id: br-2026-10-31-q02
     source_ids:
@@ -8747,18 +9163,28 @@ questions:
     edition_source_id: br-2026-12-26-q03
     topic: combinatorics
     difficulty: expert
-    format: short_input
+    format: single_choice
     prompt: What is the fewest number of moves needed to solve the Tower of Hanoi puzzle with n disks?
     answer:
-      accepted:
-        - 2ⁿ − 1
-        - 2^n - 1
-        - 2**n-1
-        - 2 to the power of n minus 1
-        - 2 to the nth power minus 1
-        - 2^n − 1
-        - 2^n-1
-      input: formula
+      options:
+        - id: option-1
+          text: 2ⁿ − 1
+        - id: option-2
+          text: 2ⁿ
+        - id: option-3
+          text: 2ⁿ + 1
+        - id: option-4
+          text: 2ⁿ⁻¹ − 1
+        - id: option-5
+          text: 2ⁿ⁺¹ − 1
+        - id: option-6
+          text: 3ⁿ − 1
+        - id: option-7
+          text: n² − 1
+        - id: option-8
+          text: 2n − 1
+      correct: option-1
     answer_text: 2ⁿ − 1
     digest: Adding one disk doubles the previous minimum and adds one move.
     links: []
+    choice_kind: worked_answer

@@ -1,44 +1,82 @@
-import {readFile, writeFile} from 'node:fs/promises';
-import {resolve} from 'node:path';
-import {parse} from 'yaml';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {dirname, posix, resolve} from 'node:path';
 
-const site = new URL('../site/', import.meta.url);
-const read = (path, encoding = 'utf8') => readFile(new URL(path, site), encoding);
-const destination = resolve(process.argv[2] ?? 'brain-ring-preview.html');
-
-const [template, css, pilot, ...localized] = await Promise.all([
-  read('_includes/brain-ring-page.html'),
-  read('assets/brain-ring.css'),
-  read('_data/brain_ring/pilot.yaml').then(parse),
-  ...['ru', 'en'].map((language) => read(`_data/brain_ring/${language}.yaml`).then(parse)),
-]);
-const questions = new Set(Object.values(pilot.levels).flat());
-const banks = Object.fromEntries(localized.map(({language, title, topics, feedback, questions: items}) => [
-  language, {title, topics, feedback, questions: items.filter(({source_id}) => questions.has(source_id))},
-]));
-
-const [logo, awardRu, awardEn, ...scripts] = await Promise.all([
-  ...['logo', 'journal-ru', 'journal-en'].map((name) => read(`assets/brain-ring/${name}.webp`, 'base64')),
-  ...['feedback', 'game', 'awards'].map((name) => read(`assets/brain-ring-${name}.js`)),
-  read('assets/brain-ring.js'),
-]);
-const data = JSON.stringify({pilot, banks}).replaceAll('<', '\\u003c');
-const runtime = scripts.map((script) => script.replace(/^import .*?;\n|^export (?=function |const )/gm, ''))
+const output = resolve(process.argv[2] ?? 'brain-ring-preview');
+const site = resolve(process.argv[3] ?? '_site');
+const source = new URL('../site/', import.meta.url);
+const assets = (path, encoding = 'utf8') => readFile(new URL(path, source), encoding);
+const dataURL = (type, bytes) => `data:${type};base64,${bytes}`;
+const imageURL = async (name) => {
+  const extension = name.split('.').at(-1);
+  const type = extension === 'svg' ? 'svg+xml' : extension;
+  return dataURL(`image/${type}`, await assets(`assets/${name}`, 'base64'));
+};
+const questionScripts = ['feedback', 'game', 'awards'].map(name => `assets/brain-ring-${name}.js`);
+const game = (await Promise.all([...questionScripts, 'assets/brain-ring.js'].map(path => assets(path))))
+  .map(code => code.replace(/^import .*?;\n|^export (?=function |const )/gm, ''))
   .join('\n').replaceAll('</script', '<\\/script');
 
-const html = template
-  .replaceAll('{{ page.lang }}', 'ru')
-  .replace('{{ page.title | escape }}', banks.ru.title)
-  .replace(/^  <link rel="(?:canonical|alternate)"[^\n]+\n/gm, '')
-  .replace(/<link rel="stylesheet"[^\n]+>/u, () => `<style>\n${css}</style>`)
-  .replace('data-link-base="{{ site.baseurl | escape }}"', 'data-portable="true"')
-  .replace("{{ '/assets/brain-ring/logo.webp' | relative_url }}", `data:image/webp;base64,${logo}`)
-  .replace("{{ '/assets/brain-ring/journal-ru.webp' | relative_url }}", `data:image/webp;base64,${awardRu}`)
-  .replace("{{ '/assets/brain-ring/journal-en.webp' | relative_url }}", `data:image/webp;base64,${awardEn}`)
-  .replace(/<noscript>.*?<\/noscript>/u, '<noscript>Для игры нужен JavaScript. / JavaScript is required to play.</noscript>')
-  .replace('{% include brain-ring-pilot-data.html %}', () => data)
-  .replace(/<script type="module" src="[^\n]+><\/script>/u, () => `<script type="module">\n${runtime}</script>`);
+async function portableModule(path) {
+  let code = await assets(path);
+  const specifiers = new Set([...code.matchAll(/['"](\.\/[^'"]+\.js)['"]/g)].map(match => match[1]));
+  for (const specifier of specifiers) {
+    const module = await portableModule(posix.join(dirname(path), specifier));
+    code = code.replaceAll("'" + specifier + "'", "'" + dataURL('text/javascript', Buffer.from(module).toString('base64')) + "'");
+  }
+  return code.replaceAll('</script', '<\\/script');
+}
 
-if (/\{[{%]/u.test(html)) throw new Error('Unexpected Liquid markup in the standalone preview');
-await writeFile(destination, html);
-console.log(destination);
+let css = (await Promise.all(['style', 'catalog', 'brain-ring'].map(name => assets(`assets/${name}.css`)))).join('\n');
+for (const [whole, path] of new Map([...css.matchAll(/url\(["']?(fonts\/[^)"']+)["']?\)/g)].map(match => match.slice(0, 2)))) {
+  css = css.replaceAll(whole, `url("${dataURL('font/woff2', await assets(`assets/${path}`, 'base64'))}")`);
+}
+
+// Allow the journal viewer to download the cover embedded in a local HTML file.
+const app = (await portableModule('assets/app.js'))
+  .replace("target.protocol === 'blob:'", "['blob:', 'data:'].includes(target.protocol)");
+const assetImages = Object.fromEntries(await Promise.all([
+  'brain-ring/logo-small.webp', 'brain-ring/Brain-ring-5.png', 'brain-ring/journal-ru.webp',
+  'brain-ring/journal-en.webp',
+  'images/favicon-m2.svg', 'brain-ring/telegram.svg', 'brain-ring/vk.svg',
+  'brain-ring/whatsapp.svg', 'brain-ring/facebook.svg',
+].map(async name => [name, await imageURL(name)])));
+
+const journalImages = JSON.parse(await assets('_data/image_assets.json'));
+for (const [name, locale] of [['Math-with-Mansur-logo-ru.png', 'ru'], ['Math-with-Mansur-logo.png', 'en']]) {
+  const path = 'images/' + name;
+  const derivative = assetImages[`brain-ring/journal-${locale}.webp`];
+  assetImages[path] = derivative;
+  for (const {path: variant} of journalImages['/assets/' + path]?.variants ?? []) {
+    assetImages[variant.replace('/assets/', '')] = derivative;
+  }
+}
+
+await mkdir(output, {recursive: true});
+for (const locale of ['ru', 'en']) {
+  const page = locale === 'ru' ? 'ru/brain-ring/index.html' : 'brain-ring/index.html';
+  let html = await readFile(resolve(site, page), 'utf8');
+  if (!html.includes('id="brain-ring"') || !html.includes('class="theme-toggle"') || !html.includes('id="image-viewer"')) {
+    throw new Error(`Missing game or journal shell in ${page}`);
+  }
+  const slug = locale === 'ru' ? 'brain-ring-ru.html' : 'brain-ring-en.html';
+  html = html
+    .replace(/<link[^>]*rel="(?:stylesheet|preload)"[^>]*>/g, '')
+    .replace(/<script type="module" src="[^"]*\/assets\/app\.js[^"]*"><\/script>/,
+      () => `<style>${css}</style><script type="module">\n${app}\n</script>`)
+    .replace(/<script type="module" src="[^"]*\/assets\/brain-ring\.js[^"]*"><\/script>/,
+      () => `<script type="module">\n${game}\n</script>`)
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, tag => tag.includes('ym(113730251,') ? '' : tag)
+    .replace(/<noscript><div><img src="https:\/\/mc\.yandex\.ru\/watch\/[^"]+"[^>]*><\/div><\/noscript>/g, '')
+    .replace(/(<img\b[^>]*?)\s+srcset="[^"]*"/g, '$1')
+    .replace(/href="(?:\/history_math)?\/(ru\/)?brain-ring\/"/g, (_, ru) =>
+      `href="brain-ring-${ru ? 'ru' : 'en'}.html"`)
+    .replace(/href="(?:\/history_math)?\//g, 'href="https://history-math.org/')
+    .replace(/((?:src|href|data-(?:original|award-ru|award-en))=")(?:https:\/\/history-math\.org)?(?:\/history_math)?\/assets\/([^"?]+)(?:\?[^"]*)?"/g,
+      (whole, start, name) => assetImages[name] ? `${start}${assetImages[name]}"` : whole)
+    .replace('id="brain-ring"', () => {
+      const icons = ['telegram', 'vk', 'whatsapp', 'facebook'].map(icon => `data-${icon}-icon="${assetImages[`brain-ring/${icon}.svg`]}"`);
+      return `id="brain-ring" data-portable="true" data-debug="true" ${icons.join(' ')}`;
+    });
+  await writeFile(resolve(output, slug), html);
+  console.log(resolve(output, slug));
+}

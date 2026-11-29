@@ -1,30 +1,30 @@
 # Brain Ring
 
-The journal links to the game at `/ru/brain-ring/` and `/brain-ring/`. The two editions share the same static player. Build an offline HTML file for review with `node scripts/brain-ring-preview.mjs /path/to/brain-ring-preview.html` after `npm ci`. The file includes both languages and the three images needed by the game.
+The journal links to the game at `/ru/brain-ring/` and `/brain-ring/`. The two editions share the same static player. For an offline review, build the normal Jekyll site and run `node scripts/brain-ring-preview.mjs /path/to/preview _site`. Keep the two HTML files in the same folder so the journal language switcher can open the other edition. The review files enable the temporary correct and incorrect shortcuts. A local development run can use `?debug=1`.
 
 ## Editing questions
 
-Edit `site/_data/brain_ring/ru.yaml` and `en.yaml` in a text editor. Keep `source_id` stable across editions and formulations. Use the same difficulty in both editions for a shared source question. The level lists in `pilot.yaml` select questions and order the tiers. The English edition skips IDs absent from its bank.
+Edit `site/_data/brain_ring/ru.yaml` and `en.yaml` in a text editor. Keep `source_id` stable across editions and formulations. Use the same difficulty in both editions for a shared source question. The level lists in `pilot.yaml` select questions and order the tiers. The English edition skips IDs absent from its bank. Questions left out of the pilot remain in YAML for editorial work, including those still awaiting answer choices.
 
 | Field                                         | Use                                                                                                                                                  |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `prompt`                                      | The question players see.                                                                                                                            |
 | `answer`                                      | The answer key for the chosen format. For short input, keep each accepted variant as a separate string. Quote numeric and punctuation-only variants. |
-| `answer.input`                                | Optional short-input normalization: `formula`, `quantity`, `speed` or `percent`.                                                                     |
+| `answer.input`                                | Optional normalization for a number with units: `quantity`, `speed` or `percent`.                                                                     |
 | `answer_text`                                 | The shortest useful canonical answer. Put dates, biographies and proofs in the explanation.                                                          |
-| `digest`, `author_explanation`, `author_note` | Explanation and optional source material, displayed under one collapsible heading. Keep distinct supplementary information only.                     |
+| `digest`, `author_explanation`, `author_note` | Explanation and optional source material, displayed under one explanation heading, open initially. Keep distinct supplementary information only.                     |
 | `links`                                       | Optional localized journal publication links with `title` and `url` entries.                                                                         |
 
-Short input always ignores capitalization and repeated whitespace. Formula mode also accepts equivalent keyboard spellings for operators and exponents. Quantity answers can omit units. Keep ordinary word inflections as explicit variants. Use `single_choice` for answers that are difficult to type. Questions marked `choice_kind: person` have 4, 6 or 8 options for beginner, intermediate or expert difficulty. Use `self_check` for genuine worked solutions.
+Short input always ignores capitalization and repeated whitespace. Require only a word or a number. Quantity answers can omit units. Keep ordinary word inflections as explicit variants. Use `single_choice` for formulas and worked answers. Questions marked `choice_kind: person` or `worked_answer` have 4, 6 or 8 options for beginner, intermediate or expert difficulty.
 
 ## Game and cards
 
-Each round draws six unused source IDs and favors varied topics and formats. The timed mode uses one turn of the owl's stopwatch per 60 seconds. Answer windows are 45, 60, 75 or 120 seconds depending on the format. The interface stops timing when an answer is submitted or the time expires. Practice uses the same questions without a timer.
+Each round draws six unused source IDs and favors varied topics and formats. Answer windows are 45, 60 or 75 seconds depending on the format. The countdown and the dial show the same remaining second and stop when an answer is submitted or time expires. Practice uses the same questions without a timer.
 
 The results show scores by round. Perfect scores earn Brain Ring Master, scores from 75% earn Mathematics Expert, and scores from 50% earn Solution Seeker. All other scores earn Brain Ring Player. A topic distinction requires two or more correct answers in that topic and at least 75% accuracy.
 
-For example, 6/6 earns Brain Ring Master. A score of 14/18 with 3/4 history answers right earns Mathematics Expert and Mathematical History Explorer. A score of 3/6 earns Solution Seeker. Users can export a PNG in Parchment, Copper or Night. Sharing uses the device's share sheet where image sharing is available and falls back to the score and a link.
+For example, 6/6 earns Brain Ring Master. A score of 14/18 with 3/4 history answers right earns Mathematics Expert and Mathematical History Explorer. A score of 3/6 earns Solution Seeker. Players can add a name to the card and export a PNG in Parchment, Indigo or Night. Social links share the game and, where supported, the score. Device sharing can also attach the PNG.
 
-The game banner uses the owner-supplied Brain Ring illustration. The result cards use resized copies of the published Russian and English journal logos. The files in `site/assets/brain-ring/` are local WebP derivatives. Runtime game assets and data are served by Pages.
+The game banner uses the owner-supplied Brain Ring illustration. The result cards use resized copies of the published Russian and English journal logos. The original cover is available through the journal image viewer. The page loads a local WebP preview. Social icons come from Simple Icons 16.39.0.
 
 Run `node --test tests/brain-ring*.test.mjs` to exercise both languages, all modes and rounds, answer handling and award thresholds.

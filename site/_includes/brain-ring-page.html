@@ -1,27 +1,23 @@
-<!doctype html>
-<html lang="{{ page.lang }}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title | escape }}</title>
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <link rel="alternate" hreflang="ru" href="{{ '/ru/brain-ring/' | absolute_url }}">
-  <link rel="alternate" hreflang="en" href="{{ '/brain-ring/' | absolute_url }}">
-  <link rel="alternate" hreflang="x-default" href="{{ '/brain-ring/' | absolute_url }}">
-  <link rel="stylesheet" href="{{ '/assets/brain-ring.css' | relative_url }}">
-</head>
-<body>
-  <main id="brain-ring"
-        data-language="{{ page.lang }}"
-        data-link-base="{{ site.baseurl | escape }}"
-        data-logo="{{ '/assets/brain-ring/logo.webp' | relative_url }}"
-        data-award-ru="{{ '/assets/brain-ring/journal-ru.webp' | relative_url }}"
-        data-award-en="{{ '/assets/brain-ring/journal-en.webp' | relative_url }}">
+{% assign asset_version = site.time | date: '%s' %}
+<section id="brain-ring" data-language="{{ page.lang }}" data-link-base="{{ site.baseurl | escape }}"
+         data-share-icons="{{ '/assets/brain-ring/' | relative_url }}"
+         data-award-ru="{{ '/assets/brain-ring/journal-ru.webp' | relative_url }}"
+         data-award-en="{{ '/assets/brain-ring/journal-en.webp' | relative_url }}">
+  <div class="ring-masthead">
+    <figure class="hero-figure ring-cover">
+      <img class="game-logo" src="{{ '/assets/brain-ring/logo-small.webp' | relative_url }}"
+           srcset="{{ '/assets/brain-ring/logo-small.webp' | relative_url }} 600w, {{ '/assets/brain-ring/logo.webp' | relative_url }} 1200w"
+           sizes="(max-width: 640px) 52vw, 22rem" width="1536" height="1024" decoding="async"
+           data-original="{{ '/assets/brain-ring/Brain-ring-5.png' | relative_url }}"
+           data-original-name="Brain-ring-5.png" data-original-bytes="4162742"
+           data-original-sha256="cf843854f90b42b8c0cdfc5a26806683d0ec7d836217074c26f1ac26f54b4dd9"
+           alt="{{ page.title | escape }}">
+    </figure>
+    <div class="ring-hud" data-game-hud></div>
+  </div>
+  <section class="ring-panel" data-game-panel>
     <noscript>{% if page.lang == 'ru' %}Для игры нужен JavaScript.{% else %}JavaScript is required to play.{% endif %}</noscript>
-  </main>
-  <script id="brain-ring-data" type="application/json">
-    {% include brain-ring-pilot-data.html %}
-  </script>
-  <script type="module" src="{{ '/assets/brain-ring.js' | relative_url }}"></script>
-</body>
-</html>
+  </section>
+</section>
+<script id="brain-ring-data" type="application/json">{% include brain-ring-pilot-data.html %}</script>
+<script type="module" src="{{ '/assets/brain-ring.js' | relative_url }}?v={{ asset_version }}"></script>

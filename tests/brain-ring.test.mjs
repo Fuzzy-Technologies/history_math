@@ -96,7 +96,7 @@ test("the bank uses distinct explanations and scales person choices to the level
     for (const question of bank.questions) {
       const feedback = getBrainRingFeedback(bank.feedback, question, "incorrect");
       assert.ok(feedback.explanations.length, question.id);
-      if (question.choice_kind === "person") {
+      if (["person", "worked_answer"].includes(question.choice_kind)) {
         assert.equal(question.answer.options.length, sizes[question.difficulty], question.id);
         assert.ok(question.answer.options.some(({id, text}) => id === question.answer.correct && text === question.answer_text));
       }

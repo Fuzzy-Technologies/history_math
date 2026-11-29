@@ -27,14 +27,13 @@ export function makeSchedule(questions, pilot, options, random = Math.random) {
     const topics = new Map();
     const formats = new Map();
     const count = pilot.questions_per_round;
-    const written = new Set(['short_input', 'self_check']);
     const score = (question) => 2 * (topics.get(question.topic) ?? 0) + (formats.get(question.format) ?? 0);
     const selected = [];
     while (selected.length < count) {
       const available = pool.filter((question) => !used.has(question.source_id));
       if (!available.length) throw new Error(`Insufficient pilot questions at ${level}`);
-      const textCount = (formats.get('short_input') ?? 0) + (formats.get('self_check') ?? 0);
-      const choices = textCount >= 2 ? available.filter((item) => !written.has(item.format)) : available;
+      const textCount = formats.get('short_input') ?? 0;
+      const choices = textCount >= 2 ? available.filter((item) => item.format !== 'short_input') : available;
       const candidates = choices.length ? choices : available;
       const question = candidates.reduce((best, item) => score(item) < score(best) ? item : best);
       used.add(question.source_id);
@@ -60,7 +59,6 @@ export function hasAnswer(question, value) {
   const key = question.answer;
   switch (question.format) {
     case 'short_input':
-    case 'self_check':
       return typeof value === 'string' && value.trim() !== '';
     case 'single_choice':
       return key.options.some((option) => option.id === value);
@@ -112,7 +110,7 @@ export function assignPair(pairs, left, right) {
   return Object.fromEntries(pairs[left] === right ? entries : [...entries, [left, right]]);
 }
 
-export function createGame(bank, pilot, options, {clock = () => performance.now(), random = Math.random} = {}) {
+export function createGame(bank, pilot, options, {clock = () => performance.now(), random = Math.random, debug = false} = {}) {
   if (!['timed', 'practice'].includes(options.mode)) throw new RangeError('Invalid Brain Ring mode');
 
   const schedule = makeSchedule(bank.questions, pilot, options, random);
@@ -135,7 +133,7 @@ export function createGame(bank, pilot, options, {clock = () => performance.now(
   function resolve(outcome) {
     const entry = schedule[index];
     last = {
-      ...entry, attempt, outcome,
+      ...entry, attempt, outcome, timeLeft: remaining(),
       feedback: getBrainRingFeedback(bank.feedback, entry.question, outcome),
     };
     results.push(last);
@@ -168,19 +166,16 @@ export function createGame(bank, pilot, options, {clock = () => performance.now(
     submit(value) {
       if (expire() || phase !== 'answer' || !hasAnswer(currentQuestion(), value)) return false;
       attempt = value;
-      if (currentQuestion().format === 'self_check') {
-        deadline = null;
-        phase = 'review';
-      } else {
-        resolve(correctAnswer(currentQuestion(), value) ? 'correct' : 'incorrect');
-      }
+      resolve(correctAnswer(currentQuestion(), value) ? 'correct' : 'incorrect');
       return true;
     },
-    grade(value) {
-      if (phase !== 'review' || typeof value !== 'boolean') return false;
-      resolve(value ? 'correct' : 'incorrect');
-      return true;
-    },
+    ...(debug ? {
+      debugAnswer(correct) {
+        if (expire() || phase !== 'answer' || typeof correct !== 'boolean') return false;
+        resolve(correct ? 'correct' : 'incorrect');
+        return true;
+      },
+    } : {}),
     expire,
     advance() {
       if (phase !== 'feedback') return false;

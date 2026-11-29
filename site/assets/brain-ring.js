@@ -1,6 +1,5 @@
 import {assignPair, createGame, hasAnswer, initialOrder, levels, moveItem, shuffle} from './brain-ring-game.js';
-import {getBrainRingFeedback} from './brain-ring-feedback.js';
-import {awardFor, cardPNG, cardStyles, drawAwardCard, stopwatchDegrees} from './brain-ring-awards.js';
+import {awardFor, cardPNG, cardStyles, drawAwardCard, clockDisplay, recipientName, socialShareLinks} from './brain-ring-awards.js';
 
 const copy = {
   ru: {
@@ -9,40 +8,36 @@ const copy = {
     intro: 'Задачи, история математики и вопросы на смекалку.',
     modes: {timed: 'Брейн-ринг', practice: 'Тренировка'},
     modeDetail: {timed: 'Время на ответ зависит от формата.', practice: 'Решайте в своём темпе.'},
-    selectMode: 'Режим игры', difficulty: 'Сложность', rounds: 'Раунды', language: 'Язык игры',
-    levels: {progressive: 'От простого к сложному', beginner: 'Начальная', intermediate: 'Средняя', expert: 'Экспертная'},
+    selectMode: 'Режим игры', difficulty: 'Сложность', rounds: 'Раунды',
+    levels: {progressive: 'От простого к сложному', beginner: 'Начальная сложность', intermediate: 'Средняя сложность', expert: 'Экспертная сложность'},
     rules: 'По 6 вопросов в раунде. Одна попытка и одно очко за верный ответ.',
     start: 'Начать игру', back: 'К настройкам', quit: 'Выйти из игры?',
     round: (round, total) => `Раунд ${round} из ${total}`,
     question: (number, total) => `Вопрос ${number} из ${total}`,
-    score: (points) => `Очки: ${points}`,
+    score: 'Очки',
     formats: {
       short_input: 'Введите короткий ответ.',
       single_choice: 'Выберите один вариант.',
       multiple_choice: 'Отметьте все подходящие варианты.',
       matching: 'Выберите пункт слева, затем соответствующий пункт справа. Повторное нажатие на пару снимает её.',
       ordering: 'Расставьте пункты по порядку кнопками ↑ и ↓.',
-      self_check: 'Запишите своё решение. После отправки его можно будет сравнить с разбором.',
     },
-    input: 'Ваш ответ', solutionInput: 'Ваше решение', answerOptions: 'Варианты ответа',
+    input: 'Ваш ответ', answerOptions: 'Варианты ответа',
     left: 'Пункты', right: 'Соответствия',
     pair: (number) => `Пара ${number}`,
     countPairs: (count, total) => `Собрано пар: ${count} из ${total}`,
     move: {up: (name) => `Поднять «${name}»`, down: (name) => `Опустить «${name}»`},
     submit: 'Ответить', time: 'Осталось времени', next: 'Следующий вопрос', finish: 'К результатам',
-    compare: 'Сверьте решение', matched: 'Решение совпало', missed: 'Есть ошибка',
     answer: 'Правильный ответ', explanation: 'Пояснение',
     readMore: 'Почитать по теме', result: 'Игра завершена',
     scoreTotal: (points, total) => `${points} из ${total}`,
     mistakes: (count) => `Разобрать ошибки (${count})`, perfect: 'Все ответы верны.',
     noAnswer: 'Ответа не было', replay: 'Новая игра', summary: 'К результату', point: '+1 очко',
-    light: 'Светлая тема', dark: 'Тёмная тема',
-    formula: 'Можно записать формулу в строку. Например, x^2 означает x².',
     quantity: 'Единицы измерения можно опустить.',
     roundScores: 'Очки по раундам', card: 'Карточка результата', appearance: 'Оформление карточки',
-    styles: {parchment: 'Пергамент', copper: 'Медь', night: 'Тёмная'},
-    download: 'Скачать PNG', share: 'Поделиться', copied: 'Результат и ссылка скопированы.',
-    shareFallback: 'Результат для копирования', cardError: 'Не удалось сохранить карточку. Попробуйте ещё раз.',
+    styles: {parchment: 'Пергамент', indigo: 'Индиго', night: 'Тёмная'},
+    download: 'Скачать', share: 'Поделиться результатом', shareImage: 'Поделиться карточкой', name: 'Введите своё имя',
+    congrats: (name) => `Поздравляем, ${name}!`, debug: ['Ответить правильно', 'Ответить неправильно'], cardError: 'Не удалось сохранить карточку. Попробуйте ещё раз.',
     award: {master: 'Мастер брейн-ринга', expert: 'Знаток математики', solver: 'Искатель решений', player: 'Участник брейн-ринга'},
     topicAwards: {
       logic: 'Мастер логических задач', history: 'Следопыт истории математики',
@@ -56,40 +51,36 @@ const copy = {
     intro: 'Puzzles, mathematical history, and questions that reward a second look.',
     modes: {timed: 'Brain Ring', practice: 'Practice'},
     modeDetail: {timed: 'Time limits vary by question format.', practice: 'Play at your own pace.'},
-    selectMode: 'Game mode', difficulty: 'Difficulty', rounds: 'Rounds', language: 'Game language',
-    levels: {progressive: 'Increasing difficulty', beginner: 'Beginner', intermediate: 'Intermediate', expert: 'Expert'},
+    selectMode: 'Game mode', difficulty: 'Difficulty', rounds: 'Rounds',
+    levels: {progressive: 'Increasing difficulty', beginner: 'Beginner difficulty', intermediate: 'Intermediate difficulty', expert: 'Expert difficulty'},
     rules: 'Six questions per round. One attempt and one point for each correct answer.',
     start: 'Start game', back: 'Game settings', quit: 'Leave this game?',
     round: (round, total) => `Round ${round} of ${total}`,
     question: (number, total) => `Question ${number} of ${total}`,
-    score: (points) => `Score: ${points}`,
+    score: 'Score',
     formats: {
       short_input: 'Enter a short answer.',
       single_choice: 'Choose one answer.',
       multiple_choice: 'Select every correct option.',
       matching: 'Choose an item on the left, then its match on the right. Select the same pair again to remove it.',
       ordering: 'Put the items in order using the ↑ and ↓ buttons.',
-      self_check: 'Write your solution. After submitting it, compare it with the worked answer.',
     },
-    input: 'Your answer', solutionInput: 'Your solution', answerOptions: 'Answer options',
+    input: 'Your answer', answerOptions: 'Answer options',
     left: 'Items', right: 'Matches',
     pair: (number) => `Pair ${number}`,
     countPairs: (count, total) => `Pairs matched: ${count} of ${total}`,
     move: {up: (name) => `Move “${name}” up`, down: (name) => `Move “${name}” down`},
     submit: 'Submit answer', time: 'Time left', next: 'Next question', finish: 'View results',
-    compare: 'Check your solution', matched: 'My solution matches', missed: 'I made a mistake',
     answer: 'Correct answer', explanation: 'Explanation',
     readMore: 'Read more on this topic', result: 'Game complete',
     scoreTotal: (points, total) => `${points} of ${total}`,
     mistakes: (count) => `Review mistakes (${count})`, perfect: 'Every answer was correct.',
     noAnswer: 'No answer submitted', replay: 'New game', summary: 'Back to results', point: '+1 point',
-    light: 'Light theme', dark: 'Dark theme',
-    formula: 'You can type a formula on one line. For example, x^2 means x².',
     quantity: 'Units are optional.',
     roundScores: 'Scores by round', card: 'Result card', appearance: 'Card design',
-    styles: {parchment: 'Parchment', copper: 'Copper', night: 'Night'},
-    download: 'Download PNG', share: 'Share', copied: 'Result and link copied.',
-    shareFallback: 'Result to copy', cardError: 'The card could not be saved. Please try again.',
+    styles: {parchment: 'Parchment', indigo: 'Indigo', night: 'Night'},
+    download: 'Download', share: 'Share result', shareImage: 'Share card', name: 'Enter your name',
+    congrats: (name) => `Congratulations, ${name}!`, debug: ['Mark correct', 'Mark incorrect'], cardError: 'The card could not be saved. Please try again.',
     award: {master: 'Brain Ring Master', expert: 'Mathematics Expert', solver: 'Solution Seeker', player: 'Brain Ring Player'},
     topicAwards: {
       logic: 'Puzzle Solver', history: 'Mathematical History Explorer', arithmetic: 'Number Expert',
@@ -102,17 +93,17 @@ const copy = {
 const root = document.querySelector('#brain-ring');
 const {banks, pilot} = JSON.parse(document.querySelector('#brain-ring-data').textContent);
 
-const requestedLanguage = new URLSearchParams(location.search).get('lang');
-let language = Object.hasOwn(copy, requestedLanguage) ? requestedLanguage : root.dataset.language;
-function savedTheme() {
-  try { return localStorage.getItem('history-math:theme'); } catch { return null; }
-}
-let theme = savedTheme();
-document.documentElement.dataset.theme = theme || 'auto';
-let t = copy[language];
-let settings = {mode: 'timed', difficulty: 'progressive', rounds: 3};
+const language = root.dataset.language;
+const t = copy[language];
+const hud = root.querySelector('[data-game-hud]');
+const panel = root.querySelector('[data-game-panel]');
+const debug = root.dataset.debug === 'true'
+  || (['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('debug') === '1');
+const settings = {mode: 'timed', difficulty: 'progressive', rounds: 3};
 let game;
 let countdown;
+let winnerName = '';
+let awardStyle = 'parchment';
 
 function element(tag, classes, content) {
   const node = document.createElement(tag);
@@ -121,7 +112,7 @@ function element(tag, classes, content) {
   return node;
 }
 
-function button(content, action, classes = 'button') {
+function button(content, action, classes = 'ring-button') {
   const control = element('button', classes, content);
   control.type = 'button';
   control.addEventListener('click', action);
@@ -162,75 +153,24 @@ function journalURL(path) {
   return (root.dataset.linkBase || '') + path;
 }
 
-function page(showSettings = false) {
-  const header = element('header', 'masthead');
-  const brand = element('a', 'brand', t.journal);
-  brand.href = journalURL(language === 'ru' ? '/ru/' : '/');
-  header.append(brand);
-  const tools = element('div', 'header-controls');
-  const themeButton = button('', () => {
-    theme = isDark() ? 'light' : 'dark';
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem('history-math:theme', theme); } catch {}
-    setThemeLabel();
-  }, 'button plain');
-  function isDark() {
-    return theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches);
-  }
-  function setThemeLabel() {
-    const dark = isDark();
-    themeButton.textContent = dark ? '☀' : '☾';
-    themeButton.setAttribute('aria-label', dark ? t.light : t.dark);
-    themeButton.title = dark ? t.light : t.dark;
-  }
-  setThemeLabel();
-  tools.append(themeButton);
-  if (showSettings) {
-    tools.append(button(t.back, () => {
-      const phase = game.state().phase;
-      if (phase === 'complete' || confirm(t.quit)) renderSettings(true);
-    }, 'button plain'));
-  } else {
-    const switcher = element('div', 'languages');
-    for (const locale of ['ru', 'en']) {
-      const control = button(locale.toUpperCase(), () => {
-        language = locale;
-        t = copy[language];
-        renderSettings(true);
-      }, 'language');
-      control.lang = locale;
-      control.setAttribute('aria-label', locale === 'ru' ? 'Русский' : 'English');
-      control.setAttribute('aria-pressed', String(language === locale));
-      switcher.append(control);
-    }
-    switcher.setAttribute('role', 'group');
-    switcher.setAttribute('aria-label', t.language);
-    tools.append(switcher);
-  }
-  header.append(tools);
-  const banner = element('div', 'game-banner');
-  const logo = element('img', 'game-logo');
-  logo.src = root.dataset.logo;
-  logo.alt = t.title;
-  logo.width = 900;
-  logo.height = 600;
-  const blink = element('span', 'owl-blink');
-  blink.setAttribute('aria-hidden', 'true');
-  banner.append(logo, blink);
-  const section = element('section', 'panel');
-  root.replaceChildren(header, banner, section);
-  return section;
+function page() {
+  panel.className = 'ring-panel';
+  panel.replaceChildren();
+  hud.className = 'ring-hud';
+  hud.replaceChildren();
+  return panel;
 }
 
 function renderSettings(shouldFocus = false) {
   clearInterval(countdown);
   game = null;
-  document.documentElement.lang = language;
-  document.title = t.title;
+  winnerName = '';
+  awardStyle = 'parchment';
   const panel = page();
   panel.classList.add('setup');
   const title = heading('h1', t.title);
-  panel.append(title, element('p', 'intro', t.intro));
+  hud.classList.add('ring-intro');
+  hud.append(title, element('p', 'intro', t.intro));
 
   const fields = element('form', 'settings');
   const modes = element('fieldset', 'mode-field');
@@ -258,13 +198,13 @@ function renderSettings(shouldFocus = false) {
     select('rounds', t.rounds, [1, 2, 3].map((count) => [count, count]),
       settings.rounds, (value) => { settings.rounds = Number(value); }),
   );
-  const start = element('button', 'button primary', t.start);
+  const start = element('button', 'ring-button primary', t.start);
   start.type = 'submit';
   fields.append(modes, row, element('p', 'rules', t.rules), start);
   fields.addEventListener('submit', (event) => {
     event.preventDefault();
-    game = createGame(banks[language], pilot, settings);
-    renderGame();
+    game = createGame(banks[language], pilot, settings, {debug});
+    renderGame(true);
   });
   panel.append(fields);
   if (shouldFocus) focus(title);
@@ -274,7 +214,7 @@ function renderStatus(panel, state) {
   const row = element('div', 'status');
   const stage = element('span', 'round', t.round(state.round, settings.rounds));
   const difficulty = element('span', 'difficulty', t.levels[state.level]);
-  row.append(stage, difficulty, element('span', 'score', t.score(state.points)));
+  row.append(stage, difficulty);
   panel.append(row);
 
   const progress = element('div', 'progress-label', t.question(state.position, pilot.questions_per_round));
@@ -285,31 +225,53 @@ function renderStatus(panel, state) {
   panel.append(progress, bar);
 }
 
-function renderTimer(panel, limit) {
-  const timer = element('div', 'timer');
-  const label = element('span', '', t.time);
-  const value = element('span', 'time-value');
+function renderHud(state) {
+  const tools = element('div', 'ring-tools');
+  if (debug && state.phase === 'answer') {
+    t.debug.forEach((label, index) => tools.append(button(label, () => {
+      if (game.debugAnswer(index === 0) || game.state().phase !== 'answer') renderGame();
+    }, 'ring-debug')));
+  }
+  tools.append(button(t.back, () => { if (confirm(t.quit)) renderSettings(true); }, 'ring-link'));
+  hud.append(tools);
+  const metrics = element('div', 'ring-metrics');
+  const score = element('div', 'ring-score');
+  score.append(element('span', '', t.score), element('strong', '', state.points));
+  metrics.append(score);
+  hud.append(metrics);
+  if (settings.mode === 'practice') return;
+
+  const timer = element('div', 'ring-timer');
   timer.setAttribute('role', 'timer');
-  timer.append(label, value);
-  panel.append(timer);
-  const dial = element('div', 'stopwatch');
+  timer.setAttribute('aria-label', t.time);
+  const dial = element('div', 'ring-dial');
   dial.setAttribute('aria-hidden', 'true');
-  const hand = element('span', 'stopwatch-hand');
+  for (const [index, number] of ['60', '15', '30', '45'].entries()) {
+    dial.append(element('span', `ring-tick tick-${index}`, number));
+  }
+  const hand = element('span', 'ring-hand');
+  const value = element('span', 'ring-time');
   dial.append(hand);
-  root.querySelector('.game-banner').append(dial);
+  timer.append(dial, value);
+  metrics.prepend(timer);
+
+  function display(timeLeft) {
+    const frame = clockDisplay(timeLeft);
+    hand.style.setProperty('--hand-angle', `${frame.angle}deg`);
+    if (value.textContent !== frame.text) value.textContent = frame.text;
+    timer.classList.toggle('urgent', frame.seconds <= 10);
+  }
+  if (state.phase !== 'answer') {
+    display(state.last.timeLeft);
+    return;
+  }
 
   function tick() {
-    if (game.expire()) {
-      renderGame();
-      return;
-    }
     const remaining = game.state().timeLeft;
-    const seconds = Math.ceil(remaining / 1000);
-    hand.style.setProperty('--hand-angle', `${stopwatchDegrees(limit - remaining)}deg`);
-    value.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-    timer.classList.toggle('urgent', seconds <= 10);
+    display(remaining);
+    if (remaining === 0 && game.expire()) renderGame();
   }
-  countdown = setInterval(tick, 125);
+  countdown = setInterval(tick, 100);
   tick();
 }
 
@@ -332,15 +294,14 @@ function renderOptions(area, question, update) {
   area.append(options);
 }
 
-function renderTextEntry(area, question, update) {
-  const longer = question.format === 'self_check';
+function renderTextEntry(area, update) {
   const label = element('label', 'field');
-  const control = element(longer ? 'textarea' : 'input', 'text-input');
-  control.name = longer ? 'solution' : 'answer';
+  const control = element('input', 'text-input');
+  control.type = 'text';
+  control.name = 'answer';
   control.autocomplete = 'off';
-  control.maxLength = longer ? 3000 : 300;
-  if (longer) control.rows = 4;
-  label.append(element('span', 'field-label', longer ? t.solutionInput : t.input), control);
+  control.maxLength = 120;
+  label.append(element('span', 'field-label', t.input), control);
   control.addEventListener('input', () => update(control.value));
   area.append(label);
 }
@@ -365,7 +326,7 @@ function renderOrdering(area, question, update) {
           const row = list.children[index + step];
           const same = row.querySelector(`[data-direction="${direction}"]`);
           (same.disabled ? row.querySelector('button:not(:disabled)') : same)?.focus();
-        }, 'button compact');
+        }, 'ring-button compact');
         control.dataset.direction = direction;
         control.disabled = index + step < 0 || index + step >= order.length;
         control.setAttribute('aria-label', t.move[direction](text));
@@ -417,7 +378,7 @@ function renderMatching(area, question, update) {
     const column = element('div', 'match-column');
     column.append(element('strong', 'field-label', label));
     for (const item of items) {
-      const control = button('', () => pick(item.id), 'button match');
+      const control = button('', () => pick(item.id), 'ring-button match');
       control.append(element('span', '', item.text));
       const mark = element('span', 'pair-mark');
       mark.setAttribute('aria-hidden', 'true');
@@ -446,11 +407,10 @@ function renderAnswer(panel, question) {
   const form = element('form', 'answer-form');
   let instructions = t.formats[question.format];
   const input = question.answer.input;
-  if (input === 'formula') instructions += ' ' + t.formula;
   if (input === 'speed' || input === 'percent' || input === 'quantity') instructions += ' ' + t.quantity;
   const instruction = element('p', 'instruction', instructions);
   const fields = element('div', 'answer-fields');
-  const submit = element('button', 'button primary', t.submit);
+  const submit = element('button', 'ring-button primary', t.submit);
   submit.type = 'submit';
   submit.disabled = true;
   let answer;
@@ -463,7 +423,7 @@ function renderAnswer(panel, question) {
   } else if (question.format.endsWith('choice')) {
     renderOptions(fields, question, update);
   } else {
-    renderTextEntry(fields, question, update);
+    renderTextEntry(fields, update);
   }
   form.append(instruction, fields, submit);
   form.addEventListener('submit', (event) => {
@@ -479,7 +439,7 @@ function textBlock(container, label, text) {
   container.append(element('h3', 'field-label', label), element('p', 'prose', text));
 }
 
-function renderFeedback(container, feedback, {showStatus = true, open = false} = {}) {
+function renderFeedback(container, feedback, {showStatus = true} = {}) {
   if (showStatus) {
     const outcome = heading('h2', feedback.message, 'outcome');
     outcome.classList.add(feedback.points ? 'positive' : 'negative');
@@ -489,7 +449,7 @@ function renderFeedback(container, feedback, {showStatus = true, open = false} =
   textBlock(container, t.answer, feedback.answer);
   if (feedback.explanations.length) {
     const details = element('details', 'explanation');
-    details.open = open;
+    details.open = true;
     details.append(element('summary', '', t.explanation),
       ...feedback.explanations.map((note) => element('p', 'prose', note)));
     container.append(details);
@@ -543,28 +503,27 @@ function renderRoundScores(panel, rounds) {
 
 function renderAward(panel, state, rank, topic) {
   const section = element('section', 'award');
-  section.append(element('h2', '', t.card));
+  const picture = element('div', 'award-picture');
+  const editor = element('div', 'award-settings');
   const canvas = element('canvas', 'award-preview');
   const score = t.scoreTotal(state.points, state.total);
   const title = t.award[rank];
   const mark = topic ? t.topicAwards[topic] : '';
   const mode = t.modes[settings.mode];
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', `${title} · ${score}${mark ? ' · ' + mark : ''}`);
-  const note = element('p', 'share-status');
-  note.setAttribute('role', 'status');
-  let style = rank === 'master' ? 'copper' : 'parchment';
-  let image = null;
-  let loaded = false;
-  const rounds = state.rounds.map(({points, total}) => `${points}/${total}`).join(' · ');
 
+  let image;
+  const rounds = state.rounds.map(({points, total}) => `${points}/${total}`).join(' · ');
   function draw() {
-    drawAwardCard(canvas, {style, logo: image, journal: t.journal, game: t.modes.timed, rank: title,
-      topic: mark, score, rounds: `${t.roundScores}  ${rounds}`, mode});
+    const recipient = winnerName ? t.congrats(winnerName) : '';
+    canvas.setAttribute('aria-label', [recipient, title, score, mark].filter(Boolean).join(' · '));
+    drawAwardCard(canvas, {style: awardStyle, logo: image, journal: t.journal, game: t.modes.timed, rank: title,
+      topic: mark, score, rounds: `${t.roundScores}  ${rounds}`, mode, recipient});
   }
 
   const filename = `brain-ring-${language}-${state.points}-of-${state.total}.png`;
-  const controls = element('div', 'actions');
+  const note = element('p', 'share-status');
+  note.setAttribute('role', 'status');
   const download = button(t.download, async () => {
     try {
       const url = URL.createObjectURL(await cardPNG(canvas));
@@ -574,56 +533,86 @@ function renderAward(panel, state, rank, topic) {
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
     } catch { note.textContent = t.cardError; }
-  }, 'button primary');
-  const share = button(t.share, async () => {
-    const url = new URL(language === 'ru' ? '/ru/brain-ring/' : '/brain-ring/', 'https://history-math.org').href;
-    const text = `${t.title} · ${title} · ${score}${mark ? ' · ' + mark : ''}`;
+  }, 'ring-link');
+  const share = element('div', 'share-links');
+  share.setAttribute('role', 'group');
+  share.setAttribute('aria-label', t.share);
+  const url = new URL(language === 'ru' ? '/ru/brain-ring/' : '/brain-ring/', 'https://history-math.org').href;
+  const text = `${t.title} · ${title} · ${score}${mark ? ' · ' + mark : ''}`;
+  for (const {name, href, icon} of socialShareLinks(url, text)) {
+    const link = element('a', 'share-icon');
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.title = name;
+    link.setAttribute('aria-label', `${t.share} · ${name}`);
+    const img = element('img');
+    img.src = root.dataset[icon.replace('.svg', 'Icon')]
+      || new URL(icon, new URL(root.dataset.shareIcons, document.baseURI)).href;
+    img.alt = '';
+    img.width = 19;
+    img.height = 19;
+    link.append(img);
+    share.append(link);
+  }
+  const native = button('↗', async () => {
     try {
       const file = new File([await cardPNG(canvas)], filename, {type: 'image/png'});
-      if (navigator.canShare?.({files: [file]})) {
-        await navigator.share({files: [file], title: t.title, text, url});
-        return;
+      if (navigator.canShare({files: [file]})) {
+        await navigator.share({files: [file], title: t.title});
+      } else {
+        await navigator.share({title: t.title, text, url});
       }
     } catch (error) {
-      if (error.name === 'AbortError') return;
+      if (error.name !== 'AbortError') note.textContent = t.cardError;
     }
-    try {
-      await navigator.clipboard.writeText(`${text}\n${url}`);
-      note.textContent = t.copied;
-    } catch {
-      const field = element('textarea', 'text-input');
-      field.readOnly = true;
-      field.setAttribute('aria-label', t.shareFallback);
-      field.value = `${text}\n${url}`;
-      note.replaceChildren(field);
-      field.focus();
-      field.select();
-    }
+  }, 'share-icon');
+  if (navigator.canShare && navigator.share) {
+    native.setAttribute('aria-label', t.shareImage);
+    native.title = t.shareImage;
+    native.disabled = true;
+    share.append(native);
+  }
+
+  const name = element('label', 'field');
+  const input = element('input', 'text-input');
+  input.type = 'text';
+  input.name = 'card-recipient';
+  input.autocomplete = 'off';
+  input.maxLength = 60;
+  input.value = winnerName;
+  input.addEventListener('input', () => {
+    winnerName = recipientName(input.value);
+    draw();
   });
+  name.append(element('span', 'field-label', t.name), input);
+  download.disabled = true;
+  const controls = element('div', 'award-controls');
   controls.append(download, share);
+  picture.append(canvas, controls, note);
+  editor.append(name,
+    select('card-style', t.appearance, Object.keys(cardStyles).map((key) => [key, t.styles[key]]),
+      awardStyle, (value) => { awardStyle = value; draw(); }));
+  section.append(picture, editor);
+  panel.append(element('h2', 'award-card-label', t.card), section);
 
   const logo = new Image();
   logo.src = language === 'ru' ? root.dataset.awardRu : root.dataset.awardEn;
+  draw();
   logo.decode().then(() => { image = logo; }).catch(() => {}).finally(() => {
-    loaded = true;
     draw();
     download.disabled = false;
-    share.disabled = false;
+    native.disabled = false;
   });
-  download.disabled = true;
-  share.disabled = true;
-  section.append(select('card-style', t.appearance, Object.keys(cardStyles).map((name) => [name, t.styles[name]]),
-    style, (value) => { style = value; if (loaded) draw(); }), canvas, controls, note);
-  panel.append(section);
 }
 
 function renderResult(showMistakes = false) {
   const state = game.state();
-  const panel = page(true);
+  const panel = page();
   panel.classList.add('results');
   const title = heading('h1', showMistakes ? t.mistakes(state.mistakes.length) : t.result);
-  panel.append(title);
   if (showMistakes) {
+    panel.append(title);
     for (const entry of state.mistakes) {
       const details = element('details', 'mistake');
       const summary = element('summary', '', `${t.round(entry.round, settings.rounds)} · ${t.question(entry.position, pilot.questions_per_round)}`);
@@ -632,64 +621,54 @@ function renderResult(showMistakes = false) {
       renderFeedback(details, entry.feedback, {showStatus: false});
       panel.append(details);
     }
-    panel.append(button(t.summary, () => renderResult(), 'button primary'));
+    panel.append(button(t.summary, () => renderResult(), 'ring-button primary'));
   } else {
     const {rank, topic} = awardFor(state.points, state.total, state.topics);
-    panel.append(element('p', 'result-score', t.scoreTotal(state.points, state.total)), element('h2', 'award-title', t.award[rank]));
-    if (topic) panel.append(element('p', 'award-topic', t.topicAwards[topic]));
+    const score = element('div', 'result-grade');
+    score.append(element('p', 'result-score', t.scoreTotal(state.points, state.total)),
+      element('h2', 'award-title', t.award[rank]));
+    if (topic) score.append(element('p', 'award-topic', t.topicAwards[topic]));
+    hud.classList.add('ring-summary');
+    hud.append(title, score);
     renderRoundScores(panel, state.rounds);
     renderAward(panel, state, rank, topic);
-    const actions = element('div', 'actions');
+    const actions = element('div', 'actions result-actions');
     if (state.mistakes.length) {
-      actions.append(button(t.mistakes(state.mistakes.length), () => renderResult(true), 'button primary'));
+      actions.append(button(t.mistakes(state.mistakes.length), () => renderResult(true)));
     } else {
-      panel.append(element('p', 'prose', t.perfect));
+      actions.append(element('p', 'perfect', t.perfect));
     }
-    actions.append(button(t.replay, () => renderSettings(true), 'button'));
+    actions.append(button(t.replay, () => renderSettings(true), 'ring-button primary'));
     panel.append(actions);
   }
   focus(title);
 }
 
-function renderGame() {
+function renderGame(scroll = false) {
   clearInterval(countdown);
   const state = game.state();
   if (state.phase === 'complete') {
     renderResult();
     return;
   }
-  const panel = page(true);
+  const panel = page();
   renderStatus(panel, state);
-  if (state.timeLeft !== null) renderTimer(panel, state.timeLimit);
   const title = heading('h1', state.question.prompt, 'question');
   panel.append(element('p', 'topic', banks[language].topics[state.question.topic]), title);
   if (state.phase === 'answer') {
     renderAnswer(panel, state.question);
+    renderHud(state);
+    if (scroll) root.scrollIntoView({block: 'start'});
     focus(title);
-  } else if (state.phase === 'review') {
-    const review = element('section', 'feedback');
-    const label = heading('h2', t.compare);
-    review.append(label);
-    textBlock(review, t.solutionInput, state.attempt);
-    const data = getBrainRingFeedback(banks[language].feedback, state.question, 'incorrect');
-    renderFeedback(review, data, {showStatus: false, open: true});
-    const actions = element('div', 'actions');
-    const grade = (correct) => { if (game.grade(correct)) renderGame(); };
-    actions.append(button(t.matched, () => grade(true), 'button primary'), button(t.missed, () => grade(false)));
-    review.append(actions);
-    panel.append(review);
-    focus(label);
   } else {
     const feedback = element('section', 'feedback');
     renderFeedback(feedback, state.last.feedback);
     const label = state.index + 1 === state.total ? t.finish : t.next;
     feedback.append(button(label, () => {
-      if (game.advance()) {
-        root.scrollIntoView({block: 'start'});
-        renderGame();
-      }
-    }, 'button primary'));
+      if (game.advance()) renderGame(true);
+    }, 'ring-button primary'));
     panel.append(feedback);
+    renderHud(state);
     focus(feedback.querySelector('h2'));
     feedback.scrollIntoView({block: 'nearest'});
   }

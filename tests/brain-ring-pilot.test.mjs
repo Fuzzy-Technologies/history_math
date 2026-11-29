@@ -8,7 +8,10 @@ import {
 
 const read = (name) => parse(readFileSync(new URL(`../site/_data/brain_ring/${name}.yaml`, import.meta.url), 'utf8'));
 const pilot = read('pilot');
+const ids = new Set(Object.values(pilot.levels).flat());
 const banks = ['ru', 'en'].map(read);
+const active = (questions) => questions.filter((question) => ids.has(question.source_id));
+
 
 function seeded(seed) {
   return () => {
@@ -21,7 +24,6 @@ function key(question) {
   const answer = question.answer;
   switch (question.format) {
     case 'short_input': return answer.accepted[0];
-    case 'self_check': return answer.solution;
     case 'single_choice':
     case 'multiple_choice': return answer.correct;
     case 'matching': return answer.pairs;
@@ -29,13 +31,17 @@ function key(question) {
   }
 }
 
-test('both pilot banks have six formats and a full pool for each difficulty', () => {
-  const formats = ['matching', 'multiple_choice', 'ordering', 'self_check', 'short_input', 'single_choice'];
-  const ids = Object.values(pilot.levels).flat();
-  assert.equal(new Set(ids).size, ids.length);
+test('both pilot banks have five automatically scored formats and a full pool for each difficulty', () => {
+  const formats = ['matching', 'multiple_choice', 'ordering', 'short_input', 'single_choice'];
+  assert.equal(ids.size, Object.values(pilot.levels).flat().length);
   for (const bank of banks) {
-    const picked = bank.questions.filter((question) => ids.includes(question.source_id));
-    assert.equal(picked.length, bank.questions.length);
+    const picked = active(bank.questions);
+    const token = /^(?:[\p{L}\p{M}]+(?:[-’'][\p{L}\p{M}]+)*|[+−–-]?\d+(?:[.,/]\d+)?)$/u;
+    for (const q of picked.filter(({format}) => format === 'short_input')) {
+      assert.ok(['quantity', 'speed', 'percent'].includes(q.answer.input)
+        || q.answer.accepted.some((value) => token.test(value.trim())), q.id);
+      assert.notEqual(q.answer.input, 'formula', q.id);
+    }
     for (const level of levels) {
       assert.ok(picked.filter((question) => question.difficulty === level).length >= 3 * pilot.questions_per_round);
     }
@@ -99,14 +105,6 @@ test('full games complete in both languages and modes for every round count and 
             } else {
               assert.equal(game.submit(key(question)), true);
               assert.equal(game.submit(key(question)), false);
-              if (question.format === 'self_check') {
-                assert.equal(game.state().phase, 'review');
-                assert.equal(game.advance(), false);
-                elapsed += 300000;
-                assert.equal(game.expire(), false);
-                assert.equal(game.grade(true), true);
-                assert.equal(game.grade(true), false);
-              }
               assert.equal(game.state().last.feedback.points, 1);
             }
 
@@ -142,9 +140,6 @@ test('incomplete answers do not use the attempt, and mistakes keep the submitted
         assert.deepEqual(game.state().last.attempt, pairs);
       } else if (question.format === 'short_input') {
         assert.equal(game.submit('unmatched input'), true);
-      } else if (question.format === 'self_check') {
-        game.submit('An incomplete argument');
-        assert.equal(game.grade(false), true);
       } else if (question.format === 'single_choice') {
         game.submit(answer.options.find(({id}) => id !== answer.correct).id);
       } else {
@@ -169,4 +164,24 @@ test('tapping pairs and moving order items preserves unique choices', () => {
   assert.notDeepEqual(initialOrder(items, ['a','b','c'], () => .999), ['a','b','c']);
   assert.deepEqual(moveItem(['a','b','c'], 1, -1), ['b','a','c']);
   assert.deepEqual(moveItem(['a','b','c'], 0, -1), ['a','b','c']);
+});
+
+test('the review shortcuts use one attempt and are absent from a normal game', () => {
+  const options = {mode: 'timed', difficulty: 'beginner', rounds: 1};
+  let elapsed = 0;
+  const clock = () => elapsed;
+  assert.equal(createGame(banks[0], pilot, options, {clock}).debugAnswer, undefined);
+  const game = createGame(banks[0], pilot, options, {clock, debug: true});
+  elapsed = 1600;
+  assert.equal(game.debugAnswer(true), true);
+  assert.equal(game.state().last.feedback.points, 1);
+  assert.equal(game.state().last.timeLeft, game.state().timeLimit - elapsed);
+  assert.equal(game.debugAnswer(true), false);
+  game.advance();
+  assert.equal(game.debugAnswer(false), true);
+  assert.equal(game.state().mistakes.length, 1);
+  game.advance();
+  elapsed += game.state().timeLimit;
+  assert.equal(game.debugAnswer(true), false);
+  assert.equal(game.state().last.outcome, 'timeout');
 });

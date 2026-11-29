@@ -1,7 +1,7 @@
 export const cardStyles = {
-  parchment: {paper: '#f7ead3', border: '#8a5534', ink: '#38271e', muted: '#684e39', seal: '#ead0a5'},
-  copper: {paper: '#f1dac8', border: '#93492f', ink: '#3c2620', muted: '#714c3d', seal: '#eac2a7'},
-  night: {paper: '#30221e', border: '#d19d69', ink: '#fff1d9', muted: '#e7c4a3', seal: '#49332b'},
+  parchment: {paper: '#f7ead3', border: '#8a5534', ink: '#38271e', muted: '#684e39'},
+  indigo: {paper: '#e8edf7', border: '#38527a', ink: '#172846', muted: '#384969'},
+  night: {paper: '#30221e', border: '#d19d69', ink: '#fff1d9', muted: '#e7c4a3'},
 };
 
 export function awardFor(points, total, topics) {
@@ -12,8 +12,27 @@ export function awardFor(points, total, topics) {
   return {rank, topic: strong[0]?.topic ?? null};
 }
 
-export function stopwatchDegrees(elapsedMilliseconds) {
-  return Math.max(0, elapsedMilliseconds) * 360 / 60000;
+export function clockDisplay(milliseconds) {
+  const seconds = Math.ceil(Math.max(0, milliseconds) / 1000);
+  const minutes = Math.floor(seconds / 60);
+  const remainder = seconds % 60;
+  return {seconds, angle: remainder * 6, text: `${minutes}:${String(remainder).padStart(2, '0')}`};
+}
+
+export function recipientName(value) {
+  return Array.from(value.normalize('NFC').replace(/[\p{Cc}\p{Cf}]/gu, '').replace(/\s+/gu, ' ').trim())
+    .slice(0, 60).join('');
+}
+
+export function socialShareLinks(url, text) {
+  return [
+    ['Telegram', 'telegram.svg', 'https://t.me/share/url', {url, text}],
+    ['ВКонтакте', 'vk.svg', 'https://vk.com/share.php', {url, title: text}],
+    ['WhatsApp', 'whatsapp.svg', 'https://api.whatsapp.com/send', {text: `${text}\n${url}`}],
+    ['Facebook', 'facebook.svg', 'https://www.facebook.com/sharer/sharer.php', {u: url}],
+  ].map(([name, icon, endpoint, fields]) => ({
+    name, icon, href: `${endpoint}?${new URLSearchParams(fields)}`,
+  }));
 }
 
 function fitLine(context, label, x, y, width, maxSize, font = 'Georgia, serif') {
@@ -26,24 +45,7 @@ function fitLine(context, label, x, y, width, maxSize, font = 'Georgia, serif') 
   context.fillText(label, x, y, width);
 }
 
-function medal(context, x, y, color) {
-  context.strokeStyle = color;
-  context.lineWidth = 1.5;
-  for (let radius = 114; radius <= 142; radius += 14) {
-    context.beginPath();
-    context.arc(x, y, radius, 0, Math.PI * 2);
-    context.stroke();
-  }
-  for (let i = 0; i < 32; i += 1) {
-    const angle = i * Math.PI / 16;
-    context.beginPath();
-    context.moveTo(x + 143 * Math.cos(angle), y + 143 * Math.sin(angle));
-    context.lineTo(x + 155 * Math.cos(angle), y + 155 * Math.sin(angle));
-    context.stroke();
-  }
-}
-
-export function drawAwardCard(canvas, {style, logo, journal, game, rank, topic, score, rounds, mode}) {
+export function drawAwardCard(canvas, {style, logo, journal, game, rank, topic, score, rounds, mode, recipient}) {
   canvas.width = 1200;
   canvas.height = 700;
   const c = canvas.getContext('2d');
@@ -72,17 +74,12 @@ export function drawAwardCard(canvas, {style, logo, journal, game, rank, topic, 
     c.restore();
   }
 
-  c.fillStyle = palette.seal;
-  c.beginPath();
-  c.arc(249, 351, 111, 0, Math.PI * 2);
-  c.fill();
-  medal(c, 249, 351, palette.border);
   if (logo) {
     c.save();
     c.beginPath();
-    c.arc(249, 351, 105, 0, Math.PI * 2);
+    c.arc(246, 351, 146, 0, Math.PI * 2);
     c.clip();
-    c.drawImage(logo, 144, 246, 210, 210);
+    c.drawImage(logo, 100, 205, 292, 292);
     c.restore();
   }
 
@@ -92,12 +89,16 @@ export function drawAwardCard(canvas, {style, logo, journal, game, rank, topic, 
   fitLine(c, game, 1118, 105, 300, 25, 'system-ui, sans-serif');
   c.textAlign = 'left';
 
+  if (recipient) {
+    c.fillStyle = palette.muted;
+    fitLine(c, recipient, 450, 231, 650, 35);
+  }
   c.fillStyle = palette.ink;
-  fitLine(c, rank, 450, 272, 650, 65);
+  fitLine(c, rank, 450, recipient ? 307 : 286, 650, 62);
   c.fillStyle = palette.muted;
-  if (topic) fitLine(c, topic, 452, 321, 640, 30, 'system-ui, sans-serif');
+  if (topic) fitLine(c, topic, 452, recipient ? 353 : 334, 640, 28, 'system-ui, sans-serif');
   c.fillStyle = palette.border;
-  fitLine(c, score, 442, 472, 655, 115);
+  fitLine(c, score, 442, 485, 655, 108);
 
   c.fillStyle = palette.muted;
   fitLine(c, rounds, 82, 613, 800, 26, 'system-ui, sans-serif');
