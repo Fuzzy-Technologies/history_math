@@ -75,15 +75,20 @@ test('edition comparison uses the entire range since the deployed commit and kee
   const git = (...args) => execFileSync('git', args, {cwd: root, encoding: 'utf8'}).trim();
   try {
     git('init', '-q'); git('config', 'user.email', 'test@example.org'); git('config', 'user.name', 'Test');
-    git('commit', '--allow-empty', '-qm', 'deployed'); const base = git('rev-parse', 'HEAD');
+    const labels = join(root, 'site/_data/hidden_figure_sources.json');
+    await mkdir(join(root, 'site/_data'), {recursive: true});
+    await writeFile(labels, JSON.stringify({'/unchanged/': 'Keep', '/removed/': 'Hide'}));
+    git('add', 'site');
+    git('commit', '-qm', 'deployed'); const base = git('rev-parse', 'HEAD');
     await mkdir(join(root, 'site/_articles'), {recursive: true});
     await writeFile(join(root, 'site/_articles/letter.md'), '---\npermalink: /publications/letter/\nlang: en\n---\nA letter\n');
     git('add', 'site'); git('commit', '-qm', 'new letter');
     await mkdir(join(root, 'site/assets/images/sample'), {recursive: true});
     await writeFile(join(root, 'site/assets/images/sample/art.png'), 'changed');
-    git('add', 'site'); git('commit', '-qm', 'image');
+    await writeFile(labels, JSON.stringify({'/unchanged/': 'Keep', '/added/': 'Hide'}));
+    git('add', 'site'); git('commit', '-qm', 'image and caption display');
     const changed = editionChanges(root, base, git('rev-parse', 'HEAD'));
-    assert.deepEqual(changed, {articles: ['/publications/letter/'], images: ['/assets/images/sample/art.png']});
+    assert.deepEqual(changed, {articles: ['/publications/letter/', '/removed/', '/added/'], images: ['/assets/images/sample/art.png']});
     const pdfs = publishedPdfs({objects: [proof(pdf)]});
     const article = {pdf_url: '/assets/pdf/en/sample-en.pdf', url: '/publications/sample/'};
     const args = [pdfs, new Set(changed.articles), new Set(changed.images)];
