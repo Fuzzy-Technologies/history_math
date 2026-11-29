@@ -37,7 +37,7 @@ const app = (await portableModule('assets/app.js'))
 const assetImages = Object.fromEntries(await Promise.all([
   'brain-ring/logo-small.webp', 'brain-ring/Brain-ring-5.png', 'brain-ring/logo-en-small.webp',
   'brain-ring/Brain-ring-5-en.png', 'brain-ring/journal-ru.webp',
-  'brain-ring/journal-en.webp',
+  'brain-ring/journal-en.webp', 'brain-ring/award-portraits.webp', 'brain-ring/award-props.webp',
   'images/favicon-m2.svg', 'brain-ring/telegram.svg', 'brain-ring/vk.svg',
   'brain-ring/whatsapp.svg', 'brain-ring/facebook.svg',
 ].map(async name => [name, await imageURL(name)])));
@@ -72,7 +72,7 @@ for (const locale of ['ru', 'en']) {
     .replace(/href="(?:\/history_math)?\/(ru\/)?brain-ring\/"/g, (_, ru) =>
       `href="brain-ring-${ru ? 'ru' : 'en'}.html"`)
     .replace(/href="(?:\/history_math)?\//g, 'href="https://history-math.org/')
-    .replace(/((?:src|href|data-(?:original|award-ru|award-en))=")(?:https:\/\/history-math\.org)?(?:\/history_math)?\/assets\/([^"?]+)(?:\?[^"]*)?"/g,
+    .replace(/((?:src|href|data-(?:original|award-(?:ru|en|portraits|props)))=")(?:https:\/\/history-math\.org)?(?:\/history_math)?\/assets\/([^"?]+)(?:\?[^"]*)?"/g,
       (whole, start, name) => assetImages[name] ? `${start}${assetImages[name]}"` : whole)
     .replace('id="brain-ring"', () => {
       const icons = ['telegram', 'vk', 'whatsapp', 'facebook'].map(icon => `data-${icon}-icon="${assetImages[`brain-ring/${icon}.svg`]}"`);

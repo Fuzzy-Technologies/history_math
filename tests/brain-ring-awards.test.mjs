@@ -3,14 +3,36 @@ import assert from 'node:assert/strict';
 import {awardFor, clockDisplay, recipientName, socialShareLinks} from '../site/assets/brain-ring-awards.js';
 import {summarizeRounds, summarizeTopics} from '../site/assets/brain-ring-game.js';
 
-test('four ranks use score ratios and the strong topic needs at least two correct answers', () => {
-  const oneCorrect = [{topic:'history', points:1, total:1}];
-  assert.deepEqual(awardFor(0, 6, []), {rank:'player', topic:null});
-  assert.deepEqual(awardFor(3, 6, oneCorrect), {rank:'solver', topic:null});
+test('six ranks cover all scores in one, two, and three rounds', () => {
+  const scales = [
+    [6, [
+      [0, 1, 'player'], [2, 2, 'puzzler'], [3, 3, 'inventor'],
+      [4, 4, 'erudite'], [5, 5, 'expert'], [6, 6, 'master'],
+    ]],
+    [12, [
+      [0, 3, 'player'], [4, 5, 'puzzler'], [6, 7, 'inventor'],
+      [8, 9, 'erudite'], [10, 11, 'expert'], [12, 12, 'master'],
+    ]],
+    [18, [
+      [0, 5, 'player'], [6, 8, 'puzzler'], [9, 11, 'inventor'],
+      [12, 14, 'erudite'], [15, 17, 'expert'], [18, 18, 'master'],
+    ]],
+  ];
+  for (const [total, ranges] of scales) {
+    for (const [from, to, rank] of ranges) {
+      for (let points = from; points <= to; points++) {
+        assert.deepEqual(awardFor(points, total, []), {rank, topic: null}, `${points}/${total}`);
+      }
+    }
+  }
+});
+
+test('a topic distinction requires two correct answers and at least 75 percent accuracy', () => {
+  assert.deepEqual(awardFor(3, 6, [{topic:'history', points:1, total:1}]), {rank:'inventor', topic:null});
   assert.deepEqual(awardFor(14, 18, [
     {topic:'geometry', points:3, total:5},
     {topic:'history', points:3, total:4},
-  ]), {rank:'expert', topic:'history'});
+  ]), {rank:'erudite', topic:'history'});
   assert.deepEqual(awardFor(6, 6, [{topic:'arithmetic', points:3, total:3}]), {rank:'master', topic:'arithmetic'});
 });
 

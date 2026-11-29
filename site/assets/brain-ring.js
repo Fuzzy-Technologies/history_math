@@ -38,11 +38,14 @@ const copy = {
     download: 'Сохранить', share: 'Поделиться результатом', shareImage: 'Поделиться карточкой', name: 'Введите своё имя',
     defaultName: 'Игрок', nameInvalid: 'В имени нельзя использовать знаки < и >.',
     congrats: (name) => `Поздравляем, ${name}!`, debug: ['Ответить правильно', 'Ответить неправильно'], cardError: 'Не удалось сохранить карточку. Попробуйте ещё раз.',
-    award: {master: 'Мастер брейн-ринга', expert: 'Знаток математики', solver: 'Искатель решений', player: 'Участник брейн-ринга'},
+    award: {
+      player: 'Участник брейн-ринга', puzzler: 'Любитель головоломок', inventor: 'Изобретатель',
+      erudite: 'Эрудит', expert: 'Знаток истории математики', master: 'Мастер брейн-ринга',
+    },
     topicAwards: {
-      logic: 'Мастер логических задач', history: 'Следопыт истории математики',
-      arithmetic: 'Знаток чисел', algebra: 'Исследователь формул', geometry: 'Исследователь фигур',
-      combinatorics: 'Мастер комбинаций', measurement: 'Знаток мер и инструментов', language: 'Знаток языка математики',
+      logic: 'Логик', history: 'Историк математики', arithmetic: 'Мастер счёта',
+      algebra: 'Знаток алгебры', geometry: 'Геометр', combinatorics: 'Мастер комбинаторики',
+      measurement: 'Знаток мер и инструментов', language: 'Знаток языка математики',
     },
   },
   en: {
@@ -81,7 +84,10 @@ const copy = {
     download: 'Download', share: 'Share result', shareImage: 'Share card', name: 'Enter your name',
     defaultName: 'Gamer', nameInvalid: 'Enter a name without < or >.',
     congrats: (name) => `Congratulations, ${name}!`, debug: ['Mark correct', 'Mark incorrect'], cardError: 'The card could not be saved. Please try again.',
-    award: {master: 'Brain Ring Master', expert: 'Mathematics Expert', solver: 'Solution Seeker', player: 'Brain Ring Player'},
+    award: {
+      player: 'Brain Ring Player', puzzler: 'Puzzle Enthusiast', inventor: 'Inventor',
+      erudite: 'Mathematics Scholar', expert: 'History of Mathematics Expert', master: 'Brain Ring Master',
+    },
     topicAwards: {
       logic: 'Puzzle Solver', history: 'Mathematical History Explorer', arithmetic: 'Number Expert',
       algebra: 'Formula Explorer', geometry: 'Geometry Explorer', combinatorics: 'Combination Master',
@@ -519,6 +525,13 @@ function renderRoundScores(panel, rounds) {
   panel.append(block);
 }
 
+function loadAwardImage(url) {
+  if (!url) return Promise.resolve(null);
+  const image = new Image();
+  image.src = url;
+  return image.decode().then(() => image, () => null);
+}
+
 function renderAward(panel, state, rank, topic) {
   const section = element('section', 'award');
   const picture = element('div', 'award-picture');
@@ -531,13 +544,14 @@ function renderAward(panel, state, rank, topic) {
   canvas.setAttribute('role', 'img');
   awardStyle ??= document.documentElement.dataset.theme === 'dark' ? 'night' : 'parchment';
 
-  let image;
+  let logo;
+  const art = {rankKey: rank, topicKey: topic};
   const rounds = state.rounds.map(({points, total}) => `${points}/${total}`).join(' · ');
   function draw() {
     const recipient = winnerName ? t.congrats(winnerName) : '';
     canvas.setAttribute('aria-label', [recipient, title, score, mark].filter(Boolean).join(' · '));
-    drawAwardCard(canvas, {style: awardStyle, logo: image, journal: t.journal, game: t.modes.timed, rank: title,
-      topic: mark, score, rounds: `${t.roundScores}  ${rounds}`, mode, recipient});
+    drawAwardCard(canvas, {style: awardStyle, logo, journal: t.journal, game: t.modes.timed, rank: title,
+      topic: mark, score, rounds: `${t.roundScores}  ${rounds}`, mode, recipient, art});
   }
 
   const filename = `brain-ring-${language}-${state.points}-of-${state.total}.png`;
@@ -624,10 +638,15 @@ function renderAward(panel, state, rank, topic) {
   section.append(picture, editor);
   panel.append(element('h2', 'award-card-label', t.card), section);
 
-  const logo = new Image();
-  logo.src = language === 'ru' ? root.dataset.awardRu : root.dataset.awardEn;
   draw();
-  logo.decode().then(() => { image = logo; }).catch(() => {}).finally(() => {
+  Promise.all([
+    loadAwardImage(language === 'ru' ? root.dataset.awardRu : root.dataset.awardEn),
+    loadAwardImage(root.dataset.awardPortraits),
+    loadAwardImage(topic ? root.dataset.awardProps : null),
+  ]).then(([journalLogo, portraits, props]) => {
+    logo = journalLogo;
+    art.portraits = portraits;
+    art.props = props;
     draw();
     download.disabled = false;
     native.disabled = false;

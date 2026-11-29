@@ -83,6 +83,10 @@ class ProductionDomainTest < Minitest::Test
           assert_includes game, %(data-original="#{base}/assets/brain-ring/#{cover}")
           assert File.exist?(File.join(site.dest, "assets/brain-ring/#{cover}"))
           assert File.exist?(File.join(site.dest, "assets/brain-ring/#{preview}.webp"))
+          %w[portraits props].each do |art|
+            assert_includes game, %(data-award-#{art}="#{base}/assets/brain-ring/award-#{art}.webp")
+            assert File.exist?(File.join(site.dest, "assets/brain-ring/award-#{art}.webp"))
+          end
           payload = JSON.parse(game[/<script id="brain-ring-data" type="application\/json">(.*?)<\/script>/m, 1])
           assert_equal [lang], payload.fetch("banks").keys
           roster = payload.fetch("pilot").fetch("levels").values.flatten
