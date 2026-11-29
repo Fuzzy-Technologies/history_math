@@ -5,7 +5,6 @@ export const cardStyles = {
 };
 
 const rankOrder = ['player', 'puzzler', 'inventor', 'erudite', 'expert', 'master'];
-const topicArtOrder = ['logic', 'history', 'arithmetic', 'algebra', 'geometry', 'combinatorics', 'measurement', 'language'];
 
 export function awardFor(points, total, topics) {
   const tier = total > 0 ? Math.floor(points * rankOrder.length / total) : 0;
@@ -47,24 +46,6 @@ function fitLine(context, label, x, y, width, maxSize, font = 'Georgia, serif') 
     context.font = `${size}px ${font}`;
   }
   context.fillText(label, x, y, width);
-}
-
-function drawSprite(context, sheet, index, columns, x, y, size) {
-  const width = sheet.naturalWidth / columns;
-  const height = sheet.naturalHeight / 2;
-  context.drawImage(sheet, (index % columns) * width, Math.floor(index / columns) * height,
-    width, height, x, y, size, size);
-}
-
-function drawComic(context, art) {
-  if (!art.portraits) return;
-  const x = 838;
-  const y = 321;
-  const topicIndex = topicArtOrder.indexOf(art.topicKey);
-  const hasProp = art.props && topicIndex !== -1;
-  const rankIndex = rankOrder.indexOf(art.rankKey);
-  drawSprite(context, art.portraits, rankIndex, 3, x + (hasProp ? 5 : 39), y + 5, 197);
-  if (hasProp) drawSprite(context, art.props, topicIndex, 4, x + 198, y + 48, 80);
 }
 
 export function drawAwardCard(canvas, {style, logo, journal, game, rank, topic, score, rounds, mode, recipient, art = {}}) {
@@ -118,10 +99,12 @@ export function drawAwardCard(canvas, {style, logo, journal, game, rank, topic, 
   c.fillStyle = palette.ink;
   fitLine(c, rank, 450, recipient ? 307 : 286, 650, 62);
   c.fillStyle = palette.muted;
-  if (topic) fitLine(c, topic, 452, recipient ? 353 : 334, art.portraits ? 369 : 640, 28, 'system-ui, sans-serif');
+  const hasArt = art.portrait || art.prop;
+  if (topic) fitLine(c, topic, 452, recipient ? 353 : 334, hasArt ? 369 : 640, 28, 'system-ui, sans-serif');
   c.fillStyle = palette.border;
-  fitLine(c, score, 442, 485, art.portraits ? 379 : 655, 108);
-  drawComic(c, art);
+  fitLine(c, score, 442, 485, hasArt ? 379 : 655, 108);
+  if (art.portrait) c.drawImage(art.portrait, art.prop ? 842 : 878, 325, 197, 197);
+  if (art.prop) c.drawImage(art.prop, 1045, 347, 74, 74);
 
   c.fillStyle = palette.muted;
   fitLine(c, rounds, 82, 613, 800, 26, 'system-ui, sans-serif');

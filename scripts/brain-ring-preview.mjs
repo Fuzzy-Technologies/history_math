@@ -1,4 +1,4 @@
-import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {mkdir, readdir, readFile, writeFile} from 'node:fs/promises';
 import {dirname, posix, resolve} from 'node:path';
 
 const output = resolve(process.argv[2] ?? 'brain-ring-preview');
@@ -37,10 +37,15 @@ const app = (await portableModule('assets/app.js'))
 const assetImages = Object.fromEntries(await Promise.all([
   'brain-ring/logo-small.webp', 'brain-ring/Brain-ring-5.png', 'brain-ring/logo-en-small.webp',
   'brain-ring/Brain-ring-5-en.png', 'brain-ring/journal-ru.webp',
-  'brain-ring/journal-en.webp', 'brain-ring/award-portraits.webp', 'brain-ring/award-props.webp',
+  'brain-ring/journal-en.webp',
   'images/favicon-m2.svg', 'brain-ring/telegram.svg', 'brain-ring/vk.svg',
   'brain-ring/whatsapp.svg', 'brain-ring/facebook.svg',
 ].map(async name => [name, await imageURL(name)])));
+
+const awardFiles = await readdir(new URL('assets/brain-ring/awards/', source));
+const embeddedAwardArt = Object.fromEntries(await Promise.all(awardFiles
+  .filter(name => name.endsWith('.webp'))
+  .map(async name => [name.slice(0, -5), await imageURL(`brain-ring/awards/${name}`)])));
 
 const journalImages = JSON.parse(await assets('_data/image_assets.json'));
 for (const [name, locale] of [['Math-with-Mansur-logo-ru.png', 'ru'], ['Math-with-Mansur-logo.png', 'en']]) {
@@ -72,11 +77,11 @@ for (const locale of ['ru', 'en']) {
     .replace(/href="(?:\/history_math)?\/(ru\/)?brain-ring\/"/g, (_, ru) =>
       `href="brain-ring-${ru ? 'ru' : 'en'}.html"`)
     .replace(/href="(?:\/history_math)?\//g, 'href="https://history-math.org/')
-    .replace(/((?:src|href|data-(?:original|award-(?:ru|en|portraits|props)))=")(?:https:\/\/history-math\.org)?(?:\/history_math)?\/assets\/([^"?]+)(?:\?[^"]*)?"/g,
+    .replace(/((?:src|href|data-(?:original|award-ru|award-en))=")(?:https:\/\/history-math\.org)?(?:\/history_math)?\/assets\/([^"?]+)(?:\?[^"]*)?"/g,
       (whole, start, name) => assetImages[name] ? `${start}${assetImages[name]}"` : whole)
     .replace('id="brain-ring"', () => {
       const icons = ['telegram', 'vk', 'whatsapp', 'facebook'].map(icon => `data-${icon}-icon="${assetImages[`brain-ring/${icon}.svg`]}"`);
-      return `id="brain-ring" data-portable="true" data-debug="true" ${icons.join(' ')}`;
+      return `id="brain-ring" data-portable="true" data-debug="true" data-embedded-award-art='${JSON.stringify(embeddedAwardArt)}' ${icons.join(' ')}`;
     });
   await writeFile(resolve(output, slug), html);
   console.log(resolve(output, slug));

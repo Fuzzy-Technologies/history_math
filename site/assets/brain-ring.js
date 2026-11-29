@@ -545,7 +545,7 @@ function renderAward(panel, state, rank, topic) {
   awardStyle ??= document.documentElement.dataset.theme === 'dark' ? 'night' : 'parchment';
 
   let logo;
-  const art = {rankKey: rank, topicKey: topic};
+  const art = {};
   const rounds = state.rounds.map(({points, total}) => `${points}/${total}`).join(' · ');
   function draw() {
     const recipient = winnerName ? t.congrats(winnerName) : '';
@@ -639,14 +639,16 @@ function renderAward(panel, state, rank, topic) {
   panel.append(element('h2', 'award-card-label', t.card), section);
 
   draw();
+  const embeddedArt = JSON.parse(root.dataset.embeddedAwardArt || '{}');
+  const illustrationURL = name => embeddedArt[name] || (root.dataset.awardArtBase + name + '.webp');
   Promise.all([
     loadAwardImage(language === 'ru' ? root.dataset.awardRu : root.dataset.awardEn),
-    loadAwardImage(root.dataset.awardPortraits),
-    loadAwardImage(topic ? root.dataset.awardProps : null),
-  ]).then(([journalLogo, portraits, props]) => {
+    loadAwardImage(illustrationURL('rank-' + rank)),
+    loadAwardImage(topic ? illustrationURL('topic-' + topic) : null),
+  ]).then(([journalLogo, portrait, prop]) => {
     logo = journalLogo;
-    art.portraits = portraits;
-    art.props = props;
+    art.portrait = portrait;
+    art.prop = prop;
     draw();
     download.disabled = false;
     native.disabled = false;
