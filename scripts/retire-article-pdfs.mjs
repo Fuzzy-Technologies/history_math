@@ -38,13 +38,13 @@ async function retire() {
   const client = configuredClient();
   try {
     const now = Date.now();
-    const versions = await mediaVersions(client, now);
+    const versions = await mediaVersions(client, now, keys);
     const deletions = versions.filter(item => keys.includes(item.key));
     const plan = {version: 2, policy: 'current-only-v1', generated_at: new Date(now).toISOString(),
       deletions, retained: [], protected_keys: [...protectedKeys], pinned_versions: []};
     await guard();
     await applyCleanup(client, plan, {guard, journal: async result => console.log(JSON.stringify(result))});
-    const remaining = await mediaVersions(client, Date.now());
+    const remaining = await mediaVersions(client, Date.now(), keys);
     if (remaining.some(item => keys.includes(item.key))) throw new Error('Requested versions remain in storage');
     console.log('Confirmed absent:', keys.join(', '));
   } finally { client.destroy(); }
