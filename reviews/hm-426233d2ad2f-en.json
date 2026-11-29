@@ -16,12 +16,8 @@
   ],
   "approval": {
     "status": "approved",
-    "reviewed_by": "AIna",
-    "date": "2026-11-24",
-    "evidence_url": "https://github.com/Fuzzy-Technologies/history_math/pull/622#pullrequestreview-6043439239",
-    "source_commit": "a8f959a9bb3378a67a655978193cd7b6e00d36c2",
-    "source_review_id": 6043439239,
-    "approved_at": "2026-11-24T16:40:18Z",
-    "package_sha256": "216233384af8fa336d26f6958f829e4fc876b17e674e594ba3617704956e9245"
+    "reviewed_by": "Tim55667757",
+    "date": "2026-11-29",
+    "package_sha256": "91d50034f9d2f99bd7dca0ef95341a0b9c8af22a72b9c2769888ba38575f7900"
   }
 }

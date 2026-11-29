@@ -1,43 +1,4 @@
 {
-  "/assets/images/hm-426233d2ad2f/figure-01.png": {
-    "sha256": "a67623bf06b88dcd04ac4c56ba460affd8bf2dbf5c946dd904bd2c6be1caac92",
-    "width": 1024,
-    "height": 1024,
-    "bytes": 2353896,
-    "logo": false,
-    "variants": [
-      {
-        "path": "/assets/images/previews/hm-426233d2ad2f/figure-01.png-480.webp",
-        "width": 480,
-        "height": 480,
-        "sha256": "36e8ed198fb271f58352892cee04ba22c9581c4fed8fda0b287f80302b2ab05e",
-        "bytes": 94950
-      },
-      {
-        "path": "/assets/images/previews/hm-426233d2ad2f/figure-01.png-960.webp",
-        "width": 960,
-        "height": 960,
-        "sha256": "828270ce4bede6996cac16981e8601d2105bdaf48aa3b60e4cfd9872139d5c21",
-        "bytes": 335012
-      },
-      {
-        "path": "/assets/images/previews/hm-426233d2ad2f/figure-01.png-1024.webp",
-        "width": 1024,
-        "height": 1024,
-        "sha256": "0ef04f099149e1897fc9558bdcf44f0dcd9ba2c6703fc7c598a06a8e5bee3dcd",
-        "bytes": 386358
-      }
-    ],
-    "external_original": {
-      "storage": "github-release",
-      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-a/hm-426233d2ad2f-figure-01-a67623bf06b88dcd04ac4c56ba460affd8bf2dbf5c946dd904bd2c6be1caac92.png",
-      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/715348058",
-      "asset_id": 715348058,
-      "release_tag": "article-originals-a",
-      "sha256": "a67623bf06b88dcd04ac4c56ba460affd8bf2dbf5c946dd904bd2c6be1caac92",
-      "bytes": 2353896
-    }
-  },
   "/assets/images/hm-426233d2ad2f/figure-02.jpg": {
     "sha256": "2095563d26b979ad2ef3662109f66dfa1e4a90ffb1e95722ed67ca5786eae68d",
     "width": 879,
@@ -69,5 +30,65 @@
       "sha256": "2095563d26b979ad2ef3662109f66dfa1e4a90ffb1e95722ed67ca5786eae68d",
       "bytes": 71598
     }
+  },
+  "/assets/images/hm-426233d2ad2f/figure-01-en.png": {
+    "sha256": "d455651055227f1590d269ce20b1b60d3939dcde181ea1ad1cbba10f785345e1",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 2943460,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/hm-426233d2ad2f/figure-01-en.png-480.webp",
+        "width": 480,
+        "height": 480,
+        "sha256": "2a4b3eeeac5cca4183d2415064e31746bef140a57d1c7e554dc14c33671114ba",
+        "bytes": 95372
+      },
+      {
+        "path": "/assets/images/previews/hm-426233d2ad2f/figure-01-en.png-960.webp",
+        "width": 960,
+        "height": 960,
+        "sha256": "616324679519e077757dbf9a9c4dec2df0636a7fbfec88b83ddb0bdfafc531c0",
+        "bytes": 333920
+      },
+      {
+        "path": "/assets/images/previews/hm-426233d2ad2f/figure-01-en.png-1024.webp",
+        "width": 1024,
+        "height": 1024,
+        "sha256": "eac3c819a7dc67c3a96c95082821b3649bb6a15c45d2f0c0f19e258ccb4464ee",
+        "bytes": 384810
+      }
+    ]
+  },
+  "/assets/images/hm-426233d2ad2f/figure-01-ru.png": {
+    "sha256": "709eb1963624ee15f5bc317d1fbe06432a07262bf632d9c9f62d20af614f5d15",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 2953225,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/hm-426233d2ad2f/figure-01-ru.png-480.webp",
+        "width": 480,
+        "height": 480,
+        "sha256": "4a7f82c712dee582d418137c42c287b9c36245574fe2a23834d368dfe5ecc7f0",
+        "bytes": 94870
+      },
+      {
+        "path": "/assets/images/previews/hm-426233d2ad2f/figure-01-ru.png-960.webp",
+        "width": 960,
+        "height": 960,
+        "sha256": "d96aee83896be8206a1fd5322958f9e27625d56bb75f042d77ce9fcabc3d75df",
+        "bytes": 334968
+      },
+      {
+        "path": "/assets/images/previews/hm-426233d2ad2f/figure-01-ru.png-1024.webp",
+        "width": 1024,
+        "height": 1024,
+        "sha256": "15161e04603218973a5d97f789b5383aecf3d173e3bcf7ab9fd3c7b8bb362e7f",
+        "bytes": 386346
+      }
+    ]
   }
 }
