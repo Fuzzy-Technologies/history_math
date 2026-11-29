@@ -23,6 +23,7 @@
   --tint: #e9deca;
   --serif: "PT Serif", Georgia, "Times New Roman", serif;
   --summary-text: 17px;
+  --brand-title-size: clamp(2.7rem, 4.1vw, 3.8rem);
   --reading-text: calc(clamp(1.25rem, 1.1rem + 0.4vw, 1.375rem) - 2.6666px);
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --page-glow: #fff9ec;
@@ -222,7 +223,7 @@ main,
   mix-blend-mode: var(--image-blend);
 }
 .brand-title {
-  font-size: clamp(2.7rem, 4.1vw, 3.8rem);
+  font-size: var(--brand-title-size);
   letter-spacing: -0.045em;
 }
 .brand-sub {
@@ -1292,7 +1293,7 @@ input::placeholder {
 }
 .article-heading h1 {
   overflow-wrap: anywhere;
-  font-size: calc(clamp(2.8rem, 4.8vw, 4.7rem) - 4px);
+  font-size: calc(var(--brand-title-size) - 4px);
   line-height: 1.12;
   max-width: 950px;
 }
@@ -1700,8 +1701,8 @@ input::placeholder {
   .masthead-note {
     padding-inline: 32px;
   }
-  .brand-title {
-    font-size: 3rem;
+  :root {
+    --brand-title-size: 3rem;
   }
   .brand img {
     width: 95px;
@@ -1781,8 +1782,8 @@ input::placeholder {
     width: 76px;
     height: 76px;
   }
-  .brand-title {
-    font-size: 2.6rem;
+  :root {
+    --brand-title-size: 2.6rem;
   }
   .brand-sub {
     font-size: 1.25rem;
@@ -1919,9 +1920,6 @@ input::placeholder {
   .article-body {
     grid-column: 1;
   }
-  .article-heading h1 {
-    font-size: calc(3.7rem - 4px);
-  }
   .page-prose {
     max-width: 700px;
   }
@@ -1950,8 +1948,8 @@ input::placeholder {
     width: 64px;
     height: 64px;
   }
-  .brand-title {
-    font-size: 2rem;
+  :root {
+    --brand-title-size: 2rem;
   }
   .brand-sub {
     font-size: 1.1rem;
@@ -2243,7 +2241,6 @@ input::placeholder {
     padding-bottom: 25px;
   }
   .article-heading h1 {
-    font-size: calc(2.8rem - 4px);
     line-height: 1.14;
   }
   .back-link {
@@ -2301,8 +2298,8 @@ input::placeholder {
   .masthead-note {
     padding-inline: 17px;
   }
-  .brand-title {
-    font-size: 1.8rem;
+  :root {
+    --brand-title-size: 1.8rem;
   }
   .brand-sub {
     font-size: 1rem;
