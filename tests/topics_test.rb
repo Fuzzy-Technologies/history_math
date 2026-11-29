@@ -82,7 +82,7 @@ class ReadingSelectionTest < Minitest::Test
           "group" => group, "type" => group == "instruments" ? "instrument" : "essay",
           "tags" => tags.fetch(group, []).take(1)})
       end
-      notice = Article.new("/notice", {"date" => "2026-10-22", "translation_notice" => true})
+      notice = Article.new("/notice", {"date" => "2026-10-20", "translation_notice" => true})
       recent = articles.last(33).reverse
       excluded = recent.take(5).map(&:url)
       groups = HistoryMath::ReadingSelection.groups(articles + [notice], rules, excluded: excluded)
@@ -91,8 +91,7 @@ class ReadingSelectionTest < Minitest::Test
       assert_equal reading.map(&:url).sort.reverse, reading.map(&:url)
       assert_empty reading.map(&:url) & excluded
       assert_empty reading - recent
-      assert_equal 56, groups.fetch("archive").length
-      assert_includes groups.fetch("archive"), notice
+      assert_equal articles.first(32).reverse, groups.fetch("archive")
       assert_empty reading & groups.fetch("archive")
       assert_empty HistoryMath::ReadingSelection.groups(articles, rules, excluded: recent.map(&:url)).fetch("reading")
       sparse = articles.select { |r| r.data["group"] == "other" }

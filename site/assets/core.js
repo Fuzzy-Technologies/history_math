@@ -73,7 +73,8 @@ export function journalGroups(records, language, rules, {excluded = [], previous
   const articles = Array.from(new Map(records.filter(record => record.language === language && record.status === 'published')
     .map(record => [record.url, record])).values()).sort(newestFirst);
   const published = articles.filter(record => !record.translation_notice);
-  const recent = published.slice(0, Math.ceil(published.length / 2));
+  const midpoint = Math.ceil(published.length / 2);
+  const recent = published.slice(0, midpoint);
   const hero = new Set(excluded);
   const buckets = new Map(Object.keys(rules.group_limits).map(group => [group, []]));
   const rubrics = Object.entries(rules.rubric_tags).map(([id, tags]) => [id, new Set(tags.map(topicKey))]);
@@ -87,6 +88,5 @@ export function journalGroups(records, language, rules, {excluded = [], previous
   for (const [group, candidates] of buckets) {
     reading.push(...selection(candidates, rules.group_limits[group], previous, random));
   }
-  const urls = new Set(reading.map(record => record.url));
-  return {reading: reading.sort(newestFirst), archive: articles.filter(record => !urls.has(record.url))};
+  return {reading: reading.sort(newestFirst), archive: published.slice(midpoint)};
 }

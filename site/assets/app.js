@@ -511,7 +511,6 @@ if (archive) {
       carousel.replaceChildren(...(cards.length ? cards : [element('p', 'empty-state', carousel.dataset.empty)]));
       refreshCarousel();
       pool = groups.archive;
-      return groups;
     }
     const articlePicks = document.querySelector('#article-picks');
     const heroPool = heroWindow(records, language);
@@ -549,12 +548,10 @@ if (archive) {
       });
     }
     rotateRubrics();
-    const initialGroups = rotateReading();
-    // Any reading card can enter the archive after a restored-page selection changes.
-    const archiveCandidates = [...initialGroups.reading, ...initialGroups.archive];
+    rotateReading();
     // Measure every candidate in bounded batches; text length cannot predict wrapped height.
     function reserveArchiveSpace() {
-      if (!archiveCandidates.length || !archive.clientWidth) return;
+      if (!pool.length || !archive.clientWidth) return;
       const probe = archive.cloneNode(false);
       probe.removeAttribute('id');
       probe.setAttribute('aria-hidden', 'true');
@@ -563,7 +560,7 @@ if (archive) {
       archive.after(probe);
       let height = 0;
       try {
-        for (const batch of archiveMeasurementBatches(archiveCandidates)) {
+        for (const batch of archiveMeasurementBatches(pool)) {
           // The first visible slot has more text width. Reserve the narrower ordinary-slot height
           // for every record, since rotation can put any article in any of the four positions.
           const sentinel = document.createElement('span');
