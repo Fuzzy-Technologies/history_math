@@ -1,0 +1,665 @@
+{
+  "/assets/images/mccme-cultural-historical-context/arithmetica-en.png": {
+    "sha256": "abc51a3c64ac1a3dc5279d46ddfdb9b9850698a54930d92787cdadb99bab0a2f",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 830014,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/arithmetica-en.png-480.webp",
+        "width": 480,
+        "height": 270,
+        "sha256": "c1e5eb8dd4228e4ba6a2215a0f7519e0eac150874fd2dd3c74fde0c2287d9bef",
+        "bytes": 16890
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/arithmetica-en.png-960.webp",
+        "width": 960,
+        "height": 540,
+        "sha256": "acac2acb8f3076c01a7368fa09576b59f4f8536efbd4c3b8435687dfd0d28ba8",
+        "bytes": 48900
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/arithmetica-en.png-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "55fad08960ce10423d86f776b09708c7cb9a4c3712fea3f4d0a6832bb994c488",
+        "bytes": 86680
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-a/mccme-cultural-historical-context-arithmetica-en-abc51a3c64ac1a3dc5279d46ddfdb9b9850698a54930d92787cdadb99bab0a2f.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809887420",
+      "asset_id": 809887420,
+      "release_tag": "article-originals-a",
+      "sha256": "abc51a3c64ac1a3dc5279d46ddfdb9b9850698a54930d92787cdadb99bab0a2f",
+      "bytes": 830014
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/arithmetica.png": {
+    "sha256": "016b7acd11d003cef440e12ce7bf50e1b6550a6e543a03a0c54880b74554358a",
+    "width": 1918,
+    "height": 1079,
+    "bytes": 848163,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/arithmetica.png-480.webp",
+        "width": 480,
+        "height": 270,
+        "sha256": "34f1a4608676b904a3b0c3532f7de851033e50f068d9cea963a52b4db86e2ab1",
+        "bytes": 17874
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/arithmetica.png-960.webp",
+        "width": 960,
+        "height": 540,
+        "sha256": "0450d9657745227a795687874e55cc35eb647ef00bbfb4b265504658d5a7e603",
+        "bytes": 52660
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/arithmetica.png-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "baa79a65ef27bc1570f35db2b743d69d36a39bed32fd3c18c12615e60cb8b66e",
+        "bytes": 93246
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-0/mccme-cultural-historical-context-arithmetica-016b7acd11d003cef440e12ce7bf50e1b6550a6e543a03a0c54880b74554358a.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809887690",
+      "asset_id": 809887690,
+      "release_tag": "article-originals-0",
+      "sha256": "016b7acd11d003cef440e12ce7bf50e1b6550a6e543a03a0c54880b74554358a",
+      "bytes": 848163
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/bartels-en.png": {
+    "sha256": "042d37065074eb0c7149f2309010c79446b47d11c7c036fda2a3918381412878",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 836924,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/bartels-en.png-480.webp",
+        "width": 480,
+        "height": 270,
+        "sha256": "26f4d596cfe3f8ee7a95e24981f0a771272b9e5303273b13710500ee18d923b8",
+        "bytes": 14240
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/bartels-en.png-960.webp",
+        "width": 960,
+        "height": 540,
+        "sha256": "924603db72ba5241d1ea8c236a386563a64b887d5ca3b9202790fb90082b5e25",
+        "bytes": 37396
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/bartels-en.png-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "f078472d2bddd8d6409c07ea982e68529564740bdda488684faea28cf0bec130",
+        "bytes": 65714
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-0/mccme-cultural-historical-context-bartels-en-042d37065074eb0c7149f2309010c79446b47d11c7c036fda2a3918381412878.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809887944",
+      "asset_id": 809887944,
+      "release_tag": "article-originals-0",
+      "sha256": "042d37065074eb0c7149f2309010c79446b47d11c7c036fda2a3918381412878",
+      "bytes": 836924
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/bartels.png": {
+    "sha256": "b0c5590a1b08cacb823ce1cb4b7c15a39c291f8fe091c09e45ae7f2a118e5a9f",
+    "width": 1917,
+    "height": 1078,
+    "bytes": 816939,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/bartels.png-480.webp",
+        "width": 480,
+        "height": 270,
+        "sha256": "fef4d1b7ccf2b838e060d5ee315e8f7b71495dc676c7b9b052798602a632421e",
+        "bytes": 15340
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/bartels.png-960.webp",
+        "width": 960,
+        "height": 540,
+        "sha256": "00a24edc066cbb784e6a48e0b9f336628dfe7320bd1eb0ee5656ff8f88bde8f7",
+        "bytes": 40642
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/bartels.png-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "58605fe9c065933a6beefe1a313c2f3baed8da2189e58bd885efd1ee8b8f3edf",
+        "bytes": 74028
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-b/mccme-cultural-historical-context-bartels-b0c5590a1b08cacb823ce1cb4b7c15a39c291f8fe091c09e45ae7f2a118e5a9f.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809888155",
+      "asset_id": 809888155,
+      "release_tag": "article-originals-b",
+      "sha256": "b0c5590a1b08cacb823ce1cb4b7c15a39c291f8fe091c09e45ae7f2a118e5a9f",
+      "bytes": 816939
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/button-turn-en.png": {
+    "sha256": "91a971adfb48984d0ca77c0699c94f2adedddc17705d5aa8bd1f225ad55e97bc",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 255182,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/button-turn-en.png-480.webp",
+        "width": 480,
+        "height": 270,
+        "sha256": "3761fa41aabe9f36706c86d6a0b4b86b71d6515aa462674294cc94eceb183235",
+        "bytes": 15744
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/button-turn-en.png-960.webp",
+        "width": 960,
+        "height": 540,
+        "sha256": "19378ed52b3663add776edd1766ce7d8ee9734ae4de571c728784b242ed6078d",
+        "bytes": 37962
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/button-turn-en.png-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "db4bd1bb2249a025a468a86199ddac5480495b039e52fcb88c0f65296b4afb62",
+        "bytes": 59190
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-9/mccme-cultural-historical-context-button-turn-en-91a971adfb48984d0ca77c0699c94f2adedddc17705d5aa8bd1f225ad55e97bc.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809888415",
+      "asset_id": 809888415,
+      "release_tag": "article-originals-9",
+      "sha256": "91a971adfb48984d0ca77c0699c94f2adedddc17705d5aa8bd1f225ad55e97bc",
+      "bytes": 255182
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/button-turn.png": {
+    "sha256": "86429125aeb7096d2a8ac942b691c17b05e038f311c8922b97676952e8acf175",
+    "width": 1916,
+    "height": 1079,
+    "bytes": 309577,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/button-turn.png-480.webp",
+        "width": 480,
+        "height": 270,
+        "sha256": "c9219005cd4c8ddc90ba2f4ff9e51bc4ba6e129bac1cce9e4fd012c47a25ed25",
+        "bytes": 16822
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/button-turn.png-960.webp",
+        "width": 960,
+        "height": 541,
+        "sha256": "53ba26ce9fb1cb2e00bce77d8c46fa8984980eb883a738b158dc3cf4be03b1d9",
+        "bytes": 40582
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/button-turn.png-1440.webp",
+        "width": 1440,
+        "height": 811,
+        "sha256": "7c0e63680bc751801db549fc3e60e9b1a64f67ecea9ea95457b2a07a52aa3831",
+        "bytes": 64858
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-8/mccme-cultural-historical-context-button-turn-86429125aeb7096d2a8ac942b691c17b05e038f311c8922b97676952e8acf175.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809888633",
+      "asset_id": 809888633,
+      "release_tag": "article-originals-8",
+      "sha256": "86429125aeb7096d2a8ac942b691c17b05e038f311c8922b97676952e8acf175",
+      "bytes": 309577
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/mansur-gilmullin.jpg": {
+    "sha256": "264d21bb15696fb9108c39bec257c4d04d95bfd32720384dcd5a6cbadf327719",
+    "width": 1315,
+    "height": 2048,
+    "bytes": 772817,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/mansur-gilmullin.jpg-480.webp",
+        "width": 480,
+        "height": 748,
+        "sha256": "c7be0ec268de7235507718ff6890b4e92a6b72cb1d689eb6f327191300e687fd",
+        "bytes": 76140
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/mansur-gilmullin.jpg-960.webp",
+        "width": 960,
+        "height": 1495,
+        "sha256": "15983d6d935d036d2c10a1fcf934685a6c8f81dc49d365ff0a3a9633a7ceaa10",
+        "bytes": 260238
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/mansur-gilmullin.jpg-1315.webp",
+        "width": 1315,
+        "height": 2048,
+        "sha256": "f86238f697d9d5d6cf83995c25c89690e76dacf669923c3b2fde2aba53712f7f",
+        "bytes": 441624
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-2/mccme-cultural-historical-context-mansur-gilmullin-264d21bb15696fb9108c39bec257c4d04d95bfd32720384dcd5a6cbadf327719.jpg",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809888865",
+      "asset_id": 809888865,
+      "release_tag": "article-originals-2",
+      "sha256": "264d21bb15696fb9108c39bec257c4d04d95bfd32720384dcd5a6cbadf327719",
+      "bytes": 772817
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/pascal-theorem-en.png": {
+    "sha256": "462dfea62c62ec61de7bf272f741d2c5a20aa26a2d608bba9408974b1ddfff69",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 217785,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/pascal-theorem-en.png-480.webp",
+        "width": 480,
+        "height": 270,
+        "sha256": "f0e4882626d5542c0133f1e86006109eb642753efb30b5bc7280a6ebe3b9870e",
+        "bytes": 10308
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/pascal-theorem-en.png-960.webp",
+        "width": 960,
+        "height": 540,
+        "sha256": "db1c8f107633e7d05926d3a6c66ea052406608d9f845471aa7b2dcce4e032142",
+        "bytes": 25138
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/pascal-theorem-en.png-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "2269cfae374579317b25292b358b58742d0594b5e9a98c54fecda225bd78fbc1",
+        "bytes": 41452
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-4/mccme-cultural-historical-context-pascal-theorem-en-462dfea62c62ec61de7bf272f741d2c5a20aa26a2d608bba9408974b1ddfff69.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809889068",
+      "asset_id": 809889068,
+      "release_tag": "article-originals-4",
+      "sha256": "462dfea62c62ec61de7bf272f741d2c5a20aa26a2d608bba9408974b1ddfff69",
+      "bytes": 217785
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/pascal-theorem.png": {
+    "sha256": "b8bfd59985317518da4668087facb71295c2148455d0372cb78b08c66387467a",
+    "width": 1917,
+    "height": 1079,
+    "bytes": 282913,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/pascal-theorem.png-480.webp",
+        "width": 480,
+        "height": 270,
+        "sha256": "5e81d2d834af6bbc067a536bd40b99cd47c1720d2d89f855880b48c112a51b81",
+        "bytes": 10874
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/pascal-theorem.png-960.webp",
+        "width": 960,
+        "height": 540,
+        "sha256": "4695ef16cc13fc8e8b8a96822c008a19c07149fbfe37eec06ba4d2ca25606104",
+        "bytes": 26810
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/pascal-theorem.png-1440.webp",
+        "width": 1440,
+        "height": 811,
+        "sha256": "226613d1da2f28239d5973cd9abd9ac64e64032cad1d08edcc4e91664d0fffbe",
+        "bytes": 45286
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-b/mccme-cultural-historical-context-pascal-theorem-b8bfd59985317518da4668087facb71295c2148455d0372cb78b08c66387467a.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809889301",
+      "asset_id": 809889301,
+      "release_tag": "article-originals-b",
+      "sha256": "b8bfd59985317518da4668087facb71295c2148455d0372cb78b08c66387467a",
+      "bytes": 282913
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/pythagoras-en.png": {
+    "sha256": "c7f740440e502f9be36e2e855da5ad8f4645dd5628d477b5b70323792e892515",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 159611,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/pythagoras-en.png-480.webp",
+        "width": 480,
+        "height": 270,
+        "sha256": "4e35f47905b28dc45003c04820364457d380ad699cba31f775cc9d451b6db759",
+        "bytes": 8428
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/pythagoras-en.png-960.webp",
+        "width": 960,
+        "height": 540,
+        "sha256": "94dbf2284d93acbb1232bcb592cdc3adc330ce4ec3d6070f9ea9fee3d43a5f3e",
+        "bytes": 19964
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/pythagoras-en.png-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "02dcdca8ee7b469430c19441de359184f72f47644e98ebeaee0eb26983f45ba0",
+        "bytes": 31906
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-c/mccme-cultural-historical-context-pythagoras-en-c7f740440e502f9be36e2e855da5ad8f4645dd5628d477b5b70323792e892515.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809889463",
+      "asset_id": 809889463,
+      "release_tag": "article-originals-c",
+      "sha256": "c7f740440e502f9be36e2e855da5ad8f4645dd5628d477b5b70323792e892515",
+      "bytes": 159611
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/pythagoras.png": {
+    "sha256": "877aacb8d6cd0b78c6ee01b46c647aa442c33351945254b06819a9f495f417b1",
+    "width": 1917,
+    "height": 1079,
+    "bytes": 202302,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/pythagoras.png-480.webp",
+        "width": 480,
+        "height": 270,
+        "sha256": "f7a64c93e55b9e5572a5c69e1f95a380e8ad8d16c19c4199009432e83cea72e0",
+        "bytes": 10038
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/pythagoras.png-960.webp",
+        "width": 960,
+        "height": 540,
+        "sha256": "e82847349db39265c25952a5f7e4de994cd2d9a372890b41dfd1ee5e7488ea40",
+        "bytes": 23274
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/pythagoras.png-1440.webp",
+        "width": 1440,
+        "height": 811,
+        "sha256": "6dbfb190795e66409d920edafafba90c7c8141a971d1b1810bf0a1dd989df101",
+        "bytes": 38578
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-8/mccme-cultural-historical-context-pythagoras-877aacb8d6cd0b78c6ee01b46c647aa442c33351945254b06819a9f495f417b1.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809889680",
+      "asset_id": 809889680,
+      "release_tag": "article-originals-8",
+      "sha256": "877aacb8d6cd0b78c6ee01b46c647aa442c33351945254b06819a9f495f417b1",
+      "bytes": 202302
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/rectangle-en.png": {
+    "sha256": "37502c7c29b2a1bc3e50e9ee760e145dae4b42703ca3cc7f041ca0a19286ddca",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 198408,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/rectangle-en.png-480.webp",
+        "width": 480,
+        "height": 270,
+        "sha256": "81b8486503256ef6a74a35c23bc554bc6ada6c750f94d339a105298b9d909f1e",
+        "bytes": 10226
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/rectangle-en.png-960.webp",
+        "width": 960,
+        "height": 540,
+        "sha256": "560cb36ad33a18078dbe8f270830464fdb399ff80701761ff87b5d3cdd7b1e68",
+        "bytes": 24754
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/rectangle-en.png-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "5e971e95fa30ec1c8e3d01e6f292b07d009ba7a0d2847dbfddcd9bdd4affd762",
+        "bytes": 38552
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-3/mccme-cultural-historical-context-rectangle-en-37502c7c29b2a1bc3e50e9ee760e145dae4b42703ca3cc7f041ca0a19286ddca.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809889876",
+      "asset_id": 809889876,
+      "release_tag": "article-originals-3",
+      "sha256": "37502c7c29b2a1bc3e50e9ee760e145dae4b42703ca3cc7f041ca0a19286ddca",
+      "bytes": 198408
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/rectangle.png": {
+    "sha256": "b51a7bbd8e15e6a0272057dfc28d7a4bbdb380a76f21da067a452c0d1b8f5ee0",
+    "width": 1915,
+    "height": 1075,
+    "bytes": 234056,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/rectangle.png-480.webp",
+        "width": 480,
+        "height": 269,
+        "sha256": "49dc899f719ba7579f7b1ceeb91238ab9680eaaefda6f7c120f4c19b4fc242e4",
+        "bytes": 10334
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/rectangle.png-960.webp",
+        "width": 960,
+        "height": 539,
+        "sha256": "4d7df1ae7020466191e728304f9fcecb77e47e93ce0f7771e2628002b4810280",
+        "bytes": 24492
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/rectangle.png-1440.webp",
+        "width": 1440,
+        "height": 808,
+        "sha256": "844ea27b97152f1542ff4c782f7cbaac28b1a436cfa1485ea9e44cc076324def",
+        "bytes": 41030
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-b/mccme-cultural-historical-context-rectangle-b51a7bbd8e15e6a0272057dfc28d7a4bbdb380a76f21da067a452c0d1b8f5ee0.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809890131",
+      "asset_id": 809890131,
+      "release_tag": "article-originals-b",
+      "sha256": "b51a7bbd8e15e6a0272057dfc28d7a4bbdb380a76f21da067a452c0d1b8f5ee0",
+      "bytes": 234056
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/square-8x8.png": {
+    "sha256": "e5fd17919c309893ee383061d9ff9bae4cb4f80f0b317be4d5628ef9143b2d02",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 139190,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/square-8x8.png-480.webp",
+        "width": 480,
+        "height": 480,
+        "sha256": "5577b82df49932a7f67ecfc2ae2e986120860c5e25309625bb20caa5727fe26f",
+        "bytes": 4712
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/square-8x8.png-960.webp",
+        "width": 960,
+        "height": 960,
+        "sha256": "87e26aff2da4eb5a5a15bd5e60c9940c0d7f3c4e83add3bca236e30ac512e6fa",
+        "bytes": 10240
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/square-8x8.png-1440.webp",
+        "width": 1440,
+        "height": 1440,
+        "sha256": "c988d28036da87a34c530dafee2e9539f451b08010e9b336b2a6bafe5a0c40ca",
+        "bytes": 17238
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-e/mccme-cultural-historical-context-square-8x8-e5fd17919c309893ee383061d9ff9bae4cb4f80f0b317be4d5628ef9143b2d02.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809890364",
+      "asset_id": 809890364,
+      "release_tag": "article-originals-e",
+      "sha256": "e5fd17919c309893ee383061d9ff9bae4cb4f80f0b317be4d5628ef9143b2d02",
+      "bytes": 139190
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/table-en.png": {
+    "sha256": "cccb87df28bbdee5885c3cadf70a4c922b8580244b7ae947f21540ad775a5f6c",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 182444,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/table-en.png-480.webp",
+        "width": 480,
+        "height": 270,
+        "sha256": "49c4f01f03895729f6f6427185452d061ddabec06e08f515934a805949e8c37d",
+        "bytes": 12076
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/table-en.png-960.webp",
+        "width": 960,
+        "height": 540,
+        "sha256": "d9e632c3cf9343ae43d76387fb110402def56361d745d391b9e7c8f0630457dd",
+        "bytes": 30654
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/table-en.png-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "c1be446d833f69222f1eafd3dde19e3b910eb40bff39d509b2d5d75cbe03f236",
+        "bytes": 48754
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-c/mccme-cultural-historical-context-table-en-cccb87df28bbdee5885c3cadf70a4c922b8580244b7ae947f21540ad775a5f6c.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809890586",
+      "asset_id": 809890586,
+      "release_tag": "article-originals-c",
+      "sha256": "cccb87df28bbdee5885c3cadf70a4c922b8580244b7ae947f21540ad775a5f6c",
+      "bytes": 182444
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/table.png": {
+    "sha256": "62a8217b831d69dc4503175245bfde05d28939c0ed5a2452a2338987d2709299",
+    "width": 1918,
+    "height": 1079,
+    "bytes": 226612,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/table.png-480.webp",
+        "width": 480,
+        "height": 270,
+        "sha256": "c509d2719c7788729fb94581162cecaff89cf0b3d9607776eb8f594e9e1e56cf",
+        "bytes": 14236
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/table.png-960.webp",
+        "width": 960,
+        "height": 540,
+        "sha256": "f1c0d19a15545481131f9438a4e18d8c37c78e17d4e9e1a0fc890f2e4672e23b",
+        "bytes": 36862
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/table.png-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "36cad0d68a6efcf4b29bffc61c2138652f7a2c8d6d0770533b93d66a6425e52f",
+        "bytes": 58394
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-6/mccme-cultural-historical-context-table-62a8217b831d69dc4503175245bfde05d28939c0ed5a2452a2338987d2709299.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809890818",
+      "asset_id": 809890818,
+      "release_tag": "article-originals-6",
+      "sha256": "62a8217b831d69dc4503175245bfde05d28939c0ed5a2452a2338987d2709299",
+      "bytes": 226612
+    }
+  },
+  "/assets/images/mccme-cultural-historical-context/yelabuga-button-lesson.png": {
+    "sha256": "f28ace133db32eae9b8547403953b4472413fcec38838c58f59e6b04a86ba7aa",
+    "width": 980,
+    "height": 652,
+    "bytes": 1368437,
+    "logo": false,
+    "variants": [
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/yelabuga-button-lesson.png-480.webp",
+        "width": 480,
+        "height": 319,
+        "sha256": "4418407044873268089bfc6abf5e1ffe1ada18b895476e5c4dac8f50e4ef6fd2",
+        "bytes": 32404
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/yelabuga-button-lesson.png-960.webp",
+        "width": 960,
+        "height": 639,
+        "sha256": "dd20def454cd2fd022cbd3b132af0a457da83a83a6c0d342b521d2f6622b2c2c",
+        "bytes": 85690
+      },
+      {
+        "path": "/assets/images/previews/mccme-cultural-historical-context/yelabuga-button-lesson.png-980.webp",
+        "width": 980,
+        "height": 652,
+        "sha256": "6a3791658f05759acd7843323a2bd6ae012954467aed30421b78c670ab7693e6",
+        "bytes": 90576
+      }
+    ],
+    "external_original": {
+      "storage": "github-release",
+      "url": "https://github.com/Fuzzy-Technologies/history_math/releases/download/article-originals-f/mccme-cultural-historical-context-yelabuga-button-lesson-f28ace133db32eae9b8547403953b4472413fcec38838c58f59e6b04a86ba7aa.png",
+      "api_url": "https://api.github.com/repos/Fuzzy-Technologies/history_math/releases/assets/809891096",
+      "asset_id": 809891096,
+      "release_tag": "article-originals-f",
+      "sha256": "f28ace133db32eae9b8547403953b4472413fcec38838c58f59e6b04a86ba7aa",
+      "bytes": 1368437
+    }
+  }
+}
