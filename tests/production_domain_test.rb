@@ -73,6 +73,8 @@ class ProductionDomainTest < Minitest::Test
           assert_includes game, %(<link rel="canonical" href="#{origin}#{base}#{game_route}">)
           assert_includes game, %(hreflang="#{other_lang}" href="#{origin}#{base}#{other_lang == "ru" ? "/ru/brain-ring/" : "/brain-ring/"}")
           assert_includes game, %(href="#{base}#{game_route}" aria-current="page")
+          nav_label = lang == "ru" ? "Брейн-ринг" : "Brain Ring"
+          assert_includes game, %(<span aria-hidden="true">🏆</span><span class="brain-ring-nav-label">#{nav_label}</span>)
           assert_includes game, 'class="theme-toggle"'
           assert_includes game, 'id="image-viewer"'
           assert_includes game, %(src="#{base}/assets/brain-ring.js?v=)
@@ -85,8 +87,11 @@ class ProductionDomainTest < Minitest::Test
           assert_includes game, %(alt="#{cover_title}")
           assert File.exist?(File.join(site.dest, "assets/brain-ring/#{cover}"))
           assert File.exist?(File.join(site.dest, "assets/brain-ring/#{preview}.webp"))
+          logo = lang == "en" ? "Math-with-Mansur-logo.png" : "Math-with-Mansur-logo-ru.png"
+          assert_includes game, %(data-award-logo="#{base}/assets/images/#{logo}")
+          assert File.exist?(File.join(site.dest, "assets/images/#{logo}"))
           assert_includes game, %(data-award-art-base="#{base}/assets/brain-ring/awards/")
-          %w[rank-player rank-puzzler rank-inventor rank-erudite rank-expert rank-master
+          %w[rank-retry rank-player rank-puzzler rank-inventor rank-erudite rank-expert rank-master
             topic-logic topic-history topic-arithmetic topic-algebra topic-geometry topic-combinatorics
             topic-measurement topic-language].each do |art|
             assert File.exist?(File.join(site.dest, "assets/brain-ring/awards/#{art}.webp"))

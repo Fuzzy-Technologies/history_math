@@ -290,6 +290,11 @@ main,
   margin-inline-start: .45rem;
   white-space: nowrap;
 }
+.site-header nav a.brain-ring-nav-link { text-decoration: none; }
+.brain-ring-nav-link[aria-current] .brain-ring-nav-label {
+  text-decoration: underline var(--copper);
+  text-underline-offset: 8px;
+}
 @media (min-width: 1050px) {
   .navigation-bar > nav > .brain-ring-nav-link {
     position: absolute;

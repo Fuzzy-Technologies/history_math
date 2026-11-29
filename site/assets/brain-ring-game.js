@@ -1,6 +1,8 @@
 import {getBrainRingFeedback, matchesShortAnswer} from './brain-ring-feedback.js';
 
 export const levels = ['beginner', 'intermediate', 'expert'];
+export const answerTimes = [30, 45, 60];
+export const defaultAnswerTime = 45;
 
 export function shuffle(items, random = Math.random) {
   const result = [...items];
@@ -112,6 +114,9 @@ export function assignPair(pairs, left, right) {
 
 export function createGame(bank, pilot, options, {clock = () => performance.now(), random = Math.random, debug = false} = {}) {
   if (!['timed', 'practice'].includes(options.mode)) throw new RangeError('Invalid Brain Ring mode');
+  const answerTime = options.answerTime ?? defaultAnswerTime;
+  if (!answerTimes.includes(answerTime)) throw new RangeError('Invalid Brain Ring answer time');
+  const timeLimit = answerTime * 1000;
 
   const schedule = makeSchedule(bank.questions, pilot, options, random);
   const results = [];
@@ -121,13 +126,12 @@ export function createGame(bank, pilot, options, {clock = () => performance.now(
   let deadline = null;
   let last = null;
   const currentQuestion = () => schedule[index].question;
-  const timeLimit = () => pilot.seconds_by_format[currentQuestion().format] * 1000;
 
   function startQuestion() {
     phase = 'answer';
     attempt = null;
     last = null;
-    deadline = options.mode === 'timed' ? clock() + timeLimit() : null;
+    deadline = options.mode === 'timed' ? clock() + timeLimit : null;
   }
 
   function resolve(outcome) {
@@ -156,7 +160,7 @@ export function createGame(bank, pilot, options, {clock = () => performance.now(
     state: () => ({
       ...schedule[index], index, phase, last, attempt,
       timeLeft: remaining(),
-      timeLimit: timeLimit(),
+      timeLimit,
       total: schedule.length,
       points: results.reduce((sum, item) => sum + item.feedback.points, 0),
       rounds: summarizeRounds(schedule, results),
@@ -167,6 +171,11 @@ export function createGame(bank, pilot, options, {clock = () => performance.now(
       if (expire() || phase !== 'answer' || !hasAnswer(currentQuestion(), value)) return false;
       attempt = value;
       resolve(correctAnswer(currentQuestion(), value) ? 'correct' : 'incorrect');
+      return true;
+    },
+    skip() {
+      if (expire() || phase !== 'answer') return false;
+      resolve('incorrect');
       return true;
     },
     ...(debug ? {

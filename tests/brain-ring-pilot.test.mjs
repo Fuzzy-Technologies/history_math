@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parse} from 'yaml';
 import {
-  assignPair, createGame, hasAnswer, initialOrder, levels, makeSchedule, moveItem,
+  answerTimes, assignPair, createGame, defaultAnswerTime, hasAnswer, initialOrder, levels, makeSchedule, moveItem,
 } from '../site/assets/brain-ring-game.js';
 
 const read = (name) => parse(readFileSync(new URL(`../site/_data/brain_ring/${name}.yaml`, import.meta.url), 'utf8'));
@@ -31,6 +31,40 @@ function key(question) {
   }
 }
 
+test('skipping records one mistake and each new timed question starts at the chosen limit', () => {
+  for (const bank of banks) {
+    for (const answerTime of answerTimes) {
+      let now = 0;
+      const game = createGame(bank, pilot, {mode: 'timed', difficulty: 'beginner', rounds: 1, answerTime},
+        {clock: () => now, random: seeded(31)});
+      const {question} = game.state();
+      assert.equal(game.state().timeLeft, answerTime * 1000);
+      now += 250;
+      assert.ok(game.skip());
+      const skipped = game.state();
+      assert.equal(skipped.last.attempt, null);
+      assert.equal(skipped.last.outcome, 'incorrect');
+      assert.equal(skipped.last.feedback.answer, question.answer_text);
+      assert.equal(skipped.points, 0);
+      assert.equal(skipped.mistakes.length, 1);
+      assert.equal(game.skip(), false);
+      now += 15000;
+      assert.ok(game.advance());
+      assert.equal(game.state().timeLeft, answerTime * 1000);
+      now += 100;
+      assert.ok(game.submit(key(game.state().question)));
+      assert.ok(game.advance());
+      assert.equal(game.state().timeLeft, answerTime * 1000);
+      assert.equal(game.state().points, 1);
+    }
+  }
+  const game = createGame(banks[0], pilot, {mode: 'practice', difficulty: 'beginner', rounds: 1});
+  assert.ok(game.skip());
+  assert.equal(game.state().mistakes.length, 1);
+  assert.equal(game.state().last.outcome, 'incorrect');
+  assert.equal(game.state().timeLeft, null);
+});
+
 test('both pilot banks have five automatically scored formats and a full pool for each difficulty', () => {
   const formats = ['matching', 'multiple_choice', 'ordering', 'short_input', 'single_choice'];
   assert.equal(ids.size, Object.values(pilot.levels).flat().length);
@@ -47,7 +81,6 @@ test('both pilot banks have five automatically scored formats and a full pool fo
     }
     assert.deepEqual([...new Set(picked.map((question) => question.format))].sort(), formats);
     assert.ok(picked.every((question) => hasAnswer(question, key(question))));
-    assert.ok(formats.every((format) => pilot.seconds_by_format[format] > 0));
   }
   for (const level of levels) {
     assert.ok(pilot.levels[level].length >= 3 * pilot.questions_per_round);
@@ -90,7 +123,7 @@ test('full games complete in both languages and modes for every round count and 
             seen.add(question.source_id);
             assert.equal(game.advance(), false);
             if (mode === 'timed') {
-              assert.equal(timeLeft, pilot.seconds_by_format[question.format] * 1000);
+              assert.equal(timeLeft, defaultAnswerTime * 1000);
             } else {
               assert.equal(timeLeft, null);
               elapsed += 300000;

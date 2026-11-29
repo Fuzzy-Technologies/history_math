@@ -1,4 +1,4 @@
-import {assignPair, createGame, hasAnswer, initialOrder, levels, moveItem, shuffle} from './brain-ring-game.js';
+import {answerTimes, assignPair, createGame, defaultAnswerTime, hasAnswer, initialOrder, levels, moveItem, shuffle} from './brain-ring-game.js';
 import {awardFor, cardPNG, cardStyles, drawAwardCard, clockDisplay, recipientName, socialShareLinks} from './brain-ring-awards.js';
 
 const copy = {
@@ -7,9 +7,9 @@ const copy = {
     title: 'Брейн-ринг с Мансур-абый',
     intro: 'Задачи, история математики и вопросы на смекалку',
     modes: {timed: 'Брейн-ринг', practice: 'Тренировка'},
-    selectMode: 'Режим игры', difficulty: 'Сложность', rounds: 'Раунды',
+    selectMode: 'Режим игры', difficulty: 'Сложность', rounds: 'Раунды', answerTime: 'Время на вопрос, с',
     levels: {progressive: 'От простого к сложному', beginner: 'Начальная сложность', intermediate: 'Средняя сложность', expert: 'Экспертная сложность'},
-    rules: 'По 6 вопросов в раунде. Одна попытка и одно очко за верный ответ.',
+    rules: '6 в раунде · 1 попытка · +1 за верный ответ',
     start: 'Начать игру', back: 'К настройкам', quit: 'Выйти из игры?',
     round: (round, total) => `Раунд ${round} из ${total}`,
     question: (number, total) => `Вопрос ${number} из ${total}`,
@@ -26,20 +26,21 @@ const copy = {
     pair: (number) => `Пара ${number}`,
     countPairs: (count, total) => `Собрано пар: ${count} из ${total}`,
     move: {up: (name) => `Поднять «${name}»`, down: (name) => `Опустить «${name}»`},
-    submit: 'Ответить', time: 'Осталось времени', next: 'Следующий вопрос', finish: 'К результатам',
+    submit: 'Ответить', skip: 'Пропустить', time: 'Осталось времени', next: 'Следующий вопрос', finish: 'К результатам',
     answer: 'Правильный ответ', explanation: 'Пояснение',
     readMore: 'Почитать по теме', result: 'Игра завершена',
     scoreTotal: (points, total) => `${points} из ${total}`,
-    mistakes: (count) => `Разобрать ошибки (${count})`, perfect: 'Все ответы верны.',
+    mistakes: (count) => `Разобрать ошибки (${count})`, perfect: 'Все ответы верны',
     noAnswer: 'Ответа не было', replay: 'Новая игра', summary: 'К результату', point: '+1 очко',
     quantity: 'Единицы измерения можно опустить.',
     roundScores: 'Очки по раундам', card: 'Карточка результата', appearance: 'Оформление карточки',
     styles: {parchment: 'Пергамент', indigo: 'Индиго', night: 'Тёмная'},
     download: 'Сохранить', share: 'Поделиться результатом', shareImage: 'Поделиться карточкой', name: 'Введите своё имя',
     defaultName: 'Игрок', nameInvalid: 'В имени нельзя использовать знаки < и >.',
-    congrats: (name) => `Поздравляем, ${name}!`, debug: ['Ответить правильно', 'Ответить неправильно'], cardError: 'Не удалось сохранить карточку. Попробуйте ещё раз.',
+    congrats: (name) => `Поздравляем, ${name}!`, encourage: (name) => name ? `Не сдавайся, ${name}!` : 'Не сдавайся!',
+    debug: ['Ответить правильно', 'Ответить неправильно'], cardError: 'Не удалось сохранить карточку. Попробуйте ещё раз.',
     award: {
-      player: 'Участник брейн-ринга', puzzler: 'Любитель головоломок', inventor: 'Изобретатель',
+      retry: 'Попробуй ещё раз', player: 'Участник брейн-ринга', puzzler: 'Любитель головоломок', inventor: 'Изобретатель',
       erudite: 'Эрудит', expert: 'Знаток истории математики', master: 'Мастер брейн-ринга',
     },
     topicAwards: {
@@ -53,9 +54,9 @@ const copy = {
     title: 'Brain Ring with Mansur',
     intro: 'Puzzles, mathematical history, and questions that reward a second look',
     modes: {timed: 'Brain Ring', practice: 'Practice'},
-    selectMode: 'Game mode', difficulty: 'Difficulty', rounds: 'Rounds',
+    selectMode: 'Game mode', difficulty: 'Difficulty', rounds: 'Rounds', answerTime: 'Time per question (s)',
     levels: {progressive: 'Increasing difficulty', beginner: 'Beginner difficulty', intermediate: 'Intermediate difficulty', expert: 'Expert difficulty'},
-    rules: 'Six questions per round. One attempt and one point for each correct answer.',
+    rules: '6 per round · 1 try · +1 per correct answer',
     start: 'Start game', back: 'Game settings', quit: 'Leave this game?',
     round: (round, total) => `Round ${round} of ${total}`,
     question: (number, total) => `Question ${number} of ${total}`,
@@ -72,20 +73,21 @@ const copy = {
     pair: (number) => `Pair ${number}`,
     countPairs: (count, total) => `Pairs matched: ${count} of ${total}`,
     move: {up: (name) => `Move “${name}” up`, down: (name) => `Move “${name}” down`},
-    submit: 'Submit answer', time: 'Time left', next: 'Next question', finish: 'View results',
+    submit: 'Submit answer', skip: 'Skip', time: 'Time left', next: 'Next question', finish: 'View results',
     answer: 'Correct answer', explanation: 'Explanation',
     readMore: 'Read more on this topic', result: 'Game complete',
     scoreTotal: (points, total) => `${points} of ${total}`,
-    mistakes: (count) => `Review mistakes (${count})`, perfect: 'Every answer was correct.',
+    mistakes: (count) => `Review mistakes (${count})`, perfect: 'Every answer was correct',
     noAnswer: 'No answer submitted', replay: 'New game', summary: 'Back to results', point: '+1 point',
     quantity: 'Units are optional.',
     roundScores: 'Scores by round', card: 'Result card', appearance: 'Card design',
     styles: {parchment: 'Parchment', indigo: 'Indigo', night: 'Night'},
     download: 'Download', share: 'Share result', shareImage: 'Share card', name: 'Enter your name',
     defaultName: 'Gamer', nameInvalid: 'Enter a name without < or >.',
-    congrats: (name) => `Congratulations, ${name}!`, debug: ['Mark correct', 'Mark incorrect'], cardError: 'The card could not be saved. Please try again.',
+    congrats: (name) => `Congratulations, ${name}!`, encourage: (name) => name ? `Keep going, ${name}!` : 'Keep going!',
+    debug: ['Mark correct', 'Mark incorrect'], cardError: 'The card could not be saved. Please try again.',
     award: {
-      player: 'Brain Ring Player', puzzler: 'Puzzle Enthusiast', inventor: 'Inventor',
+      retry: 'Give it another try', player: 'Brain Ring Player', puzzler: 'Puzzle Enthusiast', inventor: 'Inventor',
       erudite: 'Mathematics Scholar', expert: 'History of Mathematics Expert', master: 'Brain Ring Master',
     },
     topicAwards: {
@@ -105,7 +107,7 @@ const hud = root.querySelector('[data-game-hud]');
 const panel = root.querySelector('[data-game-panel]');
 const debug = root.dataset.debug === 'true'
   || (['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('debug') === '1');
-const settings = {mode: 'timed', difficulty: 'progressive', rounds: 3};
+const settings = {mode: 'timed', difficulty: 'progressive', rounds: 3, answerTime: defaultAnswerTime};
 let game;
 let countdown;
 let winnerName;
@@ -199,6 +201,9 @@ function renderSettings(shouldFocus = false) {
   hud.append(title, element('p', 'intro', t.intro));
 
   const fields = element('form', 'settings');
+  const answerTime = segmentedChoices('answer-time', t.answerTime, answerTimes.map(seconds => [seconds, seconds]),
+    settings.answerTime, (seconds) => { settings.answerTime = seconds; });
+  answerTime.hidden = settings.mode === 'practice';
   const modes = element('fieldset', 'mode-field');
   modes.append(element('legend', 'field-label', t.selectMode));
   const modeList = element('div', 'mode-list');
@@ -209,7 +214,10 @@ function renderSettings(shouldFocus = false) {
     input.name = 'mode';
     input.value = mode;
     input.checked = settings.mode === mode;
-    input.addEventListener('change', () => { settings.mode = mode; });
+    input.addEventListener('change', () => {
+      settings.mode = mode;
+      answerTime.hidden = mode === 'practice';
+    });
     card.append(input, element('span', '', t.modes[mode]));
     modeList.append(card);
   }
@@ -221,6 +229,7 @@ function renderSettings(shouldFocus = false) {
       settings.difficulty, (value) => { settings.difficulty = value; }),
     segmentedChoices('rounds', t.rounds, [1, 2, 3].map(count => [count, count]),
       settings.rounds, (count) => { settings.rounds = count; }),
+    answerTime,
   );
   const start = element('button', 'ring-button primary', t.start);
   start.type = 'submit';
@@ -449,7 +458,12 @@ function renderAnswer(panel, question) {
   } else {
     renderTextEntry(fields, update);
   }
-  form.append(instruction, fields, submit);
+  const controls = element('div', 'actions');
+  controls.append(submit, button(t.skip, () => {
+    game.skip();
+    if (game.state().phase !== 'answer') renderGame();
+  }));
+  form.append(instruction, fields, controls);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     game.submit(answer);
@@ -532,7 +546,7 @@ function loadAwardImage(url) {
   return image.decode().then(() => image, () => null);
 }
 
-function renderAward(panel, state, rank, topic) {
+function renderAward(panel, state, {rank, topic, illustrationTopic}) {
   const section = element('section', 'award');
   const picture = element('div', 'award-picture');
   const editor = element('div', 'award-settings');
@@ -548,7 +562,7 @@ function renderAward(panel, state, rank, topic) {
   const art = {};
   const rounds = state.rounds.map(({points, total}) => `${points}/${total}`).join(' · ');
   function draw() {
-    const recipient = winnerName ? t.congrats(winnerName) : '';
+    const recipient = rank === 'retry' ? t.encourage(winnerName) : (winnerName ? t.congrats(winnerName) : '');
     canvas.setAttribute('aria-label', [recipient, title, score, mark].filter(Boolean).join(' · '));
     drawAwardCard(canvas, {style: awardStyle, logo, journal: t.journal, game: t.modes.timed, rank: title,
       topic: mark, score, rounds: `${t.roundScores}  ${rounds}`, mode, recipient, art});
@@ -642,9 +656,9 @@ function renderAward(panel, state, rank, topic) {
   const embeddedArt = JSON.parse(root.dataset.embeddedAwardArt || '{}');
   const illustrationURL = name => embeddedArt[name] || (root.dataset.awardArtBase + name + '.webp');
   Promise.all([
-    loadAwardImage(language === 'ru' ? root.dataset.awardRu : root.dataset.awardEn),
+    loadAwardImage(root.dataset.awardLogo),
     loadAwardImage(illustrationURL('rank-' + rank)),
-    loadAwardImage(topic ? illustrationURL('topic-' + topic) : null),
+    loadAwardImage(illustrationTopic ? illustrationURL('topic-' + illustrationTopic) : null),
   ]).then(([journalLogo, portrait, prop]) => {
     logo = journalLogo;
     art.portrait = portrait;
@@ -672,20 +686,22 @@ function renderResult(showMistakes = false) {
     }
     panel.append(button(t.summary, () => renderResult(), 'ring-button primary'));
   } else {
-    const {rank, topic} = awardFor(state.points, state.total, state.topics);
+    const award = awardFor(state.points, state.total, state.topics);
+    const {rank, topic} = award;
     const score = element('div', 'result-grade');
     score.append(element('p', 'result-score', t.scoreTotal(state.points, state.total)),
       element('h2', 'award-title', t.award[rank]));
     if (topic) score.append(element('p', 'award-topic', t.topicAwards[topic]));
     hud.classList.add('ring-summary');
     hud.append(title, score);
-    renderRoundScores(panel, state.rounds);
-    renderAward(panel, state, rank, topic);
+    const overview = element('div', 'result-overview');
+    renderRoundScores(overview, state.rounds);
+    if (!state.mistakes.length) overview.append(element('p', 'perfect', t.perfect));
+    panel.append(overview);
+    renderAward(panel, state, award);
     const actions = element('div', 'actions result-actions');
     if (state.mistakes.length) {
       actions.append(button(t.mistakes(state.mistakes.length), () => renderResult(true)));
-    } else {
-      actions.append(element('p', 'perfect', t.perfect));
     }
     actions.append(button(t.replay, () => renderSettings(true), 'ring-button primary'));
     panel.append(actions);

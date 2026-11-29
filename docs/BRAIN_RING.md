@@ -19,30 +19,30 @@ Short input always ignores capitalization and repeated whitespace. Require only 
 
 ## Game and cards
 
-Each round draws six unused source IDs and favors varied topics and formats. Answer windows are 45, 60 or 75 seconds depending on the format. The countdown and the dial show the same remaining second and stop when an answer is submitted or time expires. Practice uses the same questions without a timer.
+Each round draws six unused source IDs and favors varied topics and formats. In timed mode, every question starts with the selected 30, 45 or 60 seconds. The default is 45 seconds. The countdown and the dial show the same remaining second and stop when the player submits an answer, skips the question or runs out of time. A skip uses the attempt, shows the correct answer and appears in the mistakes review. Practice uses the same questions without a timer.
 
-A game awards one rank from the total score. Each rank increase requires one point per round played. A score of zero shares the participation rank.
+A game awards one rank from a positive total score. Each rank increase requires one point per round played. A zero score gets a separate encouragement card.
 
 | Rank                          | One round | Two rounds | Three rounds |
 | ----------------------------- | --------- | ---------- | ------------ |
-| Brain Ring Player             | 0–1       | 0–3        | 0–5          |
+| Brain Ring Player             | 1         | 1–3        | 1–5          |
 | Puzzle Enthusiast             | 2         | 4–5        | 6–8          |
 | Inventor                      | 3         | 6–7        | 9–11         |
 | Mathematics Scholar           | 4         | 8–9        | 12–14        |
 | History of Mathematics Expert | 5         | 10–11      | 15–17        |
 | Brain Ring Master             | 6         | 12         | 18           |
 
-The results show individual round scores. A topic distinction requires two or more correct answers in that topic and at least 75% accuracy. The card's comic uses an illustrated character for the rank and a prop for the topic distinction. The portraits are fictional figures drawn in the journal's engraving style.
+The results show individual round scores. A topic distinction requires two or more correct answers in that topic and at least 75% accuracy. The card's comic uses an illustrated character for the rank and a prop from the distinction or the player's strongest correct topic. The portraits are fictional figures drawn in the journal's engraving style.
 
 The card starts with «Игрок» or “Gamer” and inherits the current journal theme. Players can edit the name and choose Parchment, Indigo or Night before saving the PNG. Social links share the game and, where supported, the score. Device sharing can also attach the PNG.
 
-The Russian banner uses the owner-supplied illustration. The English cover localizes the two title lines and preserves the surrounding artwork. The result cards use resized copies of the published Russian and English journal logos. The original cover is available through the journal image viewer. The page loads a local WebP preview. Social icons come from Simple Icons 16.39.0.
+The Russian banner uses the owner-supplied illustration. The English cover localizes the two title lines and preserves the surrounding artwork. The card renderer loads the original journal PNG in the corresponding language and scales it directly to the canvas. The original cover is available through the journal image viewer. The page loads a local WebP preview. Social icons come from Simple Icons 16.39.0.
 
 Run `node --test tests/brain-ring*.test.mjs` to exercise both languages, all modes and rounds, answer handling and award thresholds.
 
 ## Award previews
 
-These PNGs were saved through the game in both editions. Together they cover all six ranks, all eight topic distinctions, and the three card designs.
+These PNGs were saved through the game in both editions. Together they cover all six ranks, all eight topic distinctions, the zero-score card, and the three card designs.
 
 | Topic                    | Score | Design    | Russian PNG                                         | English PNG                                         |
 | ------------------------ | ----- | --------- | --------------------------------------------------- | --------------------------------------------------- |
@@ -54,3 +54,4 @@ These PNGs were saved through the game in both editions. Together they cover all
 | Combinatorics            | 6/6   | Indigo    | [Preview](previews/brain-ring/ru/combinatorics.png) | [Preview](previews/brain-ring/en/combinatorics.png) |
 | Measures and instruments | 5/6   | Parchment | [Preview](previews/brain-ring/ru/measurement.png)   | [Preview](previews/brain-ring/en/measurement.png)   |
 | Mathematical language    | 2/18  | Night     | [Preview](previews/brain-ring/ru/language.png)      | [Preview](previews/brain-ring/en/language.png)      |
+| Encouragement            | 0/6   | Parchment | [Preview](previews/brain-ring/ru/retry.png)         | [Preview](previews/brain-ring/en/retry.png)         |

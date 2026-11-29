@@ -7,11 +7,14 @@ export const cardStyles = {
 const rankOrder = ['player', 'puzzler', 'inventor', 'erudite', 'expert', 'master'];
 
 export function awardFor(points, total, topics) {
+  if (points === 0) return {rank: 'retry', topic: null, illustrationTopic: null};
   const tier = total > 0 ? Math.floor(points * rankOrder.length / total) : 0;
   const rank = rankOrder[Math.max(1, Math.min(rankOrder.length, tier)) - 1];
-  const strong = [...topics].filter(({points, total}) => points >= 2 && points / total >= .75)
+  const correctTopics = topics.filter(({points}) => points > 0)
     .sort((a, b) => b.points - a.points || b.points / b.total - a.points / a.total);
-  return {rank, topic: strong[0]?.topic ?? null};
+  const distinction = correctTopics.find(({points, total}) => points >= 2 && points / total >= .75);
+  const topic = distinction?.topic ?? null;
+  return {rank, topic, illustrationTopic: topic ?? correctTopics[0]?.topic ?? null};
 }
 
 export function clockDisplay(milliseconds) {
@@ -52,6 +55,7 @@ export function drawAwardCard(canvas, {style, logo, journal, game, rank, topic, 
   canvas.width = 1200;
   canvas.height = 700;
   const c = canvas.getContext('2d');
+  c.imageSmoothingQuality = 'high';
   const palette = cardStyles[style];
   c.fillStyle = palette.paper;
   c.fillRect(0, 0, 1200, 700);

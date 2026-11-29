@@ -1,10 +1,4 @@
 questions_per_round: 6
-seconds_by_format:
-  single_choice: 45
-  short_input: 45
-  multiple_choice: 60
-  matching: 75
-  ordering: 75
 levels:
   beginner:
     - br-2023-08-26-q01

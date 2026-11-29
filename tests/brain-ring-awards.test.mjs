@@ -6,34 +6,39 @@ import {summarizeRounds, summarizeTopics} from '../site/assets/brain-ring-game.j
 test('six ranks cover all scores in one, two, and three rounds', () => {
   const scales = [
     [6, [
-      [0, 1, 'player'], [2, 2, 'puzzler'], [3, 3, 'inventor'],
+      [1, 1, 'player'], [2, 2, 'puzzler'], [3, 3, 'inventor'],
       [4, 4, 'erudite'], [5, 5, 'expert'], [6, 6, 'master'],
     ]],
     [12, [
-      [0, 3, 'player'], [4, 5, 'puzzler'], [6, 7, 'inventor'],
+      [1, 3, 'player'], [4, 5, 'puzzler'], [6, 7, 'inventor'],
       [8, 9, 'erudite'], [10, 11, 'expert'], [12, 12, 'master'],
     ]],
     [18, [
-      [0, 5, 'player'], [6, 8, 'puzzler'], [9, 11, 'inventor'],
+      [1, 5, 'player'], [6, 8, 'puzzler'], [9, 11, 'inventor'],
       [12, 14, 'erudite'], [15, 17, 'expert'], [18, 18, 'master'],
     ]],
   ];
   for (const [total, ranges] of scales) {
+    assert.deepEqual(awardFor(0, total, []), {rank: 'retry', topic: null, illustrationTopic: null});
     for (const [from, to, rank] of ranges) {
       for (let points = from; points <= to; points++) {
-        assert.deepEqual(awardFor(points, total, []), {rank, topic: null}, `${points}/${total}`);
+        assert.deepEqual(awardFor(points, total, []), {rank, topic: null, illustrationTopic: null}, `${points}/${total}`);
       }
     }
   }
 });
 
 test('a topic distinction requires two correct answers and at least 75 percent accuracy', () => {
-  assert.deepEqual(awardFor(3, 6, [{topic:'history', points:1, total:1}]), {rank:'inventor', topic:null});
+  assert.deepEqual(awardFor(3, 6, [{topic:'history', points:1, total:1}]),
+    {rank:'inventor', topic:null, illustrationTopic:'history'});
   assert.deepEqual(awardFor(14, 18, [
     {topic:'geometry', points:3, total:5},
     {topic:'history', points:3, total:4},
-  ]), {rank:'erudite', topic:'history'});
-  assert.deepEqual(awardFor(6, 6, [{topic:'arithmetic', points:3, total:3}]), {rank:'master', topic:'arithmetic'});
+  ]), {rank:'erudite', topic:'history', illustrationTopic:'history'});
+  assert.deepEqual(awardFor(6, 6, [{topic:'arithmetic', points:3, total:3}]),
+    {rank:'master', topic:'arithmetic', illustrationTopic:'arithmetic'});
+  assert.deepEqual(awardFor(6, 6, ['geometry', 'history', 'algebra', 'logic', 'arithmetic', 'language']
+    .map(topic => ({topic, points:1, total:1}))), {rank:'master', topic:null, illustrationTopic:'geometry'});
 });
 
 test('rounds and topics sum independently and retain zero-point rounds', () => {

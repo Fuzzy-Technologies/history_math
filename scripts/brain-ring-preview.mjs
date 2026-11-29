@@ -60,6 +60,7 @@ for (const [name, locale] of [['Math-with-Mansur-logo-ru.png', 'ru'], ['Math-wit
 await mkdir(output, {recursive: true});
 for (const locale of ['ru', 'en']) {
   const page = locale === 'ru' ? 'ru/brain-ring/index.html' : 'brain-ring/index.html';
+  const awardLogo = await imageURL(locale === 'ru' ? 'images/Math-with-Mansur-logo-ru.png' : 'images/Math-with-Mansur-logo.png');
   let html = await readFile(resolve(site, page), 'utf8');
   if (!html.includes('id="brain-ring"') || !html.includes('class="theme-toggle"') || !html.includes('id="image-viewer"')) {
     throw new Error(`Missing game or journal shell in ${page}`);
@@ -77,7 +78,8 @@ for (const locale of ['ru', 'en']) {
     .replace(/href="(?:\/history_math)?\/(ru\/)?brain-ring\/"/g, (_, ru) =>
       `href="brain-ring-${ru ? 'ru' : 'en'}.html"`)
     .replace(/href="(?:\/history_math)?\//g, 'href="https://history-math.org/')
-    .replace(/((?:src|href|data-(?:original|award-ru|award-en))=")(?:https:\/\/history-math\.org)?(?:\/history_math)?\/assets\/([^"?]+)(?:\?[^"]*)?"/g,
+    .replace(/data-award-logo="[^"]*"/, () => `data-award-logo="${awardLogo}"`)
+    .replace(/((?:src|href|data-original)=")(?:https:\/\/history-math\.org)?(?:\/history_math)?\/assets\/([^"?]+)(?:\?[^"]*)?"/g,
       (whole, start, name) => assetImages[name] ? `${start}${assetImages[name]}"` : whole)
     .replace('id="brain-ring"', () => {
       const icons = ['telegram', 'vk', 'whatsapp', 'facebook'].map(icon => `data-${icon}-icon="${assetImages[`brain-ring/${icon}.svg`]}"`);
