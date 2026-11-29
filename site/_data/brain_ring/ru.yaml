@@ -1555,17 +1555,25 @@ questions:
     edition_source_id: br-2024-02-24-q02
     topic: history
     difficulty: intermediate
-    format: short_input
-    prompt: |-
-      «Что и требовалось доказать» — этими словами заканчивается каждое математическое рассуждение великого математика в его учебнике. Кто этот учёный и как называется этот учебник?
+    format: single_choice
+    prompt: Какой математик завершал доказательства в своём учебнике словами «что и требовалось доказать»? Выберите автора
+      и труд.
     answer:
-      accepted:
-        - Евклид, «Начала»
-        - Евклид и Начала
-        - Начала Евклида
-        - Евклид Начала
-        - Евклид, Начала
-    answer_text: Евклид, «Начала»
+      options:
+        - id: choice-1
+          text: Евклид — «Начала»
+        - id: choice-2
+          text: Архимед — «О шаре и цилиндре»
+        - id: choice-3
+          text: Аполлоний — «Конические сечения»
+        - id: choice-4
+          text: Диофант — «Арифметика»
+        - id: choice-5
+          text: Герон — «Метрика»
+        - id: choice-6
+          text: Птолемей — «Альмагест»
+      correct: choice-1
+    answer_text: Евклид — «Начала»
     digest: |-
       Евклид завершал доказательства фразой, которую переводят как «что и требовалось доказать». Она стала привычной формулой окончания доказательства.
     links:
@@ -3002,22 +3010,32 @@ questions:
     source_ids:
       - br-2024-09-21-q03
     edition_source_id: br-2024-09-21-q03
-    topic: language
+    topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Этот великий русский писатель проявлял особый интерес к математике и её преподаванию, много лет преподавал начала математики в основанной им же знаменитой школе, написал оригинальную «Арифметику». Вопрос: о каком писателе идёт речь?
     answer:
-      accepted:
-        - Л. Н. Толстой
-        - Лев Толстой
-        - Лев Николаевич Толстой
-        - Толстой
-    answer_text: Л. Н. Толстой
+      options:
+        - id: choice-1
+          text: Лев Толстой
+        - id: choice-2
+          text: Антон Чехов
+        - id: choice-3
+          text: Фёдор Достоевский
+        - id: choice-4
+          text: Иван Тургенев
+        - id: choice-5
+          text: Николай Лесков
+        - id: choice-6
+          text: Николай Гоголь
+      correct: choice-1
+    answer_text: Лев Толстой
     digest: Лев Толстой преподавал в своей школе в Ясной Поляне и составил для обучения «Арифметику».
     links:
       - title: Лев Толстой и математика
         url: /ru/publications/hm-tt-de2464b2b28b-ru/
+    choice_kind: person
   - id: br-2024-09-28-q01-ru
     source_id: br-2024-09-28-q01
     source_ids:
@@ -3077,11 +3095,19 @@ questions:
     edition_source_id: br-2024-10-05-q01
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Отца одного гражданина зовут Владимир Петрович, а сына этого гражданина — Алексей Владимирович. Как зовут гражданина?
     answer:
-      accepted:
-        - Владимир Владимирович
+      options:
+        - id: choice-1
+          text: Владимир Владимирович
+        - id: choice-2
+          text: Владимир Петрович
+        - id: choice-3
+          text: Алексей Владимирович
+        - id: choice-4
+          text: Пётр Алексеевич
+      correct: choice-1
     answer_text: Владимир Владимирович
     digest: |-
       Отчество Владимирович у Алексея даёт имя его отца — Владимир. Отчество самого Владимира тоже Владимирович, поскольку его отца зовут Владимир Петрович.
@@ -5239,18 +5265,28 @@ questions:
     edition_source_id: br-2025-10-11-q02
     topic: history
     difficulty: intermediate
-    format: short_input
-    prompt: |-
-      «В любом частном учении о природе можно найти науки в собственном смысле лишь столько, сколько имеется в ней математики». Можете ли назвать автора этого утверждения: Галилей, Ньютон, Кант или Декарт?
+    format: single_choice
+    prompt: Кому принадлежит мысль о том, что в учении о природе столько собственно науки, сколько в нём математики?
     answer:
-      accepted:
-        - Иммануил Кант
-        - Кант
-        - И. Кант
+      options:
+        - id: choice-1
+          text: Иммануил Кант
+        - id: choice-2
+          text: Галилео Галилей
+        - id: choice-3
+          text: Исаак Ньютон
+        - id: choice-4
+          text: Рене Декарт
+        - id: choice-5
+          text: Готфрид Лейбниц
+        - id: choice-6
+          text: Фрэнсис Бэкон
+      correct: choice-1
     answer_text: Иммануил Кант
     digest: |-
       Кант сформулировал эту мысль в предисловии к «Метафизическим началам естествознания». Применимость математики служила для него признаком естественной науки в строгом смысле.
     links: []
+    choice_kind: person
   - id: br-2025-10-11-q03-ru
     source_id: br-2025-10-11-q03
     source_ids:
@@ -5337,17 +5373,25 @@ questions:
     source_ids:
       - br-2025-10-25-q01
     edition_source_id: br-2025-10-25-q01
-    topic: geometry
+    topic: history
     difficulty: beginner
-    format: short_input
-    prompt: 'Кто первым доказал теорему: «Вписанный угол, опирающийся на диаметр — прямой»: Пифагор, Фалес, Евклид или Аполлоний?'
+    format: single_choice
+    prompt: В честь кого называют теорему о том, что вписанный угол, опирающийся на диаметр, прямой?
     answer:
-      accepted:
-        - Фалес
-        - Фалес Милетский
+      options:
+        - id: choice-1
+          text: Фалес
+        - id: choice-2
+          text: Зенон
+        - id: choice-3
+          text: Пифагор
+        - id: choice-4
+          text: Евклид
+      correct: choice-1
     answer_text: Фалес
     digest: Можно проверить математическую истину с лёгкостью, если посмотреть на ситуацию под правильным углом
     links: []
+    choice_kind: person
   - id: br-2025-10-25-q03-ru
     source_id: br-2025-10-25-q03
     source_ids:
@@ -6339,16 +6383,23 @@ questions:
     edition_source_id: br-2026-03-14-q01
     topic: history
     difficulty: beginner
-    format: short_input
-    prompt: 'Кто из этих математиков не был юристом: Омар Хайям, Франсуа Виет, Пьер Ферма, Готфрид Вильгельм Лейбниц?'
+    format: single_choice
+    prompt: Кто из этих математиков известен также как поэт и астроном?
     answer:
-      accepted:
-        - Омар Хайям
-        - Хайям
+      options:
+        - id: choice-1
+          text: Омар Хайям
+        - id: choice-2
+          text: Франсуа Виет
+        - id: choice-3
+          text: Пьер Ферма
+        - id: choice-4
+          text: Готфрид Лейбниц
+      correct: choice-1
     answer_text: Омар Хайям
-    digest: |-
-      Виет и Ферма занимались юридической практикой, а Лейбниц получил степень по праву. Омар Хайям известен как математик и астроном.
+    digest: Омар Хайям писал четверостишия, известные как рубаи. Он также участвовал в календарной реформе в Персии.
     links: []
+    choice_kind: person
   - id: br-2026-03-14-q03-ru
     source_id: br-2026-03-14-q03
     source_ids:
@@ -7359,16 +7410,24 @@ questions:
     edition_source_id: br-2026-07-04-q02
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Почти одновременно с Мёбиусом свойства односторонней ленты изучал немецкий математик Иоганн Бенедикт. Назовите
       его фамилию.
     answer:
-      accepted:
-        - Листинг
-        - Иоганн Бенедикт Листинг
-    answer_text: Листинг
+      options:
+        - id: choice-1
+          text: Иоганн Бенедикт Листинг
+        - id: choice-2
+          text: Август Мёбиус
+        - id: choice-3
+          text: Джордж Буль
+        - id: choice-4
+          text: Эдуар Люка
+      correct: choice-1
+    answer_text: Иоганн Бенедикт Листинг
     digest: Он тоже занимался этой удивительной поверхностью.
     links: []
+    choice_kind: person
   - id: br-2026-07-04-q03-ru
     source_id: br-2026-07-04-q03
     source_ids:

@@ -1496,18 +1496,25 @@ questions:
     edition_source_id: br-2024-02-24-q02
     topic: history
     difficulty: intermediate
-    format: short_input
-    prompt: |-
-      Which Greek mathematician's textbook is famous for ending proofs with the words “which was to be proved”? Give the mathematician and the title.
+    format: single_choice
+    prompt: Which Greek mathematician’s textbook is known for the closing phrase “which was to be proved”? Choose the author
+      and work.
     answer:
-      accepted:
-        - Euclid's Elements
-        - Euclid’s Elements
-        - Euclid, Elements
-        - Euclid, The Elements
-        - Euclid and the Elements
-        - Elements by Euclid
-    answer_text: Euclid's Elements
+      options:
+        - id: choice-1
+          text: Euclid — Elements
+        - id: choice-2
+          text: Archimedes — On the Sphere and Cylinder
+        - id: choice-3
+          text: Apollonius — Conics
+        - id: choice-4
+          text: Diophantus — Arithmetica
+        - id: choice-5
+          text: Heron — Metrica
+        - id: choice-6
+          text: Ptolemy — Almagest
+      correct: choice-1
+    answer_text: Euclid — Elements
     digest: In translations of Euclid, proofs end with a phrase rendered as “which was to be proved”, often abbreviated QED.
     links:
       - title: Euclid of Alexandria (c. 340–287 BCE)
@@ -2879,23 +2886,32 @@ questions:
     source_ids:
       - br-2024-09-21-q03
     edition_source_id: br-2024-09-21-q03
-    topic: language
+    topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       This great Russian writer showed a special interest in mathematics and its teaching, for many years he taught the beginnings of mathematics in the famous school he founded, wrote the original Arithmetic. The question is, what kind of writer are we talking about?
     answer:
-      accepted:
-        - L. N. Tolstoy
-        - Leo Tolstoy
-        - Lev Tolstoy
-        - Tolstoy
-        - Lev Nikolayevich Tolstoy
-    answer_text: L. N. Tolstoy
+      options:
+        - id: choice-1
+          text: Leo Tolstoy
+        - id: choice-2
+          text: Anton Chekhov
+        - id: choice-3
+          text: Fyodor Dostoevsky
+        - id: choice-4
+          text: Ivan Turgenev
+        - id: choice-5
+          text: Nikolai Leskov
+        - id: choice-6
+          text: Nikolai Gogol
+      correct: choice-1
+    answer_text: Leo Tolstoy
     digest: Leo Tolstoy taught at his school in Yasnaya Polyana and compiled Arithmetic for training.
     links:
       - title: Leo Tolstoy and Mathematics
         url: /publications/hm-tt-de2464b2b28b-en/
+    choice_kind: person
   - id: br-2024-09-28-q01-en
     source_id: br-2024-09-28-q01
     source_ids:
@@ -2955,12 +2971,20 @@ questions:
     edition_source_id: br-2024-10-05-q01
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       The father of one citizen is named Vladimir Petrovich, and the son of this citizen is Alexei Vladimirovich. What's the citizen's name?
     answer:
-      accepted:
-        - Vladimir Vladimirovich
+      options:
+        - id: choice-1
+          text: Vladimir Vladimirovich
+        - id: choice-2
+          text: Vladimir Petrovich
+        - id: choice-3
+          text: Alexei Vladimirovich
+        - id: choice-4
+          text: Pyotr Alexeyevich
+      correct: choice-1
     answer_text: Vladimir Vladimirovich
     digest: |-
       The patronymic of Vladimirovich in Alexei gives the name of his father - Vladimir. The patronymic of Vladimir himself is also Vladimirovich, since his father's name is Vladimir Petrovich.
@@ -5042,18 +5066,28 @@ questions:
     edition_source_id: br-2025-10-11-q02
     topic: history
     difficulty: intermediate
-    format: short_input
-    prompt: |-
-      In any particular doctrine of nature one can find only as much science in the proper sense as there is mathematics in it. Can you name the author of this statement: Galileo, Newton, Kant or Descartes?
+    format: single_choice
+    prompt: Who argued that a natural science contains as much science proper as it contains mathematics?
     answer:
-      accepted:
-        - Immanuel Kant
-        - Kant
-        - I. Kant
+      options:
+        - id: choice-1
+          text: Immanuel Kant
+        - id: choice-2
+          text: Galileo Galilei
+        - id: choice-3
+          text: Isaac Newton
+        - id: choice-4
+          text: René Descartes
+        - id: choice-5
+          text: Gottfried Leibniz
+        - id: choice-6
+          text: Francis Bacon
+      correct: choice-1
     answer_text: Immanuel Kant
     digest: |-
       Kant made this claim in the preface to Metaphysical Foundations of Natural Science. He treated the applicability of mathematics as a mark of natural science in the proper sense.
     links: []
+    choice_kind: person
   - id: br-2025-10-11-q03-en
     source_id: br-2025-10-11-q03
     source_ids:
@@ -5139,18 +5173,25 @@ questions:
     source_ids:
       - br-2025-10-25-q01
     edition_source_id: br-2025-10-25-q01
-    topic: geometry
+    topic: history
     difficulty: beginner
-    format: short_input
-    prompt: |-
-      Who was the first to prove the theorem: “The inscribed angle resting on the diameter is a straight line”: Pythagoras, Thales, Euclid or Apollonius?
+    format: single_choice
+    prompt: Whose name is associated with the theorem that an angle inscribed in a semicircle is a right angle?
     answer:
-      accepted:
-        - Thales
-        - Thales of Miletus
+      options:
+        - id: choice-1
+          text: Thales
+        - id: choice-2
+          text: Zeno
+        - id: choice-3
+          text: Pythagoras
+        - id: choice-4
+          text: Euclid
+      correct: choice-1
     answer_text: Thales
     digest: You can easily test mathematical truth if you look at the situation from the right angle.
     links: []
+    choice_kind: person
   - id: br-2025-10-25-q03-en
     source_id: br-2025-10-25-q03
     source_ids:
@@ -6130,17 +6171,23 @@ questions:
     edition_source_id: br-2026-03-14-q01
     topic: history
     difficulty: beginner
-    format: short_input
-    prompt: 'Which of these mathematicians was not a lawyer: Omar Khayyam, François Viet, Pierre Fermat, Gottfried Wilhelm
-      Leibniz?'
+    format: single_choice
+    prompt: Which of these mathematicians is also known as a poet and an astronomer?
     answer:
-      accepted:
-        - Omar Khayyam
-        - Khayyam
+      options:
+        - id: choice-1
+          text: Omar Khayyam
+        - id: choice-2
+          text: François Viète
+        - id: choice-3
+          text: Pierre de Fermat
+        - id: choice-4
+          text: Gottfried Leibniz
+      correct: choice-1
     answer_text: Omar Khayyam
-    digest: Viet and Fermat practiced law, and Leibniz earned a degree in law. Omar Khayyam is known as a mathematician and
-      astronomer.
+    digest: Omar Khayyam is associated with the quatrains known as rubaiyat and helped reform the calendar in Persia.
     links: []
+    choice_kind: person
   - id: br-2026-03-14-q03-en
     source_id: br-2026-03-14-q03
     source_ids:
@@ -7155,16 +7202,24 @@ questions:
     edition_source_id: br-2026-07-04-q02
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       Almost simultaneously with Mobius, the properties of one-way tape were studied by the German mathematician Johann Benedict. Give me his last name.
     answer:
-      accepted:
-        - Johann Benedict Listing
-        - Listing
+      options:
+        - id: choice-1
+          text: Johann Benedict Listing
+        - id: choice-2
+          text: August Möbius
+        - id: choice-3
+          text: George Boole
+        - id: choice-4
+          text: Édouard Lucas
+      correct: choice-1
     answer_text: Johann Benedict Listing
     digest: He also worked on this amazing surface.
     links: []
+    choice_kind: person
   - id: br-2026-07-04-q03-en
     source_id: br-2026-07-04-q03
     source_ids:
