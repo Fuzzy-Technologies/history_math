@@ -1293,7 +1293,7 @@ input::placeholder {
 }
 .article-heading h1 {
   overflow-wrap: anywhere;
-  font-size: calc(var(--brand-title-size) - 4px);
+  font-size: calc(var(--brand-title-size) - clamp(0.375rem, 0.8vw, 0.625rem));
   line-height: 1.12;
   max-width: 950px;
 }
