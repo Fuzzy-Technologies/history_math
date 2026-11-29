@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "cgi"
 require "digest"
 require "open3"
 require_relative "external_originals"
@@ -55,6 +56,16 @@ module HistoryMath
   end
 
   module ImageAssets
+    def figure_caption_html(caption, math)
+      escaped = CGI.escapeHTML(caption.to_s)
+      return escaped unless math == true
+
+      escaped.gsub(/(?<![\\$])\$(?!\$)([^\n$]+?)\$(?!\$)/) do
+        tex = Regexp.last_match(1).strip
+        %(<span class="math-source" data-display="false" data-tex="#{tex}">#{tex}</span>)
+      end
+    end
+
     def figure_credit(figure)
       return figure["credit"] unless figure["credit"].nil?
 

@@ -113,13 +113,23 @@ export function checkArticle(text, file, root, identities = new Set()) {
   }
   const mathPattern = /\$\$([\s\S]*?)\$\$|(?<![\\$])\$(?!\$)([^\n$]*?)\$(?!\$)/g;
   let formulaCount = 0;
-  const remaining = clean.replace(mathPattern, (match, display, inline, offset) => {
-    formulaCount++;
-    try { katex.renderToString((display ?? inline).trim(), {displayMode: display !== undefined, throwOnError: true, trust: false, strict: 'error'}); }
-    catch (error) { add('HM_MATH', error.message, lineAt(offset)); }
-    return match.replace(/[^\n]/g, ' ');
-  });
-  if (/(?<!\\)\$/.test(remaining) || /\\(?:begin|end)\{/.test(remaining)) add('HM_MATH', 'Unmatched delimiters or LaTeX outside dollar math');
+  function checkMath(source, location, inlineOnly = false) {
+    const remaining = source.replace(mathPattern, (match, display, inline, offset) => {
+      formulaCount++;
+      if (inlineOnly && display !== undefined) add('HM_MATH', 'Figure captions support inline math only', location(offset));
+      try { katex.renderToString((display ?? inline).trim(), {displayMode: display !== undefined, throwOnError: true, trust: false, strict: 'error'}); }
+      catch (error) { add('HM_MATH', error.message, location(offset)); }
+      return match.replace(/[^\n]/g, ' ');
+    });
+    if (/(?<!\\)\$/.test(remaining) || /\\(?:begin|end)\{/.test(remaining)) add('HM_MATH', 'Unmatched delimiters or LaTeX outside dollar math');
+  }
+  checkMath(clean, lineAt);
+  for (const id of used) {
+    const caption = figures.get(id)?.caption;
+    if (typeof caption === 'string' && caption.includes('$')) {
+      checkMath(caption, () => metadataLine(caption), true);
+    }
+  }
   if (formulaCount > 0 && data.math !== true) add('HM_MATH', 'math: true is required');
   if (/https:\/\//.test(body)) add('HM_EXTERNAL', '', 1, 'warning');
   return {...article, findings, formulaCount, figureCount: used.size};
