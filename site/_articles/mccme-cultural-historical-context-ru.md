@@ -17,7 +17,7 @@ tags:
 - семинар
 - Методика преподавания математики
 math: true
-status: draft
+status: published
 permalink: /ru/publications/hm-adfa77a9944d-ru/
 rights_basis: Предоставлено автором для публикации в журнале.
 preview_image: /assets/images/mccme-cultural-historical-context/mansur-gilmullin.jpg
