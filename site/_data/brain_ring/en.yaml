@@ -128,12 +128,14 @@ questions:
     difficulty: intermediate
     format: short_input
     prompt: |-
-      (From the humorous autobiography of a mathematician) I began to study very early and already at 33 years of age successfully moved to the graduation class of high school. I remember that the last exam for the certificate coincided with my birthday: on this day I turned 100 years old. At what age did a mathematician finish school?
+      In a mock autobiography a mathematician says, “I entered my final year of school at 33. Exactly one year later, on my birthday, I turned 100.” Both ages use the same number base. How old was the graduate in decimal notation?
     answer:
       accepted:
         - At 16
         - '16'
         - 16 years old
+        - sixteen
+        - sixteen years old
     answer_text: At 16
     digest: 'In base four, the numerals 33 and 100 represent consecutive ages: 33₄ = 15 and 100₄ = 16.'
     links: []
@@ -201,10 +203,12 @@ questions:
     topic: history
     difficulty: beginner
     format: short_input
-    prompt: How many months in a year contain at least 30 days?
+    prompt: How many months in a calendar year contain at least 30 days?
     answer:
       accepted:
         - '11'
+        - eleven
+        - 11 months
     answer_text: '11'
     digest: |-
       Eleven months reach day 30. February is the only exception. Four months have exactly 30 days, which is a different reading of the puzzle.
@@ -218,7 +222,7 @@ questions:
     difficulty: intermediate
     format: short_input
     prompt: |-
-      A man wrote, “I have twenty-five fingers on one hand, just as many on the other, and ten on my feet.” What punctuation mark did he leave out?
+      A man wrote, with one punctuation mark missing: “I have twenty five fingers on one hand, as many on the other, and ten on my feet.” What mark did he leave out?
     answer:
       accepted:
         - A colon is missing after “twenty”
@@ -277,9 +281,12 @@ questions:
         - missing colon after 20
         - missing colon after the word twenty
         - missing colon after the number twenty
+        - a colon is missing between twenty and five
+        - a colon between twenty and five
+        - colon before five
+        - there should be a colon between twenty and five
     answer_text: A colon is missing after “twenty”
-    digest: 'Insert a colon after “twenty”: “I have twenty fingers: five on one hand, as many on the other, and ten on my
-      feet.”'
+    digest: 'Insert a colon after “twenty”: “I have twenty: five fingers on one hand, as many on the other, and ten on my feet.”'
     links: []
   - id: br-2023-09-16-q03-en
     source_id: br-2023-09-16-q03
@@ -314,6 +321,9 @@ questions:
     answer:
       accepted:
         - Tuesday
+        - on Tuesday
+        - Tue
+        - Tue.
     answer_text: Tuesday
     digest: The relevant Sundays could only have been the 2nd, 16th and 30th.
     links: []
@@ -550,12 +560,14 @@ questions:
     topic: logic
     difficulty: beginner
     format: short_input
-    prompt: What are the next four letters in this sequence? O, T, T, F, F, S, …
+    prompt: The initial letters of consecutive positive integers are O, T, T, F, F, S, … What are the next four letters?
     answer:
       accepted:
         - S, E, N, T
         - S E N T
         - SENT
+        - s,e,n,t
+        - s-e-n-t
     answer_text: S, E, N, T
     digest: These are the initials of seven, eight, nine and ten.
     links: []
@@ -568,7 +580,7 @@ questions:
     difficulty: intermediate
     format: single_choice
     prompt: |-
-      Nine identical books cost less than 1000 rubles. Ten of the same books cost more than 1109 rubles. How much does one book cost?
+      Nine identical books cost less than 1000 roubles. Ten of the same books cost more than 1109 roubles. How much does one book cost if its price is a whole number of roubles?
     answer:
       options:
         - id: choice-1
@@ -733,7 +745,7 @@ questions:
     difficulty: intermediate
     format: single_choice
     prompt: |-
-      The newspaper was torn into 3 parts, then one of the parts was torn into another 3 parts, and this was done 40 times. How many parts did you get?
+      At each step, one piece of a newspaper is torn into three pieces. Starting with an intact newspaper, exactly 40 such steps are performed. How many pieces are there at the end?
     answer:
       options:
         - id: choice-1
@@ -780,6 +792,9 @@ questions:
       accepted:
         - 5 km
         - '5'
+        - 5000 m
+        - 500000 cm
+        - 5000000 mm
       input: quantity
     answer_text: 5 km
     digest: 5 × 1,000,000 mm = 5,000,000 mm. One kilometer is a million millimeters.
@@ -882,7 +897,7 @@ questions:
     topic: arithmetic
     difficulty: beginner
     format: single_choice
-    prompt: The square of the number consists of digits 0, 2, 3, 5. What number is that?
+    prompt: 'The square of a positive integer uses exactly four digits: 0, 2, 3 and 5, each once. Which number was squared?'
     answer:
       options:
         - id: choice-1
@@ -951,7 +966,7 @@ questions:
     topic: measurement
     difficulty: intermediate
     format: short_input
-    prompt: An old English definition used three barleycorns placed end to end as a unit of length. What unit was it?
+    prompt: In a medieval English definition, this unit of length was equated to three barleycorns laid end to end. Which unit was it?
     answer:
       accepted:
         - An inch
@@ -989,8 +1004,7 @@ questions:
     topic: language
     difficulty: intermediate
     format: short_input
-    prompt: |-
-      The word “theory” and this word came to mathematics from religious practice and meant at the Olympic Games “a divine spectacle that opens before the eyes of grateful spectators, when an invisible deity gave them their signs.” What's that word?
+    prompt: The Greek ancestor of this word meant “a sight” or “a spectacle”. In Euclid it referred to a proposition to be proved. What is the word?
     answer:
       accepted:
         - Theorem
@@ -1028,23 +1042,23 @@ questions:
     topic: geometry
     difficulty: intermediate
     format: single_choice
-    prompt: Is an 8 x 5 rectangle pleasing to the eyes and why?
+    prompt: Which of the following ratios is closest to the longer side of an 8 × 5 rectangle divided by its shorter side?
     answer:
       options:
         - id: option-1
-          text: Yes, 8:5 is close to the golden ratio
+          text: The golden ratio
         - id: option-2
-          text: Yes, the longer side is exactly twice the shorter
+          text: '2:1'
         - id: option-3
-          text: No, the golden ratio is close to 5:4
+          text: '5:4'
         - id: option-4
-          text: No, the golden ratio is 2:1
+          text: '3:2'
         - id: option-5
-          text: Yes, the sides are equal
+          text: '1:1'
         - id: option-6
-          text: No, the sides are in the ratio 5:3
+          text: '5:3'
       correct: option-1
-    answer_text: Yes, 8:5 is close to the golden ratio
+    answer_text: The golden ratio
     digest: For parties 8 and 5, the ratio is 1.6. This is close to the golden ratio (1 + √5)/2 ≈ 1.618.
     links: []
     choice_kind: worked_answer
@@ -1130,7 +1144,7 @@ questions:
         - id: option-5
           text: (66 + 66) − (6 + 6)
         - id: option-6
-          text: (66 + 6) + (66 ÷ 6) + 6
+          text: (66 + 6) − 6 + (6 × 6)
       correct: option-1
     answer_text: (666 − 66) ÷ 6
     digest: In the numerator 666 - 66 = 600. Dividing by the last six gives you 100.
@@ -1209,14 +1223,17 @@ questions:
     difficulty: intermediate
     format: short_input
     prompt: |-
-      From the upper corner of the room, two flies crawled down the wall. When they got down to the floor, they crawled back. The first fly crawled round-trip at the same speed, and the second, although it climbed twice as fast as the first, fell twice as fast as it. Which flies will come back first?
+      Two flies crawl down a wall and back up. The first fly moves at the same speed in both directions. The second crawls down at twice that speed and up at half that speed. Which fly gets back first?
     answer:
       accepted:
-        - One
-        - the first
         - first
-    answer_text: One
-    digest: In the time that the second fly takes to get up, the first fly can go down and get up.
+        - the first
+        - the first fly
+        - first fly
+        - '1'
+        - the fly with constant speed
+    answer_text: The first fly
+    digest: If the first fly takes t in each direction, it finishes in 2t. The second takes t/2 to descend and 2t to climb, totalling 2.5t.
     links: []
   - id: br-2024-01-13-q02-en
     source_id: br-2024-01-13-q02
@@ -1259,13 +1276,15 @@ questions:
     topic: logic
     difficulty: beginner
     format: short_input
-    prompt: From three matches, without breaking them, form 4.
+    prompt: How can you write the number 4 with three matches without breaking them? Enter the resulting numeral or name the numeral system.
     answer:
       accepted:
         - IV
-        - '4'
+        - Ⅳ
+        - I V
         - Roman numeral IV
         - the Roman numeral IV
+        - Roman numerals
     answer_text: IV
     digest: From two matches add V, and the third put on the left as I. This is the Roman numeral IV.
     links: []
@@ -1413,10 +1432,11 @@ questions:
     topic: arithmetic
     difficulty: beginner
     format: short_input
-    prompt: Replace the asterisks with numbers so that the sum of any three adjacent digits is 20:7***9.
+    prompt: Replace the asterisks in 7******9 so that every three consecutive digits add to 20. Enter the entire number or the six missing digits.
     answer:
       accepted:
         - '79479479'
+        - '947947'
     answer_text: '79479479'
     digest: |-
       In two neighboring three of the three digits, the two coincide. The equality of sums causes the first and fourth digits to coincide, so the triples 7, 9, 4 are repeated.
@@ -1576,8 +1596,7 @@ questions:
     topic: history
     difficulty: intermediate
     format: single_choice
-    prompt: |-
-      On the grave of this great scientist (mathematics, physics, mechanics), a monument was erected with the image of the ball and the cylinder described near it. Nearly 200 years later, his grave was found. Who is this scientist?
+    prompt: Cicero recounts identifying a scholar’s grave in Syracuse by its monument showing a sphere and a cylinder around it. Who was buried there?
     answer:
       options:
         - id: choice-1
@@ -1594,8 +1613,7 @@ questions:
           text: Diophantus
       correct: choice-1
     answer_text: Archimedes
-    digest: |-
-      Cicero reports that he recognised Archimedes' tomb by the sphere and cylinder. Archimedes proved that the volume of a sphere is two-thirds that of its circumscribed cylinder.
+    digest: In the Tusculan Disputations, Cicero says he recognised Archimedes’ tomb by the sphere and cylinder.
     links:
       - title: Archimedes of Syracuse (287–212 BCE)
         url: /publications/hm-10e7ce21d4ee-en/
@@ -1642,13 +1660,15 @@ questions:
     prompt: What unit of liquid volume is equal to one cubic decimetre?
     answer:
       accepted:
-        - One litre
         - litre
         - liter
-        - 1 L
+        - a litre
+        - a liter
+        - one litre
         - one liter
-        - '1'
-      input: quantity
+        - 1 L
+        - 1 litre
+        - 1 liter
     answer_text: One litre
     digest: A liter is equal to one cubic decimeter. A cube with a side of 10 cm holds exactly a liter.
     links: []
@@ -1681,7 +1701,7 @@ questions:
     difficulty: intermediate
     format: short_input
     prompt: |-
-      Which trigonometric term traces back to an Indian word associated with a bowstring, via an Arabic word meaning a hollow or bay?
+      The Sanskrit word for half a chord was transcribed into Arabic as jiba, read as jaib, and translated as sinus in medieval Latin. What do we call this trigonometric function today?
     answer:
       accepted:
         - Sine
@@ -1701,6 +1721,7 @@ questions:
     answer:
       accepted:
         - 1/8784
+      input: fraction
     answer_text: 1/8784
     digest: In leap year 2024, there were 366 days, or 366 × 24 = 8,784 hours.
     links: []
@@ -1732,6 +1753,9 @@ questions:
     answer:
       accepted:
         - '1774'
+        - AD 1774
+        - 1774 AD
+        - 1774 CE
     answer_text: '1774'
     digest: 'The Roman numerals here add up: M = 1000, D = 500, CC = 200, LXX = 70 and IV = 4.'
     links: []
@@ -1804,7 +1828,7 @@ questions:
     difficulty: intermediate
     format: single_choice
     prompt: |-
-      I've calculated - rumours tell people - / The whole course of time. But there are only two days / I took forever from the calendar / What we do not know is tomorrow, we will not return it to yesterday. Who is the author of these magical lines, and he is the creator of a calendar that is more accurate than the Gregorian?
+      This Persian mathematician and poet helped reform the calendar under the Seljuk sultan Malik-Shah. He is associated with the quatrains known as the Rubaiyat. Who was he?
     answer:
       options:
         - id: choice-1
@@ -1821,8 +1845,7 @@ questions:
           text: Brahmagupta
       correct: choice-1
     answer_text: Omar Khayyam
-    digest: |-
-      Omar Khayyam participated in the creation of the Jalali calendar. His poetic heritage is known primarily from the quatrains, rubai.
+    digest: Omar Khayyam worked at the observatory in Isfahan and helped create the Jalali calendar.
     links:
       - title: Omar Khayyam (Ghiyath al-Din Abu’l-Fath Omar ibn Ibrahim al-Khayyam Nishapuri, 1048–1131)
         url: /publications/hm-98e3394759f9-en/
@@ -1834,13 +1857,19 @@ questions:
     edition_source_id: br-2024-03-23-q03
     topic: history
     difficulty: beginner
-    format: short_input
-    prompt: What is the geometric term for the set of all points satisfying a given condition?
+    format: single_choice
+    prompt: What is the geometric term for the set of all points that satisfy a given condition?
     answer:
-      accepted:
-        - Locus
-        - the locus
-        - geometric locus
+      options:
+        - id: locus
+          text: Locus
+        - id: second
+          text: Midpoint
+        - id: third
+          text: Convex hull
+        - id: fourth
+          text: Coordinate system
+      correct: locus
     answer_text: Locus
     digest: In Russian geometry texts the abbreviation GMT stands for the same idea.
     links:
@@ -1854,7 +1883,7 @@ questions:
     topic: geometry
     difficulty: beginner
     format: single_choice
-    prompt: The geometric locus of points on a plane equidistant from one point is ...
+    prompt: What is the locus of points in a plane at a fixed positive distance from a given point?
     answer:
       options:
         - id: choice-1
@@ -1879,7 +1908,7 @@ questions:
     topic: geometry
     difficulty: beginner
     format: single_choice
-    prompt: The geometric locus of points on the plane equidistant from both sides of the angle is ...
+    prompt: What is the locus of points inside an angle that are equidistant from its two sides?
     answer:
       options:
         - id: choice-1
@@ -1925,7 +1954,7 @@ questions:
     topic: geometry
     difficulty: beginner
     format: single_choice
-    prompt: The geometric locus of points on the plane equidistant from a given line is ...
+    prompt: What is the locus of points in a plane at a fixed positive distance from a given line?
     answer:
       options:
         - id: choice-1
@@ -2005,7 +2034,7 @@ questions:
     topic: geometry
     difficulty: beginner
     format: single_choice
-    prompt: The geometric locus of the points on the plane, from which this segment is visible at a given angle, is ...
+    prompt: What is the locus of points from which a nonzero segment subtends a fixed angle strictly between 0° and 180°?
     answer:
       options:
         - id: option-1
@@ -2104,8 +2133,7 @@ questions:
     topic: history
     difficulty: intermediate
     format: short_input
-    prompt: |-
-      The Ionian school of Thales initiated the deductive exposition of geometry. But it also gave impetus to some schools of philosophy and oratory, which freely handled the rules of logic. From these schools of mathematics came the name of a deliberately false inference, which has the appearance of correct, and contains a disguised error. What are these allegations called?
+    prompt: What do we call an argument that is deliberately misleading but seems valid because it hides a mistake or a substitution?
     answer:
       accepted:
         - sophism
@@ -2185,7 +2213,8 @@ questions:
       accepted:
         - 60 km/h
         - '60'
-      input: quantity
+        - 60 km per hour
+      input: speed
     answer_text: 60 km/h
     digest: |-
       The time difference is six hours. During this time, at a total speed, the train passes an additional 360 km, so the speed is 60 km / h.
@@ -2259,14 +2288,11 @@ questions:
       A hundredth of a meter is called a centimeter. One hundredth of the ruble is called a penny. One hundredth of a hectare, a hundredth. What is the name of a hundredth of any number?
     answer:
       accepted:
-        - One percent
+        - one percent
         - one per cent
         - percent
         - per cent
         - 1%
-        - percentage
-        - '1'
-      input: quantity
     answer_text: One percent
     digest: One percent means one-hundredth. Therefore, 1% of x is equal to x/100.
     links: []
@@ -2383,7 +2409,7 @@ questions:
     difficulty: intermediate
     format: single_choice
     prompt: |-
-      Although the formula for calculating the area of a triangle through its sides was known to Archimedes, it is named after this Greek mathematician. Tell me the man's name.
+      The formula for the area of a triangle in terms of its three sides appears in the Metrica of an ancient Greek mathematician. Who is it usually named after?
     answer:
       options:
         - id: choice-1
@@ -2449,7 +2475,7 @@ questions:
     topic: arithmetic
     difficulty: beginner
     format: single_choice
-    prompt: According to one legend, a number approximately 25.8 is the root of evil. What is evil then?
+    prompt: In a joke, 25.8 is called the “root of evil”. Square 25.8 and round to the nearest integer. What number do you get?
     answer:
       options:
         - id: choice-1
@@ -2509,7 +2535,7 @@ questions:
     difficulty: intermediate
     format: short_input
     prompt: |-
-      Misha left the house 5 minutes later than Vasya, but walked twice as fast as he did. After what time will Misha catch up with Vasya?
+      Misha leaves home five minutes after Vasya, takes the same route and walks twice as fast. How many minutes after leaving home does Misha catch up?
     answer:
       accepted:
         - 5 minutes
@@ -2714,7 +2740,7 @@ questions:
     topic: history
     difficulty: beginner
     format: short_input
-    prompt: How many things can I put in an empty briefcase?
+    prompt: Things are put into an empty briefcase one at a time. How many can be put in while the briefcase is still empty?
     answer:
       accepted:
         - One
@@ -2731,10 +2757,11 @@ questions:
     topic: history
     difficulty: beginner
     format: short_input
-    prompt: Is there the least of all non-negative real numbers?
+    prompt: What is the smallest nonnegative real number?
     answer:
       accepted:
         - '0'
+        - zero
     answer_text: '0'
     digest: Zero is nonnegative, and any nonnegative number is, by definition, greater than or equal to zero.
     links: []
@@ -2881,13 +2908,12 @@ questions:
     difficulty: intermediate
     format: short_input
     prompt: |-
-      In Ivan Krylov’s fable “The Wolf and the Lamb”, the word t’ma is used to mean a great many. What exact number did t’ma mean in an older Russian counting system?
+      In Ivan Krylov’s fable “The Wolf and the Lamb”, the word t’ma means a great many. What exact number did it mean in the old Russian small-number system?
     answer:
       accepted:
-        - Ten thousand
+        - ten thousand
         - 10,000
         - '10000'
-        - 10000 units
     answer_text: Ten thousand
     digest: The old Russian word t'ma could mean ten thousand, or by extension a vast number.
     links: []
@@ -2918,7 +2944,7 @@ questions:
     difficulty: intermediate
     format: single_choice
     prompt: |-
-      Question from the police of the city of Nebudemkino: it is known that the bandits hid in the apartment, in the room which has the number 9. How many apartments do you have to go around to catch criminals if you have 100 apartments?
+      A building contains flats numbered 1 to 100. Someone is hiding in a flat whose number contains the digit 9. How many flats must be checked in the worst case?
     answer:
       options:
         - id: choice-1
@@ -2993,7 +3019,7 @@ questions:
     difficulty: intermediate
     format: matching
     prompt: |-
-      Three bags contain grain, salt and sugar, one substance per bag. The labels are “Grain” on bag 1, “Salt” on bag 2 and “Grain or sugar” on bag 3. Every label is wrong. What is in each bag?
+      Three bags contain grain, salt and sugar, one product per bag. Bags 1, 2 and 3 are labelled “Grain”, “Salt” and “Grain or sugar”, respectively. All three labels are wrong. What is in each bag?
     answer:
       left:
         - id: bag1
@@ -3030,6 +3056,8 @@ questions:
     answer:
       accepted:
         - Mary
+        - It is Mary
+        - It's Mary
     answer_text: Mary
     digest: That's what it says on condition.
     links: []
@@ -3072,10 +3100,12 @@ questions:
     topic: history
     difficulty: intermediate
     format: short_input
-    prompt: History teacher Aristotle Platonovich asks, “How old would you be in 2025 if you were born in the year 97?”
+    prompt: How old would you turn in 2025 if you had been born in 97 CE?
     answer:
       accepted:
         - '1928'
+        - 1928 years
+        - 1928 years old
     answer_text: '1928'
     digest: Between the two years of one era, 2025 - 97 = 1928 years passed.
     links: []
@@ -3093,6 +3123,11 @@ questions:
       accepted:
         - formulas
         - formulae
+        - no formulas
+        - no formulae
+        - without formulas
+        - without formulae
+        - mathematical formulas
     answer_text: No formulas.
     digest: |-
       The title sets the context of the joke. The answer is reconstructed from the contrast between the promise of a book about all formulas and the story of a book without formulas.
@@ -3105,7 +3140,7 @@ questions:
     topic: language
     difficulty: beginner
     format: short_input
-    prompt: In what words did the Greek mathematician Euclid’s “father of geometry” end each mathematical conclusion?
+    prompt: What familiar phrase concludes proofs of propositions in Euclid’s Elements? You may answer with its Latin abbreviation.
     answer:
       accepted:
         - Quod erat demonstrandum
@@ -3113,6 +3148,8 @@ questions:
         - Q.E.D.
         - which was to be proved
         - as required
+        - what was to be proved
+        - which was what had to be shown
     answer_text: Quod erat demonstrandum
     digest: The Latin phrase quod erat demonstrandum, often abbreviated QED, means “which was to be proved”.
     links:
@@ -3151,12 +3188,12 @@ questions:
     topic: history
     difficulty: intermediate
     format: short_input
-    prompt: |-
-      Librarian Maria Ivanovna asks: “If 60 pages of Algebra are 1 cm thick, what is the thickness of a book if it contains 240 pages?”
+    prompt: A stack of 60 leaves of a book is 1 cm thick. The book has 240 pages. How thick is the text block without the covers?
     answer:
       accepted:
         - 2cm
         - '2'
+        - 20 mm
       input: quantity
     answer_text: 2cm
     digest: 240 pages make 120 sheets. At 60 sheets per centimetre they are 2 cm thick, excluding the binding.
@@ -3262,8 +3299,7 @@ questions:
     topic: measurement
     difficulty: intermediate
     format: short_input
-    prompt: |-
-      Fibonacci's weight problem asks how to weigh a range of whole-number masses using a few weights. What measuring device do they go on?
+    prompt: Fibonacci’s Liber abaci discusses problems about choosing a set of weights. What instrument are the weights used with?
     answer:
       accepted:
         - A balance scale
@@ -3289,6 +3325,8 @@ questions:
     answer:
       accepted:
         - XC
+        - '90'
+        - ninety
     answer_text: XC
     digest: XXX = 30, XL = 40, LXX = 70, XC = 90. In XC, a smaller digit stands before a larger one, so 10 is subtracted from
       100.
@@ -3551,8 +3589,8 @@ questions:
     topic: measurement
     difficulty: beginner
     format: short_input
-    prompt: A professor goes to bed at 8 p.m. and sets a mechanical 12-hour alarm for nine. How long will it be before the
-      alarm rings?
+    prompt: |-
+      At 8 p.m. a professor set a mechanical alarm clock with a 12-hour dial for nine. The clock cannot distinguish a.m. from p.m. How long until it rings?
     answer:
       accepted:
         - 1 hour
@@ -3561,6 +3599,9 @@ questions:
         - 60 minutes
         - '1'
         - '60'
+        - in an hour
+        - after an hour
+        - in one hour
       input: quantity
     answer_text: 1 hour
     digest: |-
@@ -3601,6 +3642,11 @@ questions:
     answer:
       accepted:
         - '0'
+        - zero
+        - zero kilometre
+        - zero kilometer
+        - the zero kilometre stone
+        - the zero kilometer stone
     answer_text: '0'
     digest: |-
       A three-meter stone sculpture in the shape of zero, which is installed in Budapest and is the reference point for determining the distances from all points of Hungary to Budapest.
@@ -3617,6 +3663,8 @@ questions:
     answer:
       accepted:
         - Zero
+        - '0'
+        - the digit zero
     answer_text: Zero
     digest: One of the numbers on the wheel is zero.
     links: []
@@ -3749,7 +3797,10 @@ questions:
         - disk
         - disc
         - a circle
-    answer_text: Circle
+        - a disk
+        - filled circle
+        - a filled circle
+    answer_text: A disk
     digest: The isoperimetric inequality 4πA ≤ P² relates area A to perimeter P. Equality holds for a disk.
     links: []
   - id: br-2025-01-18-q03-en
@@ -3865,6 +3916,7 @@ questions:
       accepted:
         - 15cm
         - '15'
+        - 150 mm
       input: quantity
     answer_text: 15cm
     digest: |-
@@ -4075,6 +4127,8 @@ questions:
     answer:
       accepted:
         - '5396'
+        - 5 3 9 6
+        - 5-3-9-6
     answer_text: '5396'
     digest: |-
       The second number is 3, so the fourth number is 6. The first is x, the third is x + 4. From x + 3 + (x + 4) + 6 = 23 we get x = 5.
@@ -4270,7 +4324,7 @@ questions:
     difficulty: intermediate
     format: single_choice
     prompt: |-
-      Increase the number of the beast 666 by one and a half times, without producing any arithmetic actions on it. How do you do that?
+      How can you make the number of the beast, 666, one and a half times as large without doing arithmetic?
     answer:
       options:
         - id: option-1
@@ -4408,12 +4462,14 @@ questions:
     difficulty: intermediate
     format: short_input
     prompt: |-
-      The word “mathematics” is of Greek origin. "Mathema" in translation means "knowledge", "science". In the Academy of Plato studied four "mathems": arithmetic, geometry, astronomy ... Name the fourth "mathema".
+      In Book VII of the Republic, Plato discusses arithmetic, geometry and astronomy. What study of musical consonance does he discuss alongside astronomy?
     answer:
       accepted:
         - Music, harmony
         - music
         - harmony
+        - harmonics
+        - musical harmony
     answer_text: Music, harmony
     digest: |-
       The fourth discipline is music as the doctrine of numerical relations in harmony. Together with arithmetic, geometry, and astronomy, these disciplines are known as quadrivium.
@@ -4435,7 +4491,12 @@ questions:
         - a disk
         - disk
         - disc
-    answer_text: A circle
+        - a closed disk
+        - closed disk
+        - closed disc
+        - filled circle
+        - a filled circle
+    answer_text: A closed disk
     digest: Circle and all internal points
     links: []
   - id: br-2025-05-17-q01-en
@@ -4500,7 +4561,12 @@ questions:
         - a disk
         - disk
         - disc
-    answer_text: A circle
+        - a closed disk
+        - closed disk
+        - closed disc
+        - filled circle
+        - a filled circle
+    answer_text: A closed disk
     digest: Circle and all internal points
     links: []
   - id: br-2025-05-24-q01-en
@@ -4596,13 +4662,13 @@ questions:
     topic: algebra
     difficulty: intermediate
     format: short_input
-    prompt: 'The surface equation of one of the diamond crystals is as follows: |x| + |y| + |z| = 1. Which body determines
-      this equation?'
+    prompt: Which regular polyhedron has the surface |x| + |y| + |z| = 1?
     answer:
       accepted:
         - octahedron
         - a regular octahedron
         - regular octahedron
+        - an octahedron
     answer_text: octahedron
     digest: |-
       In each of the eight octants, the equation becomes linear. These eight planes give eight triangular faces of a regular octahedron.
@@ -4728,7 +4794,7 @@ questions:
         - geometric solid
     answer_text: A solid
     digest: |-
-      This is one example of the terms of an old Euclid translation. The word "not lean" in it meant what in modern geometrical language is called the body.
+      The Russian translation used netoshchee where modern geometry uses the term solid.
     links: []
   - id: br-2025-06-21-q03-en
     source_id: br-2025-06-21-q03
@@ -4759,6 +4825,7 @@ questions:
       accepted:
         - 4 kg
         - '4'
+        - 4000 g
       input: quantity
     answer_text: 4 kg
     digest: |-
@@ -4863,19 +4930,19 @@ questions:
     topic: history
     difficulty: intermediate
     format: single_choice
-    prompt: In the format "A" as sheet A0 is taken sheet with dimensions of 1189 × 841 mm. Why are the sizes chosen this way?
+    prompt: An A0 sheet measures 841 × 1189 mm after rounding. What is its target area before rounding?
     answer:
       options:
         - id: choice-1
-          text: To give the sheet an area of approximately one square metre
+          text: 1 square metre
         - id: choice-2
-          text: To give the sheet a perimeter of one metre
+          text: 0.5 square metres
         - id: choice-3
-          text: To give the sheet a diagonal of one metre
+          text: 0.75 square metres
         - id: choice-4
-          text: To make a square after one fold
+          text: 2 square metres
       correct: choice-1
-    answer_text: To give the sheet an area of approximately one square metre
+    answer_text: 1 square metre
     digest: |-
       The target area of an A0 sheet is 1 m² and the aspect ratio is √2:1. The dimensions are rounded to whole millimetres, so their product is only approximately 1 m².
     links: []
@@ -4962,7 +5029,7 @@ questions:
     difficulty: intermediate
     format: short_input
     prompt: |-
-      Some northern flowers, living in conditions of short summer and lack of sunlight, open the petals in a special form. Which one, and why?
+      In a geometric model of a cup-shaped flower, its petals form a surface of revolution. Rays parallel to its axis reflect to a common point. What is this surface called?
     answer:
       accepted:
         - A paraboloid
@@ -4970,8 +5037,7 @@ questions:
         - a paraboloid of revolution
         - paraboloid-shaped
     answer_text: A paraboloid
-    digest: |-
-      Optical property of the parabola: if a stream of rays parallel to the axis of symmetry falls on the parabola, then, reflecting off the parabola, the rays will come into focus. The “heart” of the flower in focus will become warmer
+    digest: Rotating a parabola about its axis gives a paraboloid of revolution. Rays parallel to the axis reflect to its focus.
     links: []
   - id: br-2025-07-19-q02-en
     source_id: br-2025-07-19-q02
@@ -5023,7 +5089,7 @@ questions:
     topic: history
     difficulty: beginner
     format: short_input
-    prompt: What application in your smartphone can be called a “degree bar”?
+    prompt: The Latin word gradus, related to “degree”, can also mean “step”. What kind of smartphone app measures steps?
     answer:
       accepted:
         - A pedometer
@@ -5031,8 +5097,7 @@ questions:
         - step counter
         - a step counter
     answer_text: A pedometer
-    digest: |-
-      The word “degree” came to us from Latin (Gradus – division of the scale, step, step), and there came from the works of the Babylonian priests. Studying the movement of the Sun, they divided its path into 360 degrees — steps in motion in a circle.
+    digest: A pedometer counts steps. The riddle plays on two senses of the Latin word gradus.
     links: []
   - id: br-2025-07-26-q03-en
     source_id: br-2025-07-26-q03
@@ -5218,6 +5283,12 @@ questions:
     answer:
       accepted:
         - Nobody
+        - no one
+        - no-one
+        - none
+        - nobody wins
+        - '0'
+        - zero remainder
     answer_text: Nobody
     digest: |-
       Write a three-digit number twice in a row is like multiplying it by 1001. Since 1001 is divisible by 7, the six-digit number will also be divisible by 7 (the remainder of the division is 0).
@@ -5249,7 +5320,7 @@ questions:
         - id: option-7
           text: Swap only the first and second guests
         - id: option-8
-          text: Ask every guest to stay put
+          text: Move the guests in even rooms to adjacent odd rooms and leave everyone else in place
       correct: option-1
     answer_text: Move every guest from room n to room n + 1
     digest: We move the guest from room n to room n + 1. Everyone has a new number and number 1 is vacant.
@@ -5338,6 +5409,7 @@ questions:
         - the quaternions
         - quaternion
         - quaternions
+        - Hamilton’s quaternions
     answer_text: Quaternions
     digest: Hamilton's quaternion rule is i² = j² = k² = ijk = −1. Quaternion multiplication is generally noncommutative.
     links: []
@@ -5385,6 +5457,8 @@ questions:
         - The distributive law
         - distributive law
         - distributivity
+        - distributive property
+        - the distributive property
     answer_text: The distributive law
     digest: |-
       This is an analogy with the opening of brackets: the common element refers to both members of the enumeration. As in a(b + c) = ab + ac, one common element is used twice.
@@ -5401,7 +5475,7 @@ questions:
     answer:
       options:
         - id: choice-1
-          text: From quotient
+          text: It stands for “quotient”
         - id: choice-2
           text: From quantity
         - id: choice-3
@@ -5409,9 +5483,8 @@ questions:
         - id: choice-4
           text: From question
       correct: choice-1
-    answer_text: From quotient
-    digest: |-
-      A rational number is written as a private of two integers with a non-zero denominator. The English word quotient means “private”.
+    answer_text: It stands for “quotient”
+    digest: A rational number can be written as the quotient of two integers with a nonzero denominator, hence the mnemonic ℚ for quotient.
     links: []
   - id: br-2025-10-18-q02-en
     source_id: br-2025-10-18-q02
@@ -5621,6 +5694,9 @@ questions:
     answer:
       accepted:
         - Radical
+        - radical sign
+        - radical symbol
+        - root sign
     answer_text: Radical
     digest: The Latin radix means “root”. It became the source of the word “radical” in algebraic terminology.
     links: []
@@ -5665,7 +5741,7 @@ questions:
     difficulty: intermediate
     format: short_input
     prompt: |-
-      During Napoleon's campaign to Russia in 1812, Lieutenant Jean Victor Poncelet (1788-1867) was captured. A party of prisoners was sent to Saratov on foot. In Saratov, Poncelais created a new field of geometry, "projective geometry." When he left for his homeland after the war, he took away this popular Russian mathematical tool. Under the name "boulier" they came into use in the French school, and from there in the schools of other countries. What kind of tool is that?
+      According to a well-known account, Jean-Victor Poncelet encountered this calculating device as a prisoner in Russia and later helped popularise it in France. What was it?
     answer:
       accepted:
         - The Russian abacus
@@ -5674,8 +5750,7 @@ questions:
         - the schoty
         - schoty
     answer_text: The Russian abacus
-    digest: |-
-      Russian accounts use rows of movable bones. With their transfer to the French school associated with the name of Jean-Victor Poncelet.
+    digest: The device was the Russian abacus, or schoty, with beads on horizontal rods. It was known in Europe even before Poncelet.
     links: []
   - id: br-2025-11-29-q01-en
     source_id: br-2025-11-29-q01
@@ -6230,11 +6305,11 @@ questions:
         - id: sphere3d
           text: Sphere in three-dimensional space
         - id: sphere4d
-          text: Sphere in four-dimensional space
+          text: A unit 3-sphere in four-dimensional space
         - id: ball4d
           text: Four-dimensional ball
       correct: sphere4d
-    answer_text: A unit 3-sphere in four-dimensional Euclidean space
+    answer_text: A unit 3-sphere in four-dimensional space
     digest: |-
       The equation gives the points at distance 1 from the origin in ℝ⁴. This is the unit 3-sphere S³, whose intrinsic dimension is three.
     links:
@@ -6336,7 +6411,7 @@ questions:
     difficulty: intermediate
     format: single_choice
     prompt: |-
-      The Italian mathematician of the eighteenth century, in Le geometria del compasso (The Geometry of the Compasso, 1797), proved that any problem of construction solved with the help of a compass and a ruler is solvable only with the help of a compass. Can you tell me the name of this mathematician?
+      Who proved in La geometria del compasso (The Geometry of the Compass, 1797) that the points in classical straightedge-and-compass constructions can be obtained with a compass alone?
     answer:
       options:
         - id: choice-1
@@ -6447,7 +6522,7 @@ questions:
     topic: history
     difficulty: intermediate
     format: single_choice
-    prompt: '"Let''s fight to make sure that every student''s academic performance is above average!" Will this slogan be upheld?'
+    prompt: Can every student in a class score above the arithmetic mean of the scores in that same class?
     answer:
       options:
         - id: option-1
@@ -6569,7 +6644,7 @@ questions:
     difficulty: intermediate
     format: single_choice
     prompt: |-
-      On each kilometer of the highway between the villages of Yelkino and Palkino there is a pillar with a sign on one side of which it is written how many kilometers to Yelkin, and on the other - how many to Palkin. All distances are whole numbers. Someone noticed that on each pillar the sum of all the digits is 13. What is the distance from Yelkin to Palkin?
+      Markers at each whole kilometre along the road, including at the villages of Yolkino and Palkino, give the distances to both villages. The digits on every marker add up to 13. What is the smallest possible distance between the villages?
     answer:
       options:
         - id: choice-1
@@ -6582,7 +6657,7 @@ questions:
           text: '47'
       correct: choice-1
     answer_text: '49'
-    digest: This is the smallest natural number, the sum of which is 13. It satisfies the conditions of the task.
+    digest: The marker at either village shows zero and the total distance, whose digit sum must therefore be 13. The smallest such total is 49. Each pair of distances adding to 49 adds without carrying, so all its markers meet the requirement.
     links: []
   - id: br-2026-03-21-q01-en
     source_id: br-2026-03-21-q01
@@ -6663,8 +6738,8 @@ questions:
       pairs:
         left: applied
         right: pure
-    answer_text: The nude figure on the right represented pure mathematics
-    digest: The clothed figure on the left represented applied mathematics.
+    answer_text: 'Left: applied mathematics. Right: pure mathematics.'
+    digest: In this playful reading, the clothed figure represents applied mathematics and the unclothed figure represents pure mathematics.
     links: []
     author_note:
       source_id: br-2026-03-21-comment-01
@@ -6756,7 +6831,7 @@ questions:
         - Peter
     answer_text: Peter
     digest: |-
-      Can there be four fishermen? If so, then the sum of the last digits 2 + 3 + 3 + 4 = 12 ends with 2. But there is no square of a natural number that ends in 2. This means that we are not talking about four, but only about three fishermen, that is, the son of one of the lovers of fishing is the father of the other. Nicholas cannot be Peter's son, since Nicholas' catch ends in 2, not 4, as the condition of the task requires. This task even has its own name – “Task from Bulgaria”, we wrote about it in one of the posts previously https://t.me/history_math/804.
+      If there were four fishermen, their combined catch would end in 2. No square ends in 2, so one of the fathers is also the other's son. Nicholas cannot be Peter’s son because their catches end in 2 and 4, respectively. That makes Peter Nicholas’s son.
     links:
       - title: A problem from Bulgaria
         url: /publications/hm-1bb23960e5f9-en/
@@ -6769,7 +6844,7 @@ questions:
     difficulty: expert
     format: single_choice
     prompt: |-
-      For three years (from 1871 to 1874), this mathematician sought proof that a mutually unambiguous correspondence between the points of a segment and the points of a square is impossible. And all of a sudden, he managed to build such a match! At first he did not believe it himself, and even wrote to the mathematician Dedekind: "I see it, but I do not believe it." But still had to come to terms with the fact that his intuition failed him - there were exactly the same number of points in the square as in the segment. Who's this mathematician?
+      In 1877 this mathematician told Richard Dedekind he had found a one-to-one correspondence between the points of a line segment and the points of a square. The result defied geometric intuition. Who was he?
     answer:
       options:
         - id: choice-1
@@ -7016,12 +7091,13 @@ questions:
     topic: geometry
     difficulty: beginner
     format: short_input
-    prompt: Join the centres of adjacent faces of a cube. What solid do the resulting edges form?
+    prompt: Connect the centres of every pair of adjacent faces of a cube, meaning faces that share an edge. Which polyhedron do the resulting edges form?
     answer:
       accepted:
         - A regular octahedron
         - regular octahedron
         - octahedron
+        - an octahedron
     answer_text: A regular octahedron
     digest: The six face centres become the vertices of an octahedron. Each centre is joined to the centres of four adjacent
       faces.
@@ -7033,15 +7109,26 @@ questions:
     edition_source_id: br-2026-05-09-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: ordering
     prompt: |-
-      Uncle Fedor, the cat Matroskin, the ball and the postman Pechkin sit on the bench. If the ball, sitting on the far right, sits between Uncle Fedor and the cat, the cat will become on the far left. What order are they sitting in?
+      Uncle Fyodor, Matroskin the cat, Sharik the dog and Pechkin the postman sit on a bench. Sharik starts on the far right. He moves so that Uncle Fyodor and the cat are his immediate neighbours and the cat is on the far left. Put them in their original left-to-right order.
     answer:
-      accepted:
-        - K-F-P-Sh
-    answer_text: K-F-P-Sh
-    digest: |-
-      We'll transplant the ball between the cat and Fedor. Then the cat will be on everyone's left. To his right will be a ball, then Fedor. Pechkin stays on top of everyone. Transplant the ball back and get left to right: the cat Matroskin, Uncle Fedor, postman Pechkin and Sharik: K-F-P-Sh
+      items:
+        - id: cat
+          text: Matroskin the cat
+        - id: fyodor
+          text: Uncle Fyodor
+        - id: pechkin
+          text: Pechkin the postman
+        - id: sharik
+          text: Sharik the dog
+      order:
+        - cat
+        - fyodor
+        - pechkin
+        - sharik
+    answer_text: Matroskin the cat → Uncle Fyodor → Pechkin the postman → Sharik the dog
+    digest: After Sharik moves, the order is Matroskin, Sharik, Fyodor, Pechkin. Moving Sharik back to the far right restores the original order.
     links: []
   - id: br-2026-05-09-q02-en
     source_id: br-2026-05-09-q02
@@ -7297,10 +7384,14 @@ questions:
     difficulty: beginner
     format: short_input
     prompt: |-
-      In school Euclidean geometry, the sum of the angles of a triangle is always 180°. Name a surface on which it can be more than 180 degrees.
+      On what surface can a triangle whose sides are arcs of great circles have angles that add up to more than 180°?
     answer:
       accepted:
         - Sphere
+        - a sphere
+        - on a sphere
+        - spherical surface
+        - the surface of a sphere
     answer_text: Sphere
     digest: In Euclidean geometry it is not, but in a sphere it is possible.
     links: []
@@ -7696,6 +7787,9 @@ questions:
         - 7,5°
         - 7,5
         - '7.5'
+        - 7 degrees 30 minutes
+        - 7°30′
+        - 7°30'
       input: quantity
     answer_text: 7,5°
     digest: |-
@@ -7814,6 +7908,7 @@ questions:
         - π
         - pi
         - the number pi
+        - the symbol pi
     answer_text: π
     digest: Euler then fixed this symbol in science.
     links: []
@@ -8211,6 +8306,10 @@ questions:
     answer:
       accepted:
         - Tetrahedron
+        - a tetrahedron
+        - regular tetrahedron
+        - triangular pyramid
+        - a triangular pyramid
     answer_text: Tetrahedron
     digest: In the plane, this cannot be done, and in space you get a pyramid of 4 triangles.
     links:
@@ -8387,6 +8486,7 @@ questions:
         - The Elements
         - Euclid's Elements
         - Euclid’s Elements
+        - Euclid Elements
     answer_text: Elements
     digest: It is one of the most influential mathematical books in history.
     links:
@@ -8518,7 +8618,8 @@ questions:
     prompt: This word goes back to the Latin word, which meant a small pebble for counting. What's that word?
     answer:
       accepted:
-        - Calculus
+        - calculus
+        - the calculus
         - infinitesimal calculus
     answer_text: Calculus
     digest: Initially, it was a small stone for calculations.
@@ -8582,10 +8683,11 @@ questions:
     topic: combinatorics
     difficulty: beginner
     format: short_input
-    prompt: What is the probability that two fair six-sided dice add up to 7?
+    prompt: Two fair dice are rolled independently. What is the probability of a total of 7? Enter an exact fraction.
     answer:
       accepted:
         - 1/6
+      input: fraction
     answer_text: 1/6
     digest: There are six ordered outcomes with sum 7, out of 36 equally likely outcomes.
     links: []
@@ -8601,6 +8703,8 @@ questions:
     answer:
       accepted:
         - Sifr
+        - ṣifr
+        - صفر
     answer_text: Sifr
     digest: That word meant "empty," "zero."
     links: []
@@ -8695,7 +8799,7 @@ questions:
     topic: history
     difficulty: beginner
     format: single_choice
-    prompt: Each of the three sisters has a brother. How many children are there in this family?
+    prompt: Each of three sisters has a brother. What is the smallest possible number of children in the family?
     answer:
       options:
         - id: choice-1
@@ -8758,8 +8862,7 @@ questions:
     topic: combinatorics
     difficulty: beginner
     format: single_choice
-    prompt: |-
-      On the chessboard there are squares not only of size 1×1, but also 2×2, 3×3 and so on. How many squares can you count on an 8×8 board?
+    prompt: How many squares with sides along the grid lines are there on an 8 × 8 chessboard?
     answer:
       options:
         - id: choice-1
@@ -8883,7 +8986,7 @@ questions:
     topic: geometry
     difficulty: beginner
     format: single_choice
-    prompt: On a grid of 2×3 cells, you can see rectangles of various sizes. How many are there?
+    prompt: How many rectangles with sides along the grid lines are there in a 2 × 3 grid of cells?
     answer:
       options:
         - id: choice-1
@@ -8910,6 +9013,9 @@ questions:
     answer:
       accepted:
         - Cone
+        - a cone
+        - right circular cone
+        - a right circular cone
     answer_text: Cone
     digest: The leg becomes the axis, and the hypotenuse describes the lateral surface.
     links: []

@@ -10,12 +10,12 @@ Edit `site/_data/brain_ring/ru.yaml` and `en.yaml` in a text editor. Keep `sourc
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `prompt`                                      | The question players see.                                                                                                                            |
 | `answer`                                      | The answer key for the chosen format. For short input, keep each accepted variant as a separate string. Quote numeric and punctuation-only variants. |
-| `answer.input`                                | Optional normalization for a number with units: `quantity`, `speed` or `percent`.                                                                    |
+| `answer.input`                                | Optional normalization for `quantity`, `speed`, `percent` or an exact `fraction`.                                                                    |
 | `answer_text`                                 | The shortest useful canonical answer. Put dates, biographies and proofs in the explanation.                                                          |
 | `digest`, `author_explanation`, `author_note` | Explanation and optional source material, displayed under one explanation heading, open initially. Keep distinct supplementary information only.     |
 | `links`                                       | Optional localized journal publication links with `title` and `url` entries.                                                                         |
 
-Short input always ignores capitalization and repeated whitespace. Require only a word or a number. Quantity answers can omit units. Keep ordinary word inflections as explicit variants. Use `single_choice` for formulas and worked answers. Questions marked `choice_kind: person` or `worked_answer` have 4, 6 or 8 options for beginner, intermediate or expert difficulty.
+Short input ignores capitalization and normalizes grouped digits, apostrophes, dash variants and ё/е. Require a short word, numeral or fraction. Quantities can omit their primary unit. A different unit needs an explicit equivalent answer, such as `5000 m` alongside `5 km`. For exact fractions, equivalent fractions score, and decimal approximations are rejected. Keep word inflections and synonyms as explicit variants. Use `single_choice` for formulas and worked answers. Questions marked `choice_kind: person` or `worked_answer` have 4, 6 or 8 options for beginner, intermediate or expert difficulty.
 
 ## Game and cards
 

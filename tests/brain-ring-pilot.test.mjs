@@ -87,6 +87,20 @@ test('both pilot banks have five automatically scored formats and a full pool fo
   }
 });
 
+test('each playable source question scores through the game with its saved answer key', () => {
+  for (const bank of banks) {
+    for (const question of active(bank.questions)) {
+      assert.ok(pilot.levels[question.difficulty].includes(question.source_id), question.id);
+      const fixture = {questions_per_round: 1, levels: {[question.difficulty]: [question.source_id]}};
+      const options = {mode: 'practice', rounds: 1, difficulty: question.difficulty};
+      const game = createGame(bank, fixture, options);
+      assert.equal(game.submit(key(question)), true, question.id);
+      assert.equal(game.state().last.outcome, 'correct', question.id);
+      assert.equal(game.state().points, 1, question.id);
+    }
+  }
+});
+
 test('the schedule rotates difficulty, balances topics and formats, and varies between games', () => {
   for (const bank of banks) {
     const options = {difficulty: 'progressive', rounds: 3};
@@ -173,6 +187,8 @@ test('incomplete answers do not use the attempt, and mistakes keep the submitted
         assert.deepEqual(game.state().last.attempt, pairs);
       } else if (question.format === 'short_input') {
         assert.equal(game.submit('unmatched input'), true);
+      } else if (question.format === 'ordering') {
+        assert.equal(game.submit(moveItem(answer.order, 0, 1)), true);
       } else if (question.format === 'single_choice') {
         game.submit(answer.options.find(({id}) => id !== answer.correct).id);
       } else {

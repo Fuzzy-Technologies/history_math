@@ -1,12 +1,18 @@
 const superscripts = '⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺';
 
 export function normalizeShortAnswer(value) {
-  return value.normalize('NFC').toLowerCase().trim().replace(/\s+/gu, ' ');
+  const text = value.normalize('NFC').toLowerCase().trim()
+    .replaceAll('ё', 'е')
+    .replace(/[’‘]/gu, "'")
+    .replace(/[«»“”„]/gu, '"')
+    .replace(/[−‐‑‒–—―]/gu, '-')
+    .replace(/\s+/gu, ' ');
+  if (/^[+-]?\d{1,3}(?: \d{3})+$/u.test(text)) return text.replaceAll(' ', '');
+  return text.replace(/(?<=\p{L}{2})\.$/u, '');
 }
 
 function normalizeMath(value) {
   return normalizeShortAnswer(value)
-    .replace(/[−‐‑‒–—―]/gu, '-')
     .replace(/[×·⋅]/gu, '*')
     .replace(/÷/gu, '/')
     .replace(/\*\*/gu, '^')
@@ -16,19 +22,40 @@ function normalizeMath(value) {
     .replace(/\s*([-+*/^=%()])\s*/gu, '$1');
 }
 
-const measurement = /^([+-]?\d+(?:[.,]\d+)?)\s*(.*?)\s*$/u;
+const measurement = /^([+-]?(?:\d{1,3}(?: \d{3})+|\d+)(?:[.,]\d+)?)\s*(.*?)\s*$/u;
 const units = {
-  speed: /^(?:км\/?(?:ч|час)|километр(?:а|ов)?вчас|km\/?h|kph|kmperhour|kilomet(?:er|re)s?perhour)$/u,
+  speed: /^(?:км\/?(?:ч|час)|кмвчас|километр(?:а|ов)?вчас|km\/?h|kph|kmperhour|kilomet(?:er|re)s?perhour)$/u,
   percent: /^(?:%|процент(?:а|ов)?|percent)$/u,
+  kilometres: /^(?:км|километр(?:а|ов)?|km|kilomet(?:er|re)s?)$/u,
+  metres: /^(?:м|метр(?:а|ов)?|m|met(?:er|re)s?)$/u,
+  centimetres: /^(?:см|сантиметр(?:а|ов)?|cm|centimet(?:er|re)s?)$/u,
+  millimetres: /^(?:мм|миллиметр(?:а|ов)?|mm|millimet(?:er|re)s?)$/u,
+  kilograms: /^(?:кг|килограмм(?:а|ов)?|kg|kilograms?)$/u,
+  grams: /^(?:г|грамм(?:а|ов)?|g|grams?)$/u,
+  hours: /^(?:ч|час(?:а|ов)?|h|hrs?|hours?)$/u,
+  minutes: /^(?:мин|минут(?:а|ы)?|mins?|minutes?)$/u,
+  years: /^(?:года?|лет|yrs?|years?(?:old)?)$/u,
+  degrees: /^(?:°|град|градус(?:а|ов)?|deg|degrees?)$/u,
 };
 
 function normalizeQuantity(value, unit) {
-  const match = normalizeShortAnswer(value).replace(/[−‐‑‒–—―]/gu, '-').match(measurement);
+  const match = normalizeShortAnswer(value).match(measurement);
   if (!match) return null;
   const [, number, suffix] = match;
-  const written = suffix.replace(/\s/gu, '');
-  if (written && unit !== 'quantity' && !units[unit]?.test(written)) return null;
-  return {number: Number(number.replace(',', '.')), suffix: written};
+  const written = suffix.replace(/\s/gu, '').replace(/\.$/u, '');
+  const canonical = Object.keys(units).find((key) => units[key].test(written)) ?? written;
+  if (canonical && unit !== 'quantity' && canonical !== unit) return null;
+  const [integer, decimal = ''] = number.replace(/^\+/u, '').replaceAll(' ', '').replace(',', '.').split('.');
+  const digits = integer.replace(/^(-?)0+(?=\d)/u, '$1');
+  const fraction = decimal.replace(/0+$/u, '');
+  const exact = fraction ? `${digits}.${fraction}` : digits.replace(/^-0$/u, '0');
+  return {number: exact, suffix: canonical};
+}
+
+function fractionParts(value) {
+  const match = value.normalize('NFKC').trim().match(/^([+-]?\d+)\s*[/⁄∕]\s*([+-]?\d+)$/u);
+  if (!match || BigInt(match[2]) === 0n) return null;
+  return [BigInt(match[1]), BigInt(match[2])];
 }
 
 export function matchesShortAnswer(value, accepted, input = 'plain') {
@@ -36,13 +63,21 @@ export function matchesShortAnswer(value, accepted, input = 'plain') {
   if (!plain) return false;
   if (accepted.some((answer) => normalizeShortAnswer(answer) === plain)) return true;
   if (input === 'formula') return accepted.some((answer) => normalizeMath(answer) === normalizeMath(value));
+  if (input === 'fraction') {
+    const fraction = fractionParts(value);
+    return fraction !== null && accepted.some((answer) => {
+      const key = fractionParts(answer);
+      return key !== null && fraction[0] * key[1] === key[0] * fraction[1];
+    });
+  }
   if (input !== 'quantity' && !Object.hasOwn(units, input)) return false;
   const quantity = normalizeQuantity(value, input);
-  return quantity !== null && accepted.some((answer) => {
-    const key = normalizeQuantity(answer, input);
-    return key?.number === quantity.number
-      && (input !== 'quantity' || !quantity.suffix || quantity.suffix === key.suffix);
-  });
+  if (!quantity) return false;
+  const keys = accepted.map((answer) => normalizeQuantity(answer, input)).filter(Boolean);
+  const primaryUnit = keys.find((key) => key.suffix)?.suffix;
+  return keys.some((key) => key.number === quantity.number && (quantity.suffix
+    ? quantity.suffix === key.suffix
+    : !key.suffix || key.suffix === primaryUnit));
 }
 
 function explanationKey(value) {

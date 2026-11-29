@@ -371,7 +371,6 @@ function renderOrdering(area, question, update) {
   }
 
   draw();
-  update(order);
   area.append(list);
 }
 
@@ -423,7 +422,10 @@ function renderMatching(area, question, update) {
   }
 
   columns.append(
-    group(t.left, left, leftControls, (id) => { active = id; draw(); }),
+    group(t.left, left, leftControls, (id) => {
+      active = active === id ? undefined : id;
+      draw();
+    }),
     group(t.right, right, rightControls, (id) => {
       const previous = active;
       matches = assignPair(matches, active, id);
