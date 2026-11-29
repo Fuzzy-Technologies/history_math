@@ -18,7 +18,7 @@ tags:
 - Mathematics Education
 math: true
 status: draft
-permalink: /publications/mccme-cultural-historical-context-en/
+permalink: /publications/hm-adfa77a9944d-en/
 rights_basis: Supplied by the author for publication in the journal.
 preview_image: /assets/images/mccme-cultural-historical-context/mansur-gilmullin.jpg
 cover_image: /assets/images/mccme-cultural-historical-context/mansur-gilmullin.jpg

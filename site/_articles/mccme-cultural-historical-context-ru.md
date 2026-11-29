@@ -18,7 +18,7 @@ tags:
 - Методика преподавания математики
 math: true
 status: draft
-permalink: /ru/publications/mccme-cultural-historical-context-ru/
+permalink: /ru/publications/hm-adfa77a9944d-ru/
 rights_basis: Предоставлено автором для публикации в журнале.
 preview_image: /assets/images/mccme-cultural-historical-context/mansur-gilmullin.jpg
 cover_image: /assets/images/mccme-cultural-historical-context/mansur-gilmullin.jpg
