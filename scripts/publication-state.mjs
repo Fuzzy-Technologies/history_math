@@ -79,13 +79,14 @@ export function editionChanges(root, revision, head) {
       articles.add(articleUrl(data.permalink, data.lang));
     } else if (path.startsWith('site/assets/images/')) {
       images.add(path.slice('site'.length));
-    } else if (/^site\/_data\/(?:article_image_assets\/[^/]+|image_assets|image_publication)\.json$/.test(path)) {
+    } else if (/^site\/_data\/(?:article_image_assets\/[^/]+|image_assets|image_publication|hidden_figure_sources)\.json$/.test(path)) {
       const before = git(['ls-tree', revision, '--', path]) ? JSON.parse(git(['show', revision + ':' + path])) : {};
       const after = existsSync(resolve(root, path)) ? JSON.parse(readFileSync(resolve(root, path), 'utf8')) : {};
       const entries = data => path.endsWith('/image_publication.json') ? (data.replacements || {}) : data;
       const old = entries(before), current = entries(after);
+      const affected = path.endsWith('/hidden_figure_sources.json') ? articles : images;
       for (const name of new Set([...Object.keys(old), ...Object.keys(current)])) {
-        if (JSON.stringify(old[name]) !== JSON.stringify(current[name])) images.add(name);
+        if (JSON.stringify(old[name]) !== JSON.stringify(current[name])) affected.add(name);
       }
     }
   }

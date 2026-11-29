@@ -1,6 +1,7 @@
 {% assign figure = page.figures | where: 'id', include.id | first %}
 {% assign credit = figure | figure_credit %}
-{%- if page.hidden_figure_source and figure.source == page.hidden_figure_source and figure.credit == nil %}{% assign credit = '' %}{% endif %}
+{%- assign hidden_source = site.data.hidden_figure_sources[page.url] %}
+{%- if hidden_source and figure.source == hidden_source and figure.credit == nil %}{% assign credit = '' %}{% endif %}
 {%- assign caption_license = figure | figure_caption_license %}
 <figure id="{{ figure.id }}">
   {% include reading-image.html src=figure.path alt=figure.alt %}
