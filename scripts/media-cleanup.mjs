@@ -33,9 +33,10 @@ export function versionRecord(value, now) {
     last_modified: value.last_modified, delete_marker: value.delete_marker};
 }
 
-export async function mediaVersions(client, now) {
+export async function mediaVersions(client, now, exactKeys) {
   const result = [];
-  for (const prefix of ['pdf/', 'originals/', '_infrastructure-checks/']) {
+  for (const prefix of exactKeys ?? ['pdf/', 'originals/', '_infrastructure-checks/']) {
+    if (exactKeys) mediaKey(prefix);
     const cursors = new Set(); let keyMarker, versionMarker;
     do {
       const page = await client.send(new ListObjectVersionsCommand({Bucket: storage.bucket, Prefix: prefix,
@@ -43,6 +44,7 @@ export async function mediaVersions(client, now) {
       if (typeof page.IsTruncated !== 'boolean' || !Array.isArray(page.Versions || []) || !Array.isArray(page.DeleteMarkers || [])) throw new Error('Incomplete media version inventory');
       for (const [records, marker] of [[page.Versions || [], false], [page.DeleteMarkers || [], true]]) for (const item of records) {
         if (!item.Key?.startsWith(prefix)) throw new Error('Version inventory escaped its managed prefix');
+        if (exactKeys && item.Key !== prefix) continue;
         if (prefix === '_infrastructure-checks/' && !retiredProbes.has(item.Key)) continue;
         result.push(versionRecord({key: item.Key, version_id: item.VersionId, bytes: marker ? 0 : item.Size,
           latest: item.IsLatest, last_modified: item.LastModified instanceof Date ? item.LastModified.toISOString() : item.LastModified, delete_marker: marker}, now));
