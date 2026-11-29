@@ -81,6 +81,8 @@ class ProductionDomainTest < Minitest::Test
           preview = lang == "en" ? "logo-en" : "logo"
           assert_includes game, %(src="#{base}/assets/brain-ring/#{preview}-small.webp")
           assert_includes game, %(data-original="#{base}/assets/brain-ring/#{cover}")
+          cover_title = lang == "en" ? "Brain Ring with Mansur" : "Брейн-ринг с Мансур-абый"
+          assert_includes game, %(alt="#{cover_title}")
           assert File.exist?(File.join(site.dest, "assets/brain-ring/#{cover}"))
           assert File.exist?(File.join(site.dest, "assets/brain-ring/#{preview}.webp"))
           %w[portraits props].each do |art|

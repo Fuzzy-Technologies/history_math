@@ -56,22 +56,15 @@ function drawSprite(context, sheet, index, columns, x, y, size) {
     width, height, x, y, size, size);
 }
 
-function drawComic(context, palette, art) {
+function drawComic(context, art) {
   if (!art.portraits) return;
   const x = 838;
   const y = 321;
-  const width = 280;
-  const height = 207;
-  context.fillStyle = '#f2dfb9';
-  context.fillRect(x, y, width, height);
-  context.strokeStyle = palette.border;
-  context.lineWidth = 1.5;
-  context.strokeRect(x, y, width, height);
   const topicIndex = topicArtOrder.indexOf(art.topicKey);
   const hasProp = art.props && topicIndex !== -1;
   const rankIndex = rankOrder.indexOf(art.rankKey);
   drawSprite(context, art.portraits, rankIndex, 3, x + (hasProp ? 5 : 39), y + 5, 197);
-  if (hasProp) drawSprite(context, art.props, topicIndex, 4, x + 194, y + 101, 80);
+  if (hasProp) drawSprite(context, art.props, topicIndex, 4, x + 198, y + 48, 80);
 }
 
 export function drawAwardCard(canvas, {style, logo, journal, game, rank, topic, score, rounds, mode, recipient, art = {}}) {
@@ -128,7 +121,7 @@ export function drawAwardCard(canvas, {style, logo, journal, game, rank, topic, 
   if (topic) fitLine(c, topic, 452, recipient ? 353 : 334, art.portraits ? 369 : 640, 28, 'system-ui, sans-serif');
   c.fillStyle = palette.border;
   fitLine(c, score, 442, 485, art.portraits ? 379 : 655, 108);
-  drawComic(c, palette, art);
+  drawComic(c, art);
 
   c.fillStyle = palette.muted;
   fitLine(c, rounds, 82, 613, 800, 26, 'system-ui, sans-serif');
