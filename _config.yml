@@ -22,3 +22,14 @@ exclude: [README.md, node_modules, vendor, .jekyll-cache]
 liquid:
   error_mode: strict
   strict_filters: true
+defaults:
+  - scope:
+      path: "_articles/mccme-cultural-historical-context-ru.md"
+      type: articles
+    values:
+      hidden_figure_source: "Презентация к докладу."
+  - scope:
+      path: "_articles/mccme-cultural-historical-context-en.md"
+      type: articles
+    values:
+      hidden_figure_source: "English translation of a slide from the seminar presentation."
