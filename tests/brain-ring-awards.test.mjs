@@ -37,10 +37,12 @@ test('the dial and the countdown share the same rounded second', () => {
   assert.deepEqual(clockDisplay(0), {seconds:0, angle:0, text:'0:00'});
 });
 
-test('a recipient is plain text, and social URLs delimit text and link parameters', () => {
+test('recipient names reject markup and social URLs delimit text and link parameters', () => {
   assert.equal(recipientName('  Тим\u202eур  Иванов  '), 'Тимур Иванов');
   assert.equal(recipientName('A'.repeat(65)).length, 60);
-  assert.equal(recipientName('<b>Tim</b> & Alina'), '<b>Tim</b> & Alina');
+  assert.equal(recipientName('Tim & Alina'), 'Tim & Alina');
+  assert.equal(recipientName('<script>alert(111);</script>'), null);
+  assert.equal(recipientName('<b>Tim</b> & Alina'), null);
   const url = 'https://history-math.org/ru/brain-ring/';
   const text = 'Брейн-ринг & 4/6';
   const [telegram, vk, whatsapp, facebook] = socialShareLinks(url, text).map(({href}) => new URL(href));

@@ -23,8 +23,23 @@ Each round draws six unused source IDs and favors varied topics and formats. Ans
 
 The results show scores by round. Perfect scores earn Brain Ring Master, scores from 75% earn Mathematics Expert, and scores from 50% earn Solution Seeker. All other scores earn Brain Ring Player. A topic distinction requires two or more correct answers in that topic and at least 75% accuracy.
 
-For example, 6/6 earns Brain Ring Master. A score of 14/18 with 3/4 history answers right earns Mathematics Expert and Mathematical History Explorer. A score of 3/6 earns Solution Seeker. Players can add a name to the card and export a PNG in Parchment, Indigo or Night. Social links share the game and, where supported, the score. Device sharing can also attach the PNG.
+For example, 6/6 earns Brain Ring Master. A score of 14/18 with 3/4 history answers right earns Mathematics Expert and Mathematical History Explorer. A score of 3/6 earns Solution Seeker. The card starts with «Игрок» or “Gamer” and inherits the current journal theme. Players can edit the name and choose Parchment, Indigo or Night before saving the PNG. Social links share the game and, where supported, the score. Device sharing can also attach the PNG.
 
-The game banner uses the owner-supplied Brain Ring illustration. The result cards use resized copies of the published Russian and English journal logos. The original cover is available through the journal image viewer. The page loads a local WebP preview. Social icons come from Simple Icons 16.39.0.
+The Russian banner uses the owner-supplied illustration. The English cover localizes the two title lines and preserves the surrounding artwork. The result cards use resized copies of the published Russian and English journal logos. The original cover is available through the journal image viewer. The page loads a local WebP preview. Social icons come from Simple Icons 16.39.0.
 
 Run `node --test tests/brain-ring*.test.mjs` to exercise both languages, all modes and rounds, answer handling and award thresholds.
+
+## Award previews
+
+These PNGs were saved through the game in both editions. Together they cover all four ranks, all eight topic distinctions, and the three card designs.
+
+| Topic                    | Score | Design    | Russian PNG                                         | English PNG                                         |
+| ------------------------ | ----- | --------- | --------------------------------------------------- | --------------------------------------------------- |
+| Geometry                 | 6/6   | Parchment | [Preview](previews/brain-ring/ru/geometry.png)      | [Preview](previews/brain-ring/en/geometry.png)      |
+| History                  | 5/6   | Night     | [Preview](previews/brain-ring/ru/history.png)       | [Preview](previews/brain-ring/en/history.png)       |
+| Logic                    | 4/6   | Indigo    | [Preview](previews/brain-ring/ru/logic.png)         | [Preview](previews/brain-ring/en/logic.png)         |
+| Arithmetic               | 2/6   | Parchment | [Preview](previews/brain-ring/ru/arithmetic.png)    | [Preview](previews/brain-ring/en/arithmetic.png)    |
+| Algebra                  | 4/6   | Night     | [Preview](previews/brain-ring/ru/algebra.png)       | [Preview](previews/brain-ring/en/algebra.png)       |
+| Combinatorics            | 6/6   | Indigo    | [Preview](previews/brain-ring/ru/combinatorics.png) | [Preview](previews/brain-ring/en/combinatorics.png) |
+| Measures and instruments | 5/6   | Parchment | [Preview](previews/brain-ring/ru/measurement.png)   | [Preview](previews/brain-ring/en/measurement.png)   |
+| Mathematical language    | 2/6   | Night     | [Preview](previews/brain-ring/ru/language.png)      | [Preview](previews/brain-ring/en/language.png)      |

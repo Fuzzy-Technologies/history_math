@@ -35,7 +35,8 @@ for (const [whole, path] of new Map([...css.matchAll(/url\(["']?(fonts\/[^)"']+)
 const app = (await portableModule('assets/app.js'))
   .replace("target.protocol === 'blob:'", "['blob:', 'data:'].includes(target.protocol)");
 const assetImages = Object.fromEntries(await Promise.all([
-  'brain-ring/logo-small.webp', 'brain-ring/Brain-ring-5.png', 'brain-ring/journal-ru.webp',
+  'brain-ring/logo-small.webp', 'brain-ring/Brain-ring-5.png', 'brain-ring/logo-en-small.webp',
+  'brain-ring/Brain-ring-5-en.png', 'brain-ring/journal-ru.webp',
   'brain-ring/journal-en.webp',
   'images/favicon-m2.svg', 'brain-ring/telegram.svg', 'brain-ring/vk.svg',
   'brain-ring/whatsapp.svg', 'brain-ring/facebook.svg',

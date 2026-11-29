@@ -20,6 +20,7 @@ export function clockDisplay(milliseconds) {
 }
 
 export function recipientName(value) {
+  if (/[<>]/u.test(value)) return null;
   return Array.from(value.normalize('NFC').replace(/[\p{Cc}\p{Cf}]/gu, '').replace(/\s+/gu, ' ').trim())
     .slice(0, 60).join('');
 }

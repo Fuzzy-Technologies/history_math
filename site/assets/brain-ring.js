@@ -5,9 +5,8 @@ const copy = {
   ru: {
     journal: 'Математика с Мансур-абый',
     title: 'Брейн-ринг с Мансур-абый',
-    intro: 'Задачи, история математики и вопросы на смекалку.',
+    intro: 'Задачи, история математики и вопросы на смекалку',
     modes: {timed: 'Брейн-ринг', practice: 'Тренировка'},
-    modeDetail: {timed: 'Время на ответ зависит от формата.', practice: 'Решайте в своём темпе.'},
     selectMode: 'Режим игры', difficulty: 'Сложность', rounds: 'Раунды',
     levels: {progressive: 'От простого к сложному', beginner: 'Начальная сложность', intermediate: 'Средняя сложность', expert: 'Экспертная сложность'},
     rules: 'По 6 вопросов в раунде. Одна попытка и одно очко за верный ответ.',
@@ -36,7 +35,8 @@ const copy = {
     quantity: 'Единицы измерения можно опустить.',
     roundScores: 'Очки по раундам', card: 'Карточка результата', appearance: 'Оформление карточки',
     styles: {parchment: 'Пергамент', indigo: 'Индиго', night: 'Тёмная'},
-    download: 'Скачать', share: 'Поделиться результатом', shareImage: 'Поделиться карточкой', name: 'Введите своё имя',
+    download: 'Сохранить', share: 'Поделиться результатом', shareImage: 'Поделиться карточкой', name: 'Введите своё имя',
+    defaultName: 'Игрок', nameInvalid: 'В имени нельзя использовать знаки < и >.',
     congrats: (name) => `Поздравляем, ${name}!`, debug: ['Ответить правильно', 'Ответить неправильно'], cardError: 'Не удалось сохранить карточку. Попробуйте ещё раз.',
     award: {master: 'Мастер брейн-ринга', expert: 'Знаток математики', solver: 'Искатель решений', player: 'Участник брейн-ринга'},
     topicAwards: {
@@ -48,9 +48,8 @@ const copy = {
   en: {
     journal: 'Mathematics with Mansur',
     title: 'Brain Ring with Mansur',
-    intro: 'Puzzles, mathematical history, and questions that reward a second look.',
+    intro: 'Puzzles, mathematical history, and questions that reward a second look',
     modes: {timed: 'Brain Ring', practice: 'Practice'},
-    modeDetail: {timed: 'Time limits vary by question format.', practice: 'Play at your own pace.'},
     selectMode: 'Game mode', difficulty: 'Difficulty', rounds: 'Rounds',
     levels: {progressive: 'Increasing difficulty', beginner: 'Beginner difficulty', intermediate: 'Intermediate difficulty', expert: 'Expert difficulty'},
     rules: 'Six questions per round. One attempt and one point for each correct answer.',
@@ -80,6 +79,7 @@ const copy = {
     roundScores: 'Scores by round', card: 'Result card', appearance: 'Card design',
     styles: {parchment: 'Parchment', indigo: 'Indigo', night: 'Night'},
     download: 'Download', share: 'Share result', shareImage: 'Share card', name: 'Enter your name',
+    defaultName: 'Gamer', nameInvalid: 'Enter a name without < or >.',
     congrats: (name) => `Congratulations, ${name}!`, debug: ['Mark correct', 'Mark incorrect'], cardError: 'The card could not be saved. Please try again.',
     award: {master: 'Brain Ring Master', expert: 'Mathematics Expert', solver: 'Solution Seeker', player: 'Brain Ring Player'},
     topicAwards: {
@@ -102,8 +102,8 @@ const debug = root.dataset.debug === 'true'
 const settings = {mode: 'timed', difficulty: 'progressive', rounds: 3};
 let game;
 let countdown;
-let winnerName = '';
-let awardStyle = 'parchment';
+let winnerName;
+let awardStyle;
 
 function element(tag, classes, content) {
   const node = document.createElement(tag);
@@ -136,6 +136,26 @@ function select(id, title, choices, value, change) {
   return label;
 }
 
+function segmentedChoices(name, title, choices, value, change) {
+  const group = element('fieldset', 'segment-field');
+  group.id = name;
+  group.append(element('legend', 'field-label', title));
+  const items = element('div', 'segments');
+  for (const [key, text] of choices) {
+    const label = element('label', 'segment');
+    const input = element('input');
+    input.type = 'radio';
+    input.name = name;
+    input.value = key;
+    input.checked = key === value;
+    input.addEventListener('change', () => change(key));
+    label.append(input, element('span', '', text));
+    items.append(label);
+  }
+  group.append(items);
+  return group;
+}
+
 function heading(tag, text, classes) {
   const node = element(tag, classes, text);
   node.tabIndex = -1;
@@ -164,8 +184,8 @@ function page() {
 function renderSettings(shouldFocus = false) {
   clearInterval(countdown);
   game = null;
-  winnerName = '';
-  awardStyle = 'parchment';
+  winnerName = t.defaultName;
+  awardStyle = undefined;
   const panel = page();
   panel.classList.add('setup');
   const title = heading('h1', t.title);
@@ -184,9 +204,7 @@ function renderSettings(shouldFocus = false) {
     input.value = mode;
     input.checked = settings.mode === mode;
     input.addEventListener('change', () => { settings.mode = mode; });
-    const text = element('span');
-    text.append(element('strong', '', t.modes[mode]), element('small', '', t.modeDetail[mode]));
-    card.append(input, text);
+    card.append(input, element('span', '', t.modes[mode]));
     modeList.append(card);
   }
   modes.append(modeList);
@@ -195,8 +213,8 @@ function renderSettings(shouldFocus = false) {
   row.append(
     select('difficulty', t.difficulty, ['progressive', ...levels].map((level) => [level, t.levels[level]]),
       settings.difficulty, (value) => { settings.difficulty = value; }),
-    select('rounds', t.rounds, [1, 2, 3].map((count) => [count, count]),
-      settings.rounds, (value) => { settings.rounds = Number(value); }),
+    segmentedChoices('rounds', t.rounds, [1, 2, 3].map(count => [count, count]),
+      settings.rounds, (count) => { settings.rounds = count; }),
   );
   const start = element('button', 'ring-button primary', t.start);
   start.type = 'submit';
@@ -511,6 +529,7 @@ function renderAward(panel, state, rank, topic) {
   const mark = topic ? t.topicAwards[topic] : '';
   const mode = t.modes[settings.mode];
   canvas.setAttribute('role', 'img');
+  awardStyle ??= document.documentElement.dataset.theme === 'dark' ? 'night' : 'parchment';
 
   let image;
   const rounds = state.rounds.map(({points, total}) => `${points}/${total}`).join(' · ');
@@ -581,17 +600,26 @@ function renderAward(panel, state, rank, topic) {
   input.autocomplete = 'off';
   input.maxLength = 60;
   input.value = winnerName;
+  const nameError = element('span', 'name-error', t.nameInvalid);
+  nameError.id = 'card-recipient-error';
+  nameError.hidden = true;
   input.addEventListener('input', () => {
-    winnerName = recipientName(input.value);
+    const recipient = recipientName(input.value);
+    const invalid = recipient === null;
+    winnerName = recipient ?? '';
+    nameError.hidden = !invalid;
+    input.setAttribute('aria-invalid', String(invalid));
+    if (invalid) input.setAttribute('aria-describedby', nameError.id);
+    else input.removeAttribute('aria-describedby');
     draw();
   });
-  name.append(element('span', 'field-label', t.name), input);
+  name.append(element('span', 'field-label', t.name), input, nameError);
   download.disabled = true;
   const controls = element('div', 'award-controls');
   controls.append(download, share);
   picture.append(canvas, controls, note);
   editor.append(name,
-    select('card-style', t.appearance, Object.keys(cardStyles).map((key) => [key, t.styles[key]]),
+    segmentedChoices('card-style', t.appearance, Object.keys(cardStyles).map(key => [key, t.styles[key]]),
       awardStyle, (value) => { awardStyle = value; draw(); }));
   section.append(picture, editor);
   panel.append(element('h2', 'award-card-label', t.card), section);

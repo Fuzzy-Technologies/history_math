@@ -1,4 +1,5 @@
 #brain-ring {
+  --ring-cover-width: 22rem;
   --ring-space: clamp(1rem, 2.7vw, 2.5rem);
   --ring-wash: color-mix(in srgb, var(--tint) 58%, transparent);
   --ring-focus: var(--copper);
@@ -19,7 +20,7 @@
 
 #brain-ring .ring-masthead {
   display: grid;
-  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--ring-cover-width)) minmax(0, 1fr);
   align-items: center;
   gap: var(--ring-space);
   margin-bottom: var(--ring-space);
@@ -115,17 +116,18 @@
   font: 400 clamp(1.55rem, 3vw, 2.2rem)/1.22 var(--serif);
 }
 #brain-ring h1.question {
-  font-size: clamp(1.22rem, 2.2vw, 1.65rem);
+  font-size: clamp(1.18rem, 2vw, 1.5rem);
   line-height: 1.38;
   max-width: 44rem;
   white-space: pre-line;
 }
 #brain-ring h2 { font: 400 clamp(1.15rem, 2.4vw, 1.55rem)/1.25 var(--serif); }
 #brain-ring :is(.intro, .rules, .instruction, .progress-label, .match-count) { color: var(--muted); }
-#brain-ring .intro { margin-top: .35rem; }
-#brain-ring .settings { display: grid; gap: 1.25rem; max-width: 42rem; margin-top: 0; }
-#brain-ring :where(.mode-field, .choice-options) { border: 0; min-inline-size: 0; padding: 0; margin: 0; }
-#brain-ring .mode-list, #brain-ring .settings-row, #brain-ring .match-columns {
+#brain-ring .ring-intro { text-align: center; }
+#brain-ring .intro { margin-top: clamp(.65rem, 1.5vw, 1.15rem); }
+#brain-ring .settings { display: grid; gap: 1.25rem; max-width: var(--ring-cover-width); margin-top: 0; }
+#brain-ring :where(.mode-field, .choice-options, .segment-field) { border: 0; min-inline-size: 0; padding: 0; margin: 0; }
+#brain-ring .mode-list, #brain-ring .match-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .65rem;
@@ -133,17 +135,55 @@
 #brain-ring .mode-card, #brain-ring .answer-choice {
   display: flex;
   gap: .65rem;
-  align-items: baseline;
+  align-items: center;
   min-height: 44px;
-  padding: .7rem .85rem;
+  padding: .48rem .7rem;
   background: var(--ring-wash);
   border-radius: .5rem;
   cursor: pointer;
 }
 #brain-ring :is(.mode-card, .answer-choice):has(input:checked),
 #brain-ring :is(.mode-card, .answer-choice):hover { background: var(--tint); }
-#brain-ring :is(.mode-card, .answer-choice) input { margin: 0; accent-color: var(--copper); }
-#brain-ring .mode-card small { display: block; margin-top: .15rem; color: var(--muted); }
+#brain-ring :is(.mode-card, .answer-choice) input {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--copper);
+}
+#brain-ring .mode-card { justify-content: center; font-weight: 600; }
+#brain-ring .answer-choice { justify-content: flex-start; text-align: left; font-size: 1.0625rem; }
+#brain-ring .settings-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; }
+#brain-ring .settings-row .field { gap: .45rem; }
+#brain-ring .settings-row select { font-size: .9rem; margin: 0; padding-inline: .55rem .15rem; }
+#brain-ring .segments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
+#brain-ring .segment { position: relative; min-width: 0; cursor: pointer; }
+#brain-ring .segment input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  clip-path: inset(50%);
+}
+#brain-ring .segment span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .35rem;
+  border-radius: .45rem;
+  background: var(--tint);
+  color: var(--ink);
+  text-align: center;
+  font-size: .9rem;
+}
+#brain-ring .segment:hover span { background: color-mix(in srgb, var(--ink) 13%, var(--tint)); }
+#brain-ring .segment input:checked + span { color: var(--paper); background: var(--ink); font-weight: 650; }
+#brain-ring .segment input:focus-visible + span { outline: 2px solid var(--ring-focus); outline-offset: 2px; }
+#brain-ring .name-error { font-size: .84rem; color: var(--copper); }
 #brain-ring .field { display: grid; gap: .35rem; align-content: start; min-width: 0; }
 #brain-ring .field-label { color: var(--muted); font-weight: 650; font-size: .87rem; }
 #brain-ring legend.field-label { margin-bottom: .45rem; }
@@ -287,10 +327,12 @@
   #brain-ring :is(.ring-intro, .ring-summary) h1 { font-size: clamp(1.13rem, 3.8vw, 1.55rem); }
   #brain-ring .ring-intro .intro { font-size: .87rem; }
   #brain-ring .ring-cover .image-trigger::after { width: 29px; height: 29px; bottom: 6px; right: 6px; font-size: 18px; }
-  #brain-ring .award-settings { grid-row: 1; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  #brain-ring .award-settings { grid-row: 1; gap: .7rem; }
   #brain-ring .ring-score { font-size: .76rem; }
 }
 @media (max-width: 375px) {
+  #brain-ring .settings-row { grid-template-columns: 1fr; }
+  #brain-ring #rounds .segments { grid-template-columns: repeat(3, 44px); }
   #brain-ring .ring-masthead { gap: .55rem; }
   #brain-ring .ring-metrics { gap: .3rem; }
   #brain-ring .ring-dial { width: 4.25rem; }
