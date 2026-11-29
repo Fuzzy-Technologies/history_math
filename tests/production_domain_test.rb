@@ -60,6 +60,9 @@ class ProductionDomainTest < Minitest::Test
           assert_includes html, %(<meta property="og:url" content="#{expected}">)
           assert_includes html, %(hreflang="#{other_lang}" href="#{origin}#{base}#{other_route}")
           assert_includes html, %(<a href="#{base}#{other_route}" lang="#{other_lang}">)
+          company_url = lang == "ru" ? "https://fuzzy-technologies.com/ru/" : "https://fuzzy-technologies.com/?lang=en"
+          footer = html[/<footer class="site-footer">.*?<\/footer>/m]
+          assert_includes footer, %(<a href="#{company_url}">Fuzzy Technologies ↗</a>)
           citation = html[/<p[^>]*data-article-citation[^>]*>(.*?)<\/p>/m, 1]
           refute_nil citation
           assert_includes citation, expected
