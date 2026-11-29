@@ -18,7 +18,7 @@ for (const language of ['ru', 'en']) {
   test(`${language}: random recommendations obey half-window, hard quotas, hero exclusion and descending dates`, () => {
     const recent = ordered.slice(0, 33);
     const excluded = recent.slice(0, 5).map(r => r.url);
-    const notice = {...ordered[0], url: '/notice', translation_notice: true};
+    const notice = {...ordered[0], url: '/notice', date: '2024-12-31', translation_notice: true};
     const draft = {...ordered[0], url: '/draft', status: 'draft'};
     const wrongLanguage = {...ordered[0], url: '/wrong', language: 'other'};
     const records = [...articles, notice, draft, wrongLanguage, ...articles];
@@ -27,9 +27,8 @@ for (const language of ['ru', 'en']) {
       assert.deepEqual(reading, [...reading].sort(newestFirst));
       assert.ok(reading.every(r => recent.includes(r) && !excluded.includes(r.url)));
       for (const group of groups) assert.equal(reading.filter(r => r.group === group).length, rules.group_limits[group]);
-      assert.equal(archive.length, articles.length + 1 - 10);
-      assert.ok(archive.includes(notice));
-      assert.equal(new Set([...reading, ...archive].map(r => r.url)).size, 66);
+      assert.deepEqual(archive, ordered.slice(33));
+      assert.ok(reading.every(record => !archive.includes(record)));
       const next = journalGroups(records, language, rules, {excluded, previous: reading.map(r => r.url), random});
       assert.notDeepEqual(reading, next.reading);
     }
@@ -44,5 +43,7 @@ for (const language of ['ru', 'en']) {
     const pair = onlyHumor.slice(0, 2);
     assert.deepEqual(get(pair), pair.slice(0, 1));
     assert.deepEqual(get(pair, {excluded: [pair[0].url]}), []);
+    assert.deepEqual(journalGroups(pair, language, rules).archive, [pair[1]]);
+    assert.deepEqual(journalGroups(pair.slice(0, 1), language, rules).archive, []);
   });
 }

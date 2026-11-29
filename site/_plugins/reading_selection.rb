@@ -8,7 +8,8 @@ module HistoryMath
     def self.groups(articles, rules, excluded: [])
       ordered = articles.uniq(&:url).sort_by { |article| [article.data["date"], article.url] }.reverse
       published = ordered.reject { |article| article.data["translation_notice"] }
-      recent = published.take((published.length + 1) / 2)
+      midpoint = (published.length + 1) / 2
+      recent = published.take(midpoint)
       rubric_tags = rules.fetch("rubric_tags").transform_values { |tags| tags.map { |tag| Topics.key(tag) } }
       buckets = recent.reject { |article| excluded.include?(article.url) }.group_by do |article|
         tags = Array(article.data["tags"]).map { |tag| Topics.key(tag) }
@@ -17,8 +18,7 @@ module HistoryMath
       end
       reading = rules.fetch("group_limits").flat_map { |group, limit| buckets.fetch(group, []).take(limit) }
         .sort_by { |article| [article.data["date"], article.url] }.reverse
-      urls = reading.map(&:url)
-      {"reading" => reading, "archive" => ordered.reject { |article| urls.include?(article.url) }}
+      {"reading" => reading, "archive" => published.drop(midpoint)}
     end
   end
 end
