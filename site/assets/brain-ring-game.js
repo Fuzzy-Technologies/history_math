@@ -27,12 +27,16 @@ export function makeSchedule(questions, pilot, options, random = Math.random) {
     const topics = new Map();
     const formats = new Map();
     const count = pilot.questions_per_round;
+    const written = new Set(['short_input', 'self_check']);
     const score = (question) => 2 * (topics.get(question.topic) ?? 0) + (formats.get(question.format) ?? 0);
     const selected = [];
     while (selected.length < count) {
       const available = pool.filter((question) => !used.has(question.source_id));
       if (!available.length) throw new Error(`Insufficient pilot questions at ${level}`);
-      const question = available.reduce((best, item) => score(item) < score(best) ? item : best);
+      const textCount = (formats.get('short_input') ?? 0) + (formats.get('self_check') ?? 0);
+      const choices = textCount >= 2 ? available.filter((item) => !written.has(item.format)) : available;
+      const candidates = choices.length ? choices : available;
+      const question = candidates.reduce((best, item) => score(item) < score(best) ? item : best);
       used.add(question.source_id);
       topics.set(question.topic, (topics.get(question.topic) ?? 0) + 1);
       formats.set(question.format, (formats.get(question.format) ?? 0) + 1);
@@ -76,7 +80,7 @@ function correctAnswer(question, value) {
   const key = question.answer;
   switch (question.format) {
     case 'short_input':
-      return matchesShortAnswer(value, key.accepted);
+      return matchesShortAnswer(value, key.accepted, key.input);
     case 'single_choice':
       return value === key.correct;
     case 'multiple_choice':
@@ -157,6 +161,8 @@ export function createGame(bank, pilot, options, {clock = () => performance.now(
       timeLimit: timeLimit(),
       total: schedule.length,
       points: results.reduce((sum, item) => sum + item.feedback.points, 0),
+      rounds: summarizeRounds(schedule, results),
+      topics: summarizeTopics(results),
       mistakes: results.filter(({outcome}) => outcome !== 'correct'),
     }),
     submit(value) {
@@ -187,4 +193,25 @@ export function createGame(bank, pilot, options, {clock = () => performance.now(
       return true;
     },
   };
+}
+
+export function summarizeRounds(schedule, results) {
+  const rounds = new Map();
+  for (const {round, level} of schedule) {
+    if (!rounds.has(round)) rounds.set(round, {round, level, points: 0, total: 0});
+    rounds.get(round).total += 1;
+  }
+  for (const {round, feedback} of results) rounds.get(round).points += feedback.points;
+  return [...rounds.values()];
+}
+
+export function summarizeTopics(results) {
+  const topics = new Map();
+  for (const {question, feedback} of results) {
+    const {topic} = question;
+    if (!topics.has(topic)) topics.set(topic, {topic, points: 0, total: 0});
+    topics.get(topic).points += feedback.points;
+    topics.get(topic).total += 1;
+  }
+  return [...topics.values()];
 }

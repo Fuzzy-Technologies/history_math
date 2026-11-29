@@ -35,7 +35,10 @@ test('both pilot banks have six formats and a full pool for each difficulty', ()
   assert.equal(new Set(ids).size, ids.length);
   for (const bank of banks) {
     const picked = bank.questions.filter((question) => ids.includes(question.source_id));
-    assert.equal(picked.length, ids.length);
+    assert.equal(picked.length, bank.questions.length);
+    for (const level of levels) {
+      assert.ok(picked.filter((question) => question.difficulty === level).length >= 3 * pilot.questions_per_round);
+    }
     assert.deepEqual([...new Set(picked.map((question) => question.format))].sort(), formats);
     assert.ok(picked.every((question) => hasAnswer(question, key(question))));
     assert.ok(formats.every((format) => pilot.seconds_by_format[format] > 0));

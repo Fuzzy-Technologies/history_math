@@ -134,6 +134,7 @@ questions:
         - В 16 лет
         - '16'
         - 16 лет
+      input: quantity
     answer_text: В 16 лет
     digest: 'Записи 33 и 100 обозначают последовательные числа, если основание равно 4: 33₄ = 15, а 100₄ = 16.'
     links: []
@@ -144,10 +145,15 @@ questions:
     edition_source_id: br-2023-09-09-q01
     topic: geometry
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Может ли быть точным квадратом число, состоящее из двоек и восьмёрок?
     answer:
-      solution: Нет
+      options:
+        - id: choice-1
+          text: Нет
+        - id: choice-2
+          text: Да
+      correct: choice-1
     answer_text: Нет
     digest: 'Достаточно посмотреть на последнюю цифру: квадраты в десятичной записи оканчиваются на 0, 1, 4, 5, 6 или 9.'
     links: []
@@ -158,11 +164,16 @@ questions:
     edition_source_id: br-2023-09-09-q02
     topic: arithmetic
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Можно ли 20 рублей разменять семью монетами?
     answer:
-      solution: Да. 10 + 5 + 1 + 1 + 1 + 1 + 1 = 20
-    answer_text: Да. 10 + 5 + 1 + 1 + 1 + 1 + 1 = 20
+      options:
+        - id: choice-1
+          text: Да
+        - id: choice-2
+          text: Нет
+      correct: choice-1
+    answer_text: Да
     digest: 'Подходят семь монет: одна на 10 рублей, одна на 5 и пять по рублю.'
     links: []
   - id: br-2023-09-09-q03-ru
@@ -180,6 +191,7 @@ questions:
         - 10, 5
         - 10 и 5 рублей
         - 10 + 5
+      input: formula
     answer_text: 10 и 5
     digest: 'По условию задачи: не сказано, что ни одна из них 5'
     links: []
@@ -317,6 +329,7 @@ questions:
         - 4,6
         - '4.6'
         - 4,6 км в час
+      input: speed
     answer_text: 4,6 км/ч
     digest: 23:5 — тот же путь за то же время
     links: []
@@ -342,12 +355,20 @@ questions:
     edition_source_id: br-2023-09-23-q02
     topic: combinatorics
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Дату рождения дедушки можно записать несколькими одинаковыми цифрами: 22.2.22 (день, месяц, год: год указывается двузначным числом, нули впереди не пишут). Столь же «красиво» записывается и дата рождения его внука: 7.7.77. Сколько всего дат одного века можно записать одинаковыми цифрами?
     answer:
-      accepted:
-        - '13'
+      options:
+        - id: choice-1
+          text: '13'
+        - id: choice-2
+          text: '12'
+        - id: choice-3
+          text: '14'
+        - id: choice-4
+          text: '11'
+      correct: choice-1
     answer_text: '13'
     digest: 11 год — 4 способа, 22 год — 2 способа, остальные по одному
     links: []
@@ -408,12 +429,20 @@ questions:
     edition_source_id: br-2023-09-30-q03
     topic: arithmetic
     difficulty: beginner
-    format: self_check
-    prompt: |-
-      Журнал состоит из 16 вложенных друг в друга двойных листов. На каком двойном листе сумма чисел, обозначающих номера страниц, будет наибольшей?
+    format: single_choice
+    prompt: Брошюра из 64 страниц состоит из 16 сложенных пополам листов. На каком листе сумма четырёх номеров страниц наибольшая?
     answer:
-      solution: Все суммы одинаковы и равны 65 + 65 = 130
-    answer_text: Все суммы одинаковы и равны 65 + 65 = 130
+      options:
+        - id: choice-1
+          text: На всех листах сумма одинакова
+        - id: choice-2
+          text: На самом внешнем листе
+        - id: choice-3
+          text: На центральном листе
+        - id: choice-4
+          text: На предпоследнем листе
+      correct: choice-1
+    answer_text: На всех листах сумма одинакова
     digest: |-
       На каждом листе страницы можно разбить на две пары симметричных номеров. В каждой паре сумма равна 65, поскольку всего 64 страницы.
     links: []
@@ -438,11 +467,19 @@ questions:
     edition_source_id: br-2023-10-07-q02
     topic: arithmetic
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Найдите НОД всех пятизначных чисел, записанных при помощи цифр 1, 2, 3, 4, 5 без повторений.
     answer:
-      accepted:
-        - '3'
+      options:
+        - id: choice-1
+          text: '3'
+        - id: choice-2
+          text: '2'
+        - id: choice-3
+          text: '4'
+        - id: choice-4
+          text: '1'
+      correct: choice-1
     answer_text: '3'
     digest: Сумма цифр делится на 3
     links: []
@@ -478,6 +515,7 @@ questions:
         - 125 процентов
         - 125 %
         - '125'
+      input: percent
     answer_text: 125%
     digest: Если на каждые 100 девочек приходится 80 мальчиков, то 100 ÷ 80 = 1,25.
     links: []
@@ -488,12 +526,20 @@ questions:
     edition_source_id: br-2023-10-14-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Говорят, что на вопрос о том, сколько у него учеников, Пифагор ответил так: «Половина моих учеников изучает математику, четверть изучает природу, седьмая часть проводит в молчаливом размышлении, остальную часть составляют 3 девы». Сколько учеников было у Пифагора?
     answer:
-      accepted:
-        - '28'
+      options:
+        - id: choice-1
+          text: '28'
+        - id: choice-2
+          text: '27'
+        - id: choice-3
+          text: '29'
+        - id: choice-4
+          text: '26'
+      correct: choice-1
     answer_text: '28'
     digest: |-
       По условию половина, четверть и седьмая часть составляют 25/28 учеников. На трёх оставшихся приходится 3/28, поэтому всего учеников 28.
@@ -539,12 +585,20 @@ questions:
     edition_source_id: br-2023-10-21-q03
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Девять одинаковых книг стоят меньше 1000 рублей. Десять таких же книг стоят больше 1109 рублей. Сколько стоит
       одна книга?
     answer:
-      accepted:
-        - '111'
+      options:
+        - id: choice-1
+          text: '111'
+        - id: choice-2
+          text: '110'
+        - id: choice-3
+          text: '112'
+        - id: choice-4
+          text: '109'
+      correct: choice-1
     answer_text: '111'
     digest: |-
       Из двух неравенств следует, что цена книги строго больше 110,9 и строго меньше 1000/9. Единственная цена в целых рублях в этом промежутке — 111.
@@ -576,19 +630,31 @@ questions:
     edition_source_id: br-2023-10-28-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: "Немецкий поэт Адельберт писал:\nС тех пор быки тревожно дышат,\nОни, кляня дары богов, \nО новой истине услышав,\
       \ \nУжасный поднимают рёв.\nИх старца имя потрясает, \nИх истины лучи слепят,\nИ, новой жертвы ожидая,\nБыки, зажмурившись,\
       \ дрожат.\nНазовите имя этого «Ужасного старца»."
     answer:
-      accepted:
-        - Пифагор
-        - Пифагор Самосский
+      options:
+        - id: choice-1
+          text: Пифагор
+        - id: choice-2
+          text: Евклид
+        - id: choice-3
+          text: Архимед
+        - id: choice-4
+          text: Эратосфен
+        - id: choice-5
+          text: Герон
+        - id: choice-6
+          text: Аполлоний
+      correct: choice-1
     answer_text: Пифагор
     digest: В стихотворении обыгрывается предание о жертвоприношении после открытия теоремы Пифагора. Речь идёт о легенде.
     links:
       - title: 'Геометрия пифагорейцев: теорема Пифагора'
         url: /ru/publications/hm-tt-1a77a094393e-ru/
+    choice_kind: person
   - id: br-2023-10-28-q03-ru
     source_id: br-2023-10-28-q03
     source_ids:
@@ -612,11 +678,19 @@ questions:
     edition_source_id: br-2023-11-04-q01
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Сколько имеется пятизначных чисел, сумма цифр которых равна 2?
     answer:
-      accepted:
-        - '5'
+      options:
+        - id: choice-1
+          text: '5'
+        - id: choice-2
+          text: '4'
+        - id: choice-3
+          text: '6'
+        - id: choice-4
+          text: '3'
+      correct: choice-1
     answer_text: '5'
     digest: Первая цифра — 2, а остальные нули, либо первая цифра — 1 и ещё одна единица стоит на любом из четырёх оставшихся
       мест.
@@ -681,12 +755,20 @@ questions:
     edition_source_id: br-2023-11-11-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Газету разорвали на 3 части, потом одну из частей разорвали ещё на 3 части, и так делали 40 раз. Сколько получили
       частей?
     answer:
-      accepted:
-        - '81'
+      options:
+        - id: choice-1
+          text: '81'
+        - id: choice-2
+          text: '80'
+        - id: choice-3
+          text: '82'
+        - id: choice-4
+          text: '79'
+      correct: choice-1
     answer_text: '81'
     digest: |-
       Каждый разрыв заменяет один кусок тремя, увеличивая их число на два. Из одного листа после 40 разрывов получается 1 + 2 × 40 = 81 кусок.
@@ -703,6 +785,8 @@ questions:
     answer:
       accepted:
         - 10 мин
+        - '10'
+      input: quantity
     answer_text: 10 мин
     digest: Из условия один насос выкачивает одну тонну за 10 минут. Поэтому 25 таких насосов за то же время выкачают 25 тонн.
     links: []
@@ -718,6 +802,8 @@ questions:
     answer:
       accepted:
         - 5 км
+        - '5'
+      input: quantity
     answer_text: 5 км
     digest: 5 × 1 000 000 мм = 5 000 000 мм. В одном километре миллион миллиметров.
     links: []
@@ -728,11 +814,16 @@ questions:
     edition_source_id: br-2023-11-18-q02
     topic: history
     difficulty: intermediate
-    format: self_check
-    prompt: Может ли быть в одном месяце пять воскресений? Если да, то приведите пример.
+    format: single_choice
+    prompt: Может ли в одном календарном месяце быть пять воскресений?
     answer:
-      solution: 'Да: 1, 8, 15, 22, 29'
-    answer_text: 'Да: 1, 8, 15, 22, 29'
+      options:
+        - id: choice-1
+          text: Да
+        - id: choice-2
+          text: Нет
+      correct: choice-1
+    answer_text: Да
     digest: Если первое число приходится на воскресенье и в месяце есть 29-е число, пятое воскресенье приходится именно на
       него.
     links: []
@@ -764,11 +855,19 @@ questions:
     edition_source_id: br-2023-11-25-q01
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Выписаны подряд все числа от 1 до 99. Сколько раз написана цифра 5?
     answer:
-      accepted:
-        - '20'
+      options:
+        - id: choice-1
+          text: '20'
+        - id: choice-2
+          text: '19'
+        - id: choice-3
+          text: '21'
+        - id: choice-4
+          text: '18'
+      correct: choice-1
     answer_text: '20'
     digest: В разряде единиц пятёрка встречается в 5, 15, …, 95, а в разряде десятков — в 50, …, 59. В числе 55 учитываются
       обе цифры.
@@ -780,12 +879,20 @@ questions:
     edition_source_id: br-2023-11-25-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Класс шёл парами. Один из учеников посмотрел вперёд и насчитал девять пар, затем обернулся и насчитал пять пар. Сколько всего учеников шло в колонне?
     answer:
-      accepted:
-        - '30'
+      options:
+        - id: choice-1
+          text: '30'
+        - id: choice-2
+          text: '29'
+        - id: choice-3
+          text: '31'
+        - id: choice-4
+          text: '28'
+      correct: choice-1
     answer_text: '30'
     digest: К девяти парам впереди и пяти позади добавляем пару самого ученика. Всего 15 пар, то есть 30 человек.
     links: []
@@ -796,11 +903,19 @@ questions:
     edition_source_id: br-2023-11-25-q03
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Квадрат числа состоит из цифр 0, 2, 3, 5. Какое это число?
     answer:
-      accepted:
-        - '55'
+      options:
+        - id: choice-1
+          text: '55'
+        - id: choice-2
+          text: '54'
+        - id: choice-3
+          text: '56'
+        - id: choice-4
+          text: '53'
+      correct: choice-1
     answer_text: '55'
     digest: 55² = 3025. Среди перестановок цифр 0, 2, 3 и 5 этот квадрат подходит.
     links: []
@@ -818,6 +933,8 @@ questions:
     answer:
       accepted:
         - 6 лет
+        - '6'
+      input: quantity
     answer_text: 6 лет
     digest: |-
       Сейчас детям вместе 29 лет, на 12 меньше возраста отца. За год сумма возрастов детей растёт на три, а возраст отца — на один. Разница исчезнет через шесть лет.
@@ -830,11 +947,19 @@ questions:
     edition_source_id: br-2023-12-02-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Для нумерации страниц книги потребовалось всего 1392 цифры. Сколько страниц в этой книге?
     answer:
-      accepted:
-        - '500'
+      options:
+        - id: choice-1
+          text: '500'
+        - id: choice-2
+          text: '499'
+        - id: choice-3
+          text: '501'
+        - id: choice-4
+          text: '498'
+      correct: choice-1
     answer_text: '500'
     digest: Страницы 1–9 требуют 9 цифр, а 10–99 — ещё 180. Остаётся 1203 цифры, то есть 401 трёхзначный номер. Последний
       номер — 500.
@@ -975,11 +1100,19 @@ questions:
     edition_source_id: br-2023-12-23-q02
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Числа 1, 3, 6, 10 Пифагор называл треугольными. Назовите следующее треугольное число.
     answer:
-      accepted:
-        - '15'
+      options:
+        - id: choice-1
+          text: '15'
+        - id: choice-2
+          text: '14'
+        - id: choice-3
+          text: '16'
+        - id: choice-4
+          text: '13'
+      correct: choice-1
     answer_text: '15'
     digest: Треугольные числа — суммы последовательных натуральных чисел, начиная с единицы. К 1 + 2 + 3 + 4 = 10 добавляем
       5.
@@ -1072,15 +1205,14 @@ questions:
       - br-2024-01-13-q02
     edition_source_id: br-2024-01-13-q02
     topic: geometry
-    difficulty: intermediate
+    difficulty: expert
     format: self_check
     prompt: Периметр треугольника равен 1 мм. Может ли оказаться, что радиус описанной около треугольника окружности будет
       больше 1 км?
     answer:
       solution: |-
         Да. Если в треугольнике, как бы малы ни были его стороны, есть тупой угол, достаточно близкий к 180 градусам, то серединные перпендикуляры его сторон будут почти параллельны. Точка их пересечения — центр окружности — будет сколь угодно удалена от вершины тупого угла.
-    answer_text: |-
-      Да. Если в треугольнике, как бы малы ни были его стороны, есть тупой угол, достаточно близкий к 180 градусам, то серединные перпендикуляры его сторон будут почти параллельны. Точка их пересечения — центр окружности — будет сколь угодно удалена от вершины тупого угла.
+    answer_text: Да.
     digest: |-
       Для стороны a напротив угла A радиус описанной окружности равен a/(2 sin A). Если угол стремится к 180°, знаменатель стремится к нулю, даже когда периметр фиксирован.
     links: []
@@ -1110,11 +1242,19 @@ questions:
     edition_source_id: br-2024-01-20-q01
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Треугольник определяется тремя независимыми данными. Сколько независимых данных нужно для определения четырёхугольника?
     answer:
-      accepted:
-        - '5'
+      options:
+        - id: choice-1
+          text: '5'
+        - id: choice-2
+          text: '4'
+        - id: choice-3
+          text: '6'
+        - id: choice-4
+          text: '3'
+      correct: choice-1
     answer_text: '5'
     digest: |-
       Обычно хватает четырёх длин сторон и длины одной диагонали. Диагональ разбивает выпуклый четырёхугольник на два треугольника, каждый из которых задан тремя сторонами.
@@ -1126,12 +1266,20 @@ questions:
     edition_source_id: br-2024-01-20-q02
     topic: geometry
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Отрезок длины l разделили на n отрезков, на каждом из них, как на диаметрах, построили полуокружности. Эту же операцию повторили, разделив данный отрезок на k частей. Найдите отношение суммы длин полуокружностей первого и второго разбиений.
     answer:
-      accepted:
-        - '1'
+      options:
+        - id: choice-1
+          text: '1'
+        - id: choice-2
+          text: '0'
+        - id: choice-3
+          text: '2'
+        - id: choice-4
+          text: '3'
+      correct: choice-1
     answer_text: '1'
     digest: Длина полуокружности равна π/2, умноженному на её диаметр. В каждом разбиении сумма диаметров равна длине исходного
       отрезка.
@@ -1199,6 +1347,8 @@ questions:
     answer:
       accepted:
         - 67%
+        - '67'
+      input: quantity
     answer_text: 67%
     digest: |-
       Поскольку все учащиеся были или в походе, или на экскурсии, то процент учащихся бывших только на экскурсии равен проценту тех, кто не ходил в поход, то есть 100% – 89% = 11% и процент учащихся, бывших только в походе равен проценту тех, кто не ходил на экскурсию, то есть 100% – 78% = 22%. Те, кто был и в походе, и на экскурсии, не входят в процент тех, кто был только на экскурсии или только в походе: 100% – 11% – 22% = 67%. Алгебраическое решение: обозначим через a, b, c процент учащихся, бывших только в походе, бывших только на экскурсии, бывших и в походе, и на экскурсии соответственно. Тогда a + b + c = 100, a + c = 89, b + c = 78. ((a + c) + (b + c) – (a + b + c) = 89 + 78 – 100 = c = 67.
@@ -1210,11 +1360,16 @@ questions:
     edition_source_id: br-2024-02-03-q01
     topic: geometry
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Можно ли нарисовать выпуклый четырёхугольник, все внутренние углы которого — острые?
     answer:
-      solution: Нет, так как их сумма равна 360 градусов
-    answer_text: Нет, так как их сумма равна 360 градусов
+      options:
+        - id: choice-1
+          text: Нет
+        - id: choice-2
+          text: Да
+      correct: choice-1
+    answer_text: Нет
     digest: Сумма внутренних углов четырёхугольника равна 360°. Четыре острых угла дали бы строго меньше.
     links: []
   - id: br-2024-02-03-q02-ru
@@ -1241,11 +1396,15 @@ questions:
     edition_source_id: br-2024-02-03-q03
     topic: arithmetic
     difficulty: beginner
-    format: self_check
+    format: short_input
     prompt: 'Переставьте одну цифру так, чтобы получилось верное равенство: 101 – 102 = 1.'
     answer:
-      solution: 101 – 10² = 1
-    answer_text: 101 – 10² = 1
+      accepted:
+        - 101 − 10² = 1
+        - 101-10^2=1
+        - 101 минус 10 в квадрате равно 1
+      input: formula
+    answer_text: 101 − 10² = 1
     digest: Цифра 2 становится показателем степени. Тогда вычитаем квадрат 10, то есть 100.
     links: []
   - id: br-2024-02-10-q01-ru
@@ -1255,17 +1414,28 @@ questions:
     edition_source_id: br-2024-02-10-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Летом 2006 года достоверной информации про Григория было настолько мало, что очень многие журналисты называли его сыном Якова. Хотя Яков погиб в ленинградскую блокаду, а Григорий родился на четверть века позже. А спустя год Григорий попал в почётное 9-е место в списке гениев современности. Назовите общую фамилию Григория и Якова.
     answer:
-      accepted:
-        - Перельман
-        - Григорий Перельман
-        - Г. Я. Перельман
-    answer_text: Перельман
+      options:
+        - id: choice-1
+          text: Григорий Перельман
+        - id: choice-2
+          text: Николай Лобачевский
+        - id: choice-3
+          text: Пафнутий Чебышёв
+        - id: choice-4
+          text: Михаил Остроградский
+        - id: choice-5
+          text: Андрей Марков
+        - id: choice-6
+          text: Дмитрий Менделеев
+      correct: choice-1
+    answer_text: Григорий Перельман
     digest: Григорий Яковлевич Перельман не родственник Якова Исидоровича Перельмана, знаменитого популяризатора науки
     links: []
+    choice_kind: person
   - id: br-2024-02-10-q02-ru
     source_id: br-2024-02-10-q02
     source_ids:
@@ -1353,19 +1523,31 @@ questions:
     edition_source_id: br-2024-02-24-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       На могиле этого великого учёного (математика, физика, механика) был установлен памятник с изображением шара и описанного около него цилиндра. Спустя почти 200 лет по этому чертежу нашли его могилу. Кто этот учёный?
     answer:
-      accepted:
-        - Архимед
-        - Архимед Сиракузский
+      options:
+        - id: choice-1
+          text: Архимед
+        - id: choice-2
+          text: Эратосфен
+        - id: choice-3
+          text: Герон
+        - id: choice-4
+          text: Аполлоний
+        - id: choice-5
+          text: Гиппарх
+        - id: choice-6
+          text: Диофант
+      correct: choice-1
     answer_text: Архимед
     digest: |-
       Согласно рассказу Цицерона, он опознал могилу Архимеда по фигурам шара и цилиндра. Архимед вывел отношение объёмов шара и описанного цилиндра — 2 к 3.
     links:
       - title: Архимед Сиракузский (287–212 до н. э.)
         url: /ru/publications/hm-10e7ce21d4ee-ru/
+    choice_kind: person
   - id: br-2024-02-24-q02-ru
     source_id: br-2024-02-24-q02
     source_ids:
@@ -1404,6 +1586,8 @@ questions:
         - Литр
         - 1 л
         - один литр
+        - '1'
+      input: quantity
     answer_text: Литр
     digest: Литр равен одному кубическому дециметру. Куб со стороной 10 см вмещает ровно литр.
     links: []
@@ -1542,6 +1726,7 @@ questions:
     answer:
       accepted:
         - На 20%
+      input: formula
     answer_text: На 20%
     digest: Примем цену обычного дома за 100. Дом с привидениями стоит 125. Разница в 25 от цены 125 составляет 20%.
     links: []
@@ -1550,21 +1735,33 @@ questions:
     source_ids:
       - br-2024-03-23-q02
     edition_source_id: br-2024-03-23-q02
-    topic: measurement
+    topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Я рассчитал – твердит людей молва – / Весь ход времён. Но дней ведь только два / Изъял навек я из календаря: / Тот, что не знаем – завтра, не вернём – вчера. Кто автор этих волшебных строк, и он же — создатель календаря, который точнее, чем григорианский?
     answer:
-      accepted:
-        - Омар Хайям
-        - Хайям
+      options:
+        - id: choice-1
+          text: Омар Хайям
+        - id: choice-2
+          text: Аль-Хорезми
+        - id: choice-3
+          text: Аль-Бируни
+        - id: choice-4
+          text: Ибн аль-Хайсам
+        - id: choice-5
+          text: Бхаскара II
+        - id: choice-6
+          text: Брахмагупта
+      correct: choice-1
     answer_text: Омар Хайям
     digest: Омар Хайям участвовал в создании календаря Джалали. Его поэтическое наследие известно прежде всего по четверостишиям,
       рубаи.
     links:
       - title: Хайям, Омар (Гияс ад-Дин Абу-ль-Фатх Омар ибн Ибрахим аль-Хайям Нишапури, 1048–1131)
         url: /ru/publications/hm-98e3394759f9-ru/
+    choice_kind: person
   - id: br-2024-03-23-q03-ru
     source_id: br-2024-03-23-q03
     source_ids:
@@ -1592,11 +1789,20 @@ questions:
     edition_source_id: br-2024-03-30-q01
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: Геометрическое место точек на плоскости, равноудалённых от одной точки, это — …
     answer:
-      solution: Окружность с центром в данной точке
-    answer_text: Окружность с центром в данной точке
+      options:
+        - id: choice-1
+          text: Окружность
+        - id: choice-2
+          text: Луч
+        - id: choice-3
+          text: Прямая
+        - id: choice-4
+          text: Точка
+      correct: choice-1
+    answer_text: Окружность
     digest: Расстояние от центра до любой точки окружности постоянно и равно её радиусу.
     links:
       - title: Геометрическое место точек «на козах»
@@ -1608,14 +1814,20 @@ questions:
     edition_source_id: br-2024-03-30-q02
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Геометрическое место точек на плоскости, равноудалённых от обеих сторон угла, это — …
     answer:
-      accepted:
-        - Биссектриса данного угла
-        - биссектриса
-        - биссектриса угла
-    answer_text: Биссектриса данного угла
+      options:
+        - id: choice-1
+          text: Биссектриса угла
+        - id: choice-2
+          text: Медиана
+        - id: choice-3
+          text: Касательная
+        - id: choice-4
+          text: Окружность
+      correct: choice-1
+    answer_text: Биссектриса угла
     digest: |-
       Внутри угла расстояния до его сторон равны у точек на биссектрисе. Это видно из равенства двух прямоугольных треугольников, которые получаются при опускании перпендикуляров на стороны.
     links:
@@ -1648,11 +1860,20 @@ questions:
     edition_source_id: br-2024-04-06-q01
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: Геометрическое место точек на плоскости, равноудалённых от данной прямой, это — …
     answer:
-      solution: Две параллельные прямые, удалённые от прямой на это расстояние
-    answer_text: Две параллельные прямые, удалённые от прямой на это расстояние
+      options:
+        - id: choice-1
+          text: Две параллельные прямые
+        - id: choice-2
+          text: Две пересекающиеся прямые
+        - id: choice-3
+          text: Одна окружность
+        - id: choice-4
+          text: Пара концентрических окружностей
+      correct: choice-1
+    answer_text: Две параллельные прямые
     digest: |-
       Множество точек на заданном положительном расстоянии от прямой состоит из двух прямых. Они проходят по разные стороны от исходной, параллельно ей.
     links:
@@ -1710,8 +1931,6 @@ questions:
     links:
       - title: Геометрическое место точек «на козах»
         url: /ru/publications/hm-tt-566fdd46b3b8-ru/
-    author_explanation: |-
-      Две дуги окружностей одинакового радиуса, для которых данный отрезок является общей хордой, причём из дуг исключены концы отрезка. Вписанные углы, опирающиеся на эту хорду, равны данному углу
   - id: br-2024-04-13-q02-ru
     source_id: br-2024-04-13-q02
     source_ids:
@@ -1719,20 +1938,25 @@ questions:
     edition_source_id: br-2024-04-13-q02
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: Геометрическое место точек на плоскости, равноудалённых от трёх точек, не лежащих на одной прямой, это — …
     answer:
-      solution: |-
-        Центр окружности, описанной вокруг треугольника с вершинами в этих точках, точка пересечения серединных перпендикуляров к сторонам
-    answer_text: |-
-      Центр окружности, описанной вокруг треугольника с вершинами в этих точках, точка пересечения серединных перпендикуляров к сторонам
+      options:
+        - id: choice-1
+          text: Центр описанной окружности
+        - id: choice-2
+          text: Центр вписанной окружности
+        - id: choice-3
+          text: Точка пересечения медиан
+        - id: choice-4
+          text: Точка пересечения высот
+      correct: choice-1
+    answer_text: Центр описанной окружности
     digest: |-
       Равенство расстояний до любой пары точек задаёт серединный перпендикуляр. Пересечение двух таких перпендикуляров равноудалено от всех трёх точек.
     links:
       - title: Геометрическое место точек «на козах»
         url: /ru/publications/hm-tt-566fdd46b3b8-ru/
-    author_explanation: |-
-      Центр окружности, описанной вокруг треугольника с вершинами в этих точках, точка пересечения серединных перпендикуляров к сторонам
   - id: br-2024-04-13-q03-ru
     source_id: br-2024-04-13-q03
     source_ids:
@@ -1740,12 +1964,21 @@ questions:
     edition_source_id: br-2024-04-13-q03
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: |-
       Геометрическое место точек на плоскости, находящихся в треугольнике, равноудалённых от всех сторон данного треугольника, это — …
     answer:
-      solution: Центр вписанной в треугольник окружности, точка пересечения биссектрис
-    answer_text: Центр вписанной в треугольник окружности, точка пересечения биссектрис
+      options:
+        - id: choice-1
+          text: Центр вписанной окружности
+        - id: choice-2
+          text: Центр описанной окружности
+        - id: choice-3
+          text: Точка пересечения медиан
+        - id: choice-4
+          text: Точка пересечения высот
+      correct: choice-1
+    answer_text: Центр вписанной окружности
     digest: |-
       Точка внутри треугольника, равноудалённая от двух его сторон, лежит на биссектрисе соответствующего угла. Пересечение биссектрис равноудалено от всех трёх сторон.
     links:
@@ -1800,6 +2033,8 @@ questions:
     answer:
       accepted:
         - 2 минуты
+        - '2'
+      input: quantity
     answer_text: 2 минуты
     digest: За одну минуту они вместе съедают 1/6 + 1/3 = 1/2 части банки
     links: []
@@ -1810,11 +2045,16 @@ questions:
     edition_source_id: br-2024-04-27-q02
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: |-
       Согласны ли вы с утверждением: «Если прямоугольные участки огорожены заборами одинаковой длины, то площади этих участков равны?»
     answer:
-      solution: Нет
+      options:
+        - id: choice-1
+          text: Нет
+        - id: choice-2
+          text: Да
+      correct: choice-1
     answer_text: Нет
     digest: У прямоугольников 1 × 5 и 2 × 4 одинаковый периметр 12. Их площади равны 5 и 8.
     links: []
@@ -1825,11 +2065,16 @@ questions:
     edition_source_id: br-2024-04-27-q03
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: |-
       Согласны ли вы с утверждением: «Если прямоугольные участки огорожены заборами одинаковой длины, то наибольшую площадь этих участков имеет квадрат?»
     answer:
-      solution: Да
+      options:
+        - id: choice-1
+          text: Да
+        - id: choice-2
+          text: Нет
+      correct: choice-1
     answer_text: Да
     digest: При фиксированной сумме длин сторон их произведение максимально, когда стороны равны. Это следует из (a − b)²
       ≥ 0.
@@ -1847,6 +2092,8 @@ questions:
     answer:
       accepted:
         - 60 км/ч
+        - '60'
+      input: quantity
     answer_text: 60 км/ч
     digest: |-
       Разница во времени равна шести часам. За это время при общей скорости поезд проходит дополнительные 360 км, поэтому скорость равна 60 км/ч.
@@ -1924,6 +2171,8 @@ questions:
         - Процент
         - один процент
         - 1%
+        - '1'
+      input: quantity
     answer_text: Процент
     digest: Один процент означает одну сотую. Поэтому 1% от числа x равен x/100.
     links: []
@@ -1950,11 +2199,20 @@ questions:
     edition_source_id: br-2024-05-18-q01
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: Через три различные точки пространства может проходить несколько плоскостей в этом случае. В каком?
     answer:
-      solution: Если точки лежат на одной прямой
-    answer_text: Если точки лежат на одной прямой
+      options:
+        - id: choice-1
+          text: Точки лежат на одной прямой
+        - id: choice-2
+          text: Точки образуют прямоугольный треугольник
+        - id: choice-3
+          text: Точки образуют равносторонний треугольник
+        - id: choice-4
+          text: Точки лежат на одной окружности
+      correct: choice-1
+    answer_text: Точки лежат на одной прямой
     digest: Через прямую можно провести бесконечно много плоскостей. Все они содержат три точки, лежащие на этой прямой.
     links: []
   - id: br-2024-05-18-q02-ru
@@ -1970,13 +2228,10 @@ questions:
     answer:
       solution: |-
         Да. 31 декабря. Решение: Вася говорит правду, если он делает это заявление первого января, его день рождения приходится на 31 декабря, и ему в этот момент 11 лет. В этом случае позавчера, то есть 30 декабря, Васе было 10 лет. 31 декабря прошлого года Васе исполнилось 11 лет, 12 лет ему исполнится 31 декабря текущего года, а 31 декабря следующего года ему будет 13 лет.
-    answer_text: |-
-      Да. 31 декабря. Решение: Вася говорит правду, если он делает это заявление первого января, его день рождения приходится на 31 декабря, и ему в этот момент 11 лет. В этом случае позавчера, то есть 30 декабря, Васе было 10 лет. 31 декабря прошлого года Васе исполнилось 11 лет, 12 лет ему исполнится 31 декабря текущего года, а 31 декабря следующего года ему будет 13 лет.
+    answer_text: Да, 31 декабря.
     digest: |-
       Вася говорит 1 января, на следующий день после своего одиннадцатого дня рождения. Позавчера ему было 10. В конце этого года ему будет 12, а в следующем — 13.
     links: []
-    author_explanation: |-
-      Да. 31 декабря. Решение: Вася говорит правду, если он делает это заявление первого января, его день рождения приходится на 31 декабря, и ему в этот момент 11 лет. В этом случае позавчера, то есть 30 декабря, Васе было 10 лет. 31 декабря прошлого года Васе исполнилось 11 лет, 12 лет ему исполнится 31 декабря текущего года, а 31 декабря следующего года ему будет 13 лет.
   - id: br-2024-05-18-q03-ru
     source_id: br-2024-05-18-q03
     source_ids:
@@ -2017,16 +2272,28 @@ questions:
     edition_source_id: br-2024-05-25-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Хотя формула для вычисления площади треугольника через его стороны была известна ещё Архимеду, названа она в честь этого греческого математика. Назовите имя этого человека.
     answer:
-      accepted:
-        - Герон
-        - Герон Александрийский
+      options:
+        - id: choice-1
+          text: Герон
+        - id: choice-2
+          text: Аполлоний
+        - id: choice-3
+          text: Гиппарх
+        - id: choice-4
+          text: Диофант
+        - id: choice-5
+          text: Фалес
+        - id: choice-6
+          text: Зенон
+      correct: choice-1
     answer_text: Герон
     digest: 'Формула Герона даёт площадь по трём сторонам a, b, c и полупериметру s: S = √(s(s − a)(s − b)(s − c)).'
     links: []
+    choice_kind: person
   - id: br-2024-05-25-q03-ru
     source_id: br-2024-05-25-q03
     source_ids:
@@ -2072,11 +2339,19 @@ questions:
     edition_source_id: br-2024-06-01-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Согласно одной легенде, число, приблизительно равное 25.8, является корнем зла. Что тогда есть зло?
     answer:
-      accepted:
-        - '666'
+      options:
+        - id: choice-1
+          text: '666'
+        - id: choice-2
+          text: '665'
+        - id: choice-3
+          text: '667'
+        - id: choice-4
+          text: '664'
+      correct: choice-1
     answer_text: '666'
     digest: 25,8² = 665,64, что близко к 666. Загадка обыгрывает «число зверя» и математический смысл слова «корень».
     links: []
@@ -2131,6 +2406,8 @@ questions:
     answer:
       accepted:
         - 5 минут
+        - '5'
+      input: quantity
     answer_text: 5 минут
     digest: |-
       За минуту Миша сокращает разрыв ровно на расстояние, которое Вася проходит за минуту. На отыгрыш пяти минут ему нужно пять минут.
@@ -2224,6 +2501,7 @@ questions:
         - 2×2=4
         - 2 * 2 = 4
         - 2 * 2 равно 4
+      input: formula
     answer_text: Дважды два — четыре
     digest: Дважды взять по два — значит сложить 2 и 2. В песне это известное равенство повторяется в припеве.
     links: []
@@ -2326,11 +2604,19 @@ questions:
     edition_source_id: br-2024-07-06-q01
     topic: combinatorics
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: В шахматном турнире участвовали 7 человек. Каждый сыграл с каждым по одной партии. Сколько партий было сыграно?
     answer:
-      accepted:
-        - '21'
+      options:
+        - id: choice-1
+          text: '21'
+        - id: choice-2
+          text: '20'
+        - id: choice-3
+          text: '22'
+        - id: choice-4
+          text: '19'
+      correct: choice-1
     answer_text: '21'
     digest: |-
       У каждого участника шесть соперников. Делим 7 × 6 пополам, потому что подсчёт от каждого игрока учитывает каждую партию дважды.
@@ -2422,19 +2708,28 @@ questions:
     source_ids:
       - br-2024-07-20-q01
     edition_source_id: br-2024-07-20-q01
-    topic: arithmetic
+    topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Можете ли назвать имя древнегреческого математика, который отсеял простые числа, с помощью решета?
     answer:
-      accepted:
-        - Эратосфен
+      options:
+        - id: choice-1
+          text: Эратосфен
+        - id: choice-2
+          text: Герон
+        - id: choice-3
+          text: Аполлоний
+        - id: choice-4
+          text: Гиппарх
+      correct: choice-1
     answer_text: Эратосфен
     digest: |-
       В решете Эратосфена после очередного простого числа вычёркивают его составные кратные. Невычеркнутые числа больше единицы оказываются простыми.
     links:
       - title: 'Эратосфен: всюду второй'
         url: /ru/publications/hm-0b315578e49a-ru/
+    choice_kind: person
   - id: br-2024-07-20-q02-ru
     source_id: br-2024-07-20-q02
     source_ids:
@@ -2478,12 +2773,12 @@ questions:
     topic: history
     difficulty: beginner
     format: short_input
-    prompt: 'Вопрос от учителя истории: «Название какого месяца года произошло от латинского слова «десять»?'
+    prompt: Название какого месяца произошло от латинского слова «десять»?
     answer:
       accepted:
         - Декабрь
     answer_text: Декабрь
-    digest: December
+    digest: В древнеримском календаре, который начинался с марта, декабрь был десятым месяцем.
     links: []
   - id: br-2024-07-27-q02-ru
     source_id: br-2024-07-27-q02
@@ -2525,12 +2820,20 @@ questions:
     edition_source_id: br-2024-09-07-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Дедушка спрашивает: «Если я проживу ещё половину того, что я прожил, да ещё 1 год, то мне будет 100 лет. Сколько лет мне сейчас?»
     answer:
-      accepted:
-        - '66'
+      options:
+        - id: choice-1
+          text: '66'
+        - id: choice-2
+          text: '65'
+        - id: choice-3
+          text: '67'
+        - id: choice-4
+          text: '64'
+      correct: choice-1
     answer_text: '66'
     digest: Если сейчас дедушке x лет, то x + x/2 + 1 = 100. Отсюда x = 66.
     links: []
@@ -2578,12 +2881,20 @@ questions:
     edition_source_id: br-2024-09-14-q01
     topic: arithmetic
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Вопрос от полицейского города Небудёмкино: известно, что бандиты спрятались в квартире, в номере которой есть цифра 9. Сколько квартир придётся обойти, чтобы поймать преступников, если в доме 100 квартир?
     answer:
-      accepted:
-        - '19'
+      options:
+        - id: choice-1
+          text: '19'
+        - id: choice-2
+          text: '18'
+        - id: choice-3
+          text: '20'
+        - id: choice-4
+          text: '17'
+      correct: choice-1
     answer_text: '19'
     digest: |-
       В номерах от 1 до 99 есть десять номеров с девяткой на месте единиц и десять с девяткой на месте десятков. Номер 99 попал в обе группы, поэтому номеров 19.
@@ -2621,15 +2932,20 @@ questions:
     edition_source_id: br-2024-09-14-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Как вы думаете, где пересекаются высоты у прямоугольного треугольника?
     answer:
-      accepted:
-        - На вершине прямого угла
-        - в вершине прямого угла
-        - в вершине угла 90°
-        - в вершине между катетами
-    answer_text: На вершине прямого угла
+      options:
+        - id: choice-1
+          text: В вершине прямого угла
+        - id: choice-2
+          text: В середине гипотенузы
+        - id: choice-3
+          text: В середине одного из катетов
+        - id: choice-4
+          text: В точке пересечения медиан
+      correct: choice-1
+    answer_text: В вершине прямого угла
     digest: Два катета сами служат высотами. Оба проходят через вершину прямого угла, где с ними пересекается и высота к гипотенузе.
     links: []
   - id: br-2024-09-21-q01-ru
@@ -2783,6 +3099,8 @@ questions:
     answer:
       accepted:
         - 2 см
+        - '2'
+      input: quantity
     answer_text: 2 см
     digest: В 240 страницах 120 листов. При 60 листах на сантиметр это 2 см без учёта переплёта.
     links: []
@@ -2858,11 +3176,19 @@ questions:
     edition_source_id: br-2024-10-19-q01
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: 'Можете ли вы догадаться, какая цифра заменена буквой Х в выражении: 9Х : 1Х = Х?'
     answer:
-      accepted:
-        - '6'
+      options:
+        - id: choice-1
+          text: '6'
+        - id: choice-2
+          text: '5'
+        - id: choice-3
+          text: '7'
+        - id: choice-4
+          text: '4'
+      correct: choice-1
     answer_text: '6'
     digest: Подстановка 6 даёт 96 ÷ 16 = 6. В общем виде 90 + x = x(10 + x), откуда (x − 6)(x + 15) = 0.
     links: []
@@ -2994,12 +3320,20 @@ questions:
     edition_source_id: br-2024-11-09-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       К Айболиту на приём пришли звери: все, кроме двух, собаки; все, кроме двух, — кошки; все, кроме двух — зайцы! Сколько животных пришло к Айболиту?
     answer:
-      accepted:
-        - '3'
+      options:
+        - id: choice-1
+          text: '3'
+        - id: choice-2
+          text: '2'
+        - id: choice-3
+          text: '4'
+        - id: choice-4
+          text: '1'
+      correct: choice-1
     answer_text: '3'
     digest: |-
       Если пришли одна собака, одна кошка и один заяц, для каждого вида ровно два животных относятся к другим видам. Из равных чисел исключений следует, что представителей трёх видов поровну.
@@ -3098,10 +3432,15 @@ questions:
     edition_source_id: br-2024-11-23-q01
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: Верно ли, что катет в равнобедренном прямоугольном треугольнике равен половине гипотенузы?
     answer:
-      solution: Нет
+      options:
+        - id: choice-1
+          text: Нет
+        - id: choice-2
+          text: Да
+      correct: choice-1
     answer_text: Нет
     digest: Если каждый катет равен a, по теореме Пифагора гипотенуза равна a√2. Поэтому катет в √2 раз меньше гипотенузы.
     links: []
@@ -3147,11 +3486,16 @@ questions:
     edition_source_id: br-2024-11-30-q01
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: Верно ли, что центром описанной около равнобедренного прямоугольного треугольника окружности является середина
       гипотенузы?
     answer:
-      solution: Да
+      options:
+        - id: choice-1
+          text: Да
+        - id: choice-2
+          text: Нет
+      correct: choice-1
     answer_text: Да
     digest: Угол, опирающийся на диаметр, прямой. Поэтому гипотенуза является диаметром описанной окружности, а её середина
       — центром.
@@ -3217,6 +3561,8 @@ questions:
         - 1 час
         - час
         - один час
+        - '1'
+      input: quantity
     answer_text: 1 час
     digest: |-
       Ответ предполагает 12-часовой механический будильник без выбора утра и вечера. Ближайшее девять часов после восьми вечера наступает через час.
@@ -3359,18 +3705,33 @@ questions:
     edition_source_id: br-2024-12-28-q02
     topic: history
     difficulty: expert
-    format: short_input
+    format: single_choice
     prompt: |-
       Однажды великого учёного спросили: «Какая разница между временем и бесконечностью?» Он ответил: «У меня нет времени, чтобы объяснить это вам, а у вас не хватит бесконечности, чтобы это понять!» Кто он?
     answer:
-      accepted:
-        - Альберт Эйнштейн
-        - Эйнштейн
-        - А. Эйнштейн
+      options:
+        - id: choice-1
+          text: Альберт Эйнштейн
+        - id: choice-2
+          text: Мауриц Эшер
+        - id: choice-3
+          text: Роджер Пенроуз
+        - id: choice-4
+          text: Мартин Гарднер
+        - id: choice-5
+          text: Гарольд Коксетер
+        - id: choice-6
+          text: Джон Конвей
+        - id: choice-7
+          text: Ричард Бакминстер Фуллер
+        - id: choice-8
+          text: Феликс Клейн
+      correct: choice-1
     answer_text: Альберт Эйнштейн
     digest: |-
       Шутку обычно приписывают Эйнштейну. Она противопоставляет ограниченное время для объяснения и бесконечно долгую попытку его понять.
     links: []
+    choice_kind: person
   - id: br-2024-12-28-q03-ru
     source_id: br-2024-12-28-q03
     source_ids:
@@ -3499,11 +3860,19 @@ questions:
     edition_source_id: br-2025-02-02-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Найдите значение выражения XCVI + CXLIV.
     answer:
-      accepted:
-        - '240'
+      options:
+        - id: choice-1
+          text: '240'
+        - id: choice-2
+          text: '239'
+        - id: choice-3
+          text: '241'
+        - id: choice-4
+          text: '238'
+      correct: choice-1
     answer_text: '240'
     digest: 96 + 144 = 240
     links: []
@@ -3519,6 +3888,8 @@ questions:
     answer:
       accepted:
         - 15 см
+        - '15'
+      input: quantity
     answer_text: 15 см
     digest: После первого этапа осталось 3 + 9 = 12 см, то есть четыре пятых исходной длины. Длина свечи равна 12 × 5/4 =
       15 см.
@@ -3687,11 +4058,19 @@ questions:
     edition_source_id: br-2025-03-01-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Какую цифру надо приписать к числу 25771, чтобы получившееся шестизначное число делилось на 12?
     answer:
-      accepted:
-        - '2'
+      options:
+        - id: choice-1
+          text: '2'
+        - id: choice-2
+          text: '1'
+        - id: choice-3
+          text: '3'
+        - id: choice-4
+          text: '0'
+      correct: choice-1
     answer_text: '2'
     digest: Последние две цифры 12 кратны 4. Сумма цифр числа 257712 равна 24 и кратна 3. Значит, число делится на 12.
     links: []
@@ -3737,11 +4116,19 @@ questions:
     edition_source_id: br-2025-03-08-q03
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: В феврале 2024 года 2 февраля было пятницей. Сколько вторников было в феврале 2024 года?
     answer:
-      accepted:
-        - '4'
+      options:
+        - id: choice-1
+          text: '4'
+        - id: choice-2
+          text: '3'
+        - id: choice-3
+          text: '5'
+        - id: choice-4
+          text: '2'
+      correct: choice-1
     answer_text: '4'
     digest: Вторники выпали на 6, 13, 20 и 27 февраля. Следующий вторник уже в марте.
     links: []
@@ -3752,11 +4139,19 @@ questions:
     edition_source_id: br-2025-03-15-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Назовите наименьшее трёхзначное число, кратное 3, если его первая цифра равна 7.
     answer:
-      accepted:
-        - '702'
+      options:
+        - id: choice-1
+          text: '702'
+        - id: choice-2
+          text: '701'
+        - id: choice-3
+          text: '703'
+        - id: choice-4
+          text: '700'
+      correct: choice-1
     answer_text: '702'
     digest: 'Первое число с начальной семёркой — 700. Проверяем суммы цифр: 7, 8 и 9. Первое кратное трём — 702.'
     links: []
@@ -4055,12 +4450,20 @@ questions:
     edition_source_id: br-2025-05-17-q02
     topic: arithmetic
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Я задумал число, прибавил к нему 5, разделил полученное число на 5, от результата отнял 5 и то, что получилось, умножил на 5. Тогда я получил 5. Какое число я задумал?
     answer:
-      accepted:
-        - '25'
+      options:
+        - id: choice-1
+          text: '25'
+        - id: choice-2
+          text: '24'
+        - id: choice-3
+          text: '26'
+        - id: choice-4
+          text: '23'
+      correct: choice-1
     answer_text: '25'
     digest: Если начать с x, операции дают 5((x + 5)/5 − 5) = x − 20. При результате 5 начальное число равно 25.
     links: []
@@ -4177,13 +4580,21 @@ questions:
       - br-2025-06-14-q01
     edition_source_id: br-2025-06-14-q01
     topic: geometry
-    difficulty: beginner
-    format: self_check
-    prompt: |-
-      Известна теория Карла Фридриха Гаусса построений правильных многоугольников. Какие из следующих n-угольников нельзя построить циркулем и линейкой: при n = 7, 8, 9, 10?
+    difficulty: expert
+    format: single_choice
+    prompt: Какие из этих правильных многоугольников нельзя построить циркулем и линейкой?
     answer:
-      solution: n = 7, 9
-    answer_text: n = 7, 9
+      options:
+        - id: choice-1
+          text: 7- и 9-угольник
+        - id: choice-2
+          text: 7- и 10-угольник
+        - id: choice-3
+          text: 8- и 9-угольник
+        - id: choice-4
+          text: 8- и 10-угольник
+      correct: choice-1
+    answer_text: 7- и 9-угольник
     digest: |-
       По критерию Гаусса — Ванцеля нечётные простые множители числа сторон должны быть разными простыми числами Ферма. Семь не является числом Ферма, а в девятке множитель 3 повторяется.
     links:
@@ -4195,19 +4606,20 @@ questions:
       - br-2025-06-14-q02
     edition_source_id: br-2025-06-14-q02
     topic: measurement
-    difficulty: intermediate
-    format: self_check
+    difficulty: expert
+    format: single_choice
     prompt: Можно ли разделить окружность на 360 равных частей циркулем и линейкой?
     answer:
-      solution: Нет. 360 = 2*2*2*3*3*5. Среди нечётных простых сомножителей, на которые разлагается 360, имеются два одинаковых
-        (3 и 3)
-    answer_text: Нет. 360 = 2*2*2*3*3*5. Среди нечётных простых сомножителей, на которые разлагается 360, имеются два одинаковых
-      (3 и 3)
+      options:
+        - id: choice-1
+          text: Нет
+        - id: choice-2
+          text: Да
+      correct: choice-1
+    answer_text: Нет
     digest: |-
       360 = 2³ × 3² × 5. Критерий Гаусса — Ванцеля допускает лишь различные нечётные простые множители Ферма. Множитель 3 встречается дважды.
     links: []
-    author_explanation: Нет. 360 = 2*2*2*3*3*5. Среди нечётных простых сомножителей, на которые разлагается 360, имеются два
-      одинаковых (3 и 3)
   - id: br-2025-06-14-q03-ru
     source_id: br-2025-06-14-q03
     source_ids:
@@ -4285,6 +4697,8 @@ questions:
     answer:
       accepted:
         - 4 кг
+        - '4'
+      input: quantity
     answer_text: 4 кг
     digest: |-
       Разница между целым кочаном и четырьмя пятыми его массы составляет одну пятую. Если одна пятая равна 4/5 кг, то весь кочан весит 4 кг.
@@ -4296,12 +4710,20 @@ questions:
     edition_source_id: br-2025-06-28-q02
     topic: arithmetic
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Наши руки как счётный прибор когда-то использовались таким образом. Применялись двенадцать фаланг на четырёх пальцах одной руки (по три на каждом пальце, не считая большого пальца) и пять пальцев на другой руке. Таким образом, можно было легко насчитать любое число от 1 до 60. Вопрос: до какого числа досчитали, если на первой руке использовали все фаланги трёх пальцев, а во второй — три пальца?
     answer:
-      accepted:
-        - '45'
+      options:
+        - id: choice-1
+          text: '45'
+        - id: choice-2
+          text: '44'
+        - id: choice-3
+          text: '46'
+        - id: choice-4
+          text: '43'
+      correct: choice-1
     answer_text: '45'
     digest: Три пальца второй руки обозначают три полные дюжины. Ещё три пальца по три фаланги дают девять. Всего 36 + 9 =
       45.
@@ -4336,7 +4758,7 @@ questions:
       - br-2025-07-05-q01
     edition_source_id: br-2025-07-05-q01
     topic: history
-    difficulty: intermediate
+    difficulty: expert
     format: short_input
     prompt: |-
       Один математик в XIX веке писал по этому поводу своему сыну, студенту-математику: «Не пытайся одолеть … ни тем способом, о котором ты писал мне, ни каким-либо другим. Я изучил все пути. Я прошёл весь беспросветный мрак этой ночи, и всякий светоч, всякую радость жизни я в ней похоронил. Ради бога, молю тебя, оставь эту материю, потому что она может лишить тебя всего твоего времени, здоровья, покоя, всего счастья твоей жизни». Вопрос: одолеть что? И ещё: кому адресовано письмо?
@@ -4379,11 +4801,20 @@ questions:
     edition_source_id: br-2025-07-05-q03
     topic: history
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: В формате «А» в качестве листа А0 взят лист, имеющий размеры 1189 × 841 мм. Почему размеры листа выбраны так?
     answer:
-      solution: Его площадь равна одному квадратному метру
-    answer_text: Его площадь равна одному квадратному метру
+      options:
+        - id: choice-1
+          text: Чтобы площадь листа была примерно 1 м²
+        - id: choice-2
+          text: Чтобы периметр листа был 1 м
+        - id: choice-3
+          text: Чтобы получить диагональ длиной 1 м
+        - id: choice-4
+          text: Чтобы получить квадрат после одного сгиба
+      correct: choice-1
+    answer_text: Чтобы площадь листа была примерно 1 м²
     digest: |-
       У формата A площадь листа A0 по замыслу равна 1 м², а стороны относятся как √2 к 1. Стандартные размеры округлены до миллиметров, поэтому их произведение лишь приблизительно равно 1 м².
     links: []
@@ -4394,12 +4825,24 @@ questions:
     edition_source_id: br-2025-07-12-q01
     topic: measurement
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      Есть линейка и штангенциркуль. Чем объясняется повышенная точность результатов измерения штангенциркулем в сравнении с измерениями при помощи обычной линейки?
+    format: single_choice
+    prompt: За счёт чего штангенциркуль с нониусом позволяет измерять точнее обычной линейки?
     answer:
-      solution: Наличием дополнительной шкалы на подвижной рамке, которая называется нониус или верньер
-    answer_text: Наличием дополнительной шкалы на подвижной рамке, которая называется нониус или верньер
+      options:
+        - id: choice-1
+          text: За счёт дополнительной подвижной шкалы
+        - id: choice-2
+          text: За счёт более длинной основной шкалы
+        - id: choice-3
+          text: За счёт одинакового шага обеих шкал
+        - id: choice-4
+          text: За счёт поворота шкалы на 90°
+        - id: choice-5
+          text: За счёт удвоения измеряемого размера
+        - id: choice-6
+          text: За счёт подсчёта только целых делений
+      correct: choice-1
+    answer_text: За счёт дополнительной подвижной шкалы
     digest: |-
       На нониусе ищут штрих, точно совпавший со штрихом основной шкалы. Его номер показывает долю младшего деления, которую нужно прибавить к показанию шкалы.
     links:
@@ -4476,8 +4919,6 @@ questions:
     digest: |-
       Геометрический принцип состоит в отражении из одного фокуса эллипсоида в другой. За счёт этого волны, испущенные из первого фокуса, концентрируются у второго.
     links: []
-    author_explanation: |-
-      На оптико-геометрических свойствах эллипса, или эллипсоида вращения. Оптическое свойство эллипса: если поместить точечный источник излучения («лампочку») в один из фокусов эллипса и включить его, то лучи, отразившись от эллипса, соберутся во втором фокусе. При этом все лучи придут во второй фокус одновременно, так как для каждого луча длина пройденного пути будет одна и та же, по определению эллипса
   - id: br-2025-07-19-q03-ru
     source_id: br-2025-07-19-q03
     source_ids:
@@ -4485,18 +4926,23 @@ questions:
     edition_source_id: br-2025-07-19-q03
     topic: arithmetic
     difficulty: intermediate
-    format: self_check
-    prompt: Можно ли обычный лист бумаги сложить пополам десять раз? Во сколько раз при этом увеличится толщина бумаги?
+    format: single_choice
+    prompt: Представьте, что лист удалось сложить пополам десять раз. Во сколько раз увеличилось бы число слоёв?
     answer:
-      solution: |-
-        Нет, толщина увеличивается в геометрической прогрессии. После первого складывания пополам толщина бумаги увеличится вдвое, после второго — вчетверо, и очень скоро практические возможности будут исчерпаны. После десятого — это два в десятой степени раз: 2¹⁰ = 1024. Попробуйте согнуть столько раз. Считается, что обычный лист бумаги, даже с максимальными усилиями, невозможно сложить пополам более 7–8 раз
-    answer_text: |-
-      Нет, толщина увеличивается в геометрической прогрессии. После первого складывания пополам толщина бумаги увеличится вдвое, после второго — вчетверо, и очень скоро практические возможности будут исчерпаны. После десятого — это два в десятой степени раз: 2¹⁰ = 1024. Попробуйте согнуть столько раз. Считается, что обычный лист бумаги, даже с максимальными усилиями, невозможно сложить пополам более 7–8 раз
+      options:
+        - id: choice-1
+          text: В 1024 раза
+        - id: choice-2
+          text: В 20 раз
+        - id: choice-3
+          text: В 100 раз
+        - id: choice-4
+          text: В 512 раз
+      correct: choice-1
+    answer_text: В 1024 раза
     digest: |-
       При каждом идеальном складывании число слоёв удваивается. Десять складываний дали бы 2¹⁰ = 1024 слоя. Для обычного листа мешают толщина и уменьшение размеров.
     links: []
-    author_explanation: |-
-      Нет, толщина увеличивается в геометрической прогрессии. После первого складывания пополам толщина бумаги увеличится вдвое, после второго — вчетверо, и очень скоро практические возможности будут исчерпаны. После десятого — это два в десятой степени раз: 2¹⁰ = 1024. Попробуйте согнуть столько раз. Считается, что обычный лист бумаги, даже с максимальными усилиями, невозможно сложить пополам более 7–8 раз
   - id: br-2025-07-26-q02-ru
     source_id: br-2025-07-26-q02
     source_ids:
@@ -4658,7 +5104,7 @@ questions:
       «кусает».'
     answer:
       solution: Нет. Из «р влечёт за собой q» не следует, что из «не р влечёт за собой не q»
-    answer_text: Нет. Из «р влечёт за собой q» не следует, что из «не р влечёт за собой не q»
+    answer_text: Нет.
     digest: Из «лает ⇒ не кусает» следует «кусает ⇒ не лает». Отсутствие лая ещё ничего не говорит о том, кусается ли собака.
     links: []
   - id: br-2025-09-20-q03-ru
@@ -4695,8 +5141,6 @@ questions:
       Гость из номера 1 перебирается в номер 2, гость из номера 2 перебирается в номер 3 и т. д. Теперь номер 1 свободен, и место для ночлега находится для всех. Другой вариант: каждый гость переезжает в апартаменты с номером вдвое больше, чем был
     digest: Переселяем гостя из номера n в номер n + 1. У каждого есть новый номер, а номер 1 освобождается.
     links: []
-    author_explanation: |-
-      Гость из номера 1 перебирается в номер 2, гость из номера 2 перебирается в номер 3 и т. д. Теперь номер 1 свободен, и место для ночлега находится для всех. Другой вариант: каждый гость переезжает в апартаменты с номером вдвое больше, чем был
   - id: br-2025-09-27-q02-ru
     source_id: br-2025-09-27-q02
     source_ids:
@@ -4778,9 +5222,13 @@ questions:
       В ирландской столице Дублине на мосту Брум висит памятная табличка: «На этом месте 16 октября 1843 года во время прогулки сэр Уильям Роуэн Гамильтон в минуту гениального прозрения открыл формулу, определяющую умножение … и нацарапал её на камнях этого моста». Умножение каких новых чисел открыл Гамильтон?
     answer:
       accepted:
-        - Кватернионов
-        - кватернионы
-    answer_text: Кватернионов
+        - Кватернионы
+        - кватернион
+        - кватернионов
+        - кватернионами
+        - кватерниона
+        - числа Гамильтона
+    answer_text: Кватернионы
     digest: |-
       Гамильтон связал кватернионы с правилом i² = j² = k² = ijk = −1. Коммутативность умножения для кватернионов в общем случае не выполняется.
     links: []
@@ -4829,11 +5277,20 @@ questions:
     edition_source_id: br-2025-10-18-q01
     topic: history
     difficulty: intermediate
-    format: self_check
-    prompt: Почему множество рациональных чисел обозначают Q?
+    format: single_choice
+    prompt: Почему множество рациональных чисел обозначают ℚ?
     answer:
-      solution: Q — первая буква английского слова «Quotient», частное
-    answer_text: Q — первая буква английского слова «Quotient», частное
+      options:
+        - id: choice-1
+          text: От английского quotient — «частное»
+        - id: choice-2
+          text: От английского quantity — «величина»
+        - id: choice-3
+          text: От английского quarter — «четверть»
+        - id: choice-4
+          text: От английского question — «вопрос»
+      correct: choice-1
+    answer_text: От английского quotient — «частное»
     digest: |-
       Рациональное число записывается как частное двух целых чисел с ненулевым знаменателем. Английское quotient означает «частное».
     links: []
@@ -4979,12 +5436,20 @@ questions:
     edition_source_id: br-2025-11-15-q01
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Как можно построить треугольник с суммой углов 270 градусов?
     answer:
-      accepted:
-        - На поверхности сферы в сферической геометрии
-    answer_text: На поверхности сферы в сферической геометрии
+      options:
+        - id: choice-1
+          text: На поверхности сферы
+        - id: choice-2
+          text: На плоскости
+        - id: choice-3
+          text: На поверхности цилиндра без пересечения шва
+        - id: choice-4
+          text: В любой евклидовой плоскости
+      correct: choice-1
+    answer_text: На поверхности сферы
     digest: |-
       Кратчайшие пути между двумя точками на сфере называются дугами больших кругов. Они соединяют точки вдоль круговых дуг, центры которых совпадают с центром сферы. Дуги большого круга интерпретируются как прямые в сферической тригонометрии. Несложно нарисовать треугольник, все три угла которого равны 90°, начав с Северного полюса
     links: []
@@ -5029,21 +5494,31 @@ questions:
     edition_source_id: br-2025-11-22-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       На 1888 год Парижская Академия наук объявила для получения одной из самых больших своих премий тему: «Задача о вращении твёрдого тела вокруг неподвижной точки». Какой математик получил эту премию, который по этому поводу написал: «Задача, которая ускользала от величайших математиков, задача, которую назвали математическою русалкою, оказалась схваченной...» кем?
     answer:
-      accepted:
-        - Софья Васильевна Ковалевская
-        - Софья Ковалевская
-        - Ковалевская
-        - Ковалёвская
-    answer_text: Софья Васильевна Ковалевская
+      options:
+        - id: choice-1
+          text: Софья Ковалевская
+        - id: choice-2
+          text: Софи Жермен
+        - id: choice-3
+          text: Ада Лавлейс
+        - id: choice-4
+          text: Мэри Сомервилль
+        - id: choice-5
+          text: Мария Гаэтана Аньези
+        - id: choice-6
+          text: Эмми Нётер
+      correct: choice-1
+    answer_text: Софья Ковалевская
     digest: |-
       Софья Ковалевская получила премию Бордена за исследование вращения твёрдого тела вокруг неподвижной точки. Один из интегрируемых случаев носит её имя.
     links:
       - title: Ковалевская, Софья Васильевна (1850–1891)
         url: /ru/publications/hm-2a80036b1d7a-ru/
+    choice_kind: person
   - id: br-2025-11-22-q03-ru
     source_id: br-2025-11-22-q03
     source_ids:
@@ -5131,19 +5606,30 @@ questions:
     edition_source_id: br-2025-12-06-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Великий русский учёный называл «Арифметику» Леонтия Филипповича Магницкого и «Грамматику» Мелетия Смотрицкого «вратами своей учёности». «Арифметику» он выучил наизусть. Кто этот учёный?
     answer:
-      accepted:
-        - Михаил Васильевич Ломоносов
-        - Михаил Ломоносов
-        - Ломоносов
-    answer_text: Михаил Васильевич Ломоносов
+      options:
+        - id: choice-1
+          text: Михаил Ломоносов
+        - id: choice-2
+          text: Леонтий Магницкий
+        - id: choice-3
+          text: Николай Лузин
+        - id: choice-4
+          text: Андрей Колмогоров
+        - id: choice-5
+          text: Пётр Козловский
+        - id: choice-6
+          text: Николай Лобачевский
+      correct: choice-1
+    answer_text: Михаил Ломоносов
     digest: По известному рассказу о его детстве, Михаил Ломоносов называл книги Магницкого и Смотрицкого «вратами своей учёности».
     links:
       - title: Магницкий, Леонтий Филиппович (1669–1739)
         url: /ru/publications/hm-f8243aa3fd71-ru/
+    choice_kind: person
   - id: br-2025-12-06-q02-ru
     source_id: br-2025-12-06-q02
     source_ids:
@@ -5157,15 +5643,12 @@ questions:
     answer:
       solution: |-
         Да. Теорема Гаусса-Ванцеля: «Правильный n-угольник можно построить с помощью циркуля и линейки тогда и только тогда, когда n есть произведение степени двойки и различных простых чисел Ферма.» Числа Ферма имеют вид: Fₖ = 2^2ᵏ + 1 , k∈N₀, где F₄ = 2¹⁶ + 1 = 65537
-    answer_text: |-
-      Да. Теорема Гаусса-Ванцеля: «Правильный n-угольник можно построить с помощью циркуля и линейки тогда и только тогда, когда n есть произведение степени двойки и различных простых чисел Ферма.» Числа Ферма имеют вид: Fₖ = 2^2ᵏ + 1 , k∈N₀, где F₄ = 2¹⁶ + 1 = 65537
+    answer_text: Да.
     digest: |-
       65537 = 2¹⁶ + 1 — простое число Ферма. По критерию Гаусса — Ванцеля правильный многоугольник с таким числом сторон строится циркулем и линейкой.
     links:
       - title: Гаусс, Иоганн Карл Фридрих (1777–1855)
         url: /ru/publications/hm-0d1a666f8783-ru/
-    author_explanation: |-
-      Да. Теорема Гаусса-Ванцеля: «Правильный n-угольник можно построить с помощью циркуля и линейки тогда и только тогда, когда n есть произведение степени двойки и различных простых чисел Ферма.» Числа Ферма имеют вид: Fₖ = 2^2ᵏ + 1 , k∈N₀, где F₄ = 2¹⁶ + 1 = 65537
   - id: br-2025-12-06-q03-ru
     source_id: br-2025-12-06-q03
     source_ids:
@@ -5191,23 +5674,31 @@ questions:
     edition_source_id: br-2025-12-13-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Знаменитый английский математик Сильвестер (1814–1897) назвал этого известного русского математика «победителем простых чисел, который первый стеснил их капризный поток в алгебраические границы». Этот математик вычислил «хорошие» границы количества простых чисел до любого натурального числа. Кто этот русский математик?
     answer:
-      accepted:
-        - Пафнутий Львович Чебышёв
-        - Пафнутий Львович Чебышев
-        - Пафнутий Чебышёв
-        - Пафнутий Чебышев
-        - Чебышёв
-        - Чебышев
-    answer_text: Пафнутий Львович Чебышёв
+      options:
+        - id: choice-1
+          text: Пафнутий Чебышёв
+        - id: choice-2
+          text: Михаил Остроградский
+        - id: choice-3
+          text: Андрей Марков
+        - id: choice-4
+          text: Дмитрий Менделеев
+        - id: choice-5
+          text: Алексей Крылов
+        - id: choice-6
+          text: Михаил Ломоносов
+      correct: choice-1
+    answer_text: Пафнутий Чебышёв
     digest: |-
       Чебышёв получил оценки числа простых до заданной границы. Его имя также связано с доказательством существования простого числа между n и 2n для n > 1.
     links:
       - title: Чебышёв, Пафнутий Львович (1821–1894)
         url: /ru/publications/hm-e95fa8609e6f-ru/
+    choice_kind: person
   - id: br-2025-12-13-q02-ru
     source_id: br-2025-12-13-q02
     source_ids:
@@ -5254,18 +5745,29 @@ questions:
     edition_source_id: br-2025-12-20-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       «Алгебра — это та же геометрия в словах, лишь оперирует она символами. Геометрия — это не что иное, как алгебра, воплощённая в фигурах.» Так сказала известная французская женщина-математик XVIII–XIX века. Кто же эта женщина, математик, механик и философ?
     answer:
-      accepted:
-        - Софи Жермен (1776–1831)
-        - Софи Жермен
-        - Жермен
-    answer_text: Софи Жермен (1776–1831)
+      options:
+        - id: choice-1
+          text: Софи Жермен
+        - id: choice-2
+          text: Ада Лавлейс
+        - id: choice-3
+          text: Мэри Сомервилль
+        - id: choice-4
+          text: Мария Гаэтана Аньези
+        - id: choice-5
+          text: Эмми Нётер
+        - id: choice-6
+          text: Мэри Картрайт
+      correct: choice-1
+    answer_text: Софи Жермен
     digest: |-
       В приведённой мысли алгебра и геометрия описывают связанные идеи через символы и фигуры. В загадке высказывание приписано французской математику Софи Жермен.
     links: []
+    choice_kind: person
   - id: br-2025-12-20-q02-ru
     source_id: br-2025-12-20-q02
     source_ids:
@@ -5307,35 +5809,50 @@ questions:
     source_ids:
       - br-2025-12-27-q01
     edition_source_id: br-2025-12-27-q01
-    topic: geometry
+    topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       «Геометрические знания составляют основу всей точной науки, а самобытность геометрии Лобачевского — зарю самостоятельного развития науки в России. Посев научный взойдёт для жатвы народной. Почётный член Казанского университета …» Этими словами в телеграмме по случаю открытия памятника Лобачевскому в Казани (1896) откликнулся выдающийся российский химик. Кто именно?
     answer:
-      accepted:
-        - Дмитрий Иванович Менделеев (1834–1907)
-        - Дмитрий Менделеев
-        - Менделеев
-        - Д. И. Менделеев
-    answer_text: Дмитрий Иванович Менделеев (1834–1907)
+      options:
+        - id: choice-1
+          text: Дмитрий Менделеев
+        - id: choice-2
+          text: Алексей Крылов
+        - id: choice-3
+          text: Михаил Ломоносов
+        - id: choice-4
+          text: Леонтий Магницкий
+        - id: choice-5
+          text: Николай Лузин
+        - id: choice-6
+          text: Андрей Колмогоров
+      correct: choice-1
+    answer_text: Дмитрий Менделеев
     digest: |-
       В телеграмме к открытию памятника Лобачевскому геометрию связал с самостоятельным развитием науки Дмитрий Менделеев. В загадке он назван почётным членом Казанского университета.
     links:
       - title: Про Лобачевского
         url: /ru/publications/hm-e60565409494-ru/
+    choice_kind: person
   - id: br-2025-12-27-q02-ru
     source_id: br-2025-12-27-q02
     source_ids:
       - br-2025-12-27-q02
     edition_source_id: br-2025-12-27-q02
     topic: algebra
-    difficulty: intermediate
-    format: self_check
+    difficulty: expert
+    format: single_choice
     prompt: Можно ли два одинаковых военных подразделения, построенные в квадраты, перестроить в один квадрат?
     answer:
-      solution: Нет. Целые стороны этих квадратов a и b должны будут удовлетворять уравнению a² = 2b²
-    answer_text: Нет. Целые стороны этих квадратов a и b должны будут удовлетворять уравнению a² = 2b²
+      options:
+        - id: choice-1
+          text: Нет
+        - id: choice-2
+          text: Да
+      correct: choice-1
+    answer_text: Нет
     digest: Объединение двух квадратов со стороной b требует квадрата со стороной b√2. При целом ненулевом b это число не
       бывает целым.
     links: []
@@ -5361,21 +5878,31 @@ questions:
     source_ids:
       - br-2026-01-17-q01
     edition_source_id: br-2026-01-17-q01
-    topic: logic
+    topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Митрофанушка в комедии «Недоросль» говорил, что дверь, прилаженная к своему месту, есть имя прилагательное, а дверь, лежащая в чулане и не пристроенная к месту, есть имя существительное. Многие математические предложения долгое время оставались «существительными» в смысле Митрофанушки: они существовали, но не находили применения. Но рано или поздно всякая правильная математическая идея находила применение в том или ином деле». Так сказал известный русский математик, академик, создатель русской школы кораблестроения. Кто же этот математик?
     answer:
-      accepted:
-        - Академик Алексей Николаевич Крылов (1863–1945)
-        - Алексей Крылов
-        - Крылов
-        - А. Н. Крылов
-    answer_text: Академик Алексей Николаевич Крылов (1863–1945)
+      options:
+        - id: choice-1
+          text: Алексей Крылов
+        - id: choice-2
+          text: Михаил Ломоносов
+        - id: choice-3
+          text: Леонтий Магницкий
+        - id: choice-4
+          text: Николай Лузин
+        - id: choice-5
+          text: Андрей Колмогоров
+        - id: choice-6
+          text: Пётр Козловский
+      correct: choice-1
+    answer_text: Алексей Крылов
     digest: |-
       Слова о «существительных» и «прилагательных» иллюстрируют, как абстрактная теория со временем приобретает практическое применение. В архиве высказывание отнесено к Алексею Крылову.
     links: []
+    choice_kind: person
   - id: br-2026-01-17-q02-ru
     source_id: br-2026-01-17-q02
     source_ids:
@@ -5394,10 +5921,6 @@ questions:
     digest: |-
       Центральная плоскость, перпендикулярная диагонали куба, пересекает шесть его рёбер в серединах. Получившиеся шесть сторон и шесть углов равны.
     links: []
-    author_note:
-      source_id: br-2026-01-17-comment-01
-      text: |-
-        Если куб пересечь плоскостью, проходящей через его центр перпендикулярно к диагонали, получится правильный шестиугольник (правильный, потому что все его стороны и углы равны), который проходит через середины шести ребер куба. Это сечение является одним из самых симметричных и его форма обусловлена перпендикулярностью плоскости к пространственной диагонали куба.
   - id: br-2026-01-17-q03-ru
     source_id: br-2026-01-17-q03
     source_ids:
@@ -5411,6 +5934,7 @@ questions:
     answer:
       accepted:
         - Похудел на 2,8%
+      input: formula
     answer_text: Похудел на 2,8%
     digest: 'Решение: 0,75 × 1,2 × 0,9 × 1,2 = 0,972.'
     links: []
@@ -5496,21 +6020,31 @@ questions:
     edition_source_id: br-2026-01-31-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Если и в наше время находятся люди, «не приемлющие» неевклидову геометрию, то стоит ли удивляться осторожности великого математика, который в 1829 году писал, что вряд ли опубликует при жизни результат своих исследований по неевклидовой геометрии, ибо опасается «криков беотийцев». Кто этот великий математик?
     answer:
-      accepted:
-        - «Король математиков» Карл Фридрих Гаусс (1777–1855)
-        - Карл Фридрих Гаусс
-        - Карл Гаусс
-        - Гаусс
-    answer_text: «Король математиков» Карл Фридрих Гаусс (1777–1855)
+      options:
+        - id: choice-1
+          text: Карл Фридрих Гаусс
+        - id: choice-2
+          text: Адриен-Мари Лежандр
+        - id: choice-3
+          text: Якоб Штейнер
+        - id: choice-4
+          text: Уильям Роуэн Гамильтон
+        - id: choice-5
+          text: Артур Кэли
+        - id: choice-6
+          text: Джеймс Джозеф Сильвестр
+      correct: choice-1
+    answer_text: Карл Фридрих Гаусс
     digest: |-
       Гаусс переписывался о возможности неевклидовой геометрии. Выражение о «криках беотийцев» передаёт его опасение столкнуться с непониманием.
     links:
       - title: Гаусс, Иоганн Карл Фридрих (1777–1855)
         url: /ru/publications/hm-0d1a666f8783-ru/
+    choice_kind: person
   - id: br-2026-01-31-q03-ru
     source_id: br-2026-01-31-q03
     source_ids:
@@ -5523,12 +6057,10 @@ questions:
       Можно ли разрезать квадрат на семь (не обязательно равных) квадратов? Если можно, то нарисуйте или опишите вариант разрезания.
     answer:
       solution: Да, можно. Например, разрежем квадрат на четыре равных квадрата, потом один из них ещё на четыре равных квадрата.
-    answer_text: Да, можно. Например, разрежем квадрат на четыре равных квадрата, потом один из них ещё на четыре равных квадрата.
+    answer_text: Да.
     digest: Первое деление даёт четыре равных квадрата. Если один из четырёх заменить четырьмя меньшими, получим 4 − 1 + 4
       = 7.
     links: []
-    author_explanation: Да, можно. Например, разрежем квадрат на четыре равных квадрата, потом один из них ещё на четыре равных
-      квадрата.
   - id: br-2026-02-07-q01-ru
     source_id: br-2026-02-07-q01
     source_ids:
@@ -5612,39 +6144,51 @@ questions:
       - br-2026-02-14-q02
     edition_source_id: br-2026-02-14-q02
     topic: history
-    difficulty: intermediate
-    format: self_check
+    difficulty: expert
+    format: single_choice
     prompt: |-
-      Доля блондинов среди голубоглазых больше, чем их доля среди всего населения. Верно ли, что доля голубоглазых среди блондинов больше, чем их доля среди всего населения?
+      Доля блондинов среди голубоглазых выше, чем во всём населении. Верно ли, что доля голубоглазых среди блондинов тоже выше, чем во всём населении?
     answer:
-      solution: |-
-        Да. Пусть: Б — общее количество блондинов, Г — общее количество голубоглазых, БГ — количество голубоглазых блондинов, Н — общее количество людей. По условию, доля блондинов среди голубоглазых (БГ/Г) больше, чем доля блондинов среди всего населения (Б/Н). Чтобы ответить на вопрос, нужно сравнить долю голубоглазых среди блондинов (БГ/Б) с долей голубоглазых среди всего населения (Г/Н). (БГ/Г) > (Б/Н). Умножим обе части на (Г/Б). (БГ/Г)(Г/Б) > (Б/Н)(Г/Б). Значит, (БГ/Б) > (Г/Н)
-    answer_text: |-
-      Да. Пусть: Б — общее количество блондинов, Г — общее количество голубоглазых, БГ — количество голубоглазых блондинов, Н — общее количество людей. По условию, доля блондинов среди голубоглазых (БГ/Г) больше, чем доля блондинов среди всего населения (Б/Н). Чтобы ответить на вопрос, нужно сравнить долю голубоглазых среди блондинов (БГ/Б) с долей голубоглазых среди всего населения (Г/Н). (БГ/Г) > (Б/Н). Умножим обе части на (Г/Б). (БГ/Г)(Г/Б) > (Б/Н)(Г/Б). Значит, (БГ/Б) > (Г/Н)
+      options:
+        - id: choice-1
+          text: Да
+        - id: choice-2
+          text: Нет
+      correct: choice-1
+    answer_text: Да
     digest: Пусть B и G — размеры двух групп, C — их пересечение, N — всё население. Из C/G > B/N следует CN > BG, а значит,
       C/B > G/N.
     links: []
-    author_explanation: |-
-      Да. Пусть: Б — общее количество блондинов, Г — общее количество голубоглазых, БГ — количество голубоглазых блондинов, Н — общее количество людей. По условию, доля блондинов среди голубоглазых (БГ/Г) больше, чем доля блондинов среди всего населения (Б/Н). Чтобы ответить на вопрос, нужно сравнить долю голубоглазых среди блондинов (БГ/Б) с долей голубоглазых среди всего населения (Г/Н). (БГ/Г) > (Б/Н). Умножим обе части на (Г/Б). (БГ/Г)(Г/Б) > (Б/Н)(Г/Б). Значит, (БГ/Б) > (Г/Н)
   - id: br-2026-02-14-q03-ru
     source_id: br-2026-02-14-q03
     source_ids:
       - br-2026-02-14-q03
     edition_source_id: br-2026-02-14-q03
-    topic: measurement
+    topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Итальянский математик XVIII века в работе Le geometria del compasso («Геометрия циркуля», 1797), доказал, что всякая задача на построение, разрешимая с помощью циркуля и линейки, разрешима и с помощью только циркуля. Можете ли вы назвать имя этого математика?
     answer:
-      accepted:
-        - Лоренцо Маскерони (1750–1800)
-        - Лоренцо Маскерони
-        - Маскерони
-    answer_text: Лоренцо Маскерони (1750–1800)
+      options:
+        - id: choice-1
+          text: Лоренцо Маскерони
+        - id: choice-2
+          text: Георг Кантор
+        - id: choice-3
+          text: Давид Гильберт
+        - id: choice-4
+          text: Рихард Дедекинд
+        - id: choice-5
+          text: Карл Вейерштрасс
+        - id: choice-6
+          text: Леопольд Кронекер
+      correct: choice-1
+    answer_text: Лоренцо Маскерони
     digest: |-
       Теорема Мора — Маскерони утверждает, что точки классических построений циркулем и линейкой можно получить одним циркулем. Построение прямой при этом означает построение двух её точек.
     links: []
+    choice_kind: person
   - id: br-2026-02-21-q01-ru
     source_id: br-2026-02-21-q01
     source_ids:
@@ -5657,13 +6201,10 @@ questions:
     answer:
       solution: |-
         Да. Определим число различных танцевальных пар. Если число кавалеров принять за k, то число пар было 3k, если число дам принять за m, то число пар было 3m. Так как 3k = 3m, то k = m.
-    answer_text: |-
-      Да. Определим число различных танцевальных пар. Если число кавалеров принять за k, то число пар было 3k, если число дам принять за m, то число пар было 3m. Так как 3k = 3m, то k = m.
+    answer_text: Да.
     digest: Число танцевальных пар можно посчитать как 3k по кавалерам и как 3d по дамам. Поскольку пары одни и те же, 3k
       = 3d.
     links: []
-    author_explanation: |-
-      Да. Определим число различных танцевальных пар. Если число кавалеров принять за k, то число пар было 3k, если число дам принять за m, то число пар было 3m. Так как 3k = 3m, то k = m.
   - id: br-2026-02-21-q02-ru
     source_id: br-2026-02-21-q02
     source_ids:
@@ -5671,20 +6212,35 @@ questions:
     edition_source_id: br-2026-02-21-q02
     topic: history
     difficulty: expert
-    format: short_input
+    format: single_choice
     prompt: |-
       Этот математик, один из основоположников математического анализа, не раз встречался с императором Петром I. В дальнейшем это привело к одобрению Петром создания Академии наук в Петербурге. Назовите этого математика.
     answer:
-      accepted:
-        - Готфрид Вильгельм Лейбниц (1646–1716)
-        - Лейбниц
-        - Готфрид Лейбниц
-    answer_text: Готфрид Вильгельм Лейбниц (1646–1716)
+      options:
+        - id: choice-1
+          text: Готфрид Лейбниц
+        - id: choice-2
+          text: Рене Декарт
+        - id: choice-3
+          text: Блез Паскаль
+        - id: choice-4
+          text: Пьер Ферма
+        - id: choice-5
+          text: Якоб Бернулли
+        - id: choice-6
+          text: Христиан Гюйгенс
+        - id: choice-7
+          text: Джон Уоллис
+        - id: choice-8
+          text: Леонард Эйлер
+      correct: choice-1
+    answer_text: Готфрид Лейбниц
     digest: |-
       Лейбниц обсуждал с Петром I организацию науки и образования в России. Петербургская академия была учреждена позже, уже после смерти Лейбница.
     links:
       - title: Лейбниц Готфрид Вильгельм
         url: /ru/publications/hm-b28e6968ce51-ru/
+    choice_kind: person
   - id: br-2026-02-21-q03-ru
     source_id: br-2026-02-21-q03
     source_ids:
@@ -5692,11 +6248,16 @@ questions:
     edition_source_id: br-2026-02-21-q03
     topic: arithmetic
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Может ли произведение цифр натурального числа равняться 528?
     answer:
-      solution: Нет. 528 = 2 × 2 × 2 × 2 × 3 × 11. 528 делится на 11, такой цифры в десятичной системе счисления нет
-    answer_text: Нет. 528 = 2 × 2 × 2 × 2 × 3 × 11. 528 делится на 11, такой цифры в десятичной системе счисления нет
+      options:
+        - id: choice-1
+          text: Нет
+        - id: choice-2
+          text: Да
+      correct: choice-1
+    answer_text: Нет
     digest: |-
       528 содержит простой множитель 11. Ни одна ненулевая десятичная цифра на 11 не делится, поэтому произведение таких цифр тоже не делится на 11.
     links: []
@@ -5712,8 +6273,7 @@ questions:
     answer:
       solution: |-
         Нет. Среднее арифметическое лежит между минимумом и максимумом значений. Поэтому если значения не все равны, то обязательно найдётся хотя бы одно ниже среднего. А если вдруг все одинаковы, то каждый равен среднему, но не выше него. Поэтому лозунг невыполним по определению среднего.
-    answer_text: |-
-      Нет. Среднее арифметическое лежит между минимумом и максимумом значений. Поэтому если значения не все равны, то обязательно найдётся хотя бы одно ниже среднего. А если вдруг все одинаковы, то каждый равен среднему, но не выше него. Поэтому лозунг невыполним по определению среднего.
+    answer_text: Нет.
     digest: |-
       Среднее всегда находится между минимумом и максимумом. Поэтому ученик с минимальным результатом не может иметь результат строго выше среднего.
     links: []
@@ -5796,12 +6356,20 @@ questions:
     edition_source_id: br-2026-03-14-q03
     topic: arithmetic
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       На каждом километре шоссе между сёлами Ёлкино и Палкино стоит столб с табличкой, на одной стороне которой написано, сколько километров до Ёлкина, а на другой — сколько до Палкина. Все расстояния — целые числа. Некто заметил, что на каждом столбе сумма всех цифр равна 13. Каково расстояние от Ёлкина до Палкина?
     answer:
-      accepted:
-        - '49'
+      options:
+        - id: choice-1
+          text: '49'
+        - id: choice-2
+          text: '48'
+        - id: choice-3
+          text: '50'
+        - id: choice-4
+          text: '47'
+      correct: choice-1
     answer_text: '49'
     digest: Это самое маленькое натуральное число, сумма цифр которого равна 13. Оно удовлетворяет условиям задачи
     links: []
@@ -5812,19 +6380,30 @@ questions:
     edition_source_id: br-2026-03-21-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Кроме анализа, основными заслугами этого математика являются: создание символической логики, исследования двоичной системы счисления, а также создание вариантов арифмометров. Назовите этого математика.
     answer:
-      accepted:
-        - Готфрид Вильгельм Лейбниц (1646–1716)
-        - Лейбниц
-        - Готфрид Лейбниц
-    answer_text: Готфрид Вильгельм Лейбниц (1646–1716)
+      options:
+        - id: choice-1
+          text: Готфрид Лейбниц
+        - id: choice-2
+          text: Рене Декарт
+        - id: choice-3
+          text: Блез Паскаль
+        - id: choice-4
+          text: Пьер Ферма
+        - id: choice-5
+          text: Якоб Бернулли
+        - id: choice-6
+          text: Христиан Гюйгенс
+      correct: choice-1
+    answer_text: Готфрид Лейбниц
     digest: Лейбниц описывал двоичную систему и разработал механическую машину для счёта, известную как ступенчатый вычислитель.
     links:
       - title: Лейбниц Готфрид Вильгельм
         url: /ru/publications/hm-b28e6968ce51-ru/
+    choice_kind: person
   - id: br-2026-03-21-q02-ru
     source_id: br-2026-03-21-q02
     source_ids:
@@ -5832,11 +6411,20 @@ questions:
     edition_source_id: br-2026-03-21-q02
     topic: history
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: Где больше точек, на отрезке длиной в 1 мм или на отрезке длиной в 1 м?
     answer:
-      solution: На коротком и длинном отрезках точек поровну
-    answer_text: На коротком и длинном отрезках точек поровну
+      options:
+        - id: choice-1
+          text: Число точек одинаково
+        - id: choice-2
+          text: На отрезке 1 м точек ровно в тысячу раз больше
+        - id: choice-3
+          text: На отрезке 1 мм точек больше
+        - id: choice-4
+          text: На отрезке 1 м точек ровно на тысячу больше
+      correct: choice-1
+    answer_text: Число точек одинаково
     digest: |-
       Иными словами, всегда можно установить взаимно однозначное соответствие между точками этих отрезков. Всё дело в том, как определяется равенство для бесконечных множеств.
     links: []
@@ -5878,20 +6466,31 @@ questions:
     edition_source_id: br-2026-03-28-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Где бы этот математик ни находился: в Швейцарии, Германии или России, он был ведущим математиком XVIII столетия. Назовите этого математика.
     answer:
-      accepted:
-        - Леонард Эйлер (1707–1783)
-        - Эйлер
-        - Леонард Эйлер
-    answer_text: Леонард Эйлер (1707–1783)
+      options:
+        - id: choice-1
+          text: Леонард Эйлер
+        - id: choice-2
+          text: Жозеф Луи Лагранж
+        - id: choice-3
+          text: Пьер-Симон Лаплас
+        - id: choice-4
+          text: Жан Д’Аламбер
+        - id: choice-5
+          text: Исаак Ньютон
+        - id: choice-6
+          text: Готфрид Лейбниц
+      correct: choice-1
+    answer_text: Леонард Эйлер
     digest: |-
       Леонард Эйлер родился в Базеле, работал в Берлине и дважды подолгу жил в Санкт-Петербурге. Эти места соответствуют трём подсказкам.
     links:
       - title: Леонард Эйлер и мачта на корабле
         url: /ru/publications/hm-6e2dbfd028d1-ru/
+    choice_kind: person
   - id: br-2026-03-28-q02-ru
     source_id: br-2026-03-28-q02
     source_ids:
@@ -5952,20 +6551,35 @@ questions:
     edition_source_id: br-2026-04-04-q02
     topic: history
     difficulty: expert
-    format: short_input
+    format: single_choice
     prompt: |-
       На протяжении трёх лет (с 1871 по 1874) этот математик искал доказательство того, что взаимно однозначное соответствие между точками отрезка и точками квадрата невозможно. И вдруг совершенно неожиданно ему удалось построить такое соответствие! Сначала он сам не поверил в это и даже написал математику Дедекинду: «Я вижу это, но не верю этому». Но всё же пришлось смириться с тем, что интуиция подвела его, — в квадрате оказалось ровно столько же точек, сколько и на отрезке. Кто этот математик?
     answer:
-      accepted:
-        - Георг Кантор (1845–1918), создатель теории множеств
-        - Георг Кантор
-        - Кантор
-    answer_text: Георг Кантор (1845–1918), создатель теории множеств
+      options:
+        - id: choice-1
+          text: Георг Кантор
+        - id: choice-2
+          text: Давид Гильберт
+        - id: choice-3
+          text: Рихард Дедекинд
+        - id: choice-4
+          text: Карл Вейерштрасс
+        - id: choice-5
+          text: Леопольд Кронекер
+        - id: choice-6
+          text: Бернхард Риман
+        - id: choice-7
+          text: Анри Пуанкаре
+        - id: choice-8
+          text: Феликс Клейн
+      correct: choice-1
+    answer_text: Георг Кантор
     digest: |-
-      Взаимно однозначное соответствие показывает равномощность точек отрезка и квадрата. Оно не обязано сохранять расстояния или непрерывность.
+      Годы жизни — 1845–1918. Основатель теории множеств. Взаимно однозначное соответствие показывает равномощность точек отрезка и квадрата. Оно не обязано сохранять расстояния или непрерывность.
     links:
       - title: Кантор, Георг Фердинанд Людвиг Филипп (1845–1918)
         url: /ru/publications/hm-c7c23708125b-ru/
+    choice_kind: person
   - id: br-2026-04-04-q03-ru
     source_id: br-2026-04-04-q03
     source_ids:
@@ -5997,12 +6611,21 @@ questions:
     edition_source_id: br-2026-04-11-q01
     topic: logic
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: |-
       Среди трёх футбольных мячей красный мяч тяжелее коричневого, а синий — легче красного. Какой мяч тяжелее: коричневый или синий?
     answer:
-      solution: Нельзя ответить на вопрос задачи — недостаточно исходных данных
-    answer_text: Нельзя ответить на вопрос задачи — недостаточно исходных данных
+      options:
+        - id: choice-1
+          text: По условию определить нельзя
+        - id: choice-2
+          text: Красный
+        - id: choice-3
+          text: Синий
+        - id: choice-4
+          text: Оба точно весят одинаково
+      correct: choice-1
+    answer_text: По условию определить нельзя
     digest: |-
       Из двух сравнений известно только, что красный мяч тяжелее обоих. Синий и коричневый могут весить в любом порядке или одинаково.
     links: []
@@ -6176,9 +6799,6 @@ questions:
     digest: Шесть центров граней куба становятся вершинами октаэдра. Каждый центр соединяется с центрами четырёх соседних
       граней.
     links: []
-    author_note:
-      source_id: br-2026-05-02-comment-01
-      text: Если центры граней куба соединить отрезками, то получится октаэдр — правильный многогранник.
   - id: br-2026-05-09-q01-ru
     source_id: br-2026-05-09-q01
     source_ids:
@@ -6203,12 +6823,20 @@ questions:
     edition_source_id: br-2026-05-09-q02
     topic: combinatorics
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Гоша собирает кубик Рубика. В собранном виде у кубика Рубика грани красного, жёлтого, белого, синего, зелёного и оранжевого цветов. Гоша умеет собирать правильно только две соседние грани. Сколькими способами он может выбрать две соседние грани, чтобы собрать их?
     answer:
-      accepted:
-        - '12'
+      options:
+        - id: choice-1
+          text: '12'
+        - id: choice-2
+          text: '11'
+        - id: choice-3
+          text: '13'
+        - id: choice-4
+          text: '10'
+      correct: choice-1
     answer_text: '12'
     digest: |-
       Всевозможных пар 15, но по конструкции кубика Рубика, три пары противоположных граней не могут быть собраны в соседние грани: белый напротив желтого, синий напротив зеленого и красный напротив оранжевого
@@ -6220,29 +6848,42 @@ questions:
     edition_source_id: br-2026-05-09-q03
     topic: history
     difficulty: expert
-    format: self_check
-    prompt: |-
-      В 1859 году один знаменитый математик XIX века придумал головоломку «Икосиан» («Кругосветное путешествие»). В ней нужно проложить замкнутый маршрут по «карте» так, чтобы пройти через все отмеченные точки ровно по одному разу и вернуться в исходную. Как зовут этого математика, и как теперь называется такая «карта» в математике?
+    format: single_choice
+    prompt: Кто предложил головоломку «Икосиан», в которой нужно обойти вершины додекаэдра ровно по одному разу и вернуться
+      в начало?
     answer:
-      solution: Уильям Роуэн Гамильтон. Вершины и рёбра додекаэдра образуют граф додекаэдра, на котором ищут гамильтонов цикл.
-    answer_text: Уильям Роуэн Гамильтон. Вершины и рёбра додекаэдра образуют граф додекаэдра, на котором ищут гамильтонов
-      цикл.
+      options:
+        - id: choice-1
+          text: Уильям Роуэн Гамильтон
+        - id: choice-2
+          text: Артур Кэли
+        - id: choice-3
+          text: Джеймс Джозеф Сильвестр
+        - id: choice-4
+          text: Уильям Клиффорд
+        - id: choice-5
+          text: Август де Морган
+        - id: choice-6
+          text: Иоганн Бенедикт Листинг
+        - id: choice-7
+          text: Август Мёбиус
+        - id: choice-8
+          text: Джордж Буль
+      correct: choice-1
+    answer_text: Уильям Роуэн Гамильтон
     digest: |-
       Задача «Икосиан» состоит в том, чтобы обойти вершины додекаэдра по рёбрам по одному разу и вернуться в начало. Такой замкнутый маршрут называют гамильтоновым циклом.
     links:
       - title: 'Ход конём: конь, который перепрыгнул века (Knight''s tour)'
         url: /ru/publications/hm-tt-ed8bad53e76b-ru/
-    author_note:
-      source_id: br-2026-05-09-comment-01
-      text: |-
-        Головоломка «Икосиан» (1859). Цель игры — пройти по вершинам додекаэдра, переходя от вершины к соседней, чтобы любая вершина была посещена ровно один раз, и при этом вернуться в начало. Этот маршрут образует гамильтонов цикл.
+    choice_kind: person
   - id: br-2026-05-16-q01-ru
     source_id: br-2026-05-16-q01
     source_ids:
       - br-2026-05-16-q01
     edition_source_id: br-2026-05-16-q01
     topic: arithmetic
-    difficulty: intermediate
+    difficulty: beginner
     format: short_input
     prompt: |-
       В начале XIII века в Европе ещё широко пользовались римской нумерацией, неудобной для вычислений. Книга Леонардо Пизанского сыграла большую роль в распространении индийско-арабских цифр и позиционной системы счисления. Как называлась эта книга?
@@ -6264,11 +6905,19 @@ questions:
     edition_source_id: br-2026-05-16-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Не вычисляя само число 100!, определите, сколько нулей стоит в конце его десятичной записи.
     answer:
-      accepted:
-        - '24'
+      options:
+        - id: choice-1
+          text: '24'
+        - id: choice-2
+          text: '23'
+        - id: choice-3
+          text: '25'
+        - id: choice-4
+          text: '22'
+      correct: choice-1
     answer_text: '24'
     digest: 'Число нулей определяется количеством множителей 5: 100/5 + 100/25 = 20 + 4 = 24.'
     links: []
@@ -6279,12 +6928,20 @@ questions:
     edition_source_id: br-2026-05-16-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       В кубе существуют не только диагонали граней, но и диагонали, проходящие через всё тело. Сколько таких пространственных диагоналей?
     answer:
-      accepted:
-        - '4'
+      options:
+        - id: choice-1
+          text: '4'
+        - id: choice-2
+          text: '3'
+        - id: choice-3
+          text: '5'
+        - id: choice-4
+          text: '2'
+      correct: choice-1
     answer_text: '4'
     digest: Они соединяют попарно противоположные вершины.
     links: []
@@ -6295,20 +6952,30 @@ questions:
     edition_source_id: br-2026-05-23-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       В средневековой Индии математические правила нередко излагали в стихах. Один известный учёный именно так написал «Лилавати» и другие сочинения. О каком математике идёт речь?
     answer:
-      accepted:
-        - Бхаскара II
-        - Бхаскара 2
-        - Бхаскара
-        - Бхаскарачарья
+      options:
+        - id: choice-1
+          text: Бхаскара II
+        - id: choice-2
+          text: Брахмагупта
+        - id: choice-3
+          text: Ариабхата
+        - id: choice-4
+          text: Махавира
+        - id: choice-5
+          text: Омар Хайям
+        - id: choice-6
+          text: Аль-Хорезми
+      correct: choice-1
     answer_text: Бхаскара II
     digest: Его математические тексты действительно были написаны в стихотворной форме.
     links:
       - title: 'Алгебра в стихах у Бхаскары II: когда математические правила учили наизусть'
         url: /ru/publications/hm-tt-520b5a1dc03d-ru/
+    choice_kind: person
   - id: br-2026-05-23-q02-ru
     source_id: br-2026-05-23-q02
     source_ids:
@@ -6322,6 +6989,8 @@ questions:
     answer:
       accepted:
         - 96%
+        - '96'
+      input: quantity
     answer_text: 96%
     digest: После умножения на 1,2 и затем на 0,8 получаем 0,96 от исходного.
     links: []
@@ -6332,12 +7001,20 @@ questions:
     edition_source_id: br-2026-05-23-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       В классическом магическом квадрате 3×3, составленном из чисел от 1 до 9, суммы по строкам, столбцам и диагоналям совпадают. Чему равна эта общая сумма?
     answer:
-      accepted:
-        - '15'
+      options:
+        - id: choice-1
+          text: '15'
+        - id: choice-2
+          text: '14'
+        - id: choice-3
+          text: '16'
+        - id: choice-4
+          text: '13'
+      correct: choice-1
     answer_text: '15'
     digest: Сумма в каждой строке, столбце и диагонали там одинакова и равна 15.
     links: []
@@ -6366,11 +7043,19 @@ questions:
     edition_source_id: br-2026-05-30-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Среди чисел от 1 до 100 найдите количество тех, которые делятся на 3 или на 5.
     answer:
-      accepted:
-        - '47'
+      options:
+        - id: choice-1
+          text: '47'
+        - id: choice-2
+          text: '46'
+        - id: choice-3
+          text: '48'
+        - id: choice-4
+          text: '45'
+      correct: choice-1
     answer_text: '47'
     digest: 'По формуле включений-исключений: 33 + 20 − 6 = 47.'
     links: []
@@ -6395,21 +7080,28 @@ questions:
     source_ids:
       - br-2026-06-06-q01
     edition_source_id: br-2026-06-06-q01
-    topic: measurement
+    topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       До калькуляторов, арифмометров и компьютеров учёным очень помогали специальные таблицы. Их появление обычно связывают с шотландским учёным начала XVII века. Укажите его имя.
     answer:
-      accepted:
-        - Джон Непер
-        - Непер
-        - Джон Нэйпир
+      options:
+        - id: choice-1
+          text: Джон Непер
+        - id: choice-2
+          text: Генри Бригс
+        - id: choice-3
+          text: Вильям Отред
+        - id: choice-4
+          text: Эдмунд Гантер
+      correct: choice-1
     answer_text: Джон Непер
     digest: Его работы положили начало логарифмическим вычислениям.
     links:
       - title: 'Логарифмические таблицы: эволюция'
         url: /ru/publications/hm-tt-5cbde4c21638-ru/
+    choice_kind: person
   - id: br-2026-06-06-q02-ru
     source_id: br-2026-06-06-q02
     source_ids:
@@ -6417,19 +7109,30 @@ questions:
     edition_source_id: br-2026-06-06-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       После изобретения логарифмов их нужно было превратить в по-настоящему удобный вычислительный инструмент. Главным популяризатором логарифмических таблиц после Непера считают английского математика. Кто это был?
     answer:
-      accepted:
-        - Генри Бригс
-        - Бригс
-        - Генри Бриггс
+      options:
+        - id: choice-1
+          text: Генри Бригс
+        - id: choice-2
+          text: Вильям Отред
+        - id: choice-3
+          text: Эдмунд Гантер
+        - id: choice-4
+          text: Иоганн Кеплер
+        - id: choice-5
+          text: Йост Бюрги
+        - id: choice-6
+          text: Тихо Браге
+      correct: choice-1
     answer_text: Генри Бригс
     digest: Именно он помог сделать логарифмы удобным вычислительным инструментом.
     links:
       - title: 'Логарифмические таблицы: эволюция'
         url: /ru/publications/hm-tt-5cbde4c21638-ru/
+    choice_kind: person
   - id: br-2026-06-06-q03-ru
     source_id: br-2026-06-06-q03
     source_ids:
@@ -6437,11 +7140,19 @@ questions:
     edition_source_id: br-2026-06-06-q03
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Не вычисляя степень полностью, укажите последнюю цифру числа 7²⁰²⁶.
     answer:
-      accepted:
-        - '9'
+      options:
+        - id: choice-1
+          text: '9'
+        - id: choice-2
+          text: '1'
+        - id: choice-3
+          text: '3'
+        - id: choice-4
+          text: '7'
+      correct: choice-1
     answer_text: '9'
     digest: |-
       Последние цифры степеней 7 повторяются с периодом 4 (7¹ ⟶ 7, 7² ⟶ 9, 7³ ⟶ 3, 7⁴ ⟶ 1), а степень 2026 даёт остаток 2 при делении на 4, что соответствует второй цифре в цикле (7² = 49 ⟶ 9).
@@ -6469,11 +7180,19 @@ questions:
     edition_source_id: br-2026-06-13-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Половина трети некоторого числа равна 20. Чему равно это число?
     answer:
-      accepted:
-        - '120'
+      options:
+        - id: choice-1
+          text: '120'
+        - id: choice-2
+          text: '119'
+        - id: choice-3
+          text: '121'
+        - id: choice-4
+          text: '118'
+      correct: choice-1
     answer_text: '120'
     digest: Если x/6 = 20, то x = 120.
     links: []
@@ -6521,11 +7240,19 @@ questions:
     edition_source_id: br-2026-06-20-q02
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Число диагоналей выпуклого пятиугольника равно 5. Сколько диагоналей у выпуклого десятиугольника?
     answer:
-      accepted:
-        - '35'
+      options:
+        - id: choice-1
+          text: '35'
+        - id: choice-2
+          text: '34'
+        - id: choice-3
+          text: '36'
+        - id: choice-4
+          text: '33'
+      correct: choice-1
     answer_text: '35'
     digest: По формуле n(n − 3) / 2 = 10 × 7/2 = 35.
     links: []
@@ -6536,11 +7263,19 @@ questions:
     edition_source_id: br-2026-06-20-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: У правильного икосаэдра граней очень много, а вот вершин меньше, чем можно подумать. Сколько у него вершин?
     answer:
-      accepted:
-        - '12'
+      options:
+        - id: choice-1
+          text: '12'
+        - id: choice-2
+          text: '11'
+        - id: choice-3
+          text: '13'
+        - id: choice-4
+          text: '10'
+      correct: choice-1
     answer_text: '12'
     digest: У правильного икосаэдра 20 граней, 30 рёбер и 12 вершин.
     links: []
@@ -6641,12 +7376,20 @@ questions:
     edition_source_id: br-2026-07-04-q03
     topic: combinatorics
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Если 10 человек обменяются рукопожатием так, что каждая пара пожмёт руки ровно один раз, сколько всего рукопожатий
       получится?
     answer:
-      accepted:
-        - '45'
+      options:
+        - id: choice-1
+          text: '45'
+        - id: choice-2
+          text: '44'
+        - id: choice-3
+          text: '46'
+        - id: choice-4
+          text: '43'
+      correct: choice-1
     answer_text: '45'
     digest: 'Это число пар из 10 человек: 10·9/2 = 45.'
     links: []
@@ -6657,15 +7400,28 @@ questions:
     edition_source_id: br-2026-07-11-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Чтобы к её математическим письмам относились серьёзнее, эта французская учёная подписывалась именем Monsieur Le Blanc. Назовите её.
     answer:
-      accepted:
-        - Софи Жермен
+      options:
+        - id: choice-1
+          text: Софи Жермен
+        - id: choice-2
+          text: Ада Лавлейс
+        - id: choice-3
+          text: Мэри Сомервилль
+        - id: choice-4
+          text: Мария Гаэтана Аньези
+        - id: choice-5
+          text: Эмми Нётер
+        - id: choice-6
+          text: Мэри Картрайт
+      correct: choice-1
     answer_text: Софи Жермен
     digest: Так она скрывала своё имя, чтобы серьёзнее воспринимались её математические письма.
     links: []
+    choice_kind: person
   - id: br-2026-07-11-q02-ru
     source_id: br-2026-07-11-q02
     source_ids:
@@ -6673,12 +7429,20 @@ questions:
     edition_source_id: br-2026-07-11-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Некоторые двузначные числа совпадают с числом, записанным теми же цифрами в обратном порядке. Сколько существует
       таких чисел?
     answer:
-      accepted:
-        - '9'
+      options:
+        - id: choice-1
+          text: '9'
+        - id: choice-2
+          text: '8'
+        - id: choice-3
+          text: '10'
+        - id: choice-4
+          text: '7'
+      correct: choice-1
     answer_text: '9'
     digest: Это числа 11, 22, 33, 44, 55, 66, 77, 88, 99.
     links: []
@@ -6694,6 +7458,9 @@ questions:
     answer:
       accepted:
         - 7,5°
+        - 7,5
+        - '7.5'
+      input: quantity
     answer_text: 7,5°
     digest: |-
       Минутная стрелка на 90°, часовая на 97,5°. Часовая стрелка проходит 360° за 12 часов или за 720 минут. Скорость её движения составляет 360 / 720 = 0.5° в минуту. Время, прошедшее с полудня в минутах, равно 3 × 60 + 15 = 195 минут. Значит, положение часовой стрелки относительно отметки «12» составляет 195 × 0.5 = 97,5°. Таким образом, разность между стрелками — 7,5°.
@@ -6705,15 +7472,20 @@ questions:
     edition_source_id: br-2026-07-18-q01
     topic: algebra
     difficulty: expert
-    format: short_input
-    prompt: |-
-      Имя этой русской женщины-математика вошло в название известной теоремы о дифференциальных уравнениях. Как называется эта теорема?
+    format: single_choice
+    prompt: Какая теорема о дифференциальных уравнениях носит имя Софьи Ковалевской?
     answer:
-      accepted:
-        - Теорема Коши – Ковалевской
-        - теорема Коши-Ковалевской
-        - теорема Коши-Ковалёвской
-    answer_text: Теорема Коши – Ковалевской
+      options:
+        - id: choice-1
+          text: Теорема Коши — Ковалевской
+        - id: choice-2
+          text: Теорема Пикара — Линделёфа
+        - id: choice-3
+          text: Теорема Пеано
+        - id: choice-4
+          text: Теорема Фробениуса
+      correct: choice-1
+    answer_text: Теорема Коши — Ковалевской
     digest: Это один из её самых известных вкладов.
     links:
       - title: Ковалевская, Софья Васильевна (1850–1891)
@@ -6772,12 +7544,20 @@ questions:
     edition_source_id: br-2026-07-25-q03
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       По принципу Дирихле, если в комнате собралось достаточно людей, у двоих обязательно совпадёт месяц рождения. Каково минимальное число таких людей?
     answer:
-      accepted:
-        - '13'
+      options:
+        - id: choice-1
+          text: '13'
+        - id: choice-2
+          text: '12'
+        - id: choice-3
+          text: '14'
+        - id: choice-4
+          text: '11'
+      correct: choice-1
     answer_text: '13'
     digest: Месяцев 12, а 13-й человек обязательно «попадёт» в уже занятый месяц.
     links: []
@@ -6807,11 +7587,19 @@ questions:
     edition_source_id: br-2026-08-01-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Если подряд выписать все числа от 1 до 100, сколько раз в этой записи встретится цифра 1?
     answer:
-      accepted:
-        - '21'
+      options:
+        - id: choice-1
+          text: '21'
+        - id: choice-2
+          text: '20'
+        - id: choice-3
+          text: '22'
+        - id: choice-4
+          text: '19'
+      correct: choice-1
     answer_text: '21'
     digest: В разряде единиц она встречается 10 раз, в десятках ещё 10 раз, и ещё один раз в числе 100.
     links: []
@@ -6822,11 +7610,19 @@ questions:
     edition_source_id: br-2026-08-01-q03
     topic: arithmetic
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Среди трёхзначных палиндромов найдите наименьший, который делится на 9. Какое это число?
     answer:
-      accepted:
-        - '171'
+      options:
+        - id: choice-1
+          text: '171'
+        - id: choice-2
+          text: '170'
+        - id: choice-3
+          text: '172'
+        - id: choice-4
+          text: '169'
+      correct: choice-1
     answer_text: '171'
     digest: Палиндромы вида aba делятся на 9, когда сумма цифр 2a + b кратна 9; наименьший такой трёхзначный — 171.
     links: []
@@ -6837,18 +7633,25 @@ questions:
     edition_source_id: br-2026-08-08-q01
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Этот русский математик, работавший в Казани, стал одним из создателей неевклидовой геометрии. Назовите его фамилию.
     answer:
-      accepted:
-        - Николай Лобачевский
-        - Лобачевский
-        - Н. И. Лобачевский
+      options:
+        - id: choice-1
+          text: Николай Лобачевский
+        - id: choice-2
+          text: Пафнутий Чебышёв
+        - id: choice-3
+          text: Михаил Остроградский
+        - id: choice-4
+          text: Андрей Марков
+      correct: choice-1
     answer_text: Николай Лобачевский
     digest: Он построил одну из первых неевклидовых геометрий.
     links:
       - title: Лобачевский, Николай Иванович (1792–1856)
         url: /ru/publications/hm-61e65fc9e6af-ru/
+    choice_kind: person
   - id: br-2026-08-08-q02-ru
     source_id: br-2026-08-08-q02
     source_ids:
@@ -6856,11 +7659,19 @@ questions:
     edition_source_id: br-2026-08-08-q02
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Среди всех простых чисел есть одно-единственное чётное. Какое именно?
     answer:
-      accepted:
-        - '2'
+      options:
+        - id: choice-1
+          text: '2'
+        - id: choice-2
+          text: '3'
+        - id: choice-3
+          text: '5'
+        - id: choice-4
+          text: '7'
+      correct: choice-1
     answer_text: '2'
     digest: Любое другое чётное число делится на 2 и потому не является простым.
     links: []
@@ -6875,7 +7686,7 @@ questions:
     prompt: У выпуклого четырёхугольника три угла оказались прямыми. Может ли четвёртый угол не быть прямым?
     answer:
       solution: Нет. Сумма углов четырёхугольника 360°, значит четвёртый угол тоже будет прямым.
-    answer_text: Нет. Сумма углов четырёхугольника 360°, значит четвёртый угол тоже будет прямым.
+    answer_text: Нет.
     digest: Три прямых угла дают 270°. Из суммы 360° на четвёртый угол остаётся 90°.
     links: []
   - id: br-2026-08-15-q01-ru
@@ -6887,17 +7698,29 @@ questions:
     answer_source_id: br-2026-08-15-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Эта алгебра носит имя английского математика XIX века и сегодня лежит в основе логических схем. Чьё это имя?
     answer:
-      accepted:
-        - Джордж Буль
-        - Буль
+      options:
+        - id: choice-1
+          text: Джордж Буль
+        - id: choice-2
+          text: Эдуар Люка
+        - id: choice-3
+          text: Георг Кантор
+        - id: choice-4
+          text: Давид Гильберт
+        - id: choice-5
+          text: Рихард Дедекинд
+        - id: choice-6
+          text: Карл Вейерштрасс
+      correct: choice-1
     answer_text: Джордж Буль
     digest: Его идеи легли в основу булевой алгебры и логических схем.
     links:
       - title: Джордж Буль и грех по воскресеньям
         url: /ru/publications/hm-bfaf5e7e84a6-ru/
+    choice_kind: person
   - id: br-2026-08-15-q02-ru
     source_id: br-2026-08-15-q02
     source_ids:
@@ -6905,11 +7728,19 @@ questions:
     edition_source_id: br-2026-08-15-q02
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Сумма внутренних углов выпуклого многоугольника равна 1260°. Сколько сторон у этого многоугольника?
     answer:
-      accepted:
-        - '9'
+      options:
+        - id: choice-1
+          text: '9'
+        - id: choice-2
+          text: '8'
+        - id: choice-3
+          text: '10'
+        - id: choice-4
+          text: '7'
+      correct: choice-1
     answer_text: '9'
     digest: По формуле (n − 2)·180 = 1260, значит n − 2 = 7.
     links: []
@@ -6920,12 +7751,20 @@ questions:
     edition_source_id: br-2026-08-15-q03
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: В ящике лежат только синие и чёрные носки. Сколько носков нужно вынуть вслепую, чтобы наверняка получить пару
       одного цвета?
     answer:
-      accepted:
-        - '3'
+      options:
+        - id: choice-1
+          text: '3'
+        - id: choice-2
+          text: '2'
+        - id: choice-3
+          text: '4'
+        - id: choice-4
+          text: '1'
+      correct: choice-1
     answer_text: '3'
     digest: В худшем случае первые два носка разного цвета, а третий обязательно совпадёт с одним из них.
     links: []
@@ -6936,19 +7775,30 @@ questions:
     edition_source_id: br-2026-08-22-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: С этим математиком и логиком связывают британскую работу по взлому «Энигмы» и создание машины Bombe. О ком идёт
       речь?
     answer:
-      accepted:
-        - Алан Тьюринг
-        - Тьюринг
-        - Алан Матисон Тьюринг
+      options:
+        - id: choice-1
+          text: Алан Тьюринг
+        - id: choice-2
+          text: Алонзо Чёрч
+        - id: choice-3
+          text: Курт Гёдель
+        - id: choice-4
+          text: Клод Шеннон
+        - id: choice-5
+          text: Джон фон Нейман
+        - id: choice-6
+          text: Эмиль Пост
+      correct: choice-1
     answer_text: Алан Тьюринг
     digest: Он сыграл важную роль в британской криптоаналитической работе.
     links:
       - title: Алан Тьюринг и вопрос о мыслящих машинах
         url: /ru/publications/hm-5ac2d5a436fc-ru/
+    choice_kind: person
   - id: br-2026-08-22-q02-ru
     source_id: br-2026-08-22-q02
     source_ids:
@@ -6971,12 +7821,20 @@ questions:
     edition_source_id: br-2026-08-22-q03
     topic: combinatorics
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: При броске двух обычных кубиков возможно выпадение 36 исходов. А сколько различных сумм в этих исходах вообще
       возможно?
     answer:
-      accepted:
-        - '11'
+      options:
+        - id: choice-1
+          text: '11'
+        - id: choice-2
+          text: '10'
+        - id: choice-3
+          text: '12'
+        - id: choice-4
+          text: '9'
+      correct: choice-1
     answer_text: '11'
     digest: Возможные суммы идут от 2 до 12 включительно.
     links: []
@@ -6987,11 +7845,19 @@ questions:
     edition_source_id: br-2026-08-29-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Если 3 курицы за 3 дня снесли 3 яйца, сколько яиц снесут 12 кур за 12 дней?
     answer:
-      accepted:
-        - '48'
+      options:
+        - id: choice-1
+          text: '48'
+        - id: choice-2
+          text: '47'
+        - id: choice-3
+          text: '49'
+        - id: choice-4
+          text: '46'
+      correct: choice-1
     answer_text: '48'
     digest: Одна курица несёт 1 яйцо за 3 дня, значит за 12 дней — 4 яйца; 12 кур — 48 яиц.
     links: []
@@ -7059,18 +7925,25 @@ questions:
     edition_source_id: br-2026-09-05-q02
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Эта головоломка с дисками и стержнями вошла в историю занимательной математики. Кто считается её автором?
     answer:
-      accepted:
-        - Эдуар Люка
-        - Люка
-        - Франсуа Эдуар Анатоль Люка
+      options:
+        - id: choice-1
+          text: Эдуар Люка
+        - id: choice-2
+          text: Георг Кантор
+        - id: choice-3
+          text: Давид Гильберт
+        - id: choice-4
+          text: Рихард Дедекинд
+      correct: choice-1
     answer_text: Эдуар Люка
     digest: Речь идёт про головоломку «Башни Ханоя». Он ввёл её в математическую культуру как занимательную задачу.
     links:
       - title: Головоломка «Ревнивые мужья на переправе»
         url: /ru/publications/hm-tt-f11d5b6e86c8-ru/
+    choice_kind: person
   - id: br-2026-09-05-q03-ru
     source_id: br-2026-09-05-q03
     source_ids:
@@ -7096,11 +7969,19 @@ questions:
     edition_source_id: br-2026-09-12-q01
     topic: combinatorics
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Для «Башен Ханоя» из 5 дисков требуется минимальное число ходов. Сколько именно?
     answer:
-      accepted:
-        - '31'
+      options:
+        - id: choice-1
+          text: '31'
+        - id: choice-2
+          text: '30'
+        - id: choice-3
+          text: '32'
+        - id: choice-4
+          text: '29'
+      correct: choice-1
     answer_text: '31'
     digest: По формуле 2ⁿ − 1 получаем 2⁵ − 1 = 31.
     links: []
@@ -7111,11 +7992,19 @@ questions:
     edition_source_id: br-2026-09-12-q02
     topic: geometry
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Площадь квадрата равна 72. Найдите его диагональ.
     answer:
-      accepted:
-        - '12'
+      options:
+        - id: choice-1
+          text: '12'
+        - id: choice-2
+          text: '11'
+        - id: choice-3
+          text: '13'
+        - id: choice-4
+          text: '10'
+      correct: choice-1
     answer_text: '12'
     digest: Сторона равна √72 = 6√2, а диагональ 6√2·√2 = 12.
     links: []
@@ -7152,12 +8041,20 @@ questions:
     edition_source_id: br-2026-09-19-q01
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       Натуральное число называется совершенным, если равно сумме своих собственных делителей. Какое наименьшее число обладает этим свойством?
     answer:
-      accepted:
-        - '6'
+      options:
+        - id: choice-1
+          text: '6'
+        - id: choice-2
+          text: '5'
+        - id: choice-3
+          text: '7'
+        - id: choice-4
+          text: '4'
+      correct: choice-1
     answer_text: '6'
     digest: Его собственные делители 1, 2 и 3, а их сумма равна 6.
     links:
@@ -7170,17 +8067,33 @@ questions:
     edition_source_id: br-2026-09-19-q02
     topic: history
     difficulty: expert
-    format: short_input
+    format: single_choice
     prompt: Ещё в античности был дан классический довод, что простых чисел бесконечно много. Кто автор этого доказательства?
     answer:
-      accepted:
-        - Евклид
-        - Евклид Александрийский
+      options:
+        - id: choice-1
+          text: Евклид
+        - id: choice-2
+          text: Архимед
+        - id: choice-3
+          text: Эратосфен
+        - id: choice-4
+          text: Герон
+        - id: choice-5
+          text: Аполлоний
+        - id: choice-6
+          text: Гиппарх
+        - id: choice-7
+          text: Диофант
+        - id: choice-8
+          text: Фалес
+      correct: choice-1
     answer_text: Евклид
     digest: Его доказательство — один из классических образцов математической строгости.
     links:
       - title: Евклид Александрийский (ок. 340–287 гг. до н. э.)
         url: /ru/publications/hm-1968b4484b64-ru/
+    choice_kind: person
   - id: br-2026-09-19-q03-ru
     source_id: br-2026-09-19-q03
     source_ids:
@@ -7188,11 +8101,19 @@ questions:
     edition_source_id: br-2026-09-19-q03
     topic: arithmetic
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Среди чисел от 1 до 50 найдите количество тех, которые делятся одновременно и на 4, и на 6.
     answer:
-      accepted:
-        - '4'
+      options:
+        - id: choice-1
+          text: '4'
+        - id: choice-2
+          text: '3'
+        - id: choice-3
+          text: '5'
+        - id: choice-4
+          text: '2'
+      correct: choice-1
     answer_text: '4'
     digest: 'Нужно считать кратные НОК(4,6) = 12: это 12, 24, 36, 48.'
     links: []
@@ -7223,17 +8144,26 @@ questions:
     edition_source_id: br-2026-09-26-q02
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Этот индийский математик VII века сформулировал важные правила действий с нулём и отрицательными числами. Кто
       это?
     answer:
-      accepted:
-        - Брахмагупта
+      options:
+        - id: choice-1
+          text: Брахмагупта
+        - id: choice-2
+          text: Ариабхата
+        - id: choice-3
+          text: Махавира
+        - id: choice-4
+          text: Омар Хайям
+      correct: choice-1
     answer_text: Брахмагупта
     digest: Он сформулировал ранние правила вычислений с нулём и долгом-имуществом.
     links:
       - title: Брахмагупта и «ноль как число»
         url: /ru/publications/hm-b180bf420e64-ru/
+    choice_kind: person
   - id: br-2026-09-26-q03-ru
     source_id: br-2026-09-26-q03
     source_ids:
@@ -7281,11 +8211,19 @@ questions:
     edition_source_id: br-2026-10-03-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: При каком наименьшем натуральном n сумма 1 + 2 + … + n впервые станет больше 100?
     answer:
-      accepted:
-        - '14'
+      options:
+        - id: choice-1
+          text: '14'
+        - id: choice-2
+          text: '13'
+        - id: choice-3
+          text: '15'
+        - id: choice-4
+          text: '12'
+      correct: choice-1
     answer_text: '14'
     digest: При n = 13 сумма 91, при n = 14 сумма 105.
     links: []
@@ -7296,11 +8234,19 @@ questions:
     edition_source_id: br-2026-10-03-q03
     topic: algebra
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Сколько натуральных решений имеет уравнение x + y = 10, если x и y — положительные числа?
     answer:
-      accepted:
-        - '9'
+      options:
+        - id: choice-1
+          text: '9'
+        - id: choice-2
+          text: '8'
+        - id: choice-3
+          text: '10'
+        - id: choice-4
+          text: '7'
+      correct: choice-1
     answer_text: '9'
     digest: Если x может быть от 1 до 9, то y определяется однозначно.
     links: []
@@ -7359,11 +8305,16 @@ questions:
     edition_source_id: br-2026-10-17-q02
     topic: arithmetic
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Возможна ли ситуация, когда сумма трёх нечётных чисел окажется чётной?
     answer:
-      solution: Нет. Нечётное + нечётное = чётное, а чётное + нечётное = нечётное.
-    answer_text: Нет. Нечётное + нечётное = чётное, а чётное + нечётное = нечётное.
+      options:
+        - id: choice-1
+          text: Нет
+        - id: choice-2
+          text: Да
+      correct: choice-1
+    answer_text: Нет
     digest: Два нечётных числа в сумме дают чётное. Если прибавить третье нечётное число, результат снова будет нечётным.
     links: []
   - id: br-2026-10-17-q03-ru
@@ -7403,11 +8354,19 @@ questions:
     edition_source_id: br-2026-10-24-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Если аккуратно выписать все числа от 1 до 1000, цифра 0 встретится довольно много раз. Укажите это количество.
     answer:
-      accepted:
-        - '192'
+      options:
+        - id: choice-1
+          text: '192'
+        - id: choice-2
+          text: '191'
+        - id: choice-3
+          text: '193'
+        - id: choice-4
+          text: '190'
+      correct: choice-1
     answer_text: '192'
     digest: В числах 1–99 нулей 9, в числах 100–999 ещё 180, и в числе 1000 ещё 3.
     links: []
@@ -7418,11 +8377,19 @@ questions:
     edition_source_id: br-2026-10-24-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Из одной вершины выпуклого восьмиугольника можно провести несколько диагоналей. Сколько именно?
     answer:
-      accepted:
-        - '5'
+      options:
+        - id: choice-1
+          text: '5'
+        - id: choice-2
+          text: '4'
+        - id: choice-3
+          text: '6'
+        - id: choice-4
+          text: '3'
+      correct: choice-1
     answer_text: '5'
     digest: |-
       Из одной вершины нельзя соединяться с собой и двумя соседними вершинами, остаётся 8 − 3 = 5 вершин и, соответственно, 5 диагоналей к ним.
@@ -7452,11 +8419,19 @@ questions:
     edition_source_id: br-2026-10-31-q02
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: У каждой из трёх сестёр есть брат. Сколько всего детей в этой семье?
     answer:
-      accepted:
-        - '4'
+      options:
+        - id: choice-1
+          text: '4'
+        - id: choice-2
+          text: '3'
+        - id: choice-3
+          text: '5'
+        - id: choice-4
+          text: '2'
+      correct: choice-1
     answer_text: '4'
     digest: Один и тот же брат может быть у всех трёх сестёр.
     links: []
@@ -7467,11 +8442,19 @@ questions:
     edition_source_id: br-2026-10-31-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: У правильного додекаэдра граней 12. А сколько у него рёбер?
     answer:
-      accepted:
-        - '30'
+      options:
+        - id: choice-1
+          text: '30'
+        - id: choice-2
+          text: '29'
+        - id: choice-3
+          text: '31'
+        - id: choice-4
+          text: '28'
+      correct: choice-1
     answer_text: '30'
     digest: У правильного додекаэдра 12 граней и 30 рёбер.
     links: []
@@ -7499,12 +8482,20 @@ questions:
     edition_source_id: br-2026-11-07-q02
     topic: combinatorics
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       На шахматной доске есть квадраты не только размером 1×1, но и 2×2, 3×3 и так далее. Сколько всего квадратов можно насчитать на доске 8×8?
     answer:
-      accepted:
-        - '204'
+      options:
+        - id: choice-1
+          text: '204'
+        - id: choice-2
+          text: '203'
+        - id: choice-3
+          text: '205'
+        - id: choice-4
+          text: '202'
+      correct: choice-1
     answer_text: '204'
     digest: 'Нужно сложить квадраты всех размеров: 1² + 2² + … + 8² = 204.'
     links:
@@ -7574,11 +8565,19 @@ questions:
     edition_source_id: br-2026-11-14-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: В прямоугольном треугольнике гипотенуза равна 13, а катеты отличаются на 7. Чему равен больший катет?
     answer:
-      accepted:
-        - '12'
+      options:
+        - id: choice-1
+          text: '12'
+        - id: choice-2
+          text: '11'
+        - id: choice-3
+          text: '13'
+        - id: choice-4
+          text: '10'
+      correct: choice-1
     answer_text: '12'
     digest: Подходит тройка 5, 12, 13; кроме того, из условий a² + b² = 169 и b − a = 7 получаем b = 12.
     links: []
@@ -7608,11 +8607,19 @@ questions:
     edition_source_id: br-2026-11-21-q02
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: На сетке из 2×3 клеток можно увидеть прямоугольники самых разных размеров. Сколько их всего?
     answer:
-      accepted:
-        - '18'
+      options:
+        - id: choice-1
+          text: '18'
+        - id: choice-2
+          text: '17'
+        - id: choice-3
+          text: '19'
+        - id: choice-4
+          text: '16'
+      correct: choice-1
     answer_text: '18'
     digest: 'Нужно выбрать 2 из 3 горизонтальных линий и 2 из 4 вертикальных: 3·6 = 18.'
     links: []
@@ -7638,16 +8645,23 @@ questions:
     edition_source_id: br-2026-11-28-q01
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Именно этот математик ввёл привычные буквы x, y, z для неизвестных величин. Назовите его.
     answer:
-      accepted:
-        - Рене Декарт
-        - Декарт
-        - Р. Декарт
+      options:
+        - id: choice-1
+          text: Рене Декарт
+        - id: choice-2
+          text: Блез Паскаль
+        - id: choice-3
+          text: Пьер Ферма
+        - id: choice-4
+          text: Якоб Бернулли
+      correct: choice-1
     answer_text: Рене Декарт
     digest: Эта запись стала классической в алгебре.
     links: []
+    choice_kind: person
   - id: br-2026-11-28-q03-ru
     source_id: br-2026-11-28-q03
     source_ids:
@@ -7699,11 +8713,19 @@ questions:
     edition_source_id: br-2026-12-05-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Пять прямых могут разбить круг на несколько частей. На сколько максимально частей можно разрезать круг пятью прямыми?
     answer:
-      accepted:
-        - '16'
+      options:
+        - id: choice-1
+          text: '16'
+        - id: choice-2
+          text: '15'
+        - id: choice-3
+          text: '17'
+        - id: choice-4
+          text: '14'
+      correct: choice-1
     answer_text: '16'
     digest: 'Это максимум для 5 прямых: 5·6/2 + 1 = 16.'
     links: []
@@ -7750,18 +8772,28 @@ questions:
     edition_source_id: br-2026-12-19-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Невозможные лестницы, мозаики и игры с симметрией сделали этого художника особенно любимым у математиков. Назовите
       его.
     answer:
-      accepted:
-        - Мауриц Эшер
-        - Эшер
-        - Мориц Эшер
-        - М. К. Эшер
+      options:
+        - id: choice-1
+          text: Мауриц Эшер
+        - id: choice-2
+          text: Роджер Пенроуз
+        - id: choice-3
+          text: Мартин Гарднер
+        - id: choice-4
+          text: Гарольд Коксетер
+        - id: choice-5
+          text: Джон Конвей
+        - id: choice-6
+          text: Ричард Бакминстер Фуллер
+      correct: choice-1
     answer_text: Мауриц Эшер
     digest: Его искусство тесно связано с симметриями и парадоксальными фигурами.
     links: []
+    choice_kind: person
   - id: br-2026-12-19-q02-ru
     source_id: br-2026-12-19-q02
     source_ids:
@@ -7769,11 +8801,19 @@ questions:
     edition_source_id: br-2026-12-19-q02
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Само название этого правильного многогранника подсказывает число его граней. Сколько граней у тетраэдра?
     answer:
-      accepted:
-        - '4'
+      options:
+        - id: choice-1
+          text: '4'
+        - id: choice-2
+          text: '3'
+        - id: choice-3
+          text: '5'
+        - id: choice-4
+          text: '2'
+      correct: choice-1
     answer_text: '4'
     digest: Само слово «тетраэдр» и означает четырёхгранник.
     links: []
@@ -7784,11 +8824,19 @@ questions:
     edition_source_id: br-2026-12-19-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Если провести на плоскости 6 прямых в общем положении, на сколько областей они могут разбить плоскость максимально?
     answer:
-      accepted:
-        - '22'
+      options:
+        - id: choice-1
+          text: '22'
+        - id: choice-2
+          text: '21'
+        - id: choice-3
+          text: '23'
+        - id: choice-4
+          text: '20'
+      correct: choice-1
     answer_text: '22'
     digest: Максимум равен n(n+1)/2 + 1, при n = 6 получаем 22.
     links: []
@@ -7816,17 +8864,28 @@ questions:
     edition_source_id: br-2026-12-26-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       С «невозможными фигурами» и непериодическими мозаиками связан не только Эшер, но и британский математик, придумавший знаменитые плитки. О ком идёт речь?
     answer:
-      accepted:
-        - Роджер Пенроуз
-        - Пенроуз
-        - сэр Роджер Пенроуз
+      options:
+        - id: choice-1
+          text: Роджер Пенроуз
+        - id: choice-2
+          text: Мартин Гарднер
+        - id: choice-3
+          text: Гарольд Коксетер
+        - id: choice-4
+          text: Джон Конвей
+        - id: choice-5
+          text: Ричард Бакминстер Фуллер
+        - id: choice-6
+          text: Феликс Клейн
+      correct: choice-1
     answer_text: Роджер Пенроуз
     digest: Его мозаики стали очень известны и за пределами математики.
     links: []
+    choice_kind: person
   - id: br-2026-12-26-q03-ru
     source_id: br-2026-12-26-q03
     source_ids:
@@ -7840,8 +8899,12 @@ questions:
       accepted:
         - 2ⁿ − 1
         - 2^n - 1
+        - 2**n-1
+        - 2 в степени n минус 1
+        - два в степени n минус один
         - 2^n − 1
         - 2^n-1
+      input: formula
     answer_text: 2ⁿ − 1
     digest: Каждый новый диск удваивает работу и добавляет ещё один ход.
     links: []

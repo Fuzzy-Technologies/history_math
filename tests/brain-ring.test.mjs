@@ -39,7 +39,7 @@ test("all outcomes share the explanation and the publication in the edition lang
       const result = getBrainRingFeedback(bank.feedback, question, outcome);
       assert.equal(result.points, 0);
       assert.equal(result.answer, question.answer_text);
-      assert.equal(result.digest, right.digest);
+      assert.deepEqual(result.explanations, right.explanations);
       assert.deepEqual(result.links, right.links);
     }
     assert.throws(() => getBrainRingFeedback(bank.feedback, question, "unknown"), RangeError);
@@ -67,4 +67,44 @@ test("questions have unique source IDs, explanations and correctly localized pub
       }
     }
   }
+});
+
+test("formula input accepts keyboard notation without erasing mathematical distinctions", () => {
+  const hanoi = ["2ⁿ − 1"];
+  for (const value of ["2^n - 1", " 2 ^ N  — 1 ", "2**n–1", "2^( n ) - 1"]) {
+    assert.ok(matchesShortAnswer(value, hanoi, "formula"), value);
+  }
+  for (const value of ["2n - 1", "2^(n-1)", "2^n + 1", "2^m - 1"]) {
+    assert.equal(matchesShortAnswer(value, hanoi, "formula"), false, value);
+  }
+  assert.ok(matchesShortAnswer("101 — 10^2 = 1", ["101 − 10² = 1"], "formula"));
+  assert.equal(matchesShortAnswer("101-102=1", ["101 − 10² = 1"], "formula"), false);
+});
+
+test("decimal and quantity input accepts optional compatible units", () => {
+  for (const value of ["4.6", "4,6", "4,6 КМЧ", " 4.6  km / h ", "4.60 километра в час"]) {
+    assert.ok(matchesShortAnswer(value, ["4,6 км/ч"], "speed"), value);
+  }
+  assert.equal(matchesShortAnswer("4,6 м/с", ["4,6 км/ч"], "speed"), false);
+  assert.ok(matchesShortAnswer("5км", ["5 км"], "quantity"));
+  assert.equal(matchesShortAnswer("5 м", ["5 км"], "quantity"), false);
+});
+
+test("the bank uses distinct explanations and scales person choices to the level", () => {
+  const sizes = {beginner:4, intermediate:6, expert:8};
+  for (const bank of Object.values(banks)) {
+    for (const question of bank.questions) {
+      const feedback = getBrainRingFeedback(bank.feedback, question, "incorrect");
+      assert.ok(feedback.explanations.length, question.id);
+      if (question.choice_kind === "person") {
+        assert.equal(question.answer.options.length, sizes[question.difficulty], question.id);
+        assert.ok(question.answer.options.some(({id, text}) => id === question.answer.correct && text === question.answer_text));
+      }
+    }
+  }
+  const compass = banks.ru.questions.find(({source_id}) => source_id === "br-2025-06-14-q02");
+  const result = getBrainRingFeedback(banks.ru.feedback, compass, "incorrect");
+  assert.equal(result.answer, "Нет");
+  assert.equal(result.explanations.length, 1);
+  assert.match(result.explanations[0], /Гаусса/);
 });

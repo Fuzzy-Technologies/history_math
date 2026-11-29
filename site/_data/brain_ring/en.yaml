@@ -144,11 +144,16 @@ questions:
     edition_source_id: br-2023-09-09-q01
     topic: geometry
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Can a number consisting of twos and eights be an exact square?
     answer:
-      solution: No.
-    answer_text: No.
+      options:
+        - id: choice-1
+          text: 'No'
+        - id: choice-2
+          text: 'Yes'
+      correct: choice-1
+    answer_text: 'No'
     digest: Look at the last digit. A square written in base ten can only end in 0, 1, 4, 5, 6 or 9.
     links: []
   - id: br-2023-09-09-q02-en
@@ -158,11 +163,16 @@ questions:
     edition_source_id: br-2023-09-09-q02
     topic: arithmetic
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Is it possible to exchange 20 rubles with seven coins?
     answer:
-      solution: Yes, 10 + 5 + 1 + 1 + 1 + 1 + 1 = 20.
-    answer_text: Yes, 10 + 5 + 1 + 1 + 1 + 1 + 1 = 20.
+      options:
+        - id: choice-1
+          text: 'Yes'
+        - id: choice-2
+          text: 'No'
+      correct: choice-1
+    answer_text: 'Yes'
     digest: 'Seven coins are suitable: one for 10 rubles, one for 5 and five for the ruble.'
     links: []
   - id: br-2023-09-09-q03-en
@@ -179,6 +189,7 @@ questions:
         - 10 and 5
         - 10, 5
         - 10 + 5
+      input: formula
     answer_text: 10 and 5
     digest: 'According to the condition of the task: it is not said that any of them 5'
     links: []
@@ -287,6 +298,7 @@ questions:
         - 4.6 kph
         - '4.6'
         - 4,6
+      input: speed
     answer_text: 4.6 km/h
     digest: The total distance is 23 km and the total time is 5 hours.
     links: []
@@ -312,12 +324,20 @@ questions:
     edition_source_id: br-2023-09-23-q02
     topic: combinatorics
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       The date of birth of the grandfather can be written with several identical digits: 22.2.22 (day, month, year: the year is indicated by a two-digit number, zeros in front do not write). The date of birth of his grandson is also recorded: 7.7.77. How many dates of a century can you write with the same numbers?
     answer:
-      accepted:
-        - '13'
+      options:
+        - id: choice-1
+          text: '13'
+        - id: choice-2
+          text: '12'
+        - id: choice-3
+          text: '14'
+        - id: choice-4
+          text: '11'
+      correct: choice-1
     answer_text: '13'
     digest: 11 years - 4 ways, 22 years - 2 ways, the rest one by one
     links: []
@@ -362,12 +382,20 @@ questions:
     edition_source_id: br-2023-09-30-q03
     topic: arithmetic
     difficulty: beginner
-    format: self_check
-    prompt: |-
-      The journal consists of 16 nested double sheets. On which double sheet will the sum of the numbers denoting page numbers be the greatest?
+    format: single_choice
+    prompt: A 64-page booklet consists of 16 folded sheets. On which sheet is the sum of the four page numbers largest?
     answer:
-      solution: All sums are equal to 65 + 65 = 130
-    answer_text: All sums are equal to 65 + 65 = 130
+      options:
+        - id: choice-1
+          text: Every sheet has the same sum
+        - id: choice-2
+          text: The outermost sheet
+        - id: choice-3
+          text: The innermost sheet
+        - id: choice-4
+          text: The second-to-last sheet
+      correct: choice-1
+    answer_text: Every sheet has the same sum
     digest: 'The four page numbers on each sheet form two pairs: each pair adds up to 65, since the booklet has 64 pages.'
     links: []
   - id: br-2023-10-07-q01-en
@@ -393,11 +421,19 @@ questions:
     edition_source_id: br-2023-10-07-q02
     topic: arithmetic
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Find the nodes of all five-digit numbers written with the numbers 1, 2, 3, 4, 5 without repetition.
     answer:
-      accepted:
-        - '3'
+      options:
+        - id: choice-1
+          text: '3'
+        - id: choice-2
+          text: '2'
+        - id: choice-3
+          text: '4'
+        - id: choice-4
+          text: '1'
+      correct: choice-1
     answer_text: '3'
     digest: The sum of the numbers is divided by 3
     links: []
@@ -417,6 +453,7 @@ questions:
         - 125 per cent
         - 125 %
         - '125'
+      input: percent
     answer_text: 125%
     digest: If there are 80 boys for every 100 girls, the ratio of girls to boys is 100 ÷ 80 = 1.25, or 125%.
     links: []
@@ -427,12 +464,20 @@ questions:
     edition_source_id: br-2023-10-14-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       When asked how many pupils he had, Pythagoras said, “Half of my pupils study mathematics, a quarter study nature, a seventh spend in silent reflection, the rest are 3 virgins.” How many pupils did Pythagoras have?
     answer:
-      accepted:
-        - '28'
+      options:
+        - id: choice-1
+          text: '28'
+        - id: choice-2
+          text: '27'
+        - id: choice-3
+          text: '29'
+        - id: choice-4
+          text: '26'
+      correct: choice-1
     answer_text: '28'
     digest: |-
       Under the condition, half, quarter and seventh part are 25/28 pupils. The remaining three have 3/28, so there are 28 students.
@@ -483,12 +528,20 @@ questions:
     edition_source_id: br-2023-10-21-q03
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Nine identical books cost less than 1000 rubles. Ten of the same books cost more than 1109 rubles. How much does one book cost?
     answer:
-      accepted:
-        - '111'
+      options:
+        - id: choice-1
+          text: '111'
+        - id: choice-2
+          text: '110'
+        - id: choice-3
+          text: '112'
+        - id: choice-4
+          text: '109'
+      correct: choice-1
     answer_text: '111'
     digest: |-
       It follows from the two inequalities that the book price is strictly above 110.9 and strictly below 1000/9. The only price in whole rubles in this period is 111.
@@ -521,7 +574,7 @@ questions:
     edition_source_id: br-2023-10-28-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       The German poet Adelbert wrote:
       Since then, the bulls have been breathing anxiously.
@@ -534,14 +587,26 @@ questions:
       Bulls, clasped, trembling.
       Tell me the name of this old man.
     answer:
-      accepted:
-        - pythagoras
-        - Pythagoras of Samos
-    answer_text: pythagoras
+      options:
+        - id: choice-1
+          text: Pythagoras
+        - id: choice-2
+          text: Euclid
+        - id: choice-3
+          text: Archimedes
+        - id: choice-4
+          text: Eratosthenes
+        - id: choice-5
+          text: Heron
+        - id: choice-6
+          text: Apollonius
+      correct: choice-1
+    answer_text: Pythagoras
     digest: The poem plays on the legend of sacrifice after the discovery of the Pythagorean theorem. It's about a legend.
     links:
       - title: 'Pythagorean Geometry: The Pythagorean Theorem'
         url: /publications/hm-tt-1a77a094393e-en/
+    choice_kind: person
   - id: br-2023-11-04-q01-en
     source_id: br-2023-11-04-q01
     source_ids:
@@ -549,11 +614,19 @@ questions:
     edition_source_id: br-2023-11-04-q01
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: How many five-digit numbers have the sum of digits equal to 2?
     answer:
-      accepted:
-        - '5'
+      options:
+        - id: choice-1
+          text: '5'
+        - id: choice-2
+          text: '4'
+        - id: choice-3
+          text: '6'
+        - id: choice-4
+          text: '3'
+      correct: choice-1
     answer_text: '5'
     digest: |-
       The first digit is 2, and the remaining zeros, or the first digit, are 1, and one more unit stands in any of the four remaining places.
@@ -620,12 +693,20 @@ questions:
     edition_source_id: br-2023-11-11-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       The newspaper was torn into 3 parts, then one of the parts was torn into another 3 parts, and this was done 40 times. How many parts did you get?
     answer:
-      accepted:
-        - '81'
+      options:
+        - id: choice-1
+          text: '81'
+        - id: choice-2
+          text: '80'
+        - id: choice-3
+          text: '82'
+        - id: choice-4
+          text: '79'
+      correct: choice-1
     answer_text: '81'
     digest: |-
       Each break replaces one piece with three, increasing their number by two. From one sheet after 40 breaks, 1 + 2 × 40 = 81 pieces is obtained.
@@ -642,6 +723,8 @@ questions:
     answer:
       accepted:
         - 10 minutes
+        - '10'
+      input: quantity
     answer_text: 10 minutes
     digest: From the condition, one pump pumps out one ton in 10 minutes. Therefore, 25 such pumps will pump 25 tons in the
       same time.
@@ -658,6 +741,8 @@ questions:
     answer:
       accepted:
         - 5 km
+        - '5'
+      input: quantity
     answer_text: 5 km
     digest: 5 × 1,000,000 mm = 5,000,000 mm. One kilometer is a million millimeters.
     links: []
@@ -668,11 +753,16 @@ questions:
     edition_source_id: br-2023-11-18-q02
     topic: history
     difficulty: intermediate
-    format: self_check
-    prompt: Can there be five Sundays in one month? If so, give us an example.
+    format: single_choice
+    prompt: Can five Sundays occur in one calendar month?
     answer:
-      solution: 'Yes: 1, 8, 15, 22, 29'
-    answer_text: 'Yes: 1, 8, 15, 22, 29'
+      options:
+        - id: choice-1
+          text: 'Yes'
+        - id: choice-2
+          text: 'No'
+      correct: choice-1
+    answer_text: 'Yes'
     digest: If the first number falls on Sunday and the month is the 29th, the fifth Sunday falls on it.
     links: []
   - id: br-2023-11-18-q03-en
@@ -704,11 +794,19 @@ questions:
     edition_source_id: br-2023-11-25-q01
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: All numbers from 1 to 99 are written in a row. How many times has the number 5 been written?
     answer:
-      accepted:
-        - '20'
+      options:
+        - id: choice-1
+          text: '20'
+        - id: choice-2
+          text: '19'
+        - id: choice-3
+          text: '21'
+        - id: choice-4
+          text: '18'
+      correct: choice-1
     answer_text: '20'
     digest: |-
       In the category of units, five is found in 5, 15, ..., 95, and in the category of tens - in 50, ..., 59. Both figures are taken into account in 55.
@@ -720,12 +818,20 @@ questions:
     edition_source_id: br-2023-11-25-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       The class was in pairs. One of the students looked ahead and counted nine pairs, then turned around and counted five pairs. How many students were in the column?
     answer:
-      accepted:
-        - '30'
+      options:
+        - id: choice-1
+          text: '30'
+        - id: choice-2
+          text: '29'
+        - id: choice-3
+          text: '31'
+        - id: choice-4
+          text: '28'
+      correct: choice-1
     answer_text: '30'
     digest: To the nine pairs in front and the five behind, we add a pair of the student himself. Only 15 pairs, that is 30
       people.
@@ -737,11 +843,19 @@ questions:
     edition_source_id: br-2023-11-25-q03
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: The square of the number consists of digits 0, 2, 3, 5. What number is that?
     answer:
-      accepted:
-        - '55'
+      options:
+        - id: choice-1
+          text: '55'
+        - id: choice-2
+          text: '54'
+        - id: choice-3
+          text: '56'
+        - id: choice-4
+          text: '53'
+      correct: choice-1
     answer_text: '55'
     digest: 55² = 3025, which uses exactly the four specified digits.
     links: []
@@ -759,6 +873,8 @@ questions:
     answer:
       accepted:
         - 6 years
+        - '6'
+      input: quantity
     answer_text: 6 years
     digest: |-
       Now the children together are 29 years old, 12 less than the age of the father. During the year, the sum of the ages of children grows by three, and the age of the father by one. The difference will disappear in six years.
@@ -771,11 +887,19 @@ questions:
     edition_source_id: br-2023-12-02-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: It took only 1,392 digits to number the pages of the book. How many pages is there in this book?
     answer:
-      accepted:
-        - '500'
+      options:
+        - id: choice-1
+          text: '500'
+        - id: choice-2
+          text: '499'
+        - id: choice-3
+          text: '501'
+        - id: choice-4
+          text: '498'
+      correct: choice-1
     answer_text: '500'
     digest: |-
       Pages 1–9 require 9 digits, and 10–99 require another 180. There are 1203 digits left, which is 401 three-digit numbers. The last number is 500.
@@ -916,11 +1040,19 @@ questions:
     edition_source_id: br-2023-12-23-q02
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: The Pythagoreans called 1, 3, 6 and 10 triangular numbers. What is the next triangular number?
     answer:
-      accepted:
-        - '15'
+      options:
+        - id: choice-1
+          text: '15'
+        - id: choice-2
+          text: '14'
+        - id: choice-3
+          text: '16'
+        - id: choice-4
+          text: '13'
+      correct: choice-1
     answer_text: '15'
     digest: Triangular numbers are sums of consecutive natural numbers starting with one. To 1 + 2 + 3 + 4 = 10 we add 5.
     links:
@@ -1014,14 +1146,13 @@ questions:
       - br-2024-01-13-q02
     edition_source_id: br-2024-01-13-q02
     topic: geometry
-    difficulty: intermediate
+    difficulty: expert
     format: self_check
     prompt: A triangle has a perimeter of 1 mm. Could the radius of its circumcircle exceed 1 km? Explain.
     answer:
       solution: |-
         Yes. As one angle approaches 180°, the perpendicular bisectors of the sides approach parallel lines and the circumcentre can be arbitrarily far away.
-    answer_text: |-
-      Yes. As one angle approaches 180°, the perpendicular bisectors of the sides approach parallel lines and the circumcentre can be arbitrarily far away.
+    answer_text: Yes.
     digest: |-
       For side a opposite angle A, the circumradius is a/(2 sin A). If A approaches 180°, the denominator tends to zero, so the radius can become arbitrarily large even when the perimeter is fixed.
     links: []
@@ -1050,11 +1181,19 @@ questions:
     edition_source_id: br-2024-01-20-q01
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: The triangle is defined by three independent data. How much independent data is needed to determine a quadrilateral?
     answer:
-      accepted:
-        - '5'
+      options:
+        - id: choice-1
+          text: '5'
+        - id: choice-2
+          text: '4'
+        - id: choice-3
+          text: '6'
+        - id: choice-4
+          text: '3'
+      correct: choice-1
     answer_text: '5'
     digest: |-
       Usually, four side lengths and one diagonal length are enough. The diagonal divides the convex quadrangle into two triangles, each of which is given by three sides.
@@ -1066,12 +1205,20 @@ questions:
     edition_source_id: br-2024-01-20-q02
     topic: geometry
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       The segment of length l was divided into n segments, on each of them, as on diameters, semicircles were built. The same operation was repeated, dividing this segment into k parts. Find the ratio of the sum of the lengths of semicircles of the first and second partitions.
     answer:
-      accepted:
-        - '1'
+      options:
+        - id: choice-1
+          text: '1'
+        - id: choice-2
+          text: '0'
+        - id: choice-3
+          text: '2'
+        - id: choice-4
+          text: '3'
+      correct: choice-1
     answer_text: '1'
     digest: |-
       The length of the semicircle is equal to π/2 multiplied by its diameter. In each partition, the sum of the diameters is equal to the length of the original segment.
@@ -1139,6 +1286,8 @@ questions:
     answer:
       accepted:
         - 67%
+        - '67'
+      input: quantity
     answer_text: 67%
     digest: If 89% went on the hike, 11% went only on the field trip. Subtract those 11 percentage points from 78%.
     links: []
@@ -1149,11 +1298,16 @@ questions:
     edition_source_id: br-2024-02-03-q01
     topic: geometry
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Is it possible to draw a convex quadrangle, all the inner corners of which are sharp?
     answer:
-      solution: No, because it's 360 degrees.
-    answer_text: No, because it's 360 degrees.
+      options:
+        - id: choice-1
+          text: 'No'
+        - id: choice-2
+          text: 'Yes'
+      correct: choice-1
+    answer_text: 'No'
     digest: The sum of the inner corners of the quadrangle is 360°. Four sharp corners would have given strictly less.
     links: []
   - id: br-2024-02-03-q02-en
@@ -1180,11 +1334,15 @@ questions:
     edition_source_id: br-2024-02-03-q03
     topic: arithmetic
     difficulty: beginner
-    format: self_check
+    format: short_input
     prompt: Move one digit in the equation 101 − 102 = 1 to make it true.
     answer:
-      solution: 101 − 10² = 1.
-    answer_text: 101 − 10² = 1.
+      accepted:
+        - 101 − 10² = 1
+        - 101-10^2=1
+        - 101 minus 10 squared equals 1
+      input: formula
+    answer_text: 101 − 10² = 1
     digest: Move the 2 into the exponent. The square of 10 is 100, leaving 1.
     links: []
   - id: br-2024-02-10-q01-en
@@ -1194,17 +1352,28 @@ questions:
     edition_source_id: br-2024-02-10-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       In the summer of 2006, there was so little reliable information about Gregory that many journalists called him Yakov’s son. Although Yakov died in the Leningrad blockade, and Gregory was born a quarter of a century later. And a year later, Gregory was in the honorable 9th place in the list of geniuses of our time. Name the common surname of Gregory and Jacob.
     answer:
-      accepted:
-        - Perelman
-        - Grigori Perelman
-        - Grigory Perelman
-    answer_text: Perelman
+      options:
+        - id: choice-1
+          text: Grigori Perelman
+        - id: choice-2
+          text: Nikolai Lobachevsky
+        - id: choice-3
+          text: Pafnuty Chebyshev
+        - id: choice-4
+          text: Mikhail Ostrogradsky
+        - id: choice-5
+          text: Andrey Markov
+        - id: choice-6
+          text: Dmitri Mendeleev
+      correct: choice-1
+    answer_text: Grigori Perelman
     digest: Grigory Yakovlevich Perelman is not a relative of Yakov Isidorovich Perelman, the famous popularizer of science
     links: []
+    choice_kind: person
   - id: br-2024-02-10-q02-en
     source_id: br-2024-02-10-q02
     source_ids:
@@ -1295,19 +1464,31 @@ questions:
     edition_source_id: br-2024-02-24-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       On the grave of this great scientist (mathematics, physics, mechanics), a monument was erected with the image of the ball and the cylinder described near it. Nearly 200 years later, his grave was found. Who is this scientist?
     answer:
-      accepted:
-        - Archimedes
-        - Archimedes of Syracuse
+      options:
+        - id: choice-1
+          text: Archimedes
+        - id: choice-2
+          text: Eratosthenes
+        - id: choice-3
+          text: Heron
+        - id: choice-4
+          text: Apollonius
+        - id: choice-5
+          text: Hipparchus
+        - id: choice-6
+          text: Diophantus
+      correct: choice-1
     answer_text: Archimedes
     digest: |-
       Cicero reports that he recognised Archimedes' tomb by the sphere and cylinder. Archimedes proved that the volume of a sphere is two-thirds that of its circumscribed cylinder.
     links:
       - title: Archimedes of Syracuse (287–212 BCE)
         url: /publications/hm-10e7ce21d4ee-en/
+    choice_kind: person
   - id: br-2024-02-24-q02-en
     source_id: br-2024-02-24-q02
     source_ids:
@@ -1348,6 +1529,8 @@ questions:
         - liter
         - 1 L
         - one liter
+        - '1'
+      input: quantity
     answer_text: One litre
     digest: A liter is equal to one cubic decimeter. A cube with a side of 10 cm holds exactly a liter.
     links: []
@@ -1488,6 +1671,8 @@ questions:
     answer:
       accepted:
         - 20%
+        - '20'
+      input: quantity
     answer_text: 20%
     digest: Let's take the price of a normal house for 100. The haunted house costs 125. The difference of 25 from 125 is
       20%.
@@ -1497,21 +1682,33 @@ questions:
     source_ids:
       - br-2024-03-23-q02
     edition_source_id: br-2024-03-23-q02
-    topic: measurement
+    topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       I've calculated - rumours tell people - / The whole course of time. But there are only two days / I took forever from the calendar / What we do not know is tomorrow, we will not return it to yesterday. Who is the author of these magical lines, and he is the creator of a calendar that is more accurate than the Gregorian?
     answer:
-      accepted:
-        - Omar Khayyam
-        - Khayyam
+      options:
+        - id: choice-1
+          text: Omar Khayyam
+        - id: choice-2
+          text: Al-Khwarizmi
+        - id: choice-3
+          text: Al-Biruni
+        - id: choice-4
+          text: Ibn al-Haytham
+        - id: choice-5
+          text: Bhāskara II
+        - id: choice-6
+          text: Brahmagupta
+      correct: choice-1
     answer_text: Omar Khayyam
     digest: |-
       Omar Khayyam participated in the creation of the Jalali calendar. His poetic heritage is known primarily from the quatrains, rubai.
     links:
       - title: Omar Khayyam (Ghiyath al-Din Abu’l-Fath Omar ibn Ibrahim al-Khayyam Nishapuri, 1048–1131)
         url: /publications/hm-98e3394759f9-en/
+    choice_kind: person
   - id: br-2024-03-23-q03-en
     source_id: br-2024-03-23-q03
     source_ids:
@@ -1538,11 +1735,20 @@ questions:
     edition_source_id: br-2024-03-30-q01
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: The geometric locus of points on a plane equidistant from one point is ...
     answer:
-      solution: A circle with a center at a given point
-    answer_text: A circle with a center at a given point
+      options:
+        - id: choice-1
+          text: A circle
+        - id: choice-2
+          text: A ray
+        - id: choice-3
+          text: A line
+        - id: choice-4
+          text: A point
+      correct: choice-1
+    answer_text: A circle
     digest: The distance from the center to any point of the circle is constant and equal to its radius.
     links:
       - title: A Geometric Locus, Explained with Goats
@@ -1554,13 +1760,19 @@ questions:
     edition_source_id: br-2024-03-30-q02
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: The geometric locus of points on the plane equidistant from both sides of the angle is ...
     answer:
-      accepted:
-        - The angle bisector
-        - angle bisector
-        - bisector
+      options:
+        - id: choice-1
+          text: The angle bisector
+        - id: choice-2
+          text: A median
+        - id: choice-3
+          text: A tangent
+        - id: choice-4
+          text: A circle
+      correct: choice-1
     answer_text: The angle bisector
     digest: |-
       Inside an angle, the angle bisector consists of the points equidistant from its sides. The perpendiculars to the sides and the segment to the vertex form two congruent right triangles.
@@ -1594,11 +1806,20 @@ questions:
     edition_source_id: br-2024-04-06-q01
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: The geometric locus of points on the plane equidistant from a given line is ...
     answer:
-      solution: Two parallel lines, distanced from a straight line by this distance
-    answer_text: Two parallel lines, distanced from a straight line by this distance
+      options:
+        - id: choice-1
+          text: Two parallel lines
+        - id: choice-2
+          text: Two intersecting lines
+        - id: choice-3
+          text: One circle
+        - id: choice-4
+          text: Two concentric circles
+      correct: choice-1
+    answer_text: Two parallel lines
     digest: |-
       A set of points at a given positive distance from a straight line consists of two straight lines. They are on different sides of the original, parallel to it.
     links:
@@ -1664,13 +1885,20 @@ questions:
     edition_source_id: br-2024-04-13-q02
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: The geometric position of points on a plane equidistant from three points not lying on one line is ...
     answer:
-      solution: |-
-        The center of the circle described around a triangle with vertices at these points, the point of intersection of the middle perpendiculars to the sides
-    answer_text: |-
-      The center of the circle described around a triangle with vertices at these points, the point of intersection of the middle perpendiculars to the sides
+      options:
+        - id: choice-1
+          text: The circumcentre
+        - id: choice-2
+          text: The incentre
+        - id: choice-3
+          text: The centroid
+        - id: choice-4
+          text: The orthocentre
+      correct: choice-1
+    answer_text: The circumcentre
     digest: |-
       The equality of distances to any pair of points defines the middle perpendicular. The intersection of two such perpendiculars is equidistant from all three points.
     links:
@@ -1683,12 +1911,21 @@ questions:
     edition_source_id: br-2024-04-13-q03
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: The geometric locus of points on the plane located in a triangle, equidistant from all sides of a given triangle,
       is ...
     answer:
-      solution: The center of the circle inscribed in the triangle, the intersection point of the bissectris
-    answer_text: The center of the circle inscribed in the triangle, the intersection point of the bissectris
+      options:
+        - id: choice-1
+          text: The incentre
+        - id: choice-2
+          text: The circumcentre
+        - id: choice-3
+          text: The centroid
+        - id: choice-4
+          text: The orthocentre
+      correct: choice-1
+    answer_text: The incentre
     digest: |-
       The point inside the triangle, equidistant from its two sides, lies on the bisector of the corresponding angle. The intersection of bisectris is equidistant from all three sides.
     links:
@@ -1754,12 +1991,17 @@ questions:
     edition_source_id: br-2024-04-27-q02
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: |-
       Do you agree with the statement: “If the rectangular sections are fenced with fences of the same length, then the areas of these sections are equal?”
     answer:
-      solution: No.
-    answer_text: No.
+      options:
+        - id: choice-1
+          text: 'No'
+        - id: choice-2
+          text: 'Yes'
+      correct: choice-1
+    answer_text: 'No'
     digest: The rectangles 1 × 5 and 2 × 4 have the same perimeter 12. Their area is 5 and 8.
     links: []
   - id: br-2024-04-27-q03-en
@@ -1769,12 +2011,17 @@ questions:
     edition_source_id: br-2024-04-27-q03
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: |-
       Do you agree with the statement: “If rectangular areas are fenced with fences of the same length, then the largest area of these areas has a square?”
     answer:
-      solution: Yes.
-    answer_text: Yes.
+      options:
+        - id: choice-1
+          text: 'Yes'
+        - id: choice-2
+          text: 'No'
+      correct: choice-1
+    answer_text: 'Yes'
     digest: For a fixed sum of two side lengths, their product is greatest when they are equal. This follows from (a − b)²
       ≥ 0.
     links: []
@@ -1791,6 +2038,8 @@ questions:
     answer:
       accepted:
         - 60 km/h
+        - '60'
+      input: quantity
     answer_text: 60 km/h
     digest: |-
       The time difference is six hours. During this time, at a total speed, the train passes an additional 360 km, so the speed is 60 km / h.
@@ -1870,6 +2119,8 @@ questions:
         - per cent
         - 1%
         - percentage
+        - '1'
+      input: quantity
     answer_text: One percent
     digest: One percent means one-hundredth. Therefore, 1% of x is equal to x/100.
     links: []
@@ -1897,11 +2148,20 @@ questions:
     edition_source_id: br-2024-05-18-q01
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: Several planes may pass through three different points of space in this case. Which one?
     answer:
-      solution: If the dots lie in one straight line
-    answer_text: If the dots lie in one straight line
+      options:
+        - id: choice-1
+          text: The points are collinear
+        - id: choice-2
+          text: The points form a right triangle
+        - id: choice-3
+          text: The points form an equilateral triangle
+        - id: choice-4
+          text: The points lie on a circle
+      correct: choice-1
+    answer_text: The points are collinear
     digest: Through a straight line, you can draw infinitely many planes. All of them contain three points lying on this line.
     links: []
   - id: br-2024-05-18-q02-en
@@ -1917,8 +2177,7 @@ questions:
     answer:
       solution: |-
         Yes. December 31. Solution: Vasya is telling the truth, if he makes this statement on the first of January, his birthday falls on December 31, and he is 11 years old at that point. In this case, the day before yesterday, that is, December 30, Vasa was 10 years old. December 31 last year, Vasa turned 11 years old, 12 years old he will turn 31 December this year, and December 31 next year he will be 13 years old.
-    answer_text: |-
-      Yes. December 31. Solution: Vasya is telling the truth, if he makes this statement on the first of January, his birthday falls on December 31, and he is 11 years old at that point. In this case, the day before yesterday, that is, December 30, Vasa was 10 years old. December 31 last year, Vasa turned 11 years old, 12 years old he will turn 31 December this year, and December 31 next year he will be 13 years old.
+    answer_text: Yes, 31 December.
     digest: |-
       Vasya speaks on January 1, the day after her eleventh birthday. The day before yesterday, he was 10. He will be 12 at the end of this year and 13 next year.
     links: []
@@ -1963,18 +2222,28 @@ questions:
     edition_source_id: br-2024-05-25-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Although the formula for calculating the area of a triangle through its sides was known to Archimedes, it is named after this Greek mathematician. Tell me the man's name.
     answer:
-      accepted:
-        - Heron
-        - Hero
-        - Hero of Alexandria
-        - Heron of Alexandria
+      options:
+        - id: choice-1
+          text: Heron
+        - id: choice-2
+          text: Apollonius
+        - id: choice-3
+          text: Hipparchus
+        - id: choice-4
+          text: Diophantus
+        - id: choice-5
+          text: Thales
+        - id: choice-6
+          text: Zeno
+      correct: choice-1
     answer_text: Heron
     digest: 'The Heron formula gives the area on three sides a, b, c and the semiperimeter s: S = √(s − a)(s − b)(s − c).'
     links: []
+    choice_kind: person
   - id: br-2024-05-25-q03-en
     source_id: br-2024-05-25-q03
     source_ids:
@@ -2020,11 +2289,19 @@ questions:
     edition_source_id: br-2024-06-01-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: According to one legend, a number approximately 25.8 is the root of evil. What is evil then?
     answer:
-      accepted:
-        - '666'
+      options:
+        - id: choice-1
+          text: '666'
+        - id: choice-2
+          text: '665'
+        - id: choice-3
+          text: '667'
+        - id: choice-4
+          text: '664'
+      correct: choice-1
     answer_text: '666'
     digest: 25.8² = 665.64, close to 666. The joke combines the “number of the beast” with the mathematical meaning of “root”.
     links: []
@@ -2077,6 +2354,8 @@ questions:
     answer:
       accepted:
         - 5 minutes
+        - '5'
+      input: quantity
     answer_text: 5 minutes
     digest: |-
       In a minute, Misha reduces the gap exactly by the distance that Vasya passes in a minute. He needs five minutes to play for five minutes.
@@ -2234,11 +2513,19 @@ questions:
     edition_source_id: br-2024-07-06-q01
     topic: combinatorics
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: 7 people participated in the chess tournament. Each played one game with each. How many games were played?
     answer:
-      accepted:
-        - '21'
+      options:
+        - id: choice-1
+          text: '21'
+        - id: choice-2
+          text: '20'
+        - id: choice-3
+          text: '22'
+        - id: choice-4
+          text: '19'
+      correct: choice-1
     answer_text: '21'
     digest: Each participant has six competitors. Divide 7×6 in half because the count from each player counts each game twice.
     links: []
@@ -2314,19 +2601,28 @@ questions:
     source_ids:
       - br-2024-07-20-q01
     edition_source_id: br-2024-07-20-q01
-    topic: arithmetic
+    topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Can you name the ancient Greek mathematician who sifted out prime numbers with a sieve?
     answer:
-      accepted:
-        - eratosthenes
-    answer_text: eratosthenes
+      options:
+        - id: choice-1
+          text: Eratosthenes
+        - id: choice-2
+          text: Heron
+        - id: choice-3
+          text: Apollonius
+        - id: choice-4
+          text: Hipparchus
+      correct: choice-1
+    answer_text: Eratosthenes
     digest: |-
       In the Eratosthenes grid, after the next prime number, its composite multiples are deleted. Unexplained numbers larger than one are prime.
     links:
       - title: 'Eratosthenes: always second'
         url: /publications/hm-0b315578e49a-en/
+    choice_kind: person
   - id: br-2024-07-20-q02-en
     source_id: br-2024-07-20-q02
     source_ids:
@@ -2350,12 +2646,12 @@ questions:
     topic: history
     difficulty: beginner
     format: short_input
-    prompt: 'A question from a history teacher: "What month of the year is the Latin word for ten?"'
+    prompt: Which month takes its name from the Latin word for ten?
     answer:
       accepted:
         - December
     answer_text: December
-    digest: December
+    digest: December was the tenth month in the early Roman calendar, which began in March.
     links: []
   - id: br-2024-07-27-q02-en
     source_id: br-2024-07-27-q02
@@ -2400,12 +2696,20 @@ questions:
     edition_source_id: br-2024-09-07-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Grandpa asks, “If I live another half of what I’ve lived, plus another 1 year, I’ll be 100 years old.” How old
       am I now?
     answer:
-      accepted:
-        - '66'
+      options:
+        - id: choice-1
+          text: '66'
+        - id: choice-2
+          text: '65'
+        - id: choice-3
+          text: '67'
+        - id: choice-4
+          text: '64'
+      correct: choice-1
     answer_text: '66'
     digest: If your grandfather is now x years old, x + x/2 + 1 = 100. Hence x = 66.
     links: []
@@ -2453,12 +2757,20 @@ questions:
     edition_source_id: br-2024-09-14-q01
     topic: arithmetic
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Question from the police of the city of Nebudemkino: it is known that the bandits hid in the apartment, in the room which has the number 9. How many apartments do you have to go around to catch criminals if you have 100 apartments?
     answer:
-      accepted:
-        - '19'
+      options:
+        - id: choice-1
+          text: '19'
+        - id: choice-2
+          text: '18'
+        - id: choice-3
+          text: '20'
+        - id: choice-4
+          text: '17'
+      correct: choice-1
     answer_text: '19'
     digest: |-
       Rooms 1 to 99 have ten rooms with nine in place of units and ten with nine in place of dozens. Number 99 fell into both groups, so the numbers are 19.
@@ -2496,14 +2808,19 @@ questions:
     edition_source_id: br-2024-09-14-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Where do the three altitudes of a right triangle meet?
     answer:
-      accepted:
-        - At the vertex of the right angle
-        - at the right angle
-        - right-angle vertex
-        - the vertex where the legs meet
+      options:
+        - id: choice-1
+          text: At the vertex of the right angle
+        - id: choice-2
+          text: At the midpoint of the hypotenuse
+        - id: choice-3
+          text: At the midpoint of a leg
+        - id: choice-4
+          text: At the intersection of the medians
+      correct: choice-1
     answer_text: At the vertex of the right angle
     digest: |-
       The legs of a right triangle serve as two of its altitudes. They meet at the right-angle vertex, where the altitude to the hypotenuse also starts.
@@ -2661,6 +2978,8 @@ questions:
     answer:
       accepted:
         - 2cm
+        - '2'
+      input: quantity
     answer_text: 2cm
     digest: 240 pages make 120 sheets. At 60 sheets per centimetre they are 2 cm thick, excluding the binding.
     links: []
@@ -2706,11 +3025,19 @@ questions:
     edition_source_id: br-2024-10-19-q01
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: 'Can you guess which number is replaced by the letter X in the expression 9X: 1X = X?'
     answer:
-      accepted:
-        - '6'
+      options:
+        - id: choice-1
+          text: '6'
+        - id: choice-2
+          text: '5'
+        - id: choice-3
+          text: '7'
+        - id: choice-4
+          text: '4'
+      correct: choice-1
     answer_text: '6'
     digest: Substitution 6 gives 96 ÷ 16 = 6. In general, 90 + x = x(10 + x), from where (x − 6)(x + 15) = 0.
     links: []
@@ -2835,11 +3162,19 @@ questions:
     edition_source_id: br-2024-11-09-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: All but two are dogs; all but two are cats; all but two are hares! How many animals came to Aibolit?
     answer:
-      accepted:
-        - '3'
+      options:
+        - id: choice-1
+          text: '3'
+        - id: choice-2
+          text: '2'
+        - id: choice-3
+          text: '4'
+        - id: choice-4
+          text: '1'
+      correct: choice-1
     answer_text: '3'
     digest: |-
       If there is one dog, one cat and one hare, for each species exactly two animals belong to other species. From equal numbers of exceptions, it follows that the representatives of the three species are equally.
@@ -2879,6 +3214,8 @@ questions:
     answer:
       accepted:
         - 135 degrees
+        - '135'
+      input: quantity
     answer_text: 135 degrees
     digest: |-
       The minute hand at 13:30 is aimed at 6, that is, 180 degrees from 12. The clock is located in the middle between 1 and 2, at 45 degrees. The difference is 135 degrees.
@@ -2907,11 +3244,16 @@ questions:
     edition_source_id: br-2024-11-23-q01
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: Is it true that the leg in an isosceles right triangle is equal to half the hypotenuse?
     answer:
-      solution: No.
-    answer_text: No.
+      options:
+        - id: choice-1
+          text: 'No'
+        - id: choice-2
+          text: 'Yes'
+      correct: choice-1
+    answer_text: 'No'
     digest: |-
       If each cathet is equal to a, according to the Pythagorean theorem, the hypotenuse is equal to a √2. Therefore, the cathet is √2 times smaller than the hypotenuse.
     links: []
@@ -3029,6 +3371,9 @@ questions:
         - one hour
         - an hour
         - 60 minutes
+        - '1'
+        - '60'
+      input: quantity
     answer_text: 1 hour
     digest: |-
       The answer involves a 12-hour mechanical alarm clock with no choice of morning or evening. The nearest nine o'clock after eight p.m. comes in an hour.
@@ -3138,17 +3483,33 @@ questions:
     edition_source_id: br-2024-12-28-q02
     topic: history
     difficulty: expert
-    format: short_input
+    format: single_choice
     prompt: |-
       A joke asks about the difference between time and infinity. The reply says there's no time to explain, and infinity wouldn't suffice for the listener to understand. To which physicist is the joke usually attributed?
     answer:
-      accepted:
-        - Albert Einstein
-        - Einstein
+      options:
+        - id: choice-1
+          text: Albert Einstein
+        - id: choice-2
+          text: M. C. Escher
+        - id: choice-3
+          text: Roger Penrose
+        - id: choice-4
+          text: Martin Gardner
+        - id: choice-5
+          text: H. S. M. Coxeter
+        - id: choice-6
+          text: John Conway
+        - id: choice-7
+          text: R. Buckminster Fuller
+        - id: choice-8
+          text: Felix Klein
+      correct: choice-1
     answer_text: Albert Einstein
     digest: |-
       The joke is usually attributed to Einstein. It contrasts a limited time for explanation with an infinitely long attempt to understand it.
     links: []
+    choice_kind: person
   - id: br-2024-12-28-q03-en
     source_id: br-2024-12-28-q03
     source_ids:
@@ -3277,11 +3638,20 @@ questions:
     edition_source_id: br-2025-02-02-q01
     topic: history
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Find the value of XCVI + CXLIV.
     answer:
-      solution: 96 + 144 = 240
-    answer_text: 96 + 144 = 240
+      options:
+        - id: choice-1
+          text: '240'
+        - id: choice-2
+          text: '239'
+        - id: choice-3
+          text: '241'
+        - id: choice-4
+          text: '238'
+      correct: choice-1
+    answer_text: '240'
     digest: XCVI is 96 and CXLIV is 144. Their sum is 240, or CCXL in Roman numerals.
     links: []
   - id: br-2025-02-02-q02-en
@@ -3296,6 +3666,8 @@ questions:
     answer:
       accepted:
         - 15cm
+        - '15'
+      input: quantity
     answer_text: 15cm
     digest: |-
       After the first stage, 3 + 9 = 12 cm remained, that is, four-fifths of the original length. The length of the candle is 12 × 5/4 = 15 cm.
@@ -3465,11 +3837,19 @@ questions:
     edition_source_id: br-2025-03-01-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: What number should be assigned to 25771 in order for the resulting six-digit number to be divided by 12?
     answer:
-      accepted:
-        - '2'
+      options:
+        - id: choice-1
+          text: '2'
+        - id: choice-2
+          text: '1'
+        - id: choice-3
+          text: '3'
+        - id: choice-4
+          text: '0'
+      correct: choice-1
     answer_text: '2'
     digest: |-
       The last two digits are 12 times 4. The sum of the digits of 257712 is 24 and a multiple of 3. So the number is divisible by 12.
@@ -3516,11 +3896,19 @@ questions:
     edition_source_id: br-2025-03-08-q03
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: February 2024, February 2 was a Friday. How many Tuesdays were there in February 2024?
     answer:
-      accepted:
-        - '4'
+      options:
+        - id: choice-1
+          text: '4'
+        - id: choice-2
+          text: '3'
+        - id: choice-3
+          text: '5'
+        - id: choice-4
+          text: '2'
+      correct: choice-1
     answer_text: '4'
     digest: Tuesdays fell on February 6, 13, 20 and 27. Next Tuesday is in March.
     links: []
@@ -3531,11 +3919,19 @@ questions:
     edition_source_id: br-2025-03-15-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Name the smallest three-digit number, a multiple of 3, if its first digit is 7.
     answer:
-      accepted:
-        - '702'
+      options:
+        - id: choice-1
+          text: '702'
+        - id: choice-2
+          text: '701'
+        - id: choice-3
+          text: '703'
+        - id: choice-4
+          text: '700'
+      correct: choice-1
     answer_text: '702'
     digest: 'The first number with the initial seven is 700. Check the sum of the numbers: 7, 8 and 9. The first multiple
       three is 702.'
@@ -3847,12 +4243,20 @@ questions:
     edition_source_id: br-2025-05-17-q02
     topic: arithmetic
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       I conceived a number, added 5 to it, divided it by 5, subtracted 5 from the result, and multiplied it by 5. Then I got 5. What number am I up to?
     answer:
-      accepted:
-        - '25'
+      options:
+        - id: choice-1
+          text: '25'
+        - id: choice-2
+          text: '24'
+        - id: choice-3
+          text: '26'
+        - id: choice-4
+          text: '23'
+      correct: choice-1
     answer_text: '25'
     digest: If the starting number is x, the operations give 5((x + 5)/5 − 5) = x − 20. Since the result is 5, the starting
       number is 25.
@@ -3977,13 +4381,21 @@ questions:
       - br-2025-06-14-q01
     edition_source_id: br-2025-06-14-q01
     topic: geometry
-    difficulty: beginner
-    format: self_check
-    prompt: 'Which of these regular polygons cannot be constructed with a compass and straightedge: those with 7, 8, 9 or
-      10 sides?'
+    difficulty: expert
+    format: single_choice
+    prompt: Which regular polygons cannot be constructed with a compass and straightedge?
     answer:
-      solution: n = 7, 9
-    answer_text: n = 7, 9
+      options:
+        - id: choice-1
+          text: 7- and 9-gon
+        - id: choice-2
+          text: 7- and 10-gon
+        - id: choice-3
+          text: 8- and 9-gon
+        - id: choice-4
+          text: 8- and 10-gon
+      correct: choice-1
+    answer_text: 7- and 9-gon
     digest: |-
       The Gauss–Wantzel criterion requires the odd prime factors of the number of sides to be distinct Fermat primes. Seven is not a Fermat prime, and nine repeats the factor 3.
     links:
@@ -3995,14 +4407,17 @@ questions:
       - br-2025-06-14-q02
     edition_source_id: br-2025-06-14-q02
     topic: measurement
-    difficulty: intermediate
-    format: self_check
+    difficulty: expert
+    format: single_choice
     prompt: Can you divide a circle into 360 equal parts with only a compass and straightedge?
     answer:
-      solution: No. 360 = 2*2*2*3*3*5. Among the odd prime factors into which 360 decomposes, there are two identical (3 and
-        3).
-    answer_text: No. 360 = 2*2*2*3*3*5. Among the odd prime factors into which 360 decomposes, there are two identical (3
-      and 3).
+      options:
+        - id: choice-1
+          text: 'No'
+        - id: choice-2
+          text: 'Yes'
+      correct: choice-1
+    answer_text: 'No'
     digest: 360 = 2³ × 3² × 5. The Gauss–Wantzel criterion allows each odd Fermat prime factor only once. The factor 3 appears
       twice.
     links: []
@@ -4087,6 +4502,8 @@ questions:
     answer:
       accepted:
         - 4 kg
+        - '4'
+      input: quantity
     answer_text: 4 kg
     digest: |-
       The difference between a whole kochan and four-fifths of its mass is one-fifth. If one fifth is equal to 4/5 kg, then the whole head weighs 4 kg.
@@ -4098,12 +4515,20 @@ questions:
     edition_source_id: br-2025-06-28-q02
     topic: arithmetic
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Our hands were once used as a calculator in this way. Twelve phalanges were used on four fingers of one hand (three on each finger, not counting the thumb) and five fingers on the other hand. Thus, any number from 1 to 60 could be easily counted. The question is: what number did you count if you used all three fingers on the first hand and three fingers on the second hand?
     answer:
-      accepted:
-        - '45'
+      options:
+        - id: choice-1
+          text: '45'
+        - id: choice-2
+          text: '44'
+        - id: choice-3
+          text: '46'
+        - id: choice-4
+          text: '43'
+      correct: choice-1
     answer_text: '45'
     digest: |-
       The three fingers of the second hand represent three full dozen. Three more fingers of three phalanges make nine. Total 36 + 9 = 45.
@@ -4136,7 +4561,7 @@ questions:
       - br-2025-07-05-q01
     edition_source_id: br-2025-07-05-q01
     topic: history
-    difficulty: intermediate
+    difficulty: expert
     format: short_input
     prompt: |-
       Farkas Bolyai warned his son that trying to prove one of Euclid's postulates had been a “night without bottom”. Which postulate was he talking about?
@@ -4181,11 +4606,20 @@ questions:
     edition_source_id: br-2025-07-05-q03
     topic: history
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: In the format "A" as sheet A0 is taken sheet with dimensions of 1189 × 841 mm. Why are the sizes chosen this way?
     answer:
-      solution: Its area is equal to one square meter.
-    answer_text: Its area is equal to one square meter.
+      options:
+        - id: choice-1
+          text: To give the sheet an area of approximately one square metre
+        - id: choice-2
+          text: To give the sheet a perimeter of one metre
+        - id: choice-3
+          text: To give the sheet a diagonal of one metre
+        - id: choice-4
+          text: To make a square after one fold
+      correct: choice-1
+    answer_text: To give the sheet an area of approximately one square metre
     digest: |-
       The target area of an A0 sheet is 1 m² and the aspect ratio is √2:1. The dimensions are rounded to whole millimetres, so their product is only approximately 1 m².
     links: []
@@ -4196,13 +4630,26 @@ questions:
     edition_source_id: br-2025-07-12-q01
     topic: measurement
     difficulty: intermediate
-    format: self_check
-    prompt: How does a vernier caliper let you measure more precisely than an ordinary ruler?
+    format: single_choice
+    prompt: What lets a vernier caliper measure more precisely than an ordinary ruler?
     answer:
-      solution: A sliding vernier scale allows readings to a fraction of a division on the main scale.
-    answer_text: A sliding vernier scale allows readings to a fraction of a division on the main scale.
+      options:
+        - id: choice-1
+          text: An additional sliding scale
+        - id: choice-2
+          text: A longer main scale
+        - id: choice-3
+          text: The same spacing on both scales
+        - id: choice-4
+          text: Turning the scale by 90°
+        - id: choice-5
+          text: Doubling the measured length
+        - id: choice-6
+          text: Counting only whole divisions
+      correct: choice-1
+    answer_text: An additional sliding scale
     digest: |-
-      On the nonius look for a stroke that exactly coincides with the stroke of the main scale. Its number shows the fraction of the junior division that needs to be added to the scale.
+      Find the mark on the sliding scale that aligns with a mark on the main scale. Its number gives the fraction of a main-scale division to add to the reading.
     links:
       - title: The Vernier Scale
         url: /publications/hm-tt-eea880ba2f7f-en/
@@ -4285,14 +4732,20 @@ questions:
     edition_source_id: br-2025-07-19-q03
     topic: arithmetic
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      Could you fold an ordinary sheet of paper in half ten times by hand? If you could make ten folds, how many times thicker would it be?
+    format: single_choice
+    prompt: Suppose you could fold a sheet of paper in half ten times. By what factor would the number of layers increase?
     answer:
-      solution: |-
-        Ten folds are generally impractical with an ordinary sheet. The thickness doubles with each fold. After ten folds the paper is 2¹⁰ = 1,024 times as thick.
-    answer_text: |-
-      Ten folds are generally impractical with an ordinary sheet. The thickness doubles with each fold. After ten folds the paper is 2¹⁰ = 1,024 times as thick.
+      options:
+        - id: choice-1
+          text: '1024'
+        - id: choice-2
+          text: '20'
+        - id: choice-3
+          text: '100'
+        - id: choice-4
+          text: '512'
+      correct: choice-1
+    answer_text: '1024'
     digest: |-
       Each ideal fold doubles the number of layers. Ten folds would give 2¹⁰ = 1024 layers, but an ordinary sheet becomes too thick and small to keep folding.
     links: []
@@ -4458,7 +4911,7 @@ questions:
     prompt: “If a dog barks, it does not bite. Our dog doesn't bark. Is it logically true that “does not bark” entails “biting”?
     answer:
       solution: No. From "p entails q" it does not follow that from "not p entails not q"
-    answer_text: No. From "p entails q" it does not follow that from "not p entails not q"
+    answer_text: No.
     digest: |-
       From “barking ⇒ does not bite” follows “biting ⇒ does not bark”. The absence of barking does not say anything about whether the dog is biting.
     links: []
@@ -4577,6 +5030,8 @@ questions:
         - Quaternions
         - quaternion algebra
         - the quaternions
+        - quaternion
+        - quaternions
     answer_text: Quaternions
     digest: Hamilton's quaternion rule is i² = j² = k² = ijk = −1. Quaternion multiplication is generally noncommutative.
     links: []
@@ -4625,11 +5080,20 @@ questions:
     edition_source_id: br-2025-10-18-q01
     topic: history
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Why is the set of rational numbers denoted by ℚ?
     answer:
-      solution: Q is the first letter of the English word “Quotient”
-    answer_text: Q is the first letter of the English word “Quotient”
+      options:
+        - id: choice-1
+          text: From quotient
+        - id: choice-2
+          text: From quantity
+        - id: choice-3
+          text: From quarter
+        - id: choice-4
+          text: From question
+      correct: choice-1
+    answer_text: From quotient
     digest: |-
       A rational number is written as a private of two integers with a non-zero denominator. The English word quotient means “private”.
     links: []
@@ -4774,13 +5238,20 @@ questions:
     edition_source_id: br-2025-11-15-q01
     topic: geometry
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: How can you build a triangle with the sum of angles 270 degrees?
     answer:
-      solution: |-
-        On the surface of a sphere in spherical geometry. The shortest paths between two points on a sphere are called arcs of large circles. They connect points along circular arcs whose centers coincide with the center of the sphere. Large circle arcs are interpreted as straight lines in spherical trigonometry. It is easy to draw a triangle, all three angles of which are equal to 90 degrees, starting with the North Pole.
-    answer_text: |-
-      On the surface of a sphere in spherical geometry. The shortest paths between two points on a sphere are called arcs of large circles. They connect points along circular arcs whose centers coincide with the center of the sphere. Large circle arcs are interpreted as straight lines in spherical trigonometry. It is easy to draw a triangle, all three angles of which are equal to 90 degrees, starting with the North Pole.
+      options:
+        - id: choice-1
+          text: On the surface of a sphere
+        - id: choice-2
+          text: On a plane
+        - id: choice-3
+          text: On a cylinder without crossing the seam
+        - id: choice-4
+          text: In any Euclidean plane
+      correct: choice-1
+    answer_text: On the surface of a sphere
     digest: |-
       Two meridians 90° apart and the equator bound a spherical triangle with three right angles. Their edges are arcs of great circles.
     links: []
@@ -4825,22 +5296,31 @@ questions:
     edition_source_id: br-2025-11-22-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       In 1888, the Paris Academy of Sciences announced for one of its largest prizes the theme: “The problem of the rotation of a solid around a fixed point.” Which mathematician won the prize, who wrote on the subject: "A problem that eluded the greatest mathematicians, a problem called the mathematical mermaid, was caught by ..." by whom?
     answer:
-      accepted:
-        - Sofia Vasilyevna Kovalevskaya
-        - Sofia Kovalevskaya
-        - Sofya Kovalevskaya
-        - Sophie Kovalevskaya
-        - Kovalevskaya
-    answer_text: Sofia Vasilyevna Kovalevskaya
+      options:
+        - id: choice-1
+          text: Sofia Kovalevskaya
+        - id: choice-2
+          text: Sophie Germain
+        - id: choice-3
+          text: Ada Lovelace
+        - id: choice-4
+          text: Mary Somerville
+        - id: choice-5
+          text: Maria Gaetana Agnesi
+        - id: choice-6
+          text: Emmy Noether
+      correct: choice-1
+    answer_text: Sofia Kovalevskaya
     digest: |-
       Sofia Kovalevskaya received the Prix Bordin for work on the rotation of a rigid body about a fixed point. One of the integrable cases is now named after her.
     links:
       - title: Sofya Vasilyevna Kovalevskaya (1850–1891)
         url: /publications/hm-2a80036b1d7a-en/
+    choice_kind: person
   - id: br-2025-11-22-q03-en
     source_id: br-2025-11-22-q03
     source_ids:
@@ -4927,20 +5407,31 @@ questions:
     edition_source_id: br-2025-12-06-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       The great Russian scientist called Leonty Filippovich Magnitsky’s Arithmetic and Meletius Smotritsky’s Grammar “the gates of his learning.” He learned "Arithmetic" by heart. Who is this scientist?
     answer:
-      accepted:
-        - Mikhail Vasilyevich Lomonosov
-        - Mikhail Lomonosov
-        - Lomonosov
-    answer_text: Mikhail Vasilyevich Lomonosov
+      options:
+        - id: choice-1
+          text: Mikhail Lomonosov
+        - id: choice-2
+          text: Leonty Magnitsky
+        - id: choice-3
+          text: Nikolai Luzin
+        - id: choice-4
+          text: Andrey Kolmogorov
+        - id: choice-5
+          text: Pyotr Kozlovsky
+        - id: choice-6
+          text: Nikolai Lobachevsky
+      correct: choice-1
+    answer_text: Mikhail Lomonosov
     digest: |-
       According to a well-known story about his childhood, Mikhail Lomonosov called the books of Magnitsky and Smotritsky "the gates of his learning."
     links:
       - title: Leonty Filippovich Magnitsky (1669–1739)
         url: /publications/hm-f8243aa3fd71-en/
+    choice_kind: person
   - id: br-2025-12-06-q02-en
     source_id: br-2025-12-06-q02
     source_ids:
@@ -4954,8 +5445,7 @@ questions:
     answer:
       solution: |-
         Yes. By the Gauss–Wantzel theorem, a regular n-gon is constructible exactly when n is a power of two times a product of distinct Fermat primes. Here 65,537 = 2¹⁶ + 1 is a Fermat prime.
-    answer_text: |-
-      Yes. By the Gauss–Wantzel theorem, a regular n-gon is constructible exactly when n is a power of two times a product of distinct Fermat primes. Here 65,537 = 2¹⁶ + 1 is a Fermat prime.
+    answer_text: Yes.
     digest: |-
       65537 = 2¹⁶ + 1 is a Fermat prime. The Gauss–Wantzel criterion therefore makes the regular 65537-gon constructible with compass and straightedge.
     links:
@@ -4986,21 +5476,31 @@ questions:
     edition_source_id: br-2025-12-13-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       The famous English mathematician Sylvester (1814-1897) called this famous Russian mathematician “the winner of prime numbers, who first constrained their capricious flow into algebraic boundaries.” This mathematician calculated the "good" limits of the number of primes to any natural number. Who is this Russian mathematician?
     answer:
-      accepted:
-        - Pafnuty Lvovich Chebyshev
-        - Pafnuty Chebyshev
-        - Chebyshev
-        - Tchebycheff
-    answer_text: Pafnuty Lvovich Chebyshev
+      options:
+        - id: choice-1
+          text: Pafnuty Chebyshev
+        - id: choice-2
+          text: Mikhail Ostrogradsky
+        - id: choice-3
+          text: Andrey Markov
+        - id: choice-4
+          text: Dmitri Mendeleev
+        - id: choice-5
+          text: Alexei Krylov
+        - id: choice-6
+          text: Mikhail Lomonosov
+      correct: choice-1
+    answer_text: Pafnuty Chebyshev
     digest: |-
       Chebyshev received estimates of the number of simple to a given boundary. Its name is also associated with the proof of the existence of a prime number between n and 2n for n > 1.
     links:
       - title: Pafnuty Lvovich Chebyshev (1821–1894)
         url: /publications/hm-e95fa8609e6f-en/
+    choice_kind: person
   - id: br-2025-12-13-q02-en
     source_id: br-2025-12-13-q02
     source_ids:
@@ -5047,17 +5547,29 @@ questions:
     edition_source_id: br-2025-12-20-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       “Algebra is the same geometry in words, it only operates with symbols. Geometry is nothing but algebra embodied in figures. — So said the famous French mathematician of the XVIII-XIX centuries. Who is this woman, a mathematician, a mechanic and a philosopher?
     answer:
-      accepted:
-        - Sophie Germain
-        - Germain
+      options:
+        - id: choice-1
+          text: Sophie Germain
+        - id: choice-2
+          text: Ada Lovelace
+        - id: choice-3
+          text: Mary Somerville
+        - id: choice-4
+          text: Maria Gaetana Agnesi
+        - id: choice-5
+          text: Emmy Noether
+        - id: choice-6
+          text: Mary Cartwright
+      correct: choice-1
     answer_text: Sophie Germain
     digest: |-
       Algebra and geometry describe related ideas through symbols and figures. The riddle is attributed to French mathematician Sophie Germain.
     links: []
+    choice_kind: person
   - id: br-2025-12-20-q02-en
     source_id: br-2025-12-20-q02
     source_ids:
@@ -5099,36 +5611,50 @@ questions:
     source_ids:
       - br-2025-12-27-q01
     edition_source_id: br-2025-12-27-q01
-    topic: geometry
+    topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Geometric knowledge forms the basis of all exact science, and the originality of Lobachevsky’s geometry is the dawn of the independent development of science in Russia. The sowing of science will rise for the harvest of the people. Honorary Member of Kazan University ... These words in the telegram on the occasion of the opening of the Lobachevsky monument in Kazan (1896) responded to the outstanding Russian chemist. Who is it?
     answer:
-      accepted:
-        - Dmitri Mendeleev
-        - Dmitry Mendeleev
-        - Mendeleev
+      options:
+        - id: choice-1
+          text: Dmitri Mendeleev
+        - id: choice-2
+          text: Alexei Krylov
+        - id: choice-3
+          text: Mikhail Lomonosov
+        - id: choice-4
+          text: Leonty Magnitsky
+        - id: choice-5
+          text: Nikolai Luzin
+        - id: choice-6
+          text: Andrey Kolmogorov
+      correct: choice-1
     answer_text: Dmitri Mendeleev
     digest: |-
       In the telegram to the opening of the Lobachevsky monument, geometry was associated with the independent development of science by Dmitry Mendeleev. In the mystery, he was named an honorary member of Kazan University.
     links:
       - title: On Lobachevsky
         url: /publications/hm-e60565409494-en/
+    choice_kind: person
   - id: br-2025-12-27-q02-en
     source_id: br-2025-12-27-q02
     source_ids:
       - br-2025-12-27-q02
     edition_source_id: br-2025-12-27-q02
     topic: algebra
-    difficulty: intermediate
-    format: self_check
+    difficulty: expert
+    format: single_choice
     prompt: Can two identical military units, built in squares, be rebuilt into one square?
     answer:
-      solution: |-
-        No. If the smaller formations have side length b and the combined square has side length a, then a² = 2b². This has no positive integer solution.
-    answer_text: |-
-      No. If the smaller formations have side length b and the combined square has side length a, then a² = 2b². This has no positive integer solution.
+      options:
+        - id: choice-1
+          text: 'No'
+        - id: choice-2
+          text: 'Yes'
+      correct: choice-1
+    answer_text: 'No'
     digest: Combining two squares with side b requires a square with side b√2. With a non-zero b, this number is not an integer.
     links: []
   - id: br-2025-12-27-q03-en
@@ -5153,20 +5679,31 @@ questions:
     source_ids:
       - br-2026-01-17-q01
     edition_source_id: br-2026-01-17-q01
-    topic: logic
+    topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Mitrofanushka in the comedy Nedorosl said that the door, arranged to its place, is an adjective name, and the door lying in the closet and not attached to the place, is a noun name. Many mathematical propositions have long been “nounceable” in the sense of Mitrofanushka: they existed, but found no application. But sooner or later every correct mathematical idea has found its application in this or that case.” So said the famous Russian mathematician, academician, founder of the Russian school of shipbuilding. Who is this mathematician?
     answer:
-      accepted:
-        - Alexei Krylov
-        - Aleksey Krylov
-        - Krylov
+      options:
+        - id: choice-1
+          text: Alexei Krylov
+        - id: choice-2
+          text: Mikhail Lomonosov
+        - id: choice-3
+          text: Leonty Magnitsky
+        - id: choice-4
+          text: Nikolai Luzin
+        - id: choice-5
+          text: Andrey Kolmogorov
+        - id: choice-6
+          text: Pyotr Kozlovsky
+      correct: choice-1
     answer_text: Alexei Krylov
     digest: |-
       The words “nouns” and “adjectives” illustrate how an abstract theory becomes practical over time. In the archive, the statement is attributed to Alexei Krylov.
     links: []
+    choice_kind: person
   - id: br-2026-01-17-q02-en
     source_id: br-2026-01-17-q02
     source_ids:
@@ -5185,10 +5722,6 @@ questions:
     digest: |-
       The central plane, perpendicular to the diagonal of the cube, crosses its six ribs in the middle. The resulting six sides and six corners are equal.
     links: []
-    author_note:
-      source_id: br-2026-01-17-comment-01
-      text: |-
-        If a cube is cut by a plane through its centre perpendicular to a body diagonal, the section is a regular hexagon. Its sides and angles are equal, and it passes through the midpoints of six edges. The perpendicular orientation of the plane makes this one of the most symmetric sections of a cube.
   - id: br-2026-01-17-q03-en
     source_id: br-2026-01-17-q03
     source_ids:
@@ -5249,10 +5782,6 @@ questions:
     answer_text: All ten decimal digits
     digest: The diagram leaves separate segments, from which the digits are drawn, similar to the zip code numbers.
     links: []
-    author_explanation: The figure contains strokes that can be combined into the digits 0 through 9.
-    author_note:
-      source_id: br-2026-01-24-comment-01
-      text: The author arranged the strokes into ten digit shapes, like the numerals used for writing postal codes.
   - id: br-2026-01-24-q03-en
     source_id: br-2026-01-24-q03
     source_ids:
@@ -5279,17 +5808,31 @@ questions:
     edition_source_id: br-2026-01-31-q02
     topic: history
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: |-
       If even in our time there are people who "do not accept" non-Euclidean geometry, then is it any wonder the caution of the great mathematician, who in 1829 wrote that he is unlikely to publish during his lifetime the result of his research on non-Euclidean geometry, for he fears the "cries of the Boeotians." Who is this great mathematician?
     answer:
-      solution: King of Mathematicians by Karl Friedrich Gauss (1777–1855)
-    answer_text: King of Mathematicians by Karl Friedrich Gauss (1777–1855)
+      options:
+        - id: choice-1
+          text: Carl Friedrich Gauss
+        - id: choice-2
+          text: Adrien-Marie Legendre
+        - id: choice-3
+          text: Jakob Steiner
+        - id: choice-4
+          text: William Rowan Hamilton
+        - id: choice-5
+          text: Arthur Cayley
+        - id: choice-6
+          text: James Joseph Sylvester
+      correct: choice-1
+    answer_text: Carl Friedrich Gauss
     digest: |-
       Gauss corresponded about the possibility of non-Euclidean geometry. The expression “Boeotian cries” conveys his fear of being misunderstandingd.
     links:
       - title: Johann Carl Friedrich Gauss (1777–1855)
         url: /publications/hm-0d1a666f8783-en/
+    choice_kind: person
   - id: br-2026-01-31-q03-en
     source_id: br-2026-01-31-q03
     source_ids:
@@ -5303,8 +5846,7 @@ questions:
     answer:
       solution: Yes, you can. For example, cut a square into four equal squares, then one of them into another four equal
         squares.
-    answer_text: Yes, you can. For example, cut a square into four equal squares, then one of them into another four equal
-      squares.
+    answer_text: Yes.
     digest: The first division gives four equal squares. If one of the four is replaced by four smaller ones, we get 4 − 1
       + 4 = 7.
     links: []
@@ -5392,15 +5934,18 @@ questions:
       - br-2026-02-14-q02
     edition_source_id: br-2026-02-14-q02
     topic: history
-    difficulty: intermediate
-    format: self_check
+    difficulty: expert
+    format: single_choice
     prompt: |-
-      The proportion of blondes among blue-eyed people is greater than their share among the general population. Is it true that the proportion of blue-eyed blondes is greater than that of the general population?
+      Blond people make up a larger share of blue-eyed people than of the whole population. Do blue-eyed people also make up a larger share of blond people than of the whole population?
     answer:
-      solution: |-
-        Yes. Let: B is the total number of blondes, G is the total number of blue-eyed, HD is the number of blue-eyed blondes, H is the total number of people. By condition, the proportion of blondes among blue-eyed (BG/G) is greater than the proportion of blondes among the total population (B/N). To answer the question, we need to compare the proportion of blue-eyed blondes (BH/B) with the proportion of blue-eyed blondes in the general population (H/N). (BG/G) > (B/N). Multiply both parts by (G/B). (BG/G)(G/B) > (B/N)(G/B). So, (BG/B) > (G/N)
-    answer_text: |-
-      Yes. Let: B is the total number of blondes, G is the total number of blue-eyed, HD is the number of blue-eyed blondes, H is the total number of people. By condition, the proportion of blondes among blue-eyed (BG/G) is greater than the proportion of blondes among the total population (B/N). To answer the question, we need to compare the proportion of blue-eyed blondes (BH/B) with the proportion of blue-eyed blondes in the general population (H/N). (BG/G) > (B/N). Multiply both parts by (G/B). (BG/G)(G/B) > (B/N)(G/B). So, (BG/B) > (G/N)
+      options:
+        - id: choice-1
+          text: 'Yes'
+        - id: choice-2
+          text: 'No'
+      correct: choice-1
+    answer_text: 'Yes'
     digest: |-
       Let B and G be the sizes of two groups, let C be their intersection, let N be the entire population. From C/G > B/N follows CN > BG, which means C/B > G/N.
     links: []
@@ -5409,19 +5954,31 @@ questions:
     source_ids:
       - br-2026-02-14-q03
     edition_source_id: br-2026-02-14-q03
-    topic: measurement
+    topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       The Italian mathematician of the eighteenth century, in Le geometria del compasso (The Geometry of the Compasso, 1797), proved that any problem of construction solved with the help of a compass and a ruler is solvable only with the help of a compass. Can you tell me the name of this mathematician?
     answer:
-      accepted:
-        - Lorenzo Mascheroni
-        - Mascheroni
+      options:
+        - id: choice-1
+          text: Lorenzo Mascheroni
+        - id: choice-2
+          text: Georg Cantor
+        - id: choice-3
+          text: David Hilbert
+        - id: choice-4
+          text: Richard Dedekind
+        - id: choice-5
+          text: Karl Weierstrass
+        - id: choice-6
+          text: Leopold Kronecker
+      correct: choice-1
     answer_text: Lorenzo Mascheroni
     digest: |-
       The More-Mascheroni theorem states that points of classical constructions with a compass and a ruler can be obtained with a single compass. Building a straight line at the same time means building two of its points.
     links: []
+    choice_kind: person
   - id: br-2026-02-21-q01-en
     source_id: br-2026-02-21-q01
     source_ids:
@@ -5435,8 +5992,7 @@ questions:
     answer:
       solution: |-
         Yes. Find out the number of different dance pairs. If we take the number of gentlemen as k, the number of pairs was 3k; if we take the number of ladies as m, the number of pairs was 3m. Since 3k = 3m, then k = m.
-    answer_text: |-
-      Yes. Find out the number of different dance pairs. If we take the number of gentlemen as k, the number of pairs was 3k; if we take the number of ladies as m, the number of pairs was 3m. Since 3k = 3m, then k = m.
+    answer_text: Yes.
     digest: |-
       The number of dance pairs can be counted as 3k for the cavaliers and 3d for the ladies. Because the pairs are the same, 3k = 3d.
     links: []
@@ -5447,20 +6003,35 @@ questions:
     edition_source_id: br-2026-02-21-q02
     topic: history
     difficulty: expert
-    format: short_input
+    format: single_choice
     prompt: |-
       This mathematician, one of the founders of mathematical analysis, met with Emperor Peter I more than once. Later, this led to Peter’s approval of the creation of the Academy of Sciences in St. Petersburg. Call this mathematician.
     answer:
-      accepted:
-        - Gottfried Wilhelm Leibniz (1646–1716)
-        - Leibniz
-        - Gottfried Leibniz
-    answer_text: Gottfried Wilhelm Leibniz (1646–1716)
+      options:
+        - id: choice-1
+          text: Gottfried Leibniz
+        - id: choice-2
+          text: René Descartes
+        - id: choice-3
+          text: Blaise Pascal
+        - id: choice-4
+          text: Pierre de Fermat
+        - id: choice-5
+          text: Jacob Bernoulli
+        - id: choice-6
+          text: Christiaan Huygens
+        - id: choice-7
+          text: John Wallis
+        - id: choice-8
+          text: Leonhard Euler
+      correct: choice-1
+    answer_text: Gottfried Leibniz
     digest: |-
       Leibniz discussed with Peter I the organization of science and education in Russia. The St. Petersburg Academy was established later, after Leibniz's death.
     links:
       - title: Gottfried Wilhelm Leibniz
         url: /publications/hm-b28e6968ce51-en/
+    choice_kind: person
   - id: br-2026-02-21-q03-en
     source_id: br-2026-02-21-q03
     source_ids:
@@ -5468,11 +6039,16 @@ questions:
     edition_source_id: br-2026-02-21-q03
     topic: arithmetic
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Can the product of the natural number be 528?
     answer:
-      solution: No. 528 = 2 × 2 × 2 × 2 × 3 × 11. 528 is divided by 11, there is no such number in the decimal system.
-    answer_text: No. 528 = 2 × 2 × 2 × 2 × 3 × 11. 528 is divided by 11, there is no such number in the decimal system.
+      options:
+        - id: choice-1
+          text: 'No'
+        - id: choice-2
+          text: 'Yes'
+      correct: choice-1
+    answer_text: 'No'
     digest: |-
       528 contains a simple multiplier 11. No non-zero decimal digit is divided by 11, so the product of such digits is also not divided by 11.
     links: []
@@ -5489,8 +6065,7 @@ questions:
     answer:
       solution: |-
         No. The arithmetic mean lies between the minimum and the maximum values. Therefore, if the values are not all equal, then there will be at least one below the average. And if they are all the same, then each is equal to the average, but not above it. Therefore, the slogan is impossible to fulfill by the definition of the average.
-    answer_text: |-
-      No. The arithmetic mean lies between the minimum and the maximum values. Therefore, if the values are not all equal, then there will be at least one below the average. And if they are all the same, then each is equal to the average, but not above it. Therefore, the slogan is impossible to fulfill by the definition of the average.
+    answer_text: No.
     digest: |-
       The average is always between minimum and maximum. Therefore, a student with a minimum result cannot have a result strictly above the average.
     links: []
@@ -5573,12 +6148,20 @@ questions:
     edition_source_id: br-2026-03-14-q03
     topic: arithmetic
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       On each kilometer of the highway between the villages of Yelkino and Palkino there is a pillar with a sign on one side of which it is written how many kilometers to Yelkin, and on the other - how many to Palkin. All distances are whole numbers. Someone noticed that on each pillar the sum of all the digits is 13. What is the distance from Yelkin to Palkin?
     answer:
-      accepted:
-        - '49'
+      options:
+        - id: choice-1
+          text: '49'
+        - id: choice-2
+          text: '48'
+        - id: choice-3
+          text: '50'
+        - id: choice-4
+          text: '47'
+      correct: choice-1
     answer_text: '49'
     digest: This is the smallest natural number, the sum of which is 13. It satisfies the conditions of the task.
     links: []
@@ -5589,19 +6172,30 @@ questions:
     edition_source_id: br-2026-03-21-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       In addition to analysis, the main merits of this mathematician are: the creation of symbolic logic, the study of the binary number system, as well as the creation of variants of arithmometers. Call this mathematician.
     answer:
-      accepted:
-        - Gottfried Wilhelm Leibniz (1646–1716)
-        - Leibniz
-        - Gottfried Leibniz
-    answer_text: Gottfried Wilhelm Leibniz (1646–1716)
+      options:
+        - id: choice-1
+          text: Gottfried Leibniz
+        - id: choice-2
+          text: René Descartes
+        - id: choice-3
+          text: Blaise Pascal
+        - id: choice-4
+          text: Pierre de Fermat
+        - id: choice-5
+          text: Jacob Bernoulli
+        - id: choice-6
+          text: Christiaan Huygens
+      correct: choice-1
+    answer_text: Gottfried Leibniz
     digest: Leibniz described a binary system and developed a mechanical counting machine known as a step calculator.
     links:
       - title: Gottfried Wilhelm Leibniz
         url: /publications/hm-b28e6968ce51-en/
+    choice_kind: person
   - id: br-2026-03-21-q02-en
     source_id: br-2026-03-21-q02
     source_ids:
@@ -5609,13 +6203,20 @@ questions:
     edition_source_id: br-2026-03-21-q02
     topic: history
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: Where are more dots, on a 1 mm long segment or on a 1 m long segment?
     answer:
-      solution: |-
-        On short and long stretches of dots equally! In other words, it is always possible to establish mutually unambiguous correspondence between the points of these segments. It's all about how equality is defined for infinite sets.
-    answer_text: |-
-      On short and long stretches of dots equally! In other words, it is always possible to establish mutually unambiguous correspondence between the points of these segments. It's all about how equality is defined for infinite sets.
+      options:
+        - id: choice-1
+          text: Both segments have the same number of points
+        - id: choice-2
+          text: The 1 m segment has exactly a thousand times as many points
+        - id: choice-3
+          text: The 1 mm segment has more points
+        - id: choice-4
+          text: The 1 m segment has exactly a thousand more points
+      correct: choice-1
+    answer_text: Both segments have the same number of points
     digest: |-
       Scale every point's distance from one end of the shorter segment by 1000. This pairs each point of the 1 mm segment with exactly one point of the 1 m segment.
     links: []
@@ -5657,19 +6258,31 @@ questions:
     edition_source_id: br-2026-03-28-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Whether he was in Switzerland, Germany or Russia, he was the leading mathematician of the eighteenth century. Call this mathematician.
     answer:
-      accepted:
-        - Leonhard Euler
-        - Euler
+      options:
+        - id: choice-1
+          text: Leonhard Euler
+        - id: choice-2
+          text: Joseph-Louis Lagrange
+        - id: choice-3
+          text: Pierre-Simon Laplace
+        - id: choice-4
+          text: Jean d’Alembert
+        - id: choice-5
+          text: Isaac Newton
+        - id: choice-6
+          text: Gottfried Leibniz
+      correct: choice-1
     answer_text: Leonhard Euler
     digest: Leonard Euler was born in Basel, worked in Berlin and lived in St. Petersburg twice. These places correspond to
       three clues.
     links:
       - title: Leonhard Euler and a ship’s mast
         url: /publications/hm-6e2dbfd028d1-en/
+    choice_kind: person
   - id: br-2026-03-28-q02-en
     source_id: br-2026-03-28-q02
     source_ids:
@@ -5735,19 +6348,35 @@ questions:
     edition_source_id: br-2026-04-04-q02
     topic: history
     difficulty: expert
-    format: short_input
+    format: single_choice
     prompt: |-
       For three years (from 1871 to 1874), this mathematician sought proof that a mutually unambiguous correspondence between the points of a segment and the points of a square is impossible. And all of a sudden, he managed to build such a match! At first he did not believe it himself, and even wrote to the mathematician Dedekind: "I see it, but I do not believe it." But still had to come to terms with the fact that his intuition failed him - there were exactly the same number of points in the square as in the segment. Who's this mathematician?
     answer:
-      accepted:
-        - Georg Cantor
-        - Cantor
+      options:
+        - id: choice-1
+          text: Georg Cantor
+        - id: choice-2
+          text: David Hilbert
+        - id: choice-3
+          text: Richard Dedekind
+        - id: choice-4
+          text: Karl Weierstrass
+        - id: choice-5
+          text: Leopold Kronecker
+        - id: choice-6
+          text: Bernhard Riemann
+        - id: choice-7
+          text: Henri Poincaré
+        - id: choice-8
+          text: Felix Klein
+      correct: choice-1
     answer_text: Georg Cantor
     digest: |-
-      Mutually unambiguous correspondence shows the equal power of the points of the segment and the square. It does not have to maintain distance or continuity.
+      He lived from 1845 to 1918 and founded set theory. Mutually unambiguous correspondence shows the equal power of the points of the segment and the square. It does not have to maintain distance or continuity.
     links:
       - title: Georg Ferdinand Ludwig Philipp Cantor (1845–1918)
         url: /publications/hm-c7c23708125b-en/
+    choice_kind: person
   - id: br-2026-04-04-q03-en
     source_id: br-2026-04-04-q03
     source_ids:
@@ -5776,12 +6405,21 @@ questions:
     edition_source_id: br-2026-04-11-q01
     topic: logic
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: |-
       Among the three footballs, the red ball is heavier than the brown ball and the blue ball is lighter than the red ball. Which ball is heavier: brown or blue?
     answer:
-      solution: You can’t answer the question of the problem – not enough raw data
-    answer_text: You can’t answer the question of the problem – not enough raw data
+      options:
+        - id: choice-1
+          text: It cannot be determined from the information given
+        - id: choice-2
+          text: The red ball
+        - id: choice-3
+          text: The blue ball
+        - id: choice-4
+          text: They definitely weigh the same
+      correct: choice-1
+    answer_text: It cannot be determined from the information given
     digest: |-
       Of the two comparisons, it is only known that the red ball is heavier than both. Blue and brown can weigh in any order or the same way.
     links: []
@@ -5955,9 +6593,6 @@ questions:
     digest: The six face centres become the vertices of an octahedron. Each centre is joined to the centres of four adjacent
       faces.
     links: []
-    author_note:
-      source_id: br-2026-05-02-comment-01
-      text: Joining the centres of the faces of a cube gives an octahedron, a regular polyhedron.
   - id: br-2026-05-09-q01-en
     source_id: br-2026-05-09-q01
     source_ids:
@@ -5982,12 +6617,20 @@ questions:
     edition_source_id: br-2026-05-09-q02
     topic: combinatorics
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       Gosha collects a Rubik's Cube. In the collected form, the Rubik's cube faces red, yellow, white, blue, green and orange. Gosha can only collect two adjacent faces correctly. In how many ways can he choose two adjacent faces to assemble them?
     answer:
-      accepted:
-        - '12'
+      options:
+        - id: choice-1
+          text: '12'
+        - id: choice-2
+          text: '11'
+        - id: choice-3
+          text: '13'
+        - id: choice-4
+          text: '10'
+      correct: choice-1
     answer_text: '12'
     digest: |-
       All sorts of pairs are 15, but according to the design of the Rubik's Cube, three pairs of opposite faces cannot be assembled into adjacent faces: white opposite yellow, blue opposite green and red opposite orange.
@@ -5999,30 +6642,42 @@ questions:
     edition_source_id: br-2026-05-09-q03
     topic: history
     difficulty: expert
-    format: self_check
-    prompt: |-
-      In 1859, one of the famous mathematicians of the XIX century came up with the puzzle "Ikosian" ("Round the world journey"). In it, you need to lay a closed route along the "map" so that you go through all the marked points exactly once and return to the original. What is the name of this mathematician, and what is the name of such a "map" in mathematics?
+    format: single_choice
+    prompt: Who devised the Icosian Game, in which the player visits each vertex of a dodecahedron once and returns to the
+      start?
     answer:
-      solution: |-
-        William Rowan Hamilton. The vertices and edges of the dodecahedron form the dodecahedral graph, on which the player seeks a Hamiltonian cycle.
-    answer_text: |-
-      William Rowan Hamilton. The vertices and edges of the dodecahedron form the dodecahedral graph, on which the player seeks a Hamiltonian cycle.
+      options:
+        - id: choice-1
+          text: William Rowan Hamilton
+        - id: choice-2
+          text: Arthur Cayley
+        - id: choice-3
+          text: James Joseph Sylvester
+        - id: choice-4
+          text: William Clifford
+        - id: choice-5
+          text: Augustus De Morgan
+        - id: choice-6
+          text: Johann Benedict Listing
+        - id: choice-7
+          text: August Möbius
+        - id: choice-8
+          text: George Boole
+      correct: choice-1
+    answer_text: William Rowan Hamilton
     digest: |-
       The Icosian Game asks for a route along the edges of a dodecahedron that visits each vertex exactly once and returns to the start. This is a Hamiltonian cycle.
     links:
       - title: 'The Knight''s Tour: A Puzzle That Leapt Across the Centuries'
         url: /publications/hm-tt-ed8bad53e76b-en/
-    author_note:
-      source_id: br-2026-05-09-comment-01
-      text: |-
-        In the Icosian Game (1859), the aim is to move from vertex to adjacent vertex on a dodecahedron, visiting each vertex exactly once before returning to the starting point. This route forms a Hamiltonian cycle.
+    choice_kind: person
   - id: br-2026-05-16-q01-en
     source_id: br-2026-05-16-q01
     source_ids:
       - br-2026-05-16-q01
     edition_source_id: br-2026-05-16-q01
     topic: arithmetic
-    difficulty: intermediate
+    difficulty: beginner
     format: short_input
     prompt: |-
       In early thirteenth-century Europe, Roman numerals were still common. Leonardo of Pisa wrote a book that helped spread Hindu–Arabic numerals and positional notation. What was the book called?
@@ -6046,11 +6701,19 @@ questions:
     edition_source_id: br-2026-05-16-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Without calculating the number 100!, determine how many zeros are at the end of its decimal record.
     answer:
-      accepted:
-        - '24'
+      options:
+        - id: choice-1
+          text: '24'
+        - id: choice-2
+          text: '23'
+        - id: choice-3
+          text: '25'
+        - id: choice-4
+          text: '22'
+      correct: choice-1
     answer_text: '24'
     digest: 'The number of zeros is determined by the number of factors 5: 100/5 + 100/25 = 20 + 4 = 24.'
     links: []
@@ -6061,12 +6724,20 @@ questions:
     edition_source_id: br-2026-05-16-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       In the cube, there are not only diagonals of faces, but also diagonals that pass through the whole body. How many spatial diagonals are there?
     answer:
-      accepted:
-        - '4'
+      options:
+        - id: choice-1
+          text: '4'
+        - id: choice-2
+          text: '3'
+        - id: choice-3
+          text: '5'
+        - id: choice-4
+          text: '2'
+      correct: choice-1
     answer_text: '4'
     digest: They connect pairwise opposite peaks.
     links: []
@@ -6077,22 +6748,30 @@ questions:
     edition_source_id: br-2026-05-23-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       In medieval India, mathematical rules were often expressed in verse. A well-known scientist wrote Lilavati and other works in this way. What kind of mathematics are we talking about?
     answer:
-      accepted:
-        - Bhāskara II
-        - Bhaskara II
-        - Bhaskara 2
-        - Bhāskara
-        - Bhaskara
-        - Bhaskaracharya
+      options:
+        - id: choice-1
+          text: Bhāskara II
+        - id: choice-2
+          text: Brahmagupta
+        - id: choice-3
+          text: Aryabhata
+        - id: choice-4
+          text: Mahavira
+        - id: choice-5
+          text: Omar Khayyam
+        - id: choice-6
+          text: Al-Khwarizmi
+      correct: choice-1
     answer_text: Bhāskara II
     digest: His mathematical texts were indeed written in verse form.
     links:
       - title: 'Bhaskara II’s Algebra in Verse: Learning Mathematical Rules by Heart'
         url: /publications/hm-tt-520b5a1dc03d-en/
+    choice_kind: person
   - id: br-2026-05-23-q02-en
     source_id: br-2026-05-23-q02
     source_ids:
@@ -6106,6 +6785,8 @@ questions:
     answer:
       accepted:
         - 96%
+        - '96'
+      input: quantity
     answer_text: 96%
     digest: After multiplying by 1.2 and then by 0.8, we get 0.96 of the original.
     links: []
@@ -6116,12 +6797,20 @@ questions:
     edition_source_id: br-2026-05-23-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       In the classical magic square 3×3, composed of numbers from 1 to 9, the sums in rows, columns and diagonals are the same. What does this total amount equal?
     answer:
-      accepted:
-        - '15'
+      options:
+        - id: choice-1
+          text: '15'
+        - id: choice-2
+          text: '14'
+        - id: choice-3
+          text: '16'
+        - id: choice-4
+          text: '13'
+      correct: choice-1
     answer_text: '15'
     digest: The sum in each row, column and diagonal is the same and is equal to 15.
     links: []
@@ -6150,11 +6839,19 @@ questions:
     edition_source_id: br-2026-05-30-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Among the numbers from 1 to 100, find the number of those dividing by 3 or 5.
     answer:
-      accepted:
-        - '47'
+      options:
+        - id: choice-1
+          text: '47'
+        - id: choice-2
+          text: '46'
+        - id: choice-3
+          text: '48'
+        - id: choice-4
+          text: '45'
+      correct: choice-1
     answer_text: '47'
     digest: 'According to the inclusion-exception formula: 33 + 20 − 6 = 47.'
     links: []
@@ -6179,21 +6876,29 @@ questions:
     source_ids:
       - br-2026-06-06-q01
     edition_source_id: br-2026-06-06-q01
-    topic: measurement
+    topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       Before calculators, scientists used mathematical tables. Which Scottish mathematician is credited with introducing logarithms in the early 17th century?
     answer:
-      accepted:
-        - John Napier
-        - Napier
+      options:
+        - id: choice-1
+          text: John Napier
+        - id: choice-2
+          text: Henry Briggs
+        - id: choice-3
+          text: William Oughtred
+        - id: choice-4
+          text: Edmund Gunter
+      correct: choice-1
     answer_text: John Napier
     digest: |-
       John Napier published his description of logarithms in 1614. Logarithms let users turn multiplications into additions of tabulated values.
     links:
       - title: 'Logarithm Tables: Their Evolution'
         url: /publications/hm-tt-5cbde4c21638-en/
+    choice_kind: person
   - id: br-2026-06-06-q02-en
     source_id: br-2026-06-06-q02
     source_ids:
@@ -6201,17 +6906,29 @@ questions:
     edition_source_id: br-2026-06-06-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Which English mathematician helped develop practical logarithm tables after John Napier introduced logarithms?
     answer:
-      accepted:
-        - Henry Briggs
-        - Briggs
+      options:
+        - id: choice-1
+          text: Henry Briggs
+        - id: choice-2
+          text: William Oughtred
+        - id: choice-3
+          text: Edmund Gunter
+        - id: choice-4
+          text: Johannes Kepler
+        - id: choice-5
+          text: Jost Bürgi
+        - id: choice-6
+          text: Tycho Brahe
+      correct: choice-1
     answer_text: Henry Briggs
     digest: Henry Briggs helped make common logarithms, with base ten, practical to use by computing tables.
     links:
       - title: 'Logarithm Tables: Their Evolution'
         url: /publications/hm-tt-5cbde4c21638-en/
+    choice_kind: person
   - id: br-2026-06-06-q03-en
     source_id: br-2026-06-06-q03
     source_ids:
@@ -6219,11 +6936,19 @@ questions:
     edition_source_id: br-2026-06-06-q03
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Without evaluating the full power, find the last digit of 7²⁰²⁶.
     answer:
-      accepted:
-        - '9'
+      options:
+        - id: choice-1
+          text: '9'
+        - id: choice-2
+          text: '1'
+        - id: choice-3
+          text: '3'
+        - id: choice-4
+          text: '7'
+      correct: choice-1
     answer_text: '9'
     digest: The last digits repeat in the cycle 7, 9, 3, 1. The exponent 2026 leaves remainder 2 when divided by 4.
     links: []
@@ -6250,11 +6975,20 @@ questions:
     edition_source_id: br-2026-06-13-q02
     topic: arithmetic
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: Half a third of a number is equal to 20. What does that number equal?
     answer:
-      solution: If x/6 = 20, then x = 120.
-    answer_text: If x/6 = 20, then x = 120.
+      options:
+        - id: choice-1
+          text: '120'
+        - id: choice-2
+          text: '119'
+        - id: choice-3
+          text: '121'
+        - id: choice-4
+          text: '118'
+      correct: choice-1
+    answer_text: '120'
     digest: Half of a third is one sixth. If x/6 = 20, then x = 120.
     links: []
   - id: br-2026-06-13-q03-en
@@ -6304,11 +7038,19 @@ questions:
     edition_source_id: br-2026-06-20-q02
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: The number of diagonals of the convex pentagon is 5. How many diagonals does a convex decagon have?
     answer:
-      accepted:
-        - '35'
+      options:
+        - id: choice-1
+          text: '35'
+        - id: choice-2
+          text: '34'
+        - id: choice-3
+          text: '36'
+        - id: choice-4
+          text: '33'
+      correct: choice-1
     answer_text: '35'
     digest: According to the formula n(n − 3) / 2 = 10 × 7/2 = 35.
     links: []
@@ -6319,12 +7061,20 @@ questions:
     edition_source_id: br-2026-06-20-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: The correct icosahedron has a lot of faces, but there are fewer vertices than you might think. How many peaks
       does it have?
     answer:
-      accepted:
-        - '12'
+      options:
+        - id: choice-1
+          text: '12'
+        - id: choice-2
+          text: '11'
+        - id: choice-3
+          text: '13'
+        - id: choice-4
+          text: '10'
+      correct: choice-1
     answer_text: '12'
     digest: A regular icosahedron has 20 faces, 30 ribs and 12 vertices.
     links: []
@@ -6422,11 +7172,19 @@ questions:
     edition_source_id: br-2026-07-04-q03
     topic: combinatorics
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: If 10 people shook hands so that each couple shook hands exactly once, how many handshakes would you get?
     answer:
-      accepted:
-        - '45'
+      options:
+        - id: choice-1
+          text: '45'
+        - id: choice-2
+          text: '44'
+        - id: choice-3
+          text: '46'
+        - id: choice-4
+          text: '43'
+      correct: choice-1
     answer_text: '45'
     digest: 'This is the number of pairs of 10 people: 10×9/2 = 45.'
     links: []
@@ -6437,15 +7195,28 @@ questions:
     edition_source_id: br-2026-07-11-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: In order to take her mathematical writings more seriously, this French scientist signed the name Monsieur Le Blanc.
       Name her.
     answer:
-      accepted:
-        - Sophie Germain
+      options:
+        - id: choice-1
+          text: Sophie Germain
+        - id: choice-2
+          text: Ada Lovelace
+        - id: choice-3
+          text: Mary Somerville
+        - id: choice-4
+          text: Maria Gaetana Agnesi
+        - id: choice-5
+          text: Emmy Noether
+        - id: choice-6
+          text: Mary Cartwright
+      correct: choice-1
     answer_text: Sophie Germain
     digest: This is how she kept her name hidden so that her mathematical writings could be taken more seriously.
     links: []
+    choice_kind: person
   - id: br-2026-07-11-q02-en
     source_id: br-2026-07-11-q02
     source_ids:
@@ -6453,11 +7224,19 @@ questions:
     edition_source_id: br-2026-07-11-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Some two-digit numbers coincide with a number written in the same order. How many of these numbers are there?
     answer:
-      accepted:
-        - '9'
+      options:
+        - id: choice-1
+          text: '9'
+        - id: choice-2
+          text: '8'
+        - id: choice-3
+          text: '10'
+        - id: choice-4
+          text: '7'
+      correct: choice-1
     answer_text: '9'
     digest: These numbers are 11, 22, 33, 44, 55, 66, 77, 88, 99.
     links: []
@@ -6474,6 +7253,9 @@ questions:
     answer:
       accepted:
         - 7,5°
+        - 7,5
+        - '7.5'
+      input: quantity
     answer_text: 7,5°
     digest: |-
       Minute hand 90°, hour hand 97.5°. The clockwise is 360° in 12 hours or 720 minutes. The speed of its movement is 360 / 720 = 0.5 ° per minute. The time elapsed from noon in minutes is 3 × 60 + 15 = 195 minutes. Hence, the position of the clockwise relative to the mark "12" is 195 × 0.5 = 97.5°. Thus, the difference between the arrows is 7.5 degrees.
@@ -6485,16 +7267,20 @@ questions:
     edition_source_id: br-2026-07-18-q01
     topic: algebra
     difficulty: expert
-    format: short_input
-    prompt: |-
-      The name of this Russian woman mathematician became the name of the famous theorem on differential equations. What's the name of this theorem?
+    format: single_choice
+    prompt: Which theorem about differential equations is named in part for Sofia Kovalevskaya?
     answer:
-      accepted:
-        - The Cauchy-Kovalevskaya theorem
-        - Cauchy-Kovalevskaya theorem
-        - Cauchy–Kovalevskaya theorem
-        - Cauchy–Kowalevski theorem
-    answer_text: The Cauchy-Kovalevskaya theorem
+      options:
+        - id: choice-1
+          text: The Cauchy–Kovalevskaya theorem
+        - id: choice-2
+          text: The Picard–Lindelöf theorem
+        - id: choice-3
+          text: Peano’s theorem
+        - id: choice-4
+          text: Frobenius’s theorem
+      correct: choice-1
+    answer_text: The Cauchy–Kovalevskaya theorem
     digest: This is one of her most famous contributions.
     links:
       - title: Sofya Vasilyevna Kovalevskaya (1850–1891)
@@ -6555,12 +7341,20 @@ questions:
     edition_source_id: br-2026-07-25-q03
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       According to Dirichlet’s principle, if there are enough people in the room, two people will have the same month of birth. What is the minimum number of such people?
     answer:
-      accepted:
-        - '13'
+      options:
+        - id: choice-1
+          text: '13'
+        - id: choice-2
+          text: '12'
+        - id: choice-3
+          text: '14'
+        - id: choice-4
+          text: '11'
+      correct: choice-1
     answer_text: '13'
     digest: 12 months, and the 13th person will definitely "get" in a busy month.
     links: []
@@ -6589,11 +7383,19 @@ questions:
     edition_source_id: br-2026-08-01-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: If you write out all the numbers from 1 to 100 in a row, how many times does the number 1 appear in this record?
     answer:
-      accepted:
-        - '21'
+      options:
+        - id: choice-1
+          text: '21'
+        - id: choice-2
+          text: '20'
+        - id: choice-3
+          text: '22'
+        - id: choice-4
+          text: '19'
+      correct: choice-1
     answer_text: '21'
     digest: In the category of units, it occurs 10 times, in dozens 10 more times, and once again in the number of 100.
     links: []
@@ -6604,13 +7406,20 @@ questions:
     edition_source_id: br-2026-08-01-q03
     topic: arithmetic
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Among the three-digit palindromes, find the smallest, which is divided by 9. What number is that?
     answer:
-      solution: |-
-        Palindromes of the form aba are divided by 9 when the sum of the digits 2a + b is a multiple of 9; the smallest such three-digit is 171.
-    answer_text: |-
-      Palindromes of the form aba are divided by 9 when the sum of the digits 2a + b is a multiple of 9; the smallest such three-digit is 171.
+      options:
+        - id: choice-1
+          text: '171'
+        - id: choice-2
+          text: '170'
+        - id: choice-3
+          text: '172'
+        - id: choice-4
+          text: '169'
+      correct: choice-1
+    answer_text: '171'
     digest: |-
       A palindrome of the form aba is divisible by 9 when 2a + b is a multiple of 9. With a = 1, the first possible middle digit is 7, giving 171.
     links: []
@@ -6621,19 +7430,26 @@ questions:
     edition_source_id: br-2026-08-08-q01
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: This Russian mathematician, who worked in Kazan, became one of the creators of non-Euclidean geometry. Give me
       his last name.
     answer:
-      accepted:
-        - Nikolai Lobachevsky
-        - Lobachevsky
-        - Lobachevskii
+      options:
+        - id: choice-1
+          text: Nikolai Lobachevsky
+        - id: choice-2
+          text: Pafnuty Chebyshev
+        - id: choice-3
+          text: Mikhail Ostrogradsky
+        - id: choice-4
+          text: Andrey Markov
+      correct: choice-1
     answer_text: Nikolai Lobachevsky
     digest: He built one of the first non-Euclidean geometries.
     links:
       - title: Nikolai Ivanovich Lobachevsky (1792–1856)
         url: /publications/hm-61e65fc9e6af-en/
+    choice_kind: person
   - id: br-2026-08-08-q02-en
     source_id: br-2026-08-08-q02
     source_ids:
@@ -6641,11 +7457,19 @@ questions:
     edition_source_id: br-2026-08-08-q02
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Of all the prime numbers, there is only one even. Which one?
     answer:
-      accepted:
-        - '2'
+      options:
+        - id: choice-1
+          text: '2'
+        - id: choice-2
+          text: '3'
+        - id: choice-3
+          text: '5'
+        - id: choice-4
+          text: '7'
+      correct: choice-1
     answer_text: '2'
     digest: Any other even number is divided by 2 and therefore is not prime.
     links: []
@@ -6660,7 +7484,7 @@ questions:
     prompt: At the convex quadrangle, the three corners were straight. Can the fourth corner not be straight?
     answer:
       solution: No. The sum of the angles of the quadrangle is 360°, so the fourth angle will also be straight.
-    answer_text: No. The sum of the angles of the quadrangle is 360°, so the fourth angle will also be straight.
+    answer_text: No.
     digest: Three straight angles give 270 degrees. Of the sum of 360° on the fourth corner remains 90°.
     links: []
   - id: br-2026-08-15-q01-en
@@ -6672,18 +7496,30 @@ questions:
     answer_source_id: br-2026-08-15-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Which nineteenth-century English mathematician gave his name to the algebra used in modern logic circuits?
     answer:
-      accepted:
-        - George Boole
-        - Boole
+      options:
+        - id: choice-1
+          text: George Boole
+        - id: choice-2
+          text: Édouard Lucas
+        - id: choice-3
+          text: Georg Cantor
+        - id: choice-4
+          text: David Hilbert
+        - id: choice-5
+          text: Richard Dedekind
+        - id: choice-6
+          text: Karl Weierstrass
+      correct: choice-1
     answer_text: George Boole
     digest: Boole used algebraic operations to represent logical relationships. Those ideas underlie Boolean algebra and logic
       circuits.
     links:
       - title: George Boole and Sunday Sin
         url: /publications/hm-bfaf5e7e84a6-en/
+    choice_kind: person
   - id: br-2026-08-15-q02-en
     source_id: br-2026-08-15-q02
     source_ids:
@@ -6691,11 +7527,19 @@ questions:
     edition_source_id: br-2026-08-15-q02
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: The sum of the inner angles of the convex polygon is 1260°. How many sides does this polygon have?
     answer:
-      accepted:
-        - '9'
+      options:
+        - id: choice-1
+          text: '9'
+        - id: choice-2
+          text: '8'
+        - id: choice-3
+          text: '10'
+        - id: choice-4
+          text: '7'
+      correct: choice-1
     answer_text: '9'
     digest: According to the formula (n − 2)·180 = 1260, so n − 2 = 7.
     links: []
@@ -6706,12 +7550,20 @@ questions:
     edition_source_id: br-2026-08-15-q03
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       There are only blue and black socks in the box. How many socks do you need to take out blindly to get a pair of the same color?
     answer:
-      accepted:
-        - '3'
+      options:
+        - id: choice-1
+          text: '3'
+        - id: choice-2
+          text: '2'
+        - id: choice-3
+          text: '4'
+        - id: choice-4
+          text: '1'
+      correct: choice-1
     answer_text: '3'
     digest: In the worst case scenario, the first two socks are of different colors, and the third will match one of them.
     links: []
@@ -6722,19 +7574,30 @@ questions:
     edition_source_id: br-2026-08-22-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       This mathematician and logician is associated with the British work on hacking the Enigma and the creation of the Bombe machine. Who are we talking about?
     answer:
-      accepted:
-        - Alan Turing
-        - Turing
-        - Alan Mathison Turing
+      options:
+        - id: choice-1
+          text: Alan Turing
+        - id: choice-2
+          text: Alonzo Church
+        - id: choice-3
+          text: Kurt Gödel
+        - id: choice-4
+          text: Claude Shannon
+        - id: choice-5
+          text: John von Neumann
+        - id: choice-6
+          text: Emil Post
+      correct: choice-1
     answer_text: Alan Turing
     digest: He played an important role in British cryptanalytic work.
     links:
       - title: Alan Turing and the Question of Thinking Machines
         url: /publications/hm-5ac2d5a436fc-en/
+    choice_kind: person
   - id: br-2026-08-22-q02-en
     source_id: br-2026-08-22-q02
     source_ids:
@@ -6757,11 +7620,19 @@ questions:
     edition_source_id: br-2026-08-22-q03
     topic: combinatorics
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: When throwing two ordinary cubes, 36 outcomes may fall out. How many different sums in these outcomes are possible?
     answer:
-      accepted:
-        - '11'
+      options:
+        - id: choice-1
+          text: '11'
+        - id: choice-2
+          text: '10'
+        - id: choice-3
+          text: '12'
+        - id: choice-4
+          text: '9'
+      correct: choice-1
     answer_text: '11'
     digest: Possible amounts range from 2 to 12 inclusive.
     links: []
@@ -6772,11 +7643,19 @@ questions:
     edition_source_id: br-2026-08-29-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: If 3 chickens laid 3 eggs in 3 days, how many eggs did 12 chickens lay in 12 days?
     answer:
-      accepted:
-        - '48'
+      options:
+        - id: choice-1
+          text: '48'
+        - id: choice-2
+          text: '47'
+        - id: choice-3
+          text: '49'
+        - id: choice-4
+          text: '46'
+      correct: choice-1
     answer_text: '48'
     digest: One chicken lays 1 egg in 3 days, so in 12 days - 4 eggs; 12 chickens - 48 eggs.
     links: []
@@ -6844,19 +7723,26 @@ questions:
     edition_source_id: br-2026-09-05-q02
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: This puzzle with disks and rods entered the history of entertaining mathematics. Who is considered its author?
     answer:
-      accepted:
-        - Édouard Lucas
-        - Edouard Lucas
-        - Lucas
+      options:
+        - id: choice-1
+          text: Édouard Lucas
+        - id: choice-2
+          text: Georg Cantor
+        - id: choice-3
+          text: David Hilbert
+        - id: choice-4
+          text: Richard Dedekind
+      correct: choice-1
     answer_text: Édouard Lucas
     digest: We are talking about the puzzle of the Towers of Hanoi. He introduced it to mathematical culture as an entertaining
       problem.
     links:
       - title: The Jealous Husbands River-Crossing Puzzle
         url: /publications/hm-tt-f11d5b6e86c8-en/
+    choice_kind: person
   - id: br-2026-09-05-q03-en
     source_id: br-2026-09-05-q03
     source_ids:
@@ -6882,11 +7768,19 @@ questions:
     edition_source_id: br-2026-09-12-q01
     topic: combinatorics
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: The 5-disc Towers of Hanoi require a minimum number of moves. How much is it?
     answer:
-      accepted:
-        - '31'
+      options:
+        - id: choice-1
+          text: '31'
+        - id: choice-2
+          text: '30'
+        - id: choice-3
+          text: '32'
+        - id: choice-4
+          text: '29'
+      correct: choice-1
     answer_text: '31'
     digest: The minimum is 2⁵ − 1 = 31.
     links: []
@@ -6897,11 +7791,19 @@ questions:
     edition_source_id: br-2026-09-12-q02
     topic: geometry
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: The square area is 72. Find his diagonal.
     answer:
-      accepted:
-        - '12'
+      options:
+        - id: choice-1
+          text: '12'
+        - id: choice-2
+          text: '11'
+        - id: choice-3
+          text: '13'
+        - id: choice-4
+          text: '10'
+      correct: choice-1
     answer_text: '12'
     digest: The side is √72 = 6√2, and the diagonal 6√2·√2 = 12.
     links: []
@@ -6938,12 +7840,20 @@ questions:
     edition_source_id: br-2026-09-19-q01
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       A natural number is called perfect if it is equal to the sum of its own divisors. What is the smallest number that has this property?
     answer:
-      accepted:
-        - '6'
+      options:
+        - id: choice-1
+          text: '6'
+        - id: choice-2
+          text: '5'
+        - id: choice-3
+          text: '7'
+        - id: choice-4
+          text: '4'
+      correct: choice-1
     answer_text: '6'
     digest: Its own divisors are 1, 2 and 3, and their sum is 6.
     links:
@@ -6956,18 +7866,34 @@ questions:
     edition_source_id: br-2026-09-19-q02
     topic: history
     difficulty: expert
-    format: short_input
+    format: single_choice
     prompt: |-
       Even in antiquity, the classical argument was given that prime numbers are infinitely many. Who is the author of this evidence?
     answer:
-      accepted:
-        - Euclid
-        - Euclid of Alexandria
+      options:
+        - id: choice-1
+          text: Euclid
+        - id: choice-2
+          text: Archimedes
+        - id: choice-3
+          text: Eratosthenes
+        - id: choice-4
+          text: Heron
+        - id: choice-5
+          text: Apollonius
+        - id: choice-6
+          text: Hipparchus
+        - id: choice-7
+          text: Diophantus
+        - id: choice-8
+          text: Thales
+      correct: choice-1
     answer_text: Euclid
     digest: His proof is one of the classic examples of mathematical rigor.
     links:
       - title: Euclid of Alexandria (c. 340–287 BCE)
         url: /publications/hm-1968b4484b64-en/
+    choice_kind: person
   - id: br-2026-09-19-q03-en
     source_id: br-2026-09-19-q03
     source_ids:
@@ -6975,11 +7901,19 @@ questions:
     edition_source_id: br-2026-09-19-q03
     topic: arithmetic
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Among the numbers from 1 to 50, find the number of those that are divided simultaneously by both 4 and 6.
     answer:
-      accepted:
-        - '4'
+      options:
+        - id: choice-1
+          text: '4'
+        - id: choice-2
+          text: '3'
+        - id: choice-3
+          text: '5'
+        - id: choice-4
+          text: '2'
+      correct: choice-1
     answer_text: '4'
     digest: 'It is necessary to count multiple NOCs (4,6) = 12: this is 12, 24, 36, 48.'
     links: []
@@ -7010,17 +7944,26 @@ questions:
     edition_source_id: br-2026-09-26-q02
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       This Indian mathematician of the seventh century formulated important rules of operation with zero and negative numbers. Who's that?
     answer:
-      accepted:
-        - Brahmagupta
+      options:
+        - id: choice-1
+          text: Brahmagupta
+        - id: choice-2
+          text: Aryabhata
+        - id: choice-3
+          text: Mahavira
+        - id: choice-4
+          text: Omar Khayyam
+      correct: choice-1
     answer_text: Brahmagupta
     digest: He formulated the early rules of zero-and-debt-asset computation.
     links:
       - title: Brahmagupta and Zero as a Number
         url: /publications/hm-b180bf420e64-en/
+    choice_kind: person
   - id: br-2026-09-26-q03-en
     source_id: br-2026-09-26-q03
     source_ids:
@@ -7070,11 +8013,19 @@ questions:
     edition_source_id: br-2026-10-03-q02
     topic: arithmetic
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: At what lowest natural n will the sum of 1 + 2 + ... + n be greater than 100 for the first time?
     answer:
-      accepted:
-        - '14'
+      options:
+        - id: choice-1
+          text: '14'
+        - id: choice-2
+          text: '13'
+        - id: choice-3
+          text: '15'
+        - id: choice-4
+          text: '12'
+      correct: choice-1
     answer_text: '14'
     digest: For n = 13 the sum of 91, for n = 14 the sum of 105.
     links: []
@@ -7085,11 +8036,19 @@ questions:
     edition_source_id: br-2026-10-03-q03
     topic: algebra
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: How many natural solutions does the equation x + y = 10 have if x and y are positive numbers?
     answer:
-      accepted:
-        - '9'
+      options:
+        - id: choice-1
+          text: '9'
+        - id: choice-2
+          text: '8'
+        - id: choice-3
+          text: '10'
+        - id: choice-4
+          text: '7'
+      correct: choice-1
     answer_text: '9'
     digest: If x can be from 1 to 9, then y is uniquely defined.
     links: []
@@ -7148,11 +8107,16 @@ questions:
     edition_source_id: br-2026-10-17-q02
     topic: arithmetic
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Is it possible that the sum of three odd numbers is even?
     answer:
-      solution: No. Odd + odd = even, and even + odd = odd.
-    answer_text: No. Odd + odd = even, and even + odd = odd.
+      options:
+        - id: choice-1
+          text: 'No'
+        - id: choice-2
+          text: 'Yes'
+      correct: choice-1
+    answer_text: 'No'
     digest: Two odd numbers add up to an even number. If you add a third odd number, the result will be odd again.
     links: []
   - id: br-2026-10-17-q03-en
@@ -7192,12 +8156,21 @@ questions:
     edition_source_id: br-2026-10-24-q02
     topic: arithmetic
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: If you carefully write out all the numbers from 1 to 1000, the number 0 will occur quite many times. Specify that
       number.
     answer:
-      solution: In the numbers 1–99 zeros 9, in the numbers 100–999 another 180, and in the number 1000 another 3.
-    answer_text: In the numbers 1–99 zeros 9, in the numbers 100–999 another 180, and in the number 1000 another 3.
+      options:
+        - id: choice-1
+          text: '192'
+        - id: choice-2
+          text: '191'
+        - id: choice-3
+          text: '193'
+        - id: choice-4
+          text: '190'
+      correct: choice-1
+    answer_text: '192'
     digest: The numbers 1–99 contain 9 zeroes, the numbers 100–999 add 180, and 1000 adds 3. The total is 192.
     links: []
   - id: br-2026-10-24-q03-en
@@ -7207,11 +8180,19 @@ questions:
     edition_source_id: br-2026-10-24-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: From one top of a convex octagon, several diagonals can be drawn. How much is it?
     answer:
-      accepted:
-        - '5'
+      options:
+        - id: choice-1
+          text: '5'
+        - id: choice-2
+          text: '4'
+        - id: choice-3
+          text: '6'
+        - id: choice-4
+          text: '3'
+      correct: choice-1
     answer_text: '5'
     digest: |-
       From one vertex it is impossible to connect with oneself and two neighboring vertices, 8 − 3 = 5 vertices remain and, accordingly, 5 diagonals to them.
@@ -7242,11 +8223,19 @@ questions:
     edition_source_id: br-2026-10-31-q02
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Each of the three sisters has a brother. How many children are there in this family?
     answer:
-      accepted:
-        - '4'
+      options:
+        - id: choice-1
+          text: '4'
+        - id: choice-2
+          text: '3'
+        - id: choice-3
+          text: '5'
+        - id: choice-4
+          text: '2'
+      correct: choice-1
     answer_text: '4'
     digest: All three sisters may have the same brother.
     links: []
@@ -7257,11 +8246,19 @@ questions:
     edition_source_id: br-2026-10-31-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: The correct dodecahedron has 12 faces. How many ribs does he have?
     answer:
-      accepted:
-        - '30'
+      options:
+        - id: choice-1
+          text: '30'
+        - id: choice-2
+          text: '29'
+        - id: choice-3
+          text: '31'
+        - id: choice-4
+          text: '28'
+      correct: choice-1
     answer_text: '30'
     digest: A regular dodecahedron has 12 faces and 30 ribs.
     links: []
@@ -7289,12 +8286,20 @@ questions:
     edition_source_id: br-2026-11-07-q02
     topic: combinatorics
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: |-
       On the chessboard there are squares not only of size 1×1, but also 2×2, 3×3 and so on. How many squares can you count on an 8×8 board?
     answer:
-      accepted:
-        - '204'
+      options:
+        - id: choice-1
+          text: '204'
+        - id: choice-2
+          text: '203'
+        - id: choice-3
+          text: '205'
+        - id: choice-4
+          text: '202'
+      correct: choice-1
     answer_text: '204'
     digest: 'Count squares of every size: 1² + 2² + … + 8² = 204.'
     links:
@@ -7364,11 +8369,19 @@ questions:
     edition_source_id: br-2026-11-14-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: In a right-angle triangle, the hypotenuse is 13, and the cathetes differ by 7. What equals a larger leg?
     answer:
-      accepted:
-        - '12'
+      options:
+        - id: choice-1
+          text: '12'
+        - id: choice-2
+          text: '11'
+        - id: choice-3
+          text: '13'
+        - id: choice-4
+          text: '10'
+      correct: choice-1
     answer_text: '12'
     digest: The side lengths 5, 12 and 13 make a right triangle, and the legs differ by 7.
     links: []
@@ -7398,11 +8411,19 @@ questions:
     edition_source_id: br-2026-11-21-q02
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: On a grid of 2×3 cells, you can see rectangles of various sizes. How many are there?
     answer:
-      accepted:
-        - '18'
+      options:
+        - id: choice-1
+          text: '18'
+        - id: choice-2
+          text: '17'
+        - id: choice-3
+          text: '19'
+        - id: choice-4
+          text: '16'
+      correct: choice-1
     answer_text: '18'
     digest: 'You need to choose 2 of 3 horizontal lines and 2 of 4 vertical lines: 3·6 = 18.'
     links: []
@@ -7428,16 +8449,23 @@ questions:
     edition_source_id: br-2026-11-28-q01
     topic: history
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: It was this mathematician who introduced the usual letters x, y, z for unknown quantities. Name him.
     answer:
-      accepted:
-        - René Descartes
-        - Rene Descartes
-        - Descartes
+      options:
+        - id: choice-1
+          text: René Descartes
+        - id: choice-2
+          text: Blaise Pascal
+        - id: choice-3
+          text: Pierre de Fermat
+        - id: choice-4
+          text: Jacob Bernoulli
+      correct: choice-1
     answer_text: René Descartes
     digest: This record has become a classic in algebra.
     links: []
+    choice_kind: person
   - id: br-2026-11-28-q03-en
     source_id: br-2026-11-28-q03
     source_ids:
@@ -7485,12 +8513,20 @@ questions:
     edition_source_id: br-2026-12-05-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: Five straight lines can break a circle into several parts. How many parts can a circle be cut into five straight
       lines?
     answer:
-      accepted:
-        - '16'
+      options:
+        - id: choice-1
+          text: '16'
+        - id: choice-2
+          text: '15'
+        - id: choice-3
+          text: '17'
+        - id: choice-4
+          text: '14'
+      correct: choice-1
     answer_text: '16'
     digest: 'This is a maximum for 5 straight lines: 5·6/2 + 1 = 16.'
     links: []
@@ -7534,18 +8570,28 @@ questions:
     edition_source_id: br-2026-12-19-q01
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: Impossible staircases, mosaics and games with symmetry made this artist a favorite among mathematicians. Name
       him.
     answer:
-      accepted:
-        - M. C. Escher
-        - Maurits Escher
-        - Maurits Cornelis Escher
-        - Escher
+      options:
+        - id: choice-1
+          text: M. C. Escher
+        - id: choice-2
+          text: Roger Penrose
+        - id: choice-3
+          text: Martin Gardner
+        - id: choice-4
+          text: H. S. M. Coxeter
+        - id: choice-5
+          text: John Conway
+        - id: choice-6
+          text: R. Buckminster Fuller
+      correct: choice-1
     answer_text: M. C. Escher
     digest: His art is closely related to symmetries and paradoxical figures.
     links: []
+    choice_kind: person
   - id: br-2026-12-19-q02-en
     source_id: br-2026-12-19-q02
     source_ids:
@@ -7553,11 +8599,19 @@ questions:
     edition_source_id: br-2026-12-19-q02
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: The very name of this regular polyhedron suggests the number of its faces. How many faces does a tetrahedron have?
     answer:
-      accepted:
-        - '4'
+      options:
+        - id: choice-1
+          text: '4'
+        - id: choice-2
+          text: '3'
+        - id: choice-3
+          text: '5'
+        - id: choice-4
+          text: '2'
+      correct: choice-1
     answer_text: '4'
     digest: The word "tetrahedron" itself means tetrahedron.
     links: []
@@ -7568,12 +8622,20 @@ questions:
     edition_source_id: br-2026-12-19-q03
     topic: geometry
     difficulty: beginner
-    format: short_input
+    format: single_choice
     prompt: If you draw 6 lines in the general position on the plane, how many areas can they divide the plane as much as
       possible?
     answer:
-      accepted:
-        - '22'
+      options:
+        - id: choice-1
+          text: '22'
+        - id: choice-2
+          text: '21'
+        - id: choice-3
+          text: '23'
+        - id: choice-4
+          text: '20'
+      correct: choice-1
     answer_text: '22'
     digest: The maximum is n(n+1)/2 + 1, with n = 6, we get 22.
     links: []
@@ -7601,17 +8663,28 @@ questions:
     edition_source_id: br-2026-12-26-q02
     topic: history
     difficulty: intermediate
-    format: short_input
+    format: single_choice
     prompt: |-
       With “impossible figures” and non-periodic mosaics associated not only Escher, but also the British mathematician who invented the famous tiles. Who are we talking about?
     answer:
-      accepted:
-        - Roger Penrose
-        - Penrose
-        - Sir Roger Penrose
+      options:
+        - id: choice-1
+          text: Roger Penrose
+        - id: choice-2
+          text: Martin Gardner
+        - id: choice-3
+          text: H. S. M. Coxeter
+        - id: choice-4
+          text: John Conway
+        - id: choice-5
+          text: R. Buckminster Fuller
+        - id: choice-6
+          text: Felix Klein
+      correct: choice-1
     answer_text: Roger Penrose
     digest: His mosaics became very famous outside of mathematics.
     links: []
+    choice_kind: person
   - id: br-2026-12-26-q03-en
     source_id: br-2026-12-26-q03
     source_ids:
@@ -7625,8 +8698,12 @@ questions:
       accepted:
         - 2ⁿ − 1
         - 2^n - 1
+        - 2**n-1
+        - 2 to the power of n minus 1
+        - 2 to the nth power minus 1
         - 2^n − 1
         - 2^n-1
+      input: formula
     answer_text: 2ⁿ − 1
     digest: Adding one disk doubles the previous minimum and adds one move.
     links: []

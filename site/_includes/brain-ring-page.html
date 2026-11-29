@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="ru" href="{{ '/ru/brain-ring/' | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ '/brain-ring/' | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ '/brain-ring/' | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/brain-ring.css' | relative_url }}">
+</head>
+<body>
+  <main id="brain-ring"
+        data-language="{{ page.lang }}"
+        data-link-base="{{ site.baseurl | escape }}"
+        data-logo="{{ '/assets/brain-ring/logo.webp' | relative_url }}"
+        data-award-ru="{{ '/assets/brain-ring/journal-ru.webp' | relative_url }}"
+        data-award-en="{{ '/assets/brain-ring/journal-en.webp' | relative_url }}">
+    <noscript>{% if page.lang == 'ru' %}Для игры нужен JavaScript.{% else %}JavaScript is required to play.{% endif %}</noscript>
+  </main>
+  <script id="brain-ring-data" type="application/json">
+    {% include brain-ring-pilot-data.html %}
+  </script>
+  <script type="module" src="{{ '/assets/brain-ring.js' | relative_url }}"></script>
+</body>
+</html>
