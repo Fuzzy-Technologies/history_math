@@ -71,10 +71,21 @@ class ProductionDomainTest < Minitest::Test
           game = File.read(File.join(site.dest, game_route, "index.html"))
           assert_includes game, %(<html lang="#{lang}">)
           assert_includes game, %(<link rel="canonical" href="#{origin}#{base}#{game_route}">)
-          assert_includes game, %(src="#{base}/assets/brain-ring.js")
-          assert_includes game, %(data-logo="#{base}/assets/brain-ring/logo.webp")
+          assert_includes game, %(hreflang="#{other_lang}" href="#{origin}#{base}#{other_lang == "ru" ? "/ru/brain-ring/" : "/brain-ring/"}")
+          assert_includes game, %(href="#{base}#{game_route}" aria-current="page")
+          assert_includes game, 'class="theme-toggle"'
+          assert_includes game, 'id="image-viewer"'
+          assert_includes game, %(src="#{base}/assets/brain-ring.js?v=)
+          assert_includes game, %(href="#{base}/assets/brain-ring.css?v=)
+          assert_includes game, %(src="#{base}/assets/brain-ring/logo-small.webp")
+          assert_includes game, %(data-original="#{base}/assets/brain-ring/Brain-ring-5.png")
           payload = JSON.parse(game[/<script id="brain-ring-data" type="application\/json">(.*?)<\/script>/m, 1])
-          assert_operator payload.dig("banks", lang, "questions").length, :>, 400
+          assert_equal [lang], payload.fetch("banks").keys
+          roster = payload.fetch("pilot").fetch("levels").values.flatten
+          playable = payload.dig("banks", lang, "questions")
+          assert_operator playable.length, :>=, 54
+          assert_empty playable.map { |question| question.fetch("source_id") } - roster
+          refute_includes playable.map { |question| question.fetch("format") }, "self_check"
           assert File.exist?(File.join(site.dest, "assets/brain-ring/logo.webp"))
         end
         unpaired = File.read(File.join(site.dest, "ru/publications/domain-unpaired-ru/index.html"))

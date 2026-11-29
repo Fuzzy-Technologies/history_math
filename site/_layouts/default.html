@@ -58,6 +58,7 @@
   </script>
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   {% for translation in page.translations %}<link rel="alternate" hreflang="{{ translation.lang }}" href="{{ translation.url | absolute_url }}">{% endfor %}
+  {% if page.translation_key == 'brain-ring' %}<link rel="alternate" hreflang="x-default" href="{{ '/brain-ring/' | absolute_url }}">{% endif %}
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:description" content="{{ page.description | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">

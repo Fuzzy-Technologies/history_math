@@ -10,13 +10,13 @@
       <a href="{{ '/ru/publications/' | relative_url }}" {% if page.translation_key == 'catalog' or page.catalog_section %}aria-current="page"{% endif %}>Публикации</a>
       <a href="{{ '/ru/showcase/' | relative_url }}" {% if page.translation_key == 'showcase' %}aria-current="page"{% endif %}>Витрина</a>
       <a href="{{ '/ru/search/' | relative_url }}" {% if page.translation_key == 'search' %}aria-current="page"{% endif %}>Поиск</a>
-      <a href="{{ '/ru/brain-ring/' | relative_url }}" {% if page.translation_key == 'brain-ring' %}aria-current="page"{% endif %}><span aria-hidden="true">🏆</span> Брейн-ринг</a>
+      <a href="{{ '/ru/brain-ring/' | relative_url }}"{% if page.translation_key == 'brain-ring' %} aria-current="page"{% endif %}><span aria-hidden="true">🏆</span> Брейн-ринг</a>
       {% else %}
       <a href="{{ '/' | relative_url }}" {% if page.translation_key == 'home' %}aria-current="page"{% endif %}>Home</a>
       <a href="{{ '/publications/' | relative_url }}" {% if page.translation_key == 'catalog' or page.catalog_section %}aria-current="page"{% endif %}>Reading room</a>
       <a href="{{ '/showcase/' | relative_url }}" {% if page.translation_key == 'showcase' %}aria-current="page"{% endif %}>Showcase</a>
       <a href="{{ '/search/' | relative_url }}" {% if page.translation_key == 'search' %}aria-current="page"{% endif %}>Search</a>
-      <a href="{{ '/brain-ring/' | relative_url }}" {% if page.translation_key == 'brain-ring' %}aria-current="page"{% endif %}><span aria-hidden="true">🏆</span> Brain Ring</a>
+      <a href="{{ '/brain-ring/' | relative_url }}"{% if page.translation_key == 'brain-ring' %} aria-current="page"{% endif %}><span aria-hidden="true">🏆</span> Brain Ring</a>
       {% endif %}
     </nav>
     <div class="header-tools"><button class="theme-toggle" type="button" hidden data-light-label="{% if ru %}Светлая тема{% else %}Light theme{% endif %}" data-dark-label="{% if ru %}Тёмная тема{% else %}Dark theme{% endif %}"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">{% if ru %}Тёмная тема{% else %}Dark theme{% endif %}</span></button>
