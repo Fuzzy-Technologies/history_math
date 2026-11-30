@@ -17,7 +17,7 @@ tags:
 - Seminar
 - Mathematics Education
 math: true
-status: published
+status: draft
 permalink: /publications/hm-adfa77a9944d-en/
 rights_basis: Supplied by the author for publication in the journal.
 preview_image: /assets/images/mccme-cultural-historical-context/mansur-gilmullin.jpg
@@ -204,7 +204,9 @@ In our teaching guide *Историко-методические учебные 
 
 Suppose a child asks [where the word “million” comes from](https://history-math.org/publications/hm-tt-6395d0df3ad4-en/) and whether the sequence continues after a trillion. On the short scale a million is $10^6$, a billion $10^9$, a trillion $10^{12}$ and a quadrillion $10^{15}$. The usual Russian word for $10^9$ is *milliard*. Younger pupils enjoy spotting familiar number words in the names. Older ones can express what they notice as a formula. Number the names in order, starting with $n=1$ for a million and $n=2$ for a billion. The exponent of ten is then $3n+3$. Now the pupils can work out for themselves that an octillion on this scale is $10^{27}$. And when they read a source in another language, a further question arises: which scale was its author using?
 
-The old Russian word *t’ma* also has a history that matters when we read. In the old Russian system known as the “small count”, it meant ten thousand. In a line of verse by Alexander Blok, “You number in the millions. We are myriads and myriads and myriads…”, the same word, here rendered as “myriads”, can suggest a multitude beyond reckoning. A pupil who meets the word in a book will have to work out what is being said before deciding whether a numerical translation makes sense.
+> How many stars are there in a myriad? If we’re using the word in its old, exact sense, the answer is ten thousand. But if I say I saw a myriad of stars last night, would you suppose I’d counted them?
+>
+> Russian has a word like that too. In an old Russian system of counting, a *t’ma* (тьма) was ten thousand. Now listen to the opening of Alexander Blok’s *The Scythians*, in [Jon Stallworthy and Peter France’s translation](https://www.carcanet.co.uk/9781857544732/selected-poems/): “You have millions. We are numberless, numberless, numberless” («Мильоны — вас. Нас — тьмы, и тьмы, и тьмы»). Blok uses the plural of *t’ma* three times. I’d ask the class to read the line aloud. What happens to that old, precise number when you hear the word repeated?
 
 When a prospective mathematics teacher prepares a historical episode for a lesson, I ask one simple question: when you have finished telling the story, what will be left for the pupils to do? In Magnitsky’s problem they can choose the number of days. With the paper square, give them a ruler and time to investigate the diagonal. For young Kolmogorov’s problem, an ordinary button set down in front of the children will do. They already have a few patterns. Let them decide whether these count as one way of sewing it on or two.
 
