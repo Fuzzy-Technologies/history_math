@@ -10,6 +10,7 @@ Read `DEVELOPMENT_PROTOCOL.md` before making changes. This repository is the pub
 - Bind approval to the reviewed article revision and retain its comment URL and source commit in the review record. Publication metadata and approval bookkeeping may be finalized without another approval when the reviewed prose, formulas, captions, translations and image bytes remain unchanged. Later editorial or image changes require a new `Approved`. Never manufacture approval or treat green CI as editorial approval.
 - Keep implementation, comments, documentation, commits and PR descriptions in English. Localized UI and articles use their actual language.
 - English is the default site locale, not a requirement on the original language of articles.
+- Adapt new and archival articles to the target readership. Follow contemporary native scientific and mathematical usage, spelling and notation (English `3.14`, Russian `3,14`). For poetry in either direction, seek a published professional translation, verify the quotation and credit the translator and edition. See “Languages and editorial claims” in `DEVELOPMENT_PROTOCOL.md`.
 - Keep NAS/FELab as the editorial source of truth; no private paths, databases, sessions, logs or internal metadata belong here.
 - Keep shared markup in layouts/includes. Apply base-path filters to site URLs.
 - Public article statuses are only `published` and `demo`; ensure drafts have no direct output URL.

@@ -17,7 +17,7 @@ tags:
 - Seminar
 - Mathematics Education
 math: true
-status: draft
+status: published
 permalink: /publications/hm-adfa77a9944d-en/
 rights_basis: Supplied by the author for publication in the journal.
 preview_image: /assets/images/mccme-cultural-historical-context/mansur-gilmullin.jpg
