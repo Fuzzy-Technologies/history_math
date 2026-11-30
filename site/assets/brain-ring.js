@@ -271,6 +271,16 @@ function gameTools(state) {
   return tools;
 }
 
+function clockDigit(digit, previous) {
+  const text = element('span', '', digit);
+  if (!previous || previous === digit) return text;
+  const reel = element('span', 'ring-digit-reel');
+  reel.append(text, element('span', '', previous));
+  const slot = element('span', 'ring-digit-slot');
+  slot.append(reel);
+  return slot;
+}
+
 function renderHud(state) {
   const metrics = element('div', 'ring-metrics');
   const score = element('div', 'ring-score');
@@ -283,22 +293,25 @@ function renderHud(state) {
   timer.setAttribute('role', 'timer');
   timer.setAttribute('aria-label', t.time);
   const dial = element('div', 'ring-dial');
+  dial.setAttribute('aria-hidden', 'true');
   for (const [index, number] of ['60', '15', '30', '45'].entries()) {
-    const tick = element('span', `ring-tick tick-${index}`, number);
-    tick.setAttribute('aria-hidden', 'true');
-    dial.append(tick);
+    dial.append(element('span', `ring-tick tick-${index}`, number));
   }
   const hand = element('span', 'ring-hand');
-  hand.setAttribute('aria-hidden', 'true');
   const value = element('span', 'ring-time');
+  const timeText = element('span', 'visually-hidden');
   dial.append(hand, value);
-  timer.append(dial);
+  timer.append(dial, timeText);
   metrics.prepend(timer);
 
   function display(timeLeft) {
     const frame = clockDisplay(timeLeft);
     hand.style.setProperty('--hand-angle', `${frame.angle}deg`);
-    if (value.textContent !== frame.text) value.textContent = frame.text;
+    const previous = timeText.textContent;
+    if (previous !== frame.text) {
+      value.replaceChildren(...Array.from(frame.text, (digit, index) => clockDigit(digit, previous[index])));
+      timeText.textContent = frame.text;
+    }
     timer.classList.toggle('urgent', frame.seconds <= 10);
   }
   if (state.phase !== 'answer') {

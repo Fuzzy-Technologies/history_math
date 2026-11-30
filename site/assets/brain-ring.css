@@ -148,6 +148,8 @@
   z-index: 1;
   inset: 63% auto auto 50%;
   translate: -50% -50%;
+  display: flex;
+  justify-content: center;
   min-width: 29%;
   padding: .75% 3%;
   border: 1px solid #ad835b;
@@ -158,6 +160,15 @@
   font-variant-numeric: lining-nums tabular-nums;
   text-align: center;
   white-space: nowrap;
+}
+#brain-ring .ring-digit-slot { height: 1em; overflow: hidden; }
+#brain-ring .ring-digit-reel { display: grid; }
+@media (prefers-reduced-motion: no-preference) {
+  #brain-ring .ring-digit-reel { animation: ring-digit-roll 190ms cubic-bezier(.2, .7, .3, 1) both; }
+}
+@keyframes ring-digit-roll {
+  from { transform: translateY(-1em); }
+  to { transform: translateY(0); }
 }
 #brain-ring .urgent .ring-time { border-color: var(--ring-hand-ink); background: #f2c7a6; }
 @media (min-width: 1000px) {
