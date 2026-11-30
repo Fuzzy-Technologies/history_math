@@ -66,13 +66,18 @@ class ProductionDomainTest < Minitest::Test
           refute_includes citation, "fuzzy-technologies.github.io" if base.empty?
           assert_match(/class="print-source"><a href="#{Regexp.escape(expected)}"/, html)
           refute_match(/(?:href|src)="(?:https:\/\/history-math.org)?\/history_math\//, html) if base.empty?
-          game_route = lang == "ru" ? "/ru/brain-ring/" : "/brain-ring/"
-          assert_includes html, %(<a href="#{base}#{game_route}" class="brain-ring-nav-link"><span aria-hidden="true">🏆</span>)
+          locale_prefix = lang == "ru" ? "/ru" : ""
+          game_route = "#{locale_prefix}/brain-ring/"
+          assert_unlisted_game_link(html)
+          ["/", "/publications/", "/showcase/", "/search/"].each do |section|
+            assert_unlisted_game_link(File.read(File.join(site.dest, locale_prefix + section, "index.html")))
+          end
           game = File.read(File.join(site.dest, game_route, "index.html"))
           assert_includes game, %(<html lang="#{lang}">)
           assert_includes game, %(<link rel="canonical" href="#{origin}#{base}#{game_route}">)
           assert_includes game, %(hreflang="#{other_lang}" href="#{origin}#{base}#{other_lang == "ru" ? "/ru/brain-ring/" : "/brain-ring/"}")
-          assert_includes game, %(href="#{base}#{game_route}" aria-current="page")
+          assert_includes game, %(<meta name="robots" content="noindex, nofollow">)
+          assert_includes game, %(<a class="brain-ring-nav-link" href="#{base}#{game_route}" aria-current="page">)
           nav_label = lang == "ru" ? "Брейн-ринг" : "Brain Ring"
           assert_includes game, %(<span aria-hidden="true">🏆</span><span class="brain-ring-nav-label">#{nav_label}</span>)
           assert_includes game, 'class="theme-toggle"'
@@ -103,6 +108,7 @@ class ProductionDomainTest < Minitest::Test
           assert_operator playable.length, :>=, 54
           assert_empty playable.map { |question| question.fetch("source_id") } - roster
           refute_includes playable.map { |question| question.fetch("format") }, "self_check"
+          assert playable.all? { |question| question.fetch("review_label").match?(/\A\S+(?: \S+){0,2}\z/) }
         end
         unpaired = File.read(File.join(site.dest, "ru/publications/domain-unpaired-ru/index.html"))
         refute_includes unpaired, 'hreflang="en"'
@@ -111,6 +117,8 @@ class ProductionDomainTest < Minitest::Test
         locations = sitemap.scan(/<loc>([^<]+)<\/loc>/).flatten
         assert_includes locations, origin + base + "/publications/domain-pair-en/"
         assert_includes locations, origin + base + "/ru/publications/domain-pair-ru/"
+        refute_includes locations, origin + base + "/brain-ring/"
+        refute_includes locations, origin + base + "/ru/brain-ring/"
         locations.each { |url| assert url.start_with?(origin + base + "/"), url }
         manifest = JSON.parse(File.read(File.join(site.dest, "assets/article-pdfs.json")))
         assert_equal origin, manifest["origin"]
@@ -124,5 +132,15 @@ class ProductionDomainTest < Minitest::Test
         end
       end
     end
+  end
+
+  private
+
+  def assert_unlisted_game_link(html)
+    link = html[/<a\b[^>]*class="brain-ring-nav-link"[^>]*>/]
+    assert link, "The hidden game entry should remain in the header markup"
+    assert_match(/\shidden(?:\s|>)/, link)
+    assert_match(/\sinert(?:\s|>)/, link)
+    refute_match(/\shref=/, link)
   end
 end
