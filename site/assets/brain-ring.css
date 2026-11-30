@@ -164,11 +164,13 @@
 #brain-ring .settings-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; }
 #brain-ring #answer-time { grid-column: 1/-1; width: max-content; }
 @media (min-width: 1000px) {
-  #brain-ring .settings-row:has(#answer-time:not([hidden])) {
+  #brain-ring .settings .settings-row {
     width: 100%;
     grid-template-columns: minmax(0, 1fr) auto auto;
   }
   #brain-ring #answer-time { grid-column: auto; }
+  /* Keep the timer's grid space in practice mode. */
+  #brain-ring #answer-time[hidden] { display: block !important; visibility: hidden; }
 }
 #brain-ring .settings-row .field { gap: .45rem; }
 #brain-ring .settings-row select { font-size: .9rem; margin: 0; padding-inline: .55rem .15rem; }
