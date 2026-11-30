@@ -101,6 +101,25 @@ test('each playable source question scores through the game with its saved answe
   }
 });
 
+test('conditional distractors keep their original yes or no answer key', () => {
+  for (const bank of banks) {
+    for (const question of active(bank.questions)) {
+      const {options, correct} = question.answer;
+      const distractors = options?.filter(({id}) => id.startsWith('condition-'));
+      if (!distractors?.length) continue;
+      assert.ok(options.some(({text}) => /^(Да|Yes)$/.test(text)), question.id);
+      assert.ok(options.some(({text}) => /^(Нет|No)$/.test(text)), question.id);
+      assert.ok(distractors.every(({id}) => id !== correct), question.id);
+      for (const {id} of distractors) {
+        const fixture = {questions_per_round: 1, levels: {[question.difficulty]: [question.source_id]}};
+        const game = createGame(bank, fixture, {mode: 'practice', rounds: 1, difficulty: question.difficulty});
+        assert.ok(game.submit(id));
+        assert.equal(game.state().last.outcome, 'incorrect', question.id);
+      }
+    }
+  }
+});
+
 test('the Plato and Luzin stories are playable in both languages', () => {
   const plato = 'br-2025-04-26-q01';
   const luzin = 'br-2026-02-28-q03';

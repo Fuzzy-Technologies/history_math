@@ -14,7 +14,7 @@
 {% assign preview_path = '/assets/brain-ring/' | append: preview %}
 {% assign award_logo = '/assets/images/Math-with-Mansur-logo.png' %}
 {% if page.lang == 'ru' %}{% assign award_logo = '/assets/images/Math-with-Mansur-logo-ru.png' %}{% endif %}
-<section id="brain-ring" data-language="{{ page.lang }}" data-link-base="{{ site.baseurl | escape }}"
+<section id="brain-ring" data-language="{{ page.lang }}" data-link-base="{{ site.baseurl | escape }}"{% if page.brain_ring_debug %} data-debug="true"{% endif %}
          data-share-icons="{{ '/assets/brain-ring/' | relative_url }}"
          data-award-logo="{{ award_logo | relative_url }}"
          data-award-art-base="{{ '/assets/brain-ring/awards/' | relative_url }}">

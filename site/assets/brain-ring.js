@@ -10,7 +10,7 @@ const copy = {
     selectMode: 'Режим игры', difficulty: 'Сложность', rounds: 'Раунды', answerTime: 'Время на вопрос, с',
     levels: {progressive: 'От простого к сложному', beginner: 'Начальная сложность', intermediate: 'Средняя сложность', expert: 'Экспертная сложность'},
     rules: '6 в раунде · 1 попытка · +1 за верный ответ',
-    start: 'Начать игру', back: 'К настройкам', quit: 'Выйти из игры?',
+    start: 'Начать игру', restart: 'Заново', confirmRestart: 'Начать игру заново?',
     round: (round, total) => `Раунд ${round} из ${total}`,
     question: (number, total) => `Вопрос ${number} из ${total}`,
     score: 'Очки',
@@ -33,7 +33,7 @@ const copy = {
     mistakes: (count) => `Разобрать ошибки (${count})`, perfect: 'Все ответы верны',
     noAnswer: 'Ответа не было', replay: 'Новая игра', summary: 'К результату', point: '+1 очко',
     quantity: 'Единицы измерения можно опустить.',
-    roundScores: 'Очки по раундам', card: 'Карточка результата', appearance: 'Оформление карточки',
+    roundScores: 'Очки по раундам', card: 'Карточка результата', appearance: 'Оформление карточки', bestTopic: 'Лучшая тема',
     styles: {parchment: 'Пергамент', indigo: 'Индиго', night: 'Тёмная'},
     download: 'Сохранить', share: 'Поделиться результатом', shareImage: 'Поделиться карточкой', name: 'Введите своё имя',
     defaultName: 'Игрок', nameInvalid: 'В имени нельзя использовать знаки < и >.',
@@ -57,7 +57,7 @@ const copy = {
     selectMode: 'Game mode', difficulty: 'Difficulty', rounds: 'Rounds', answerTime: 'Time per question (s)',
     levels: {progressive: 'Increasing difficulty', beginner: 'Beginner difficulty', intermediate: 'Intermediate difficulty', expert: 'Expert difficulty'},
     rules: '6 per round · 1 try · +1 per correct answer',
-    start: 'Start game', back: 'Game settings', quit: 'Leave this game?',
+    start: 'Start game', restart: 'Re-play', confirmRestart: 'Start over?',
     round: (round, total) => `Round ${round} of ${total}`,
     question: (number, total) => `Question ${number} of ${total}`,
     score: 'Score',
@@ -80,7 +80,7 @@ const copy = {
     mistakes: (count) => `Review mistakes (${count})`, perfect: 'Every answer was correct',
     noAnswer: 'No answer submitted', replay: 'New game', summary: 'Back to results', point: '+1 point',
     quantity: 'Units are optional.',
-    roundScores: 'Scores by round', card: 'Result card', appearance: 'Card design',
+    roundScores: 'Scores by round', card: 'Result card', appearance: 'Card design', bestTopic: 'Best topic',
     styles: {parchment: 'Parchment', indigo: 'Indigo', night: 'Night'},
     download: 'Download', share: 'Share result', shareImage: 'Share card', name: 'Enter your name',
     defaultName: 'Gamer', nameInvalid: 'Enter a name without < or >.',
@@ -105,7 +105,7 @@ const language = root.dataset.language;
 const t = copy[language];
 const hud = root.querySelector('[data-game-hud]');
 const panel = root.querySelector('[data-game-panel]');
-const debug = root.dataset.debug === 'true'
+const debug = root.dataset.debug === 'true' || root.dataset.portable === 'true'
   || (['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('debug') === '1');
 const settings = {mode: 'timed', difficulty: 'progressive', rounds: 3, answerTime: defaultAnswerTime};
 let game;
@@ -265,7 +265,7 @@ function renderHud(state) {
       if (game.debugAnswer(index === 0) || game.state().phase !== 'answer') renderGame();
     }, 'ring-debug')));
   }
-  tools.append(button(t.back, () => { if (confirm(t.quit)) renderSettings(true); }, 'ring-link'));
+  tools.append(button(t.restart, () => { if (confirm(t.confirmRestart)) renderSettings(true); }, 'ring-button ring-restart'));
   hud.append(tools);
   const metrics = element('div', 'ring-metrics');
   const score = element('div', 'ring-score');
@@ -479,13 +479,15 @@ function textBlock(container, label, text) {
   container.append(element('h3', 'field-label', label), element('p', 'prose', text));
 }
 
-function renderFeedback(container, feedback, {showStatus = true} = {}) {
+function renderFeedback(container, entry, {showStatus = true} = {}) {
+  const {feedback, outcome} = entry;
   if (showStatus) {
-    const outcome = heading('h2', feedback.message, 'outcome');
-    outcome.classList.add(feedback.points ? 'positive' : 'negative');
-    if (feedback.points) outcome.append(element('span', 'point', t.point));
-    container.append(outcome);
+    const title = heading('h2', feedback.message, 'outcome');
+    title.classList.add(feedback.points ? 'positive' : 'negative');
+    if (feedback.points) title.append(element('span', 'point', t.point));
+    container.append(title);
   }
+  if (outcome !== 'correct') textBlock(container, t.input, attemptText(entry));
   textBlock(container, t.answer, feedback.answer);
   if (feedback.explanations.length) {
     const details = element('details', 'explanation');
@@ -548,14 +550,13 @@ function loadAwardImage(url) {
   return image.decode().then(() => image, () => null);
 }
 
-function renderAward(panel, state, {rank, topic, illustrationTopic}) {
+function renderAward(panel, state, {rank, illustrationTopic}, {topicName, topicLabel, caption}) {
   const section = element('section', 'award');
   const picture = element('div', 'award-picture');
   const editor = element('div', 'award-settings');
   const canvas = element('canvas', 'award-preview');
   const score = t.scoreTotal(state.points, state.total);
   const title = t.award[rank];
-  const mark = topic ? t.topicAwards[topic] : '';
   const mode = t.modes[settings.mode];
   canvas.setAttribute('role', 'img');
   awardStyle ??= document.documentElement.dataset.theme === 'dark' ? 'night' : 'parchment';
@@ -565,9 +566,9 @@ function renderAward(panel, state, {rank, topic, illustrationTopic}) {
   const rounds = state.rounds.map(({points, total}) => `${points}/${total}`).join(' · ');
   function draw() {
     const recipient = rank === 'retry' ? t.encourage(winnerName) : (winnerName ? t.congrats(winnerName) : '');
-    canvas.setAttribute('aria-label', [recipient, title, score, mark].filter(Boolean).join(' · '));
+    canvas.setAttribute('aria-label', [recipient, title, score, caption].filter(Boolean).join(' · '));
     drawAwardCard(canvas, {style: awardStyle, logo, journal: t.journal, game: t.modes.timed, rank: title,
-      topic: mark, score, rounds: `${t.roundScores}  ${rounds}`, mode, recipient, art});
+      topic: topicName, topicLabel, score, rounds: `${t.roundScores}  ${rounds}`, mode, recipient, art});
   }
 
   const filename = `brain-ring-${language}-${state.points}-of-${state.total}.png`;
@@ -587,7 +588,7 @@ function renderAward(panel, state, {rank, topic, illustrationTopic}) {
   share.setAttribute('role', 'group');
   share.setAttribute('aria-label', t.share);
   const url = new URL(language === 'ru' ? '/ru/brain-ring/' : '/brain-ring/', 'https://history-math.org').href;
-  const text = `${t.title} · ${title} · ${score}${mark ? ' · ' + mark : ''}`;
+  const text = [t.title, title, score, caption].filter(Boolean).join(' · ');
   for (const {name, href, icon} of socialShareLinks(url, text)) {
     const link = element('a', 'share-icon');
     link.href = href;
@@ -692,8 +693,7 @@ function renderMistakeReview(panel, state) {
       const question = element('h2', 'mistake-question', entry.question.prompt);
       question.id = 'ring-mistake-question';
       detail.replaceChildren(question);
-      textBlock(detail, t.input, attemptText(entry));
-      renderFeedback(detail, entry.feedback, {showStatus: false});
+      renderFeedback(detail, entry, {showStatus: false});
       detail.hidden = false;
     }, 'ring-button mistake-control');
     control.setAttribute('aria-controls', detail.id);
@@ -718,18 +718,21 @@ function renderResult(showMistakes = false) {
     renderMistakeReview(panel, state);
   } else {
     const award = awardFor(state.points, state.total, state.topics);
-    const {rank, topic} = award;
+    const {rank, topic, illustrationTopic} = award;
+    const topicName = topic ? t.topicAwards[topic] : banks[language].topics[illustrationTopic];
+    const topicLabel = topicName && !topic ? t.bestTopic : '';
+    const caption = topicLabel ? `${topicLabel} · ${topicName}` : topicName;
     const score = element('div', 'result-grade');
     score.append(element('p', 'result-score', t.scoreTotal(state.points, state.total)),
       element('h2', 'award-title', t.award[rank]));
-    if (topic) score.append(element('p', 'award-topic', t.topicAwards[topic]));
+    if (caption) score.append(element('p', 'award-topic', caption));
     hud.classList.add('ring-summary');
     hud.append(title, score);
     const overview = element('div', 'result-overview');
     renderRoundScores(overview, state.rounds);
     if (!state.mistakes.length) overview.append(element('p', 'perfect', t.perfect));
     panel.append(overview);
-    renderAward(panel, state, award);
+    renderAward(panel, state, award, {topicName, topicLabel, caption});
     const actions = element('div', 'actions result-actions');
     if (state.mistakes.length) {
       actions.append(button(t.mistakes(state.mistakes.length), () => renderResult(true)));
@@ -758,7 +761,7 @@ function renderGame(scroll = false) {
     focus(title);
   } else {
     const feedback = element('section', 'feedback');
-    renderFeedback(feedback, state.last.feedback);
+    renderFeedback(feedback, state.last);
     const label = state.index + 1 === state.total ? t.finish : t.next;
     feedback.append(button(label, () => {
       if (game.advance()) renderGame(true);

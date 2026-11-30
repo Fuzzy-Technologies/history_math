@@ -82,6 +82,7 @@ class ProductionDomainTest < Minitest::Test
           assert_includes game, %(<span aria-hidden="true">🏆</span><span class="brain-ring-nav-label">#{nav_label}</span>)
           assert_includes game, 'class="theme-toggle"'
           assert_includes game, 'id="image-viewer"'
+          assert_match(/<section id="brain-ring"[^>]+data-debug="true"/, game)
           assert_includes game, %(src="#{base}/assets/brain-ring.js?v=)
           assert_includes game, %(href="#{base}/assets/brain-ring.css?v=)
           cover = lang == "en" ? "Brain-ring-5-en.png" : "Brain-ring-5.png"

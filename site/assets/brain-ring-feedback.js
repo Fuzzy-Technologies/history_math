@@ -58,14 +58,52 @@ function fractionParts(value) {
   return [BigInt(match[1]), BigInt(match[2])];
 }
 
+function exactDecimal(value) {
+  const quantity = normalizeQuantity(value, 'quantity');
+  return quantity && !quantity.suffix ? quantity.number : null;
+}
+
+function spellingWords(value) {
+  const text = value.replace(/^(?:an?|the) /u, '').replace(/[.!?]+$/u, '');
+  return /^\p{L}[\p{L}\p{M}]*(?:[ '-]\p{L}[\p{L}\p{M}]*)*$/u.test(text) ? text.split(' ') : [];
+}
+
+function oneTypo(value, expected) {
+  if (expected.length < 6 || Math.abs(value.length - expected.length) > 1) return false;
+  let index = 0;
+  while (index < value.length && value[index] === expected[index]) index++;
+  if (value.length < expected.length) return value.slice(index) === expected.slice(index + 1);
+  if (value.length > expected.length) return value.slice(index + 1) === expected.slice(index);
+  return value.slice(index + 1) === expected.slice(index + 1)
+    || (value[index] === expected[index + 1] && value[index + 1] === expected[index]
+      && value.slice(index + 2) === expected.slice(index + 2));
+}
+
+function matchesSpelling(plain, accepted) {
+  const words = spellingWords(plain);
+  if (!words.length) return false;
+  return accepted.some((answer) => {
+    const key = spellingWords(normalizeShortAnswer(answer));
+    if (key.length !== words.length) return false;
+    const index = key.findIndex((word, position) => word !== words[position]);
+    return index === -1 || (oneTypo(words[index], key[index])
+      && key.slice(index + 1).every((word, offset) => word === words[index + 1 + offset]));
+  });
+}
+
 export function matchesShortAnswer(value, accepted, input = 'plain') {
   const plain = normalizeShortAnswer(value);
   if (!plain) return false;
   if (accepted.some((answer) => normalizeShortAnswer(answer) === plain)) return true;
+  if (input === 'spelling') return matchesSpelling(plain, accepted);
   if (input === 'formula') return accepted.some((answer) => normalizeMath(answer) === normalizeMath(value));
   if (input === 'fraction') {
     const fraction = fractionParts(value);
-    return fraction !== null && accepted.some((answer) => {
+    if (fraction === null) {
+      const decimal = exactDecimal(value);
+      return decimal !== null && accepted.some((answer) => exactDecimal(answer) === decimal);
+    }
+    return accepted.some((answer) => {
       const key = fractionParts(answer);
       return key !== null && fraction[0] * key[1] === key[0] * fraction[1];
     });

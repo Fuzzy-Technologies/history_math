@@ -83,7 +83,7 @@ for (const locale of ['ru', 'en']) {
       (whole, start, name) => assetImages[name] ? `${start}${assetImages[name]}"` : whole)
     .replace('id="brain-ring"', () => {
       const icons = ['telegram', 'vk', 'whatsapp', 'facebook'].map(icon => `data-${icon}-icon="${assetImages[`brain-ring/${icon}.svg`]}"`);
-      return `id="brain-ring" data-portable="true" data-debug="true" data-embedded-award-art='${JSON.stringify(embeddedAwardArt)}' ${icons.join(' ')}`;
+      return `id="brain-ring" data-portable="true" data-embedded-award-art='${JSON.stringify(embeddedAwardArt)}' ${icons.join(' ')}`;
     });
   await writeFile(resolve(output, slug), html);
   console.log(resolve(output, slug));

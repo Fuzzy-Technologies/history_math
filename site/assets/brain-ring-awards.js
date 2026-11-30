@@ -52,7 +52,7 @@ function fitLine(context, label, x, y, width, maxSize, font = 'Georgia, serif') 
   context.fillText(label, x, y, width);
 }
 
-export function drawAwardCard(canvas, {style, logo, journal, game, rank, topic, score, rounds, mode, recipient, art = {}}) {
+export function drawAwardCard(canvas, {style, logo, journal, game, rank, topic, topicLabel, score, rounds, mode, recipient, art = {}}) {
   canvas.width = 1200;
   canvas.height = 700;
   const c = canvas.getContext('2d');
@@ -105,7 +105,13 @@ export function drawAwardCard(canvas, {style, logo, journal, game, rank, topic, 
   fitLine(c, rank, 450, recipient ? 307 : 286, 650, 62);
   c.fillStyle = palette.muted;
   const hasArt = art.portrait || art.prop;
-  if (topic) fitLine(c, topic, 452, recipient ? 353 : 334, hasArt ? 369 : 640, 28, 'system-ui, sans-serif');
+  if (topic) {
+    const top = recipient ? 353 : 334;
+    const width = hasArt ? 369 : 640;
+    const font = 'system-ui, sans-serif';
+    if (topicLabel) fitLine(c, topicLabel, 452, top, width, 19, font);
+    fitLine(c, topic, 452, topicLabel ? top + 31 : top, width, 28, font);
+  }
   c.fillStyle = palette.border;
   fitLine(c, score, 442, 485, hasArt ? 379 : 655, 108);
   if (art.portrait) c.drawImage(art.portrait, art.prop ? 842 : 878, 325, 197, 197);

@@ -1,6 +1,6 @@
 # Brain Ring
 
-During testing, open the game directly at `/ru/brain-ring/` or `/brain-ring/`. The menu entry is visible only on those pages. The two editions share the same static player. For an offline review, build the normal Jekyll site and run `node scripts/brain-ring-preview.mjs /path/to/preview _site`. Keep the two HTML files in the same folder so the journal language switcher can open the other edition. The review files enable the temporary correct and incorrect shortcuts. A local development run can use `?debug=1`.
+During testing, open the game directly at `/ru/brain-ring/` or `/brain-ring/`. The menu entry is visible only on those pages. Both pages enable the correct and incorrect shortcuts with `brain_ring_debug`. Remove that flag from both pages when listing the game in the main menu. For an offline review, build the normal Jekyll site and run `node scripts/brain-ring-preview.mjs /path/to/preview _site`. Keep the two HTML files in the same folder for the language switcher. The review files also enable the shortcuts. A local development run can use `?debug=1`.
 
 ## Editing questions
 
@@ -11,12 +11,12 @@ Edit `site/_data/brain_ring/ru.yaml` and `en.yaml` in a text editor. Keep `sourc
 | `prompt`                                      | The question players see.                                                                                                                            |
 | `review_label`                                | A question-specific caption of one to three words in the bank's language, shown on the mistake review button.                                        |
 | `answer`                                      | The answer key for the chosen format. For short input, keep each accepted variant as a separate string. Quote numeric and punctuation-only variants. |
-| `answer.input`                                | Optional normalization for `quantity`, `speed`, `percent` or an exact `fraction`.                                                                    |
+| `answer.input`                                | Optional normalization for `quantity`, `speed`, `percent`, `fraction`, or `spelling`.                                                                |
 | `answer_text`                                 | The shortest useful canonical answer. Put dates, biographies and proofs in the explanation.                                                          |
 | `digest`, `author_explanation`, `author_note` | Explanation and optional source material under one heading, open initially when present. Keep distinct supplementary information only.               |
 | `links`                                       | Optional localized journal publication links with `title` and `url` entries.                                                                         |
 
-Short input ignores capitalization and normalizes grouped digits, apostrophes, dash variants and ё/е. Require a short word, numeral or fraction. Quantities can omit their primary unit. A different unit needs an explicit equivalent answer, such as `5000 m` alongside `5 km`. For exact fractions, equivalent fractions score, and decimal approximations are rejected. Keep word inflections and synonyms as explicit variants. Use `single_choice` for formulas and worked answers. Questions marked `choice_kind: person` or `worked_answer` have 4, 6 or 8 options for beginner, intermediate or expert difficulty.
+Short input ignores capitalization and normalizes grouped digits, apostrophes, dash variants and ё/е. Require a short word, numeral or fraction. Quantities can omit their primary unit. A different unit needs an explicit equivalent answer, such as `5000 m` alongside `5 km`. Fraction answers accept equivalent fractions and any explicitly listed decimal values. Keep word inflections, synonyms and spelled-out numbers as explicit variants. For selected terms, `spelling` allows one typo in a word of at least six letters. Use `single_choice` for formulas and worked answers. Questions marked `choice_kind: person` or `worked_answer` have 4, 6 or 8 options for beginner, intermediate or expert difficulty.
 
 ## Game and cards
 
@@ -34,7 +34,7 @@ The total score determines the result card. Scores in the encouragement range re
 | History of Mathematics Expert | 5         | 10–11      | 15–17        |
 | Brain Ring Master             | 6         | 12         | 18           |
 
-The results show individual round scores. A topic distinction requires two or more correct answers in that topic and at least 75% accuracy. The card's comic uses an illustrated character for the rank and a prop from the distinction or the player's strongest correct topic. The portraits are fictional figures drawn in the journal's engraving style.
+The results show individual round scores. A topic distinction requires two or more correct answers in that topic and at least 75% accuracy. The card's comic uses an illustrated character for the rank and a prop from the distinction or the player's strongest correct topic. The card labels the prop with the distinction name or the player's best topic. The portraits are fictional figures drawn in the journal's engraving style.
 
 The card starts with «Игрок» or “Gamer” and inherits the current journal theme. Players can edit the name and choose Parchment, Indigo or Night before saving the PNG. Social links share the game and, where supported, the score. Device sharing can also attach the PNG.
 

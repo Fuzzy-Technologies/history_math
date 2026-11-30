@@ -160,6 +160,10 @@ questions:
           text: 'No'
         - id: choice-2
           text: 'Yes'
+        - id: condition-1
+          text: Yes, if the last digit is 8
+        - id: condition-2
+          text: Yes, if it has equally many 2s and 8s
       correct: choice-1
     answer_text: 'No'
     digest: Its last digit is 2 or 8. No perfect square ends in either digit.
@@ -180,9 +184,11 @@ questions:
           text: 'Yes'
         - id: choice-2
           text: 'No'
+        - id: condition-1
+          text: Yes, but only with a 10-rouble coin
       correct: choice-1
     answer_text: 'Yes'
-    digest: Use one 10-rouble coin, one 5-rouble coin and five 1-rouble coins.
+    digest: Use one 10-rouble coin, one 5-rouble coin and five 1-rouble coins. You can also use two 5-rouble coins and five 2-rouble coins.
     links: []
   - id: br-2023-09-09-q03-en
     source_id: br-2023-09-09-q03
@@ -316,6 +322,12 @@ questions:
         - 4.6 kph
         - '4.6'
         - 4,6
+        - four point six
+        - four and six tenths
+        - four point six kilometres per hour
+        - four point six kilometers per hour
+        - four point six km/h
+        - '4.60'
       input: speed
     answer_text: 4.6 km/h
     digest: The total distance is 23 km and the total time is 5 hours.
@@ -509,6 +521,14 @@ questions:
         - 125 per cent
         - 125 %
         - '125'
+        - one hundred twenty five
+        - one hundred twenty-five
+        - one hundred and twenty five
+        - one hundred and twenty-five
+        - one hundred twenty five percent
+        - one hundred twenty-five percent
+        - one hundred and twenty five percent
+        - one hundred and twenty-five percent
       input: percent
     answer_text: 125%
     digest: 'Divide the number of girls by the number of boys: 100 ÷ 80 = 1.25, or 125%.'
@@ -710,6 +730,10 @@ questions:
         - Always second
         - Forever second
         - Eternally second
+        - '2'
+        - 2nd
+        - second place
+        - in second place
     answer_text: Second
     digest: Beta is the second letter of the Greek alphabet. One traditional explanation of the nickname is that Eratosthenes ranked second in many subjects.
     links:
@@ -748,6 +772,7 @@ questions:
     answer:
       accepted:
         - '0'
+        - zero
     answer_text: '0'
     digest: Half a day, a third and a sixth together make a whole day. No time remains.
     links: []
@@ -791,6 +816,8 @@ questions:
       accepted:
         - 10 minutes
         - '10'
+        - ten
+        - ten minutes
       input: quantity
     answer_text: 10 minutes
     digest: In ten minutes, each pump moves one tonne. With 25 pumps, the same ten minutes are enough for 25 tonnes.
@@ -812,6 +839,8 @@ questions:
         - 5000 m
         - 500000 cm
         - 5000000 mm
+        - five
+        - five kilometres
       input: quantity
     answer_text: 5 km
     digest: 5 × 1,000,000 mm = 5,000,000 mm. One kilometer is a million millimeters.
@@ -832,9 +861,13 @@ questions:
           text: 'Yes'
         - id: choice-2
           text: 'No'
+        - id: condition-1
+          text: Yes, but only in a 31-day month
+        - id: condition-2
+          text: Yes, but only if the month starts on a Sunday
       correct: choice-1
     answer_text: 'Yes'
-    digest: If the first number falls on Sunday and the month is the 29th, the fifth Sunday falls on it.
+    digest: In a 30-day month starting on a Saturday, Sundays fall on the 2nd, 9th, 16th, 23rd and 30th.
     links: []
   - id: br-2023-11-18-q03-en
     source_id: br-2023-11-18-q03
@@ -946,6 +979,8 @@ questions:
       accepted:
         - 6 years
         - '6'
+        - six
+        - six years
       input: quantity
     answer_text: 6 years
     digest: The children’s ages add up to 29. Each year, that sum grows by three while the father’s age grows by one, so the 12-year gap closes in six years.
@@ -1012,6 +1047,7 @@ questions:
       accepted:
         - A mathematician
         - mathematician
+      input: spelling
     answer_text: A mathematician
     digest: |-
       In jest, “mathematician” is defined by “mathematics.” It turns out a circle: to apply the definition, you already need to know who the mathematician is.
@@ -1030,6 +1066,7 @@ questions:
     answer:
       accepted:
         - Theorem
+      input: spelling
     answer_text: Theorem
     digest: |-
       The Greek theōrēma is associated with the verb “to look, to contemplate”. In mathematics, this is called a statement, the truth of which is justified by proof.
@@ -1443,6 +1480,10 @@ questions:
       accepted:
         - 67%
         - '67'
+        - sixty seven
+        - sixty-seven
+        - sixty seven percent
+        - sixty-seven percent
       input: quantity
     answer_text: 67%
     digest: If 89% went on the hike, 11% went only on the field trip. Subtract those 11 percentage points from 78%.
@@ -1463,6 +1504,10 @@ questions:
           text: 'No'
         - id: choice-2
           text: 'Yes'
+        - id: condition-1
+          text: Yes, if the quadrilateral is inscribed in a circle
+        - id: condition-2
+          text: Yes, if each pair of opposite sides has equal lengths
       correct: choice-1
     answer_text: 'No'
     digest: The angles add up to 360°. Four acute angles would add to less than 360°.
@@ -1573,6 +1618,10 @@ questions:
     answer:
       accepted:
         - Root
+        - a root
+        - the root
+        - roots
+        - word root
     answer_text: Root
     digest: The root is called the main part of the word, the organ of the plant and the meaning that satisfies the equation.
     links: []
@@ -1740,6 +1789,8 @@ questions:
       accepted:
         - Zero
         - '0'
+        - nought
+        - naught
     answer_text: Zero
     digest: Sanskrit śūnya means “empty” and Arabic ṣifr means “empty, zero”. Both forms refer to the history of zero.
     links:
@@ -1835,6 +1886,7 @@ questions:
         - Archimedean screw
         - screw
         - auger
+      input: spelling
     answer_text: An Archimedes screw
     digest: An Archimedes screw raises water by trapping it between its turns. Augers use the same principle to move other
       materials.
@@ -1873,6 +1925,8 @@ questions:
       accepted:
         - 20%
         - '20'
+        - twenty
+        - twenty percent
       input: quantity
     answer_text: 20%
     digest: If the cheaper house costs 100 units, the haunted house costs 125. The difference is 25 units, which is 20% of 125.
@@ -2004,6 +2058,7 @@ questions:
         - The perpendicular bisector
         - perpendicular bisector
         - perpendicular bisector of the segment
+      input: spelling
     answer_text: The perpendicular bisector
     digest: A point is equidistant from the two ends of a segment exactly when it lies on the perpendicular bisector.
     links:
@@ -2186,6 +2241,7 @@ questions:
         - anticlockwise
         - counter-clockwise
         - anti-clockwise
+      input: spelling
     answer_text: Counterclockwise
     digest: |-
       In the standard coordinate system, the positive angle is counted from the positive semi-axis x towards the positive semi-axis y.
@@ -2204,6 +2260,8 @@ questions:
       accepted:
         - sophism
         - sophisms
+        - a sophism
+        - sophistry
     answer_text: sophism
     digest: |-
       In sophistry, a false conclusion is convincing through a hidden substitution or mistranslation. For example, you can discreetly divide the expression by zero.
@@ -2222,6 +2280,8 @@ questions:
     answer:
       accepted:
         - Two minutes
+        - '2'
+        - two
     answer_text: Two minutes
     digest: Together they eat 1/6 + 1/3 = 1/2 of the jar per minute.
     links: []
@@ -2241,6 +2301,8 @@ questions:
           text: 'No'
         - id: choice-2
           text: 'Yes'
+        - id: condition-1
+          text: Yes, if all side lengths are whole numbers
       correct: choice-1
     answer_text: 'No'
     digest: The rectangles 1 × 5 and 2 × 4 have the same perimeter 12. Their area is 5 and 8.
@@ -2261,6 +2323,8 @@ questions:
           text: 'Yes'
         - id: choice-2
           text: 'No'
+        - id: condition-1
+          text: Yes, but only if the perimeter is a multiple of four
       correct: choice-1
     answer_text: 'Yes'
     digest: For a fixed sum of two side lengths, their product is greatest when they are equal. This follows from (a − b)²
@@ -2281,6 +2345,8 @@ questions:
         - 60 km/h
         - '60'
         - 60 km per hour
+        - sixty
+        - sixty kilometres per hour
       input: speed
     answer_text: 60 km/h
     digest: The second train covers 360 km in six extra hours. The speed is 360 ÷ 6 = 60 km/h.
@@ -2361,6 +2427,9 @@ questions:
         - percent
         - per cent
         - 1%
+        - 1/100
+        - one hundredth
+        - one one-hundredth
     answer_text: One percent
     digest: One percent means one-hundredth. Therefore, 1% of x is equal to x/100.
     links: []
@@ -2377,6 +2446,10 @@ questions:
     answer:
       accepted:
         - asymptote
+        - an asymptote
+        - an asymptotic line
+        - asymptotes
+      input: spelling
     answer_text: asymptote
     digest: The line is an asymptote. For example, the graph y = 1/x approaches the x-axis as x tends to infinity.
     links: []
@@ -2448,6 +2521,7 @@ questions:
       accepted:
         - Mathematical statistics
         - statistics
+      input: spelling
     answer_text: Mathematical statistics
     digest: It is a joke about how a mean can conceal widely different individual observations, a familiar issue in statistics.
     links: []
@@ -2464,6 +2538,7 @@ questions:
     answer:
       accepted:
         - '5'
+        - five
     answer_text: '5'
     digest: 'Solution: One cat catches one mouse in 5 minutes. One cat catches 2 mice in 10 minutes. 5 cats catch 10 mice
       in 10 minutes.'
@@ -2512,6 +2587,7 @@ questions:
       accepted:
         - The algorithm
         - algorithm
+      input: spelling
     answer_text: The algorithm
     digest: Latin renderings of al-Khwarizmi’s name gave rise to algorism and eventually algorithm.
     links:
@@ -2532,6 +2608,7 @@ questions:
         - A regular hexagon
         - regular hexagon
         - hexagon
+      input: spelling
     answer_text: A regular hexagon
     digest: |-
       In the correct hexagon, the neighboring vertices are visible from the center at an angle of 360°/6 = 60°. A triangle of two radii and sides is equilateral.
@@ -2577,6 +2654,8 @@ questions:
         - y axis
         - vertical axis
         - axis of ordinates
+        - the vertical axis
+        - Oy
     answer_text: The y-axis
     digest: For an even function, f(−x) = f(x). Points with abscisses x and −x lie at the same height on different sides of
       the y axis.
@@ -2613,6 +2692,8 @@ questions:
       accepted:
         - 5 minutes
         - '5'
+        - five
+        - five minutes
       input: quantity
     answer_text: 5 minutes
     digest: |-
@@ -2633,6 +2714,7 @@ questions:
         - Method of intervals
         - the sign chart method
         - sign chart method
+      input: spelling
     answer_text: Method of intervals
     digest: |-
       The method of intervals divides the numerical line by zeros of the numerator and denominator. The fractional sign within each of the resulting intervals is constant.
@@ -2655,6 +2737,7 @@ questions:
         - cosine rule
         - the law of cosines
         - The law of cosines
+      input: spelling
     answer_text: The law of cosines
     digest: In the law of cosines, c² = a² + b² − 2ab cos C. When C is 90°, the last term is zero.
     links:
@@ -2673,6 +2756,7 @@ questions:
     answer:
       accepted:
         - Arithmetic progression
+      input: spelling
     answer_text: Arithmetic progression
     digest: Rearranging 2aₙ = aₙ₋₁ + aₙ₊₁ shows that consecutive differences are constant.
     links: []
@@ -2690,6 +2774,8 @@ questions:
     answer:
       accepted:
         - Hypotenuse
+        - the hypotenuse
+      input: spelling
     answer_text: Hypotenuse
     digest: The hypotenuse lies opposite the right angle. In a right triangle, it is longer than either leg.
     links: []
@@ -2707,6 +2793,8 @@ questions:
       accepted:
         - A median
         - median
+        - the median
+        - a triangle median
     answer_text: A median
     digest: The median divides the opposite side in half. Two triangles have equal bases and the same height.
     links: []
@@ -2723,6 +2811,7 @@ questions:
     answer:
       accepted:
         - Pyramid
+      input: spelling
     answer_text: Pyramid
     digest: |-
       In geometry, the pyramid has a polygon base and side faces converging at the top. In a pyramid scheme, payments depend on contributions from new participants.
@@ -2829,6 +2918,8 @@ questions:
         - One
         - '1'
         - a single one
+        - one item
+        - a single item
     answer_text: One
     digest: The portfolio will not be empty.
     links: []
@@ -2923,6 +3014,7 @@ questions:
     answer:
       accepted:
         - December
+      input: spelling
     answer_text: December
     digest: December was the tenth month in the early Roman calendar, which began in March.
     links: []
@@ -3202,6 +3294,10 @@ questions:
         - '1928'
         - 1928 years
         - 1928 years old
+        - one thousand nine hundred twenty eight
+        - one thousand nine hundred twenty-eight
+        - one thousand nine hundred and twenty eight
+        - one thousand nine hundred and twenty-eight
     answer_text: '1928'
     digest: Between the two years of one era, 2025 - 97 = 1928 years passed.
     links: []
@@ -3291,6 +3387,8 @@ questions:
         - 2cm
         - '2'
         - 20 mm
+        - two
+        - two centimetres
       input: quantity
     answer_text: 2cm
     digest: 240 pages make 120 sheets. At 60 sheets per centimetre they are 2 cm thick, excluding the binding.
@@ -3328,6 +3426,7 @@ questions:
         - clock
         - a clock
         - clocks
+        - a timepiece
     answer_text: The clock
     digest: They are clocks. A clepsydra measures time by the flow of water.
     links: []
@@ -3410,6 +3509,7 @@ questions:
         - balance
         - scales
         - a pair of scales
+      input: spelling
     answer_text: A balance scale
     digest: On a balance scale, weights on opposite pans count as differences, while weights on the same pan count as sums.
     links:
@@ -3472,6 +3572,7 @@ questions:
     answer:
       accepted:
         - allegory
+      input: spelling
     answer_text: allegory
     digest: |-
       A cycloid, hyperbola, tractrix and cardioid are all curves. Allegory is a way of representing an idea through a story, image or other indirect means.
@@ -3538,6 +3639,14 @@ questions:
       accepted:
         - 135 degrees
         - '135'
+        - one hundred thirty five
+        - one hundred thirty-five
+        - one hundred and thirty five
+        - one hundred and thirty-five
+        - one hundred thirty five degrees
+        - one hundred thirty-five degrees
+        - one hundred and thirty five degrees
+        - one hundred and thirty-five degrees
       input: quantity
     answer_text: 135 degrees
     digest: The minute hand is at 180° from twelve, and the hour hand is at 45°. The difference is 135°.
@@ -3556,6 +3665,7 @@ questions:
       accepted:
         - kangaroo
         - a kangaroo
+      input: spelling
     answer_text: kangaroo
     digest: The name of the contest "Kangaroo" refers to Australia, where the competition appeared, which served as its prototype.
     links: []
@@ -3575,6 +3685,8 @@ questions:
           text: 'No'
         - id: choice-2
           text: 'Yes'
+        - id: condition-1
+          text: Yes, if the hypotenuse has length two
       correct: choice-1
     answer_text: 'No'
     digest: If each leg has length a, the Pythagorean theorem gives the hypotenuse length a√2. The ratio of a leg to the hypotenuse is 1/√2.
@@ -3618,6 +3730,7 @@ questions:
         - ten tonnes
         - 10 metric tons
         - ten metric tons
+        - ten
     answer_text: 10 tonnes
     digest: One million objects have a total mass of ten million grams, or 10 tonnes.
     links: []
@@ -3693,6 +3806,8 @@ questions:
     answer:
       accepted:
         - '117'
+        - one hundred seventeen
+        - one hundred and seventeen
     answer_text: '117'
     digest: The sum of the digits 117 is 9. The number is divided by 9:117 = 9×13.
     links: []
@@ -3718,6 +3833,7 @@ questions:
         - in an hour
         - after an hour
         - in one hour
+        - one
       input: quantity
     answer_text: 1 hour
     digest: |-
@@ -3742,6 +3858,9 @@ questions:
         - mod 12
         - on a clock
         - a clock face
+        - '12'
+        - twelve
+        - twelve hours
     answer_text: On a 12-hour clock
     digest: |-
       On a 12-hour clock, nine steps forward from 8 end at 5, and five steps backward from 3 end at 10. This is arithmetic modulo 12.
@@ -3782,6 +3901,8 @@ questions:
         - Zero
         - '0'
         - the digit zero
+        - nought
+        - naught
     answer_text: Zero
     digest: One of the labels is 0, so the product is 0.
     links: []
@@ -3804,6 +3925,7 @@ questions:
         - compass
         - a pair of compasses
         - compasses
+      input: spelling
     answer_text: A drawing compass
     digest: A drawing compass, also called a pair of compasses, draws an arc at a fixed distance from its stationary point.
     links:
@@ -3824,6 +3946,7 @@ questions:
         - Rubik's Cube
         - Rubik’s Cube
         - Rubik cube
+      input: spelling
     answer_text: Rubik's Cube
     digest: Rubik’s Cube consists of layers that turn. Its possible positions can be studied using combinatorics and group theory.
     links:
@@ -3918,6 +4041,10 @@ questions:
         - a disk
         - filled circle
         - a filled circle
+        - a disc
+        - the disk
+        - the disc
+        - circular disk
     answer_text: A disk
     digest: The isoperimetric inequality 4πA ≤ P² relates area A to perimeter P. Equality holds for a disk.
     links: []
@@ -3950,6 +4077,7 @@ questions:
       accepted:
         - Reuleaux triangle
         - the Reuleaux triangle
+      input: spelling
     answer_text: Reuleaux triangle
     digest: |-
       A Reuleaux triangle can rotate within a square while remaining in contact with all four sides. A cutter based on it leaves slightly rounded corners.
@@ -3995,6 +4123,7 @@ questions:
         - Fibonacci sequence
         - Fibonacci numbers
         - the Fibonacci sequence
+      input: spelling
     answer_text: Fibonacci sequence
     digest: The pattern is called phyllotaxis. The spiral counts are often consecutive Fibonacci numbers, such as 5 and 8 or 8 and 13.
     links:
@@ -4039,6 +4168,8 @@ questions:
         - 15cm
         - '15'
         - 150 mm
+        - fifteen
+        - fifteen centimetres
       input: quantity
     answer_text: 15cm
     digest: 'The last two lengths make up four fifths of the candle: 3 + 9 = 12 cm. The original length was 12 ÷ (4/5) = 15 cm.'
@@ -4097,6 +4228,8 @@ questions:
         - two rotations
         - two
         - '2'
+        - two complete turns
+        - two full turns
     answer_text: Twice
     digest: |-
       One turn comes from rolling along the edge, whose length equals the moving coin’s circumference. The other comes from the line joining the centres making a full turn.
@@ -4344,6 +4477,7 @@ questions:
         - guitar
         - on the guitar
         - he played the guitar
+      input: spelling
     answer_text: The guitar
     digest: Petya played a different instrument from each of the others, so he had the balalaika. Misha and Yura played guitars.
     links: []
@@ -4418,6 +4552,10 @@ questions:
     answer:
       accepted:
         - Probability
+        - the probability
+        - likelihood
+        - the likelihood
+      input: spelling
     answer_text: Probability
     digest: Kozlovsky’s coinage refers to how likely an event is to come about. The modern term is probability.
     links:
@@ -4745,32 +4883,51 @@ questions:
     topic: arithmetic
     review_label: Owls and mice
     difficulty: beginner
-    format: single_choice
+    format: short_input
     prompt: |-
       Twenty-two owls sat
       On tall, dry boughs.
       Twenty-two owls dreamed
       Of seven big mice.
 
-      What number is hidden in the verse, and what does it approximate?
+      What mathematical constant is hidden in the verse? You can give an approximation.
     answer:
-      options:
-        - id: option-1
-          text: 22/7, an approximation to π
-        - id: option-2
-          text: 7/22, an approximation to e
-        - id: option-3
-          text: 22/7, an approximation to √2
-        - id: option-4
-          text: 7/22, an approximation to π
-      correct: option-1
+      accepted:
+        - 22/7, an approximation to π
+        - π
+        - pi
+        - пи
+        - the number pi
+        - the constant pi
+        - twenty-two sevenths
+        - twenty-two divided by seven
+        - three point one four
+        - 22/7
+        - ≈π
+        - 22/7 ≈ π
+        - π ≈ 22/7
+        - '3.14'
+        - '3.141'
+        - '3.142'
+        - '3.1415'
+        - '3.1416'
+        - '3.14159'
+        - '3.141593'
+        - '3.14159265'
+        - '3.141592653589793'
+        - '3.1428'
+        - '3.1429'
+        - '3.143'
+        - '3.14285'
+        - '3.142857'
+        - '3.142857142857143'
+      input: fraction
     answer_text: 22/7, an approximation to π
     digest: |-
       In the poem, 22 owls and 7 mice are compared. The fraction 22/7 ≈ 3.142857 is an approximation to π. Archimedes showed that π is strictly less than 22/7.
     links:
       - title: Archimedes of Syracuse (287–212 BCE)
         url: /publications/hm-10e7ce21d4ee-en/
-    choice_kind: worked_answer
   - id: br-2025-05-31-q01-en
     source_id: br-2025-05-31-q01
     source_ids:
@@ -4802,6 +4959,7 @@ questions:
         - a regular octahedron
         - regular octahedron
         - an octahedron
+      input: spelling
     answer_text: octahedron
     digest: |-
       In each of the eight octants, the equation becomes linear. These eight planes give eight triangular faces of a regular octahedron.
@@ -4849,6 +5007,8 @@ questions:
           text: 'No'
         - id: choice-2
           text: 'Yes'
+        - id: condition-1
+          text: Yes, if you first divide the circle into 12 equal arcs
       correct: choice-1
     answer_text: 'No'
     digest: 360 = 2³ × 3² × 5. The Gauss–Wantzel criterion allows each odd Fermat prime factor only once. The factor 3 appears
@@ -4965,6 +5125,8 @@ questions:
         - 4 kg
         - '4'
         - 4000 g
+        - four
+        - four kilograms
       input: quantity
     answer_text: 4 kg
     digest: |-
@@ -5058,6 +5220,10 @@ questions:
         - √2
         - sqrt(2)
         - the square root of two
+        - √2:1
+        - sqrt(2):1
+        - 2^(1/2)
+        - square root of two
     answer_text: The square root of 2
     digest: If the larger aspect ratio is r, the half-sheet has aspect ratio 2/r after turning it. Equating the two gives r² = 2, so r = √2.
     links: []
@@ -5178,6 +5344,7 @@ questions:
         - paraboloid
         - a paraboloid of revolution
         - paraboloid-shaped
+      input: spelling
     answer_text: A paraboloid
     digest: Rotating a parabola about its axis gives a paraboloid of revolution. Rays parallel to the axis reflect to its focus.
     links: []
@@ -5239,6 +5406,7 @@ questions:
         - pedometer
         - step counter
         - a step counter
+      input: spelling
     answer_text: A pedometer
     digest: A pedometer counts steps. The riddle plays on two senses of the Latin word gradus.
     links: []
@@ -5483,11 +5651,27 @@ questions:
     topic: arithmetic
     review_label: Biblical basin
     difficulty: intermediate
-    format: self_check
+    format: short_input
     prompt: |-
       In 1 Kings 7:23, a circular basin is described as ten cubits across and thirty cubits around. Which mathematical constant does the ratio of these measurements approximate?
     answer:
-      solution: The number π (pi), here is approximately 3
+      accepted:
+        - The number π (pi), here is approximately 3
+        - π
+        - pi
+        - пи
+        - the number pi
+        - the constant pi
+        - '3.14'
+        - '3.141'
+        - '3.142'
+        - '3.1415'
+        - '3.1416'
+        - '3.14159'
+        - '3.141593'
+        - '3.14159265'
+        - '3.141592653589793'
+      input: fraction
     answer_text: The number π (pi), here is approximately 3
     digest: The ratio of circumference to diameter is π. The rounded dimensions in the passage give 30 ÷ 10 = 3.
     links: []
@@ -5536,6 +5720,7 @@ questions:
         - Neural networks, neurocomputers
         - neural networks
         - artificial neural networks
+      input: spelling
     answer_text: Neural networks, neurocomputers
     digest: |-
       The perceptron processes a weighted sum of input signals. This model was one of the earliest ways to build artificial neural networks.
@@ -5559,6 +5744,7 @@ questions:
         - quaternion
         - quaternions
         - Hamilton’s quaternions
+      input: spelling
     answer_text: Quaternions
     digest: Hamilton's quaternion rule is i² = j² = k² = ijk = −1. Quaternion multiplication is generally noncommutative.
     links: []
@@ -5610,6 +5796,7 @@ questions:
         - distributivity
         - distributive property
         - the distributive property
+      input: spelling
     answer_text: The distributive law
     digest: |-
       This is an analogy with the opening of brackets: the common element refers to both members of the enumeration. As in a(b + c) = ab + ac, one common element is used twice.
@@ -5900,6 +6087,17 @@ questions:
         - abacus
         - the schoty
         - schoty
+        - RU abacus
+        - RU-abacus
+        - Russian-style abacus
+        - Russian counting frame
+        - Russian schoty
+        - schoti
+        - shchoty
+        - schyoty
+        - stchoty
+        - Russian abacuses
+      input: spelling
     answer_text: The Russian abacus
     digest: The device was the Russian abacus, or schoty, with beads on horizontal rods. It was known in Europe even before Poncelet.
     links: []
@@ -5917,6 +6115,7 @@ questions:
     answer:
       accepted:
         - Algebra
+      input: spelling
     answer_text: Algebra
     digest: |-
       Algebra takes its name from al-jabr in the title of al-Khwarizmi’s treatise. In the mathematical procedure, terms are restored by moving them to the other side of an equation.
@@ -6095,6 +6294,9 @@ questions:
         - square root of two
         - √2
         - sqrt(2)
+        - √2:1
+        - sqrt(2):1
+        - 2^(1/2)
     answer_text: The square root of 2
     digest: |-
       Denote the initial ratio by r. When folded, the long side divides in half and becomes short. The similarity condition gives r = 2/r, i.e. r = √2.
@@ -6232,6 +6434,8 @@ questions:
           text: 'No'
         - id: choice-2
           text: 'Yes'
+        - id: condition-1
+          text: Yes, if each group has an even number of soldiers
       correct: choice-1
     answer_text: 'No'
     digest: If each original formation has n rows, the new square would need n√2 rows. That cannot be an integer for positive integer n.
@@ -6298,6 +6502,7 @@ questions:
         - A regular hexagon
         - regular hexagon
         - hexagon
+      input: spelling
     answer_text: A regular hexagon
     digest: The plane cuts six edges of the cube. Its symmetry gives a regular hexagon.
     links: []
@@ -6381,6 +6586,7 @@ questions:
         - coordinate geometry
         - Cartesian geometry
         - Analytic geometry
+      input: spelling
     answer_text: Analytic geometry
     digest: It connects algebra and geometry through coordinates.
     links: []
@@ -6557,6 +6763,8 @@ questions:
           text: 'Yes'
         - id: choice-2
           text: 'No'
+        - id: condition-1
+          text: Yes, but only if there are as many blond people as blue-eyed people
       correct: choice-1
     answer_text: 'Yes'
     digest: |-
@@ -6672,6 +6880,8 @@ questions:
           text: 'No'
         - id: choice-2
           text: 'Yes'
+        - id: condition-1
+          text: Yes, if you use at least four nonzero digits
       correct: choice-1
     answer_text: 'No'
     digest: The number 528 has the prime factor 11. No nonzero decimal digit is divisible by 11, so their product cannot have that factor.
@@ -7060,6 +7270,9 @@ questions:
         - Zero
         - '0'
         - the invention of zero
+        - the number zero
+        - the digit zero
+        - nought
     answer_text: Zero
     digest: Zero marks an empty place in positional notation, and it is also a number in its own right.
     links:
@@ -7140,6 +7353,7 @@ questions:
         - Sukharev Tower
         - the Sukharev Tower
         - the Sukhareva Tower
+      input: spelling
     answer_text: Sukharev Tower
     digest: |-
       Historical reference: the tower stood on Sukharevskaya Square and was dismantled in the thirties of the twentieth century. The day of the establishment of the school is celebrated as the day of the navigator of the Russian Navy and the day of the formation of the Engineering troops of Russia.
@@ -7276,6 +7490,7 @@ questions:
         - regular octahedron
         - octahedron
         - an octahedron
+      input: spelling
     answer_text: A regular octahedron
     digest: The six face centres become the vertices of an octahedron. Each centre is joined to the centres of four adjacent
       faces.
@@ -7487,6 +7702,10 @@ questions:
       accepted:
         - 96%
         - '96'
+        - ninety six
+        - ninety-six
+        - ninety six percent
+        - ninety-six percent
       input: quantity
     answer_text: 96%
     digest: After multiplying by 1.2 and then by 0.8, we get 0.96 of the original.
@@ -7676,6 +7895,12 @@ questions:
     answer:
       accepted:
         - '1729'
+        - 1,729
+        - one seven two nine
+        - one thousand seven hundred twenty nine
+        - one thousand seven hundred twenty-nine
+        - one thousand seven hundred and twenty nine
+        - one thousand seven hundred and twenty-nine
     answer_text: '1729'
     digest: 'The number is 1729: 1³ + 12³ and 9³ + 10³ both equal 1729.'
     links: []
@@ -7738,6 +7963,7 @@ questions:
         - Pascal triangle
         - Yang Hui triangle
         - arithmetic triangle
+      input: spelling
     answer_text: Pascal's triangle
     digest: In different traditions, it has different historical names.
     links:
@@ -7807,6 +8033,7 @@ questions:
         - Mobius strip
         - Moebius strip
         - Möbius band
+      input: spelling
     answer_text: Möbius strip
     digest: If you walk on such a surface, you can “bypass” both sides without crossing the edge.
     links: []
@@ -7826,6 +8053,7 @@ questions:
         - Eulerian path
         - Euler path
         - Euler trail
+      input: spelling
     answer_text: Eulerian trail
     digest: An Eulerian trail uses every edge exactly once. It may visit a vertex more than once.
     links: []
@@ -7989,6 +8217,11 @@ questions:
         - 7°30′
         - 7°30'
         - 7.5°
+        - seven and a half
+        - seven and a half degrees
+        - seven point five
+        - 7 1/2
+        - 7½
       input: quantity
     answer_text: 7.5°
     digest: At 3:15 the minute hand points to 3. The hour hand has moved a quarter of the way towards 4, so the angle is 30° ÷ 4 = 7.5°.
@@ -8109,6 +8342,10 @@ questions:
         - pi
         - the number pi
         - the symbol pi
+        - the letter pi
+        - Greek pi
+        - the Greek letter pi
+        - пи
     answer_text: π
     digest: Euler then fixed this symbol in science.
     links: []
@@ -8470,6 +8707,7 @@ questions:
         - Rhind Papyrus
         - Rhind Mathematical Papyrus
         - Ahmes Papyrus
+      input: spelling
     answer_text: The Rhind Mathematical Papyrus
     digest: This is one of the main sources of mathematics in ancient Egypt.
     links:
@@ -8520,6 +8758,7 @@ questions:
         - regular tetrahedron
         - triangular pyramid
         - a triangular pyramid
+      input: spelling
     answer_text: Tetrahedron
     digest: In the plane, this cannot be done, and in space you get a pyramid of 4 triangles.
     links:
@@ -8772,6 +9011,7 @@ questions:
         - Euclid’s algorithm
         - Euclidean algorithm
         - the Euclidean algorithm
+      input: spelling
     answer_text: Euclid's algorithm
     digest: It is based on a sequential division with the remainder.
     links:
@@ -8840,6 +9080,7 @@ questions:
         - calculus
         - the calculus
         - infinitesimal calculus
+      input: spelling
     answer_text: Calculus
     digest: Latin calculus meant a small pebble, including one used for counting. Its descendants include the mathematical term calculus.
     links: []
@@ -8856,6 +9097,9 @@ questions:
     answer:
       accepted:
         - 5√2
+        - five times the square root of two
+        - 5sqrt(2)
+        - 5*sqrt(2)
     answer_text: 5√2
     digest: For a square d = a√2, it means a = 10/√2 = 5√2.
     links: []
@@ -8892,6 +9136,10 @@ questions:
           text: 'No'
         - id: choice-2
           text: 'Yes'
+        - id: condition-1
+          text: Yes, if one of the numbers is negative
+        - id: condition-2
+          text: Yes, if two of the numbers are opposites
       correct: choice-1
     answer_text: 'No'
     digest: Two odd numbers add up to an even number. If you add a third odd number, the result will be odd again.
@@ -8909,6 +9157,10 @@ questions:
     answer:
       accepted:
         - 1/6
+        - one sixth
+        - one-sixth
+        - a sixth
+        - 1 sixth
       input: fraction
     answer_text: 1/6
     digest: There are six ordered outcomes with sum 7, out of 36 equally likely outcomes.
@@ -9163,6 +9415,9 @@ questions:
     answer:
       accepted:
         - '5050'
+        - 5,050
+        - five thousand and fifty
+        - five thousand fifty
     answer_text: '5050'
     digest: According to the formula 100·101/2 = 5050.
     links: []
@@ -9205,6 +9460,7 @@ questions:
         - Fibonacci sequence
         - Fibonacci numbers
         - the Fibonacci sequence
+      input: spelling
     answer_text: Fibonacci sequence
     digest: Each new member is equal to the sum of the previous two.
     links:
@@ -9358,6 +9614,7 @@ questions:
       accepted:
         - The Bakhshali manuscript
         - Bakhshali manuscript
+      input: spelling
     answer_text: The Bakhshali manuscript
     digest: It is an important source on the history of Indian mathematics.
     links: []

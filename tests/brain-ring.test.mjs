@@ -132,6 +132,51 @@ test("editorial fixes accept intended variants and reject answers to a different
   }
 });
 
+test("the owl verse accepts pi and listed approximations in either edition", () => {
+  for (const bank of Object.values(banks)) {
+    const question = bank.questions.find(({source_id}) => source_id === "br-2025-05-24-q03");
+    const {accepted, input} = question.answer;
+    for (const value of ["π", "пи", " PI ", "22 / 7", "44⁄14", "3,14", "3.1400", "3,142857"]) {
+      assert.ok(matchesShortAnswer(value, accepted, input), `${bank.language}: ${value}`);
+    }
+    for (const value of ["e", "7/22", "22/0", "3", "3.15", "3.14 m"]) {
+      assert.equal(matchesShortAnswer(value, accepted, input), false, value);
+    }
+  }
+});
+
+test("spelling tolerance accepts small typos for selected terms and requires the whole answer", () => {
+  const en = banks.en.questions.find(({source_id}) => source_id === "br-2025-11-22-q03").answer;
+  for (const value of ["russian abacus", "RU abacus", "rusian abacus", "The Russain abacus", "Russian abacuss",
+    "A RUSSIAN  ABACUS!", "schoti"]) {
+    assert.ok(matchesShortAnswer(value, en.accepted, en.input), value);
+  }
+  for (const value of ["Chinese abacus", "Russian calculator", "not a Russian abacus", "RU", "1 abacus", "Rusian abacuss"]) {
+    assert.equal(matchesShortAnswer(value, en.accepted, en.input), false, value);
+  }
+  const ru = banks.ru.questions.find(({source_id}) => source_id === "br-2025-11-22-q03").answer;
+  assert.ok(matchesShortAnswer("Руские счеты", ru.accepted, ru.input));
+  assert.equal(matchesShortAnswer("Китайские счёты", ru.accepted, ru.input), false);
+  assert.equal(matchesShortAnswer("rusian abacus", en.accepted), false);
+});
+
+test("selected quantities and fractions accept written-out values", () => {
+  const cases = [
+    ["ru", "br-2023-09-16-q03", "четыре целых шесть десятых километра в час"],
+    ["en", "br-2023-09-16-q03", "four point six kilometers per hour"],
+    ["ru", "br-2026-07-11-q03", "семь с половиной градусов"],
+    ["en", "br-2026-07-11-q03", "seven and a half degrees"],
+    ["ru", "br-2026-10-17-q03", "одна шестая"],
+    ["en", "br-2026-10-17-q03", "one-sixth"],
+    ["ru", "br-2026-11-14-q02", "пять тысяч пятьдесят"],
+    ["en", "br-2026-11-14-q02", "five thousand and fifty"],
+  ];
+  for (const [language, id, value] of cases) {
+    const {accepted, input} = banks[language].questions.find(({source_id}) => source_id === id).answer;
+    assert.ok(matchesShortAnswer(value, accepted, input), value);
+  }
+});
+
 test("choice labels and structured keys are well-formed throughout both editorial banks", () => {
   function ids(items, questionId) {
     assert.ok(items.length >= 2, questionId);
