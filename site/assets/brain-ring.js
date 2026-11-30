@@ -239,16 +239,18 @@ function renderSettings(shouldFocus = false) {
     game = createGame(banks[language], pilot, settings, {debug});
     renderGame(true);
   });
-  panel.append(fields);
+  panel.append(element('p', 'intro setup-intro', t.intro), fields);
   if (shouldFocus) focus(title);
 }
 
 function renderStatus(panel, state) {
+  const header = element('div', 'ring-status-row');
   const row = element('div', 'status');
   const stage = element('span', 'round', t.round(state.round, settings.rounds));
   const difficulty = element('span', 'difficulty', t.levels[state.level]);
   row.append(stage, difficulty);
-  panel.append(row);
+  header.append(row, gameTools(state));
+  panel.append(header);
 
   const progress = element('div', 'progress-label', t.question(state.position, pilot.questions_per_round));
   const bar = element('progress', 'round-progress');
@@ -258,7 +260,7 @@ function renderStatus(panel, state) {
   panel.append(progress, bar);
 }
 
-function renderHud(state) {
+function gameTools(state) {
   const tools = element('div', 'ring-tools');
   if (debug && state.phase === 'answer') {
     t.debug.forEach((label, index) => tools.append(button(label, () => {
@@ -266,7 +268,10 @@ function renderHud(state) {
     }, 'ring-debug')));
   }
   tools.append(button(t.restart, () => { if (confirm(t.confirmRestart)) renderSettings(true); }, 'ring-button ring-restart'));
-  hud.append(tools);
+  return tools;
+}
+
+function renderHud(state) {
   const metrics = element('div', 'ring-metrics');
   const score = element('div', 'ring-score');
   score.append(element('span', '', t.score), element('strong', '', state.points));
@@ -278,14 +283,16 @@ function renderHud(state) {
   timer.setAttribute('role', 'timer');
   timer.setAttribute('aria-label', t.time);
   const dial = element('div', 'ring-dial');
-  dial.setAttribute('aria-hidden', 'true');
   for (const [index, number] of ['60', '15', '30', '45'].entries()) {
-    dial.append(element('span', `ring-tick tick-${index}`, number));
+    const tick = element('span', `ring-tick tick-${index}`, number);
+    tick.setAttribute('aria-hidden', 'true');
+    dial.append(tick);
   }
   const hand = element('span', 'ring-hand');
+  hand.setAttribute('aria-hidden', 'true');
   const value = element('span', 'ring-time');
-  dial.append(hand);
-  timer.append(dial, value);
+  dial.append(hand, value);
+  timer.append(dial);
   metrics.prepend(timer);
 
   function display(timeLeft) {
@@ -757,7 +764,7 @@ function renderGame(scroll = false) {
   if (state.phase === 'answer') {
     renderAnswer(panel, state.question);
     renderHud(state);
-    if (scroll) root.scrollIntoView({block: 'start'});
+    if (scroll) hud.scrollIntoView({block: 'nearest'});
     focus(title);
   } else {
     const feedback = element('section', 'feedback');

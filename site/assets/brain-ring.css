@@ -4,8 +4,9 @@
   --ring-wash: color-mix(in srgb, var(--tint) 58%, transparent);
   --ring-focus: var(--copper);
   --ring-clock: #38271d;
+  --ring-hand-ink: #712e22;
   width: min(100%, 58rem);
-  margin: clamp(1.25rem, 4vw, 3rem) auto 4rem;
+  margin: clamp(1rem, 3vw, 2rem) auto 4rem;
   font: 1rem/1.5 var(--sans);
 }
 
@@ -19,12 +20,19 @@
 
 #brain-ring .ring-masthead {
   display: grid;
-  grid-template-columns: minmax(0, var(--ring-cover-width)) minmax(0, 1fr);
-  align-items: center;
+  grid-template-columns: minmax(0, min(54%, var(--ring-cover-width))) minmax(0, 1fr);
+  align-items: start;
   gap: var(--ring-space);
-  margin-bottom: var(--ring-space);
+  margin-bottom: clamp(1rem, 2.4vw, 2rem);
 }
-#brain-ring .ring-cover { max-width: 100%; width: 100%; padding: 0; background: none; border: 0; }
+#brain-ring .ring-cover {
+  align-self: start;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
 #brain-ring .game-logo {
   display: block;
   width: 100%;
@@ -34,9 +42,16 @@
   box-shadow: 0 4px 16px color-mix(in srgb, var(--shadow) 35%, transparent);
   mix-blend-mode: normal;
 }
-#brain-ring .ring-hud { min-width: 0; align-self: stretch; display: grid; align-content: space-between; }
+#brain-ring .ring-hud { min-width: 0; align-self: stretch; display: grid; }
 #brain-ring :is(.ring-intro, .ring-summary) { align-content: center; }
 #brain-ring .ring-summary .result-grade { margin-top: .6rem; }
+#brain-ring .ring-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
 #brain-ring .ring-tools {
   display: flex;
   gap: .5rem 1rem;
@@ -48,24 +63,20 @@
   display: flex;
   align-items: center;
   gap: var(--ring-space);
-  padding-block: .65rem .15rem;
 }
 #brain-ring .ring-score { margin-inline-start: auto; color: var(--muted); font-size: .88rem; text-align: right; }
 #brain-ring .ring-score strong {
   display: block;
+  min-width: 2ch;
   font: 400 clamp(1.9rem, 4.4vw, 3.55rem)/1 var(--serif);
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 #brain-ring .ring-timer {
+  align-self: flex-start;
   flex: 0 1 clamp(6.5rem, 20vw, 14rem);
   min-width: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  gap: .38rem;
-  font: 650 clamp(1rem, 2.7vw, 1.45rem)/1.1 var(--sans);
-  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
 }
 #brain-ring .ring-dial {
   position: relative;
@@ -97,9 +108,9 @@
   background: repeating-conic-gradient(from -.65deg, #68432a 0deg 1.3deg, transparent 1.3deg 30deg);
   mask: radial-gradient(circle, transparent 59%, black 60% 70%, transparent 71%);
 }
-#brain-ring .ring-tick {
+#brain-ring :is(.ring-tick, .ring-time) {
   position: absolute;
-  font: 700 clamp(.62rem, 1.5vw, 1.08rem)/1 var(--serif);
+  font: 700 clamp(.5rem, 8.5cqi, 1.08rem)/1 var(--serif);
 }
 #brain-ring .tick-0 { inset: 17% auto auto 50%; translate: -50% 0; }
 #brain-ring .tick-1 { inset: 50% 16% auto auto; translate: 0 -50%; }
@@ -120,7 +131,7 @@
 }
 #brain-ring .ring-hand::before {
   inset: 0 0 -23%;
-  background: linear-gradient(90deg, #712e22, #b95f42 45%, #733b2a);
+  background: linear-gradient(90deg, var(--ring-hand-ink), #b95f42 45%, #733b2a);
   clip-path: polygon(50% 0, 100% 81%, 72% 100%, 28% 100%, 0 81%);
 }
 #brain-ring .ring-hand::after {
@@ -133,9 +144,24 @@
   background: radial-gradient(circle at 34% 29%, #f3d9a8, #bb8852 40%, #65442c 77%);
   box-shadow: 0 0 0 1px #5d3c27bf;
 }
-#brain-ring .urgent .ring-time { color: var(--copper); }
+#brain-ring .ring-time {
+  z-index: 1;
+  inset: 63% auto auto 50%;
+  translate: -50% -50%;
+  min-width: 29%;
+  padding: .75% 3%;
+  border: 1px solid #ad835b;
+  border-radius: 2px;
+  background: linear-gradient(#e6cda3, #f7e9ca 65%);
+  box-shadow: inset 0 1px 3px #69432966, 0 1px #fff8e4;
+  color: var(--ring-hand-ink);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+#brain-ring .urgent .ring-time { border-color: var(--ring-hand-ink); background: #f2c7a6; }
 @media (min-width: 1000px) {
-  #brain-ring .ring-timer { margin-inline-start: clamp(2.5rem, 5vw, 4rem); }
+  #brain-ring .ring-timer { margin-inline-start: clamp(3.25rem, 6vw, 4.75rem); }
   #brain-ring .ring-summary { padding-inline-start: clamp(2rem, 5vw, 4rem); }
 }
 
@@ -158,6 +184,7 @@
 #brain-ring :is(.intro, .rules, .instruction, .progress-label, .match-count) { color: var(--muted); }
 #brain-ring .ring-intro { text-align: center; }
 #brain-ring .intro { margin-top: clamp(.65rem, 1.5vw, 1.15rem); }
+#brain-ring .setup-intro { display: none; }
 #brain-ring .settings { display: grid; gap: 1.25rem var(--ring-space); }
 #brain-ring .settings :is(.mode-field, .settings-row) { width: min(100%, var(--ring-cover-width)); }
 #brain-ring .rules { grid-column: 1/-1; font-size: clamp(.75rem, .3rem + 2.1vw, .95rem); }
@@ -404,7 +431,7 @@
 
 #brain-ring .visually-hidden { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); position: absolute; }
 @media (max-width: 640px) {
-  #brain-ring .ring-masthead { grid-template-columns: minmax(0, 54%) minmax(0, 1fr); gap: .75rem; }
+  #brain-ring .ring-masthead { gap: .75rem; }
   #brain-ring .ring-metrics { gap: .6rem; }
   #brain-ring .ring-tools { gap: .15rem .55rem; }
   #brain-ring .ring-tools .ring-debug { min-height: 34px; line-height: 1.15; }
@@ -414,6 +441,10 @@
   #brain-ring .ring-cover .image-trigger::after { width: 29px; height: 29px; bottom: 6px; right: 6px; font-size: 18px; }
   #brain-ring .award-settings { grid-row: 1; gap: .7rem; }
   #brain-ring .ring-score { font-size: .76rem; }
+}
+@media (max-width: 480px) {
+  #brain-ring .ring-intro .intro { display: none; }
+  #brain-ring .setup-intro { display: block; margin: 0 0 .85rem; font-size: .87rem; }
 }
 @media (max-width: 375px) {
   #brain-ring .settings-row { grid-template-columns: 1fr; }
