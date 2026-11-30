@@ -671,6 +671,43 @@ function renderAward(panel, state, {rank, topic, illustrationTopic}) {
   });
 }
 
+function renderMistakeReview(panel, state) {
+  const grid = element('div', 'mistake-grid');
+  const detail = element('section', 'feedback mistake-detail');
+  detail.id = 'ring-mistake-detail';
+  detail.hidden = true;
+  detail.setAttribute('aria-labelledby', 'ring-mistake-question');
+  let selected;
+
+  for (const entry of state.mistakes) {
+    const control = button(undefined, () => {
+      selected?.setAttribute('aria-expanded', 'false');
+      if (selected === control) {
+        selected = undefined;
+        detail.hidden = true;
+        return;
+      }
+      selected = control;
+      control.setAttribute('aria-expanded', 'true');
+      const question = element('h2', 'mistake-question', entry.question.prompt);
+      question.id = 'ring-mistake-question';
+      detail.replaceChildren(question);
+      textBlock(detail, t.input, attemptText(entry));
+      renderFeedback(detail, entry.feedback, {showStatus: false});
+      detail.hidden = false;
+    }, 'ring-button mistake-control');
+    control.setAttribute('aria-controls', detail.id);
+    control.setAttribute('aria-expanded', 'false');
+    control.append(
+      element('span', 'mistake-position', t.round(entry.round, state.rounds.length)),
+      element('span', 'mistake-position', t.question(entry.position, pilot.questions_per_round)),
+      element('span', 'mistake-label', entry.question.review_label),
+    );
+    grid.append(control);
+  }
+  panel.append(grid, detail, button(t.summary, () => renderResult(), 'ring-button primary'));
+}
+
 function renderResult(showMistakes = false) {
   const state = game.state();
   const panel = page();
@@ -678,15 +715,7 @@ function renderResult(showMistakes = false) {
   const title = heading('h1', showMistakes ? t.mistakes(state.mistakes.length) : t.result);
   if (showMistakes) {
     panel.append(title);
-    for (const entry of state.mistakes) {
-      const details = element('details', 'mistake');
-      const summary = element('summary', '', `${t.round(entry.round, settings.rounds)} · ${t.question(entry.position, pilot.questions_per_round)}`);
-      details.append(summary, element('p', 'prose mistake-question', entry.question.prompt));
-      textBlock(details, t.input, attemptText(entry));
-      renderFeedback(details, entry.feedback, {showStatus: false});
-      panel.append(details);
-    }
-    panel.append(button(t.summary, () => renderResult(), 'ring-button primary'));
+    renderMistakeReview(panel, state);
   } else {
     const award = awardFor(state.points, state.total, state.topics);
     const {rank, topic} = award;

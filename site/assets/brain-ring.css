@@ -282,13 +282,42 @@
 #brain-ring .match-count { margin-top: .6rem; }
 
 #brain-ring .feedback { margin-top: 1.1rem; padding: clamp(.9rem, 2vw, 1.3rem); background: var(--ring-wash); border-radius: .65rem; }
-#brain-ring .feedback > * + *, #brain-ring .mistake > * + * { margin-top: .55rem; }
-#brain-ring .feedback .prose, #brain-ring .mistake .prose { white-space: pre-line; overflow-wrap: anywhere; }
+#brain-ring .feedback > * + * { margin-top: .55rem; }
+#brain-ring .feedback .prose { white-space: pre-line; overflow-wrap: anywhere; }
 #brain-ring .point { font: 650 .83rem/1 var(--sans); color: var(--copper); margin-left: .7rem; }
-#brain-ring .explanation summary, #brain-ring .mistake summary { cursor: pointer; font-weight: 650; }
+#brain-ring .explanation summary { cursor: pointer; font-weight: 650; }
 #brain-ring .explanation > p, #brain-ring .related { margin-top: .4rem; }
-#brain-ring .mistake { border-bottom: 1px solid var(--line); padding: .7rem 0; }
-#brain-ring .mistake:last-of-type { margin-bottom: .85rem; }
+#brain-ring .mistake-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+  grid-auto-rows: 1fr;
+  gap: .65rem;
+  margin: 1rem 0;
+}
+#brain-ring .ring-button.mistake-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-self: stretch;
+  min-width: 0;
+  gap: .15rem;
+  padding: .6rem .75rem;
+  line-height: 1.25;
+  text-align: left;
+}
+#brain-ring .mistake-position { font-size: .8rem; font-weight: 450; }
+#brain-ring .mistake-label { margin-top: .15rem; overflow-wrap: anywhere; }
+#brain-ring .ring-button.mistake-control[aria-expanded="true"],
+#brain-ring .ring-button.mistake-control[aria-expanded="true"]:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+#brain-ring .mistake-detail { margin: 0 0 1rem; }
+#brain-ring .mistake-question {
+  font: 400 clamp(1.1rem, 2.3vw, 1.5rem)/1.35 var(--serif);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
 
 #brain-ring .results .award { animation: ring-finish 260ms ease-out both; }
 @keyframes ring-finish { from { opacity: .85; transform: translateY(4px); } }

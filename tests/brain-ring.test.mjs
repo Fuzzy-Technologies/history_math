@@ -5,6 +5,7 @@ import { parse } from "yaml";
 import { getBrainRingFeedback, matchesShortAnswer, normalizeShortAnswer } from "../site/assets/brain-ring-feedback.js";
 
 const colonSource = "br-2023-09-16-q02";
+const platoSource = "br-2025-04-26-q01";
 const banks = Object.fromEntries(["ru", "en"].map((language) => {
   const file = new URL(`../site/_data/brain_ring/${language}.yaml`, import.meta.url);
   return [language, parse(readFileSync(file, "utf8"))];
@@ -55,7 +56,8 @@ test("questions have unique source IDs, explanations and correctly localized pub
       assert.ok(!ownIds.has(question.source_id), question.id);
       assert.ok(question.source_ids.includes(question.source_id), question.id);
       ownIds.add(question.source_id);
-      assert.ok(question.digest.trim(), question.id);
+      assert.match(question.review_label, /^\S+(?: \S+){0,2}$/u, question.id);
+      assert.equal(Boolean(question.digest.trim()), question.source_id !== platoSource, question.id);
       const publication = bank.language === "ru" ? /^\/ru\/publications\/.+-ru\/$/ : /^\/publications\/.+-en\/$/;
       for (const { title, url } of question.links) {
         assert.ok(title.trim(), question.id);
@@ -170,7 +172,7 @@ test("the bank uses distinct explanations and scales person choices to the level
   for (const bank of Object.values(banks)) {
     for (const question of bank.questions) {
       const feedback = getBrainRingFeedback(bank.feedback, question, "incorrect");
-      assert.ok(feedback.explanations.length, question.id);
+      assert.equal(Boolean(feedback.explanations.length), question.source_id !== platoSource, question.id);
       if (["person", "worked_answer"].includes(question.choice_kind)) {
         assert.equal(question.answer.options.length, sizes[question.difficulty], question.id);
         assert.ok(question.answer.options.some(({id, text}) => id === question.answer.correct && text === question.answer_text));

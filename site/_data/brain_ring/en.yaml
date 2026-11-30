@@ -30,6 +30,7 @@ questions:
       - br-2023-08-26-q01
     edition_source_id: br-2023-08-26-q01
     topic: arithmetic
+    review_label: Ten distinct digits
     difficulty: beginner
     format: short_input
     prompt: What is the smallest ten-digit number in which no digit is repeated?
@@ -47,6 +48,7 @@ questions:
       - br-2023-08-26-q02
     edition_source_id: br-2023-08-26-q02
     topic: logic
+    review_label: Coffee and milk
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -69,6 +71,7 @@ questions:
       - br-2023-08-26-q03
     edition_source_id: br-2023-08-26-q03
     topic: geometry
+    review_label: Painted cube
     difficulty: intermediate
     format: matching
     prompt: |-
@@ -97,6 +100,7 @@ questions:
       - br-2023-09-02-q02
     edition_source_id: br-2023-09-02-q02
     topic: algebra
+    review_label: Consecutive squares
     difficulty: intermediate
     format: multiple_choice
     prompt: The sum of the squares of two consecutive positive integers is 365. What are the two integers?
@@ -125,6 +129,7 @@ questions:
       - br-2023-09-02-q03
     edition_source_id: br-2023-09-02-q03
     topic: history
+    review_label: Age in digits
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -145,6 +150,7 @@ questions:
       - br-2023-09-09-q01
     edition_source_id: br-2023-09-09-q01
     topic: geometry
+    review_label: Twos and eights
     difficulty: intermediate
     format: single_choice
     prompt: Can a positive integer whose decimal digits are all 2s and 8s be a perfect square?
@@ -164,6 +170,7 @@ questions:
       - br-2023-09-09-q02
     edition_source_id: br-2023-09-09-q02
     topic: arithmetic
+    review_label: Seven coins
     difficulty: intermediate
     format: single_choice
     prompt: Can you make 20 roubles using exactly seven coins?
@@ -183,6 +190,7 @@ questions:
       - br-2023-09-09-q03
     edition_source_id: br-2023-09-09-q03
     topic: history
+    review_label: Two coins
     difficulty: intermediate
     format: short_input
     prompt: I have two coins worth 15 roubles in total. One of them is not a 5-rouble coin. What are the two coins?
@@ -201,6 +209,7 @@ questions:
       - br-2023-09-16-q01
     edition_source_id: br-2023-09-16-q01
     topic: history
+    review_label: Days per month
     difficulty: beginner
     format: short_input
     prompt: How many months in a calendar year contain at least 30 days?
@@ -219,6 +228,7 @@ questions:
       - br-2023-09-16-q02
     edition_source_id: br-2023-09-16-q02
     topic: language
+    review_label: Missing punctuation
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -294,6 +304,7 @@ questions:
       - br-2023-09-16-q03
     edition_source_id: br-2023-09-16-q03
     topic: measurement
+    review_label: Walking speed
     difficulty: beginner
     format: short_input
     prompt: A walker travels for 3 hours at 5 km/h and then 2 hours at 4 km/h. What is their average speed for the whole trip?
@@ -315,6 +326,7 @@ questions:
       - br-2023-09-23-q01
     edition_source_id: br-2023-09-23-q01
     topic: arithmetic
+    review_label: January Sundays
     difficulty: beginner
     format: short_input
     prompt: Three Sundays in one January fell on even-numbered dates. What day of the week was 25 January?
@@ -334,6 +346,7 @@ questions:
       - br-2023-09-23-q02
     edition_source_id: br-2023-09-23-q02
     topic: combinatorics
+    review_label: Repeated-digit dates
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -359,6 +372,7 @@ questions:
       - br-2023-09-23-q03
     edition_source_id: br-2023-09-23-q03
     topic: history
+    review_label: Learning problem solving
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -378,6 +392,7 @@ questions:
       - br-2023-09-30-q02
     edition_source_id: br-2023-09-30-q02
     topic: arithmetic
+    review_label: Clock chimes
     difficulty: beginner
     format: single_choice
     prompt: |-
@@ -403,6 +418,7 @@ questions:
       - br-2023-09-30-q03
     edition_source_id: br-2023-09-30-q03
     topic: arithmetic
+    review_label: Booklet pages
     difficulty: beginner
     format: single_choice
     prompt: A 64-page booklet consists of 16 folded sheets. On which sheet is the sum of the four page numbers largest?
@@ -426,6 +442,7 @@ questions:
       - br-2023-10-07-q01
     edition_source_id: br-2023-10-07-q01
     topic: arithmetic
+    review_label: Zeros and ones
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -456,6 +473,7 @@ questions:
       - br-2023-10-07-q02
     edition_source_id: br-2023-10-07-q02
     topic: arithmetic
+    review_label: Common divisor
     difficulty: intermediate
     format: single_choice
     prompt: Find the greatest common divisor of all five-digit integers formed by using each of the digits 1, 2, 3, 4 and 5 exactly once.
@@ -480,6 +498,7 @@ questions:
       - br-2023-10-14-q01
     edition_source_id: br-2023-10-14-q01
     topic: arithmetic
+    review_label: Class percentages
     difficulty: beginner
     format: short_input
     prompt: A class has 80 boys for every 100 girls. The number of girls is what percentage of the number of boys?
@@ -500,6 +519,7 @@ questions:
       - br-2023-10-14-q02
     edition_source_id: br-2023-10-14-q02
     topic: history
+    review_label: Pythagoras’s pupils
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -524,6 +544,7 @@ questions:
       - br-2023-10-14-q03
     edition_source_id: br-2023-10-14-q03
     topic: history
+    review_label: A hundred statements
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -554,6 +575,7 @@ questions:
       - br-2023-10-21-q01
     edition_source_id: br-2023-10-21-q01
     topic: logic
+    review_label: Number initials
     difficulty: beginner
     format: short_input
     prompt: The initial letters of consecutive positive integers are O, T, T, F, F, S, … What are the next four letters?
@@ -573,6 +595,7 @@ questions:
       - br-2023-10-21-q03
     edition_source_id: br-2023-10-21-q03
     topic: history
+    review_label: Book price
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -598,6 +621,7 @@ questions:
       - br-2023-10-28-q01
     edition_source_id: br-2023-10-28-q01
     topic: history
+    review_label: Water and syrup
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -619,6 +643,7 @@ questions:
       - br-2023-10-28-q02
     edition_source_id: br-2023-10-28-q02
     topic: history
+    review_label: Pythagoras sonnet
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -650,6 +675,7 @@ questions:
       - br-2023-11-04-q01
     edition_source_id: br-2023-11-04-q01
     topic: arithmetic
+    review_label: Digit sum
     difficulty: beginner
     format: single_choice
     prompt: How many five-digit integers have digits that add up to 2?
@@ -674,6 +700,7 @@ questions:
       - br-2023-11-04-q02
     edition_source_id: br-2023-11-04-q02
     topic: history
+    review_label: Eratosthenes’s nickname
     difficulty: intermediate
     format: short_input
     prompt: Eratosthenes excelled in many disciplines. According to one explanation, his nickname Beta means that he was always in what place?
@@ -694,6 +721,7 @@ questions:
       - br-2023-11-04-q03
     edition_source_id: br-2023-11-04-q03
     topic: arithmetic
+    review_label: Dealing cards
     difficulty: intermediate
     format: short_input
     prompt: Can 20 cards be dealt to five people so that each person gets an odd number of cards?
@@ -712,6 +740,7 @@ questions:
       - br-2023-11-11-q01
     edition_source_id: br-2023-11-11-q01
     topic: measurement
+    review_label: Dragonfly’s winter
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -728,6 +757,7 @@ questions:
       - br-2023-11-11-q02
     edition_source_id: br-2023-11-11-q02
     topic: history
+    review_label: Newspaper pieces
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -753,6 +783,7 @@ questions:
       - br-2023-11-11-q03
     edition_source_id: br-2023-11-11-q03
     topic: measurement
+    review_label: Water pumps
     difficulty: beginner
     format: short_input
     prompt: Ten identical pumps move 10 tonnes of water in 10 minutes. How many minutes do 25 such pumps take to move 25 tonnes?
@@ -770,6 +801,7 @@ questions:
       - br-2023-11-18-q01
     edition_source_id: br-2023-11-18-q01
     topic: arithmetic
+    review_label: Giant mosquito
     difficulty: beginner
     format: short_input
     prompt: A mosquito is about 5 mm long. How long would it be if it were scaled up by a factor of one million?
@@ -790,6 +822,7 @@ questions:
       - br-2023-11-18-q02
     edition_source_id: br-2023-11-18-q02
     topic: history
+    review_label: Five Sundays
     difficulty: intermediate
     format: single_choice
     prompt: Can five Sundays occur in one calendar month?
@@ -809,6 +842,7 @@ questions:
       - br-2023-11-18-q03
     edition_source_id: br-2023-11-18-q03
     topic: history
+    review_label: Milk yield
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -831,6 +865,7 @@ questions:
       - br-2023-11-25-q01
     edition_source_id: br-2023-11-25-q01
     topic: arithmetic
+    review_label: Counting fives
     difficulty: beginner
     format: single_choice
     prompt: Write down the integers from 1 to 99. How many times does the digit 5 appear?
@@ -854,6 +889,7 @@ questions:
       - br-2023-11-25-q02
     edition_source_id: br-2023-11-25-q02
     topic: history
+    review_label: Pupils in pairs
     difficulty: intermediate
     format: single_choice
     prompt: A class is walking in pairs. One pupil counts nine pairs ahead and five pairs behind. How many pupils are walking in the group?
@@ -877,6 +913,7 @@ questions:
       - br-2023-11-25-q03
     edition_source_id: br-2023-11-25-q03
     topic: arithmetic
+    review_label: Square from digits
     difficulty: beginner
     format: single_choice
     prompt: 'The square of a positive integer uses exactly four digits: 0, 2, 3 and 5, each once. Which number was squared?'
@@ -901,6 +938,7 @@ questions:
       - br-2025-08-16-q01
     edition_source_id: br-2023-12-02-q01
     topic: history
+    review_label: Father’s age
     difficulty: intermediate
     format: short_input
     prompt: A father is 41 and his three children are 13, 10 and 6. In how many years will the father’s age equal the sum of his children’s ages?
@@ -919,6 +957,7 @@ questions:
       - br-2025-08-16-q02
     edition_source_id: br-2023-12-02-q02
     topic: arithmetic
+    review_label: Page numbering
     difficulty: beginner
     format: single_choice
     prompt: Numbering a book’s pages consecutively from 1 uses 1,392 digits. How many pages are in the book?
@@ -944,6 +983,7 @@ questions:
       - br-2025-08-16-q03
     edition_source_id: br-2023-12-02-q03
     topic: measurement
+    review_label: Barleycorns
     difficulty: intermediate
     format: short_input
     prompt: In a medieval English definition, this unit of length was equated to three barleycorns laid end to end. Which unit was it?
@@ -963,6 +1003,7 @@ questions:
       - br-2025-08-23-q01
     edition_source_id: br-2023-12-09-q01
     topic: history
+    review_label: Defining a mathematician
     difficulty: intermediate
     format: short_input
     prompt: 'Consider this recursive definition: “A mathematician is a person whom … calls a mathematician.” Who goes in the
@@ -982,6 +1023,7 @@ questions:
       - br-2025-08-23-q02
     edition_source_id: br-2023-12-09-q02
     topic: language
+    review_label: Greek spectacle
     difficulty: intermediate
     format: short_input
     prompt: The Greek ancestor of this word meant “a sight” or “a spectacle”. In Euclid it referred to a proposition to be proved. What is the word?
@@ -999,6 +1041,7 @@ questions:
       - br-2025-08-23-q03
     edition_source_id: br-2023-12-09-q03
     topic: arithmetic
+    review_label: Percentages of constants
     difficulty: beginner
     format: short_input
     prompt: Which is greater, π percent of e or e percent of π?
@@ -1020,6 +1063,7 @@ questions:
       - br-2023-12-16-q01
     edition_source_id: br-2023-12-16-q01
     topic: geometry
+    review_label: Aspect ratio
     difficulty: intermediate
     format: single_choice
     prompt: Which of the following ratios is closest to the longer side of an 8 × 5 rectangle divided by its shorter side?
@@ -1048,6 +1092,7 @@ questions:
       - br-2023-12-16-q03
     edition_source_id: br-2023-12-16-q03
     topic: history
+    review_label: Buying a book
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -1065,6 +1110,7 @@ questions:
       - br-2023-12-23-q01
     edition_source_id: br-2023-12-23-q01
     topic: measurement
+    review_label: Balance weights
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -1084,6 +1130,7 @@ questions:
       - br-2023-12-23-q02
     edition_source_id: br-2023-12-23-q02
     topic: geometry
+    review_label: Triangular numbers
     difficulty: beginner
     format: single_choice
     prompt: The Pythagoreans called 1, 3, 6 and 10 triangular numbers. What is the next triangular number?
@@ -1109,6 +1156,7 @@ questions:
       - br-2023-12-23-q03
     edition_source_id: br-2023-12-23-q03
     topic: language
+    review_label: Six sixes
     difficulty: intermediate
     format: single_choice
     prompt: Which expression made from six sixes equals 100?
@@ -1137,6 +1185,7 @@ questions:
       - br-2023-12-30-q01
     edition_source_id: br-2023-12-30-q01
     topic: history
+    review_label: Self-taught mathematics
     difficulty: expert
     format: single_choice
     prompt: |-
@@ -1170,6 +1219,7 @@ questions:
       - br-2023-12-30-q02
     edition_source_id: br-2023-12-30-q02
     topic: algebra
+    review_label: Integer solutions
     difficulty: intermediate
     format: short_input
     prompt: Find one solution in positive integers to 28x + 30y + 31z = 365.
@@ -1185,6 +1235,7 @@ questions:
       - br-2023-12-30-q03
     edition_source_id: br-2023-12-30-q03
     topic: history
+    review_label: Round cake
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -1201,6 +1252,7 @@ questions:
       - br-2024-01-13-q01
     edition_source_id: br-2024-01-13-q01
     topic: geometry
+    review_label: Two flies
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -1222,6 +1274,7 @@ questions:
       - br-2024-01-13-q02
     edition_source_id: br-2024-01-13-q02
     topic: geometry
+    review_label: Triangle’s circumcircle
     difficulty: expert
     format: single_choice
     prompt: A triangle has a perimeter of 1 mm. Could the radius of its circumcircle exceed 1 km?
@@ -1255,6 +1308,7 @@ questions:
       - br-2024-01-13-q03
     edition_source_id: br-2024-01-13-q03
     topic: logic
+    review_label: Matchstick four
     difficulty: beginner
     format: short_input
     prompt: How can you write the number 4 with three matches without breaking them? Enter the resulting numeral or name the numeral system.
@@ -1275,6 +1329,7 @@ questions:
       - br-2024-01-20-q01
     edition_source_id: br-2024-01-20-q01
     topic: geometry
+    review_label: Determining a quadrilateral
     difficulty: beginner
     format: single_choice
     prompt: |-
@@ -1299,6 +1354,7 @@ questions:
       - br-2024-01-20-q02
     edition_source_id: br-2024-01-20-q02
     topic: geometry
+    review_label: Semicircle lengths
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -1324,6 +1380,7 @@ questions:
       - br-2024-01-20-q03
     edition_source_id: br-2024-01-20-q03
     topic: algebra
+    review_label: Number sequence
     difficulty: beginner
     format: self_check
     prompt: Continue the sequence of numbers 111, 213, 141, 516, 171, 819, 202, ...
@@ -1338,6 +1395,7 @@ questions:
       - br-2024-01-27-q01
     edition_source_id: br-2024-01-27-q01
     topic: geometry
+    review_label: Pentagon diagonals
     difficulty: beginner
     format: short_input
     prompt: The diagonals of a regular pentagon form a smaller pentagon at the centre. What kind of pentagon is it?
@@ -1356,6 +1414,7 @@ questions:
       - br-2024-01-27-q02
     edition_source_id: br-2024-01-27-q02
     topic: geometry
+    review_label: Pentagon projection
     difficulty: beginner
     format: short_input
     prompt: |-
@@ -1375,6 +1434,7 @@ questions:
     edition_source_id: br-2024-01-27-q03
     answer_source_id: br-2025-06-07-q03
     topic: arithmetic
+    review_label: Class outings
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -1393,6 +1453,7 @@ questions:
       - br-2024-02-03-q01
     edition_source_id: br-2024-02-03-q01
     topic: geometry
+    review_label: Acute angles
     difficulty: intermediate
     format: single_choice
     prompt: Can all four interior angles of a convex quadrilateral be acute?
@@ -1412,6 +1473,7 @@ questions:
       - br-2024-02-03-q02
     edition_source_id: br-2024-02-03-q02
     topic: arithmetic
+    review_label: Missing digits
     difficulty: beginner
     format: short_input
     prompt: Replace the asterisks in 7******9 so that every three consecutive digits add to 20. Enter the entire number or the six missing digits.
@@ -1430,6 +1492,7 @@ questions:
       - br-2024-10-26-q03
     edition_source_id: br-2024-02-03-q03
     topic: arithmetic
+    review_label: Moving a digit
     difficulty: beginner
     format: single_choice
     prompt: One digit in 101 − 102 = 1 was moved. Which true equation did it produce?
@@ -1454,6 +1517,7 @@ questions:
       - br-2024-02-10-q01
     edition_source_id: br-2024-02-10-q01
     topic: history
+    review_label: Shared surname
     difficulty: intermediate
     format: single_choice
     prompt: Grigori proved the Poincaré conjecture. Yakov wrote popular books on mathematics and science. What surname did they share?
@@ -1483,6 +1547,7 @@ questions:
       - br-2024-02-10-q02
     edition_source_id: br-2024-02-10-q02
     topic: measurement
+    review_label: Fibonacci’s weights
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -1501,6 +1566,7 @@ questions:
       - br-2024-02-10-q03
     edition_source_id: br-2024-02-10-q03
     topic: algebra
+    review_label: Word root
     difficulty: intermediate
     format: short_input
     prompt: What word can refer to the core of a noun, part of a plant, or a solution of an equation?
@@ -1516,6 +1582,7 @@ questions:
       - br-2024-02-17-q01
     edition_source_id: br-2024-02-17-q01
     topic: history
+    review_label: Clock position
     difficulty: beginner
     format: single_choice
     prompt: We look at a 3 and answer “15”. What question about a clock were we asked?
@@ -1540,6 +1607,7 @@ questions:
       - br-2024-02-17-q02
     edition_source_id: br-2024-02-17-q02
     topic: measurement
+    review_label: Units of length
     difficulty: beginner
     format: short_input
     prompt: 'Put these traditional units of length in descending order: inch, foot, cubit.'
@@ -1559,6 +1627,7 @@ questions:
       - br-2024-02-17-q03
     edition_source_id: br-2024-02-17-q03
     topic: history
+    review_label: Money in pockets
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -1575,6 +1644,7 @@ questions:
       - br-2024-02-24-q01
     edition_source_id: br-2024-02-24-q01
     topic: history
+    review_label: Tomb in Syracuse
     difficulty: intermediate
     format: single_choice
     prompt: Cicero recounts identifying a scholar’s grave in Syracuse by its monument showing a sphere and a cylinder around it. Who was buried there?
@@ -1605,6 +1675,7 @@ questions:
       - br-2024-02-24-q02
     edition_source_id: br-2024-02-24-q02
     topic: history
+    review_label: Ending a proof
     difficulty: intermediate
     format: single_choice
     prompt: Which Greek mathematician’s textbook is known for the closing phrase “which was to be proved”? Choose the author
@@ -1636,6 +1707,7 @@ questions:
       - br-2024-03-02-q01
     edition_source_id: br-2024-02-24-q03
     topic: measurement
+    review_label: Cubic decimetre
     difficulty: beginner
     format: short_input
     prompt: What unit of liquid volume is equal to one cubic decimetre?
@@ -1660,6 +1732,7 @@ questions:
       - br-2024-03-09-q02
     edition_source_id: br-2024-03-09-q02
     topic: language
+    review_label: Names for zero
     difficulty: beginner
     format: short_input
     prompt: Indian mathematicians used śūnya and Arabic mathematicians used ṣifr for this number. What do we call it today?
@@ -1679,6 +1752,7 @@ questions:
       - br-2026-12-05-q01
     edition_source_id: br-2026-12-05-q01
     topic: language
+    review_label: A Sanskrit word
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -1696,6 +1770,7 @@ questions:
       - br-2024-03-09-q01
     edition_source_id: br-2024-03-09-q01
     topic: history
+    review_label: Leap-year hour
     difficulty: beginner
     format: short_input
     prompt: What fraction of the leap year 2024 is one hour?
@@ -1712,6 +1787,7 @@ questions:
       - br-2024-03-09-q03
     edition_source_id: br-2024-03-09-q03
     topic: language
+    review_label: December’s name
     difficulty: intermediate
     format: self_check
     prompt: December takes its name from Latin decem, meaning ten. Why is it the twelfth month today?
@@ -1726,6 +1802,7 @@ questions:
       - br-2024-03-16-q01
     edition_source_id: br-2024-03-16-q01
     topic: history
+    review_label: Date on stone
     difficulty: beginner
     format: short_input
     prompt: A mansion bears the date MDCCLXXIV on its pediment. In what year was it built?
@@ -1744,6 +1821,7 @@ questions:
       - br-2024-03-16-q02
     edition_source_id: br-2024-03-16-q02
     topic: history
+    review_label: Archimedes’s invention
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -1767,6 +1845,7 @@ questions:
       - br-2024-03-16-q03
     edition_source_id: br-2024-03-16-q03
     topic: geometry
+    review_label: Altitudes at vertex
     difficulty: beginner
     format: short_input
     prompt: All three altitudes of a triangle meet at one of its vertices. What type of triangle is it?
@@ -1785,6 +1864,7 @@ questions:
       - br-2024-03-23-q01
     edition_source_id: br-2024-03-23-q01
     topic: arithmetic
+    review_label: Haunted house
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -1803,6 +1883,7 @@ questions:
       - br-2024-03-23-q02
     edition_source_id: br-2024-03-23-q02
     topic: history
+    review_label: Persian calendar
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -1834,6 +1915,7 @@ questions:
       - br-2024-03-23-q03
     edition_source_id: br-2024-03-23-q03
     topic: history
+    review_label: Geometric abbreviation
     difficulty: beginner
     format: single_choice
     prompt: What is the geometric term for the set of all points that satisfy a given condition?
@@ -1859,6 +1941,7 @@ questions:
       - br-2024-03-30-q01
     edition_source_id: br-2024-03-30-q01
     topic: geometry
+    review_label: Fixed-distance points
     difficulty: beginner
     format: single_choice
     prompt: What is the locus of points in a plane at a fixed positive distance from a given point?
@@ -1884,6 +1967,7 @@ questions:
       - br-2024-03-30-q02
     edition_source_id: br-2024-03-30-q02
     topic: geometry
+    review_label: Points inside angle
     difficulty: beginner
     format: single_choice
     prompt: What is the locus of points inside an angle that are equidistant from its two sides?
@@ -1911,6 +1995,7 @@ questions:
       - br-2026-11-28-q02
     edition_source_id: br-2026-11-28-q02
     topic: geometry
+    review_label: Segment endpoints
     difficulty: beginner
     format: short_input
     prompt: What is the line consisting of all points equidistant from the endpoints of a given segment?
@@ -1930,6 +2015,7 @@ questions:
       - br-2024-04-06-q01
     edition_source_id: br-2024-04-06-q01
     topic: geometry
+    review_label: Distance from line
     difficulty: beginner
     format: single_choice
     prompt: What is the locus of points in a plane at a fixed positive distance from a given line?
@@ -1956,6 +2042,7 @@ questions:
       - br-2024-04-06-q02
     edition_source_id: br-2024-04-06-q02
     topic: geometry
+    review_label: Right-angle locus
     difficulty: beginner
     format: single_choice
     prompt: What is the locus of points in the plane from which a given line segment subtends a right angle?
@@ -1982,6 +2069,7 @@ questions:
       - br-2024-04-06-q03
     edition_source_id: br-2024-04-06-q03
     topic: geometry
+    review_label: Two intersecting lines
     difficulty: beginner
     format: single_choice
     prompt: What is the locus of points in the plane equidistant from two given intersecting lines?
@@ -2008,6 +2096,7 @@ questions:
       - br-2024-04-13-q01
     edition_source_id: br-2024-04-13-q01
     topic: geometry
+    review_label: Subtended angle
     difficulty: beginner
     format: single_choice
     prompt: What is the locus of points from which a nonzero segment subtends a fixed angle strictly between 0° and 180°?
@@ -2035,6 +2124,7 @@ questions:
       - br-2024-04-13-q02
     edition_source_id: br-2024-04-13-q02
     topic: geometry
+    review_label: Three given points
     difficulty: beginner
     format: single_choice
     prompt: What point in the plane is equidistant from three given non-collinear points?
@@ -2060,6 +2150,7 @@ questions:
       - br-2024-04-13-q03
     edition_source_id: br-2024-04-13-q03
     topic: geometry
+    review_label: Triangle sides
     difficulty: beginner
     format: single_choice
     prompt: What point inside a triangle is equidistant from all three sides?
@@ -2085,6 +2176,7 @@ questions:
       - br-2024-04-20-q02
     edition_source_id: br-2024-04-20-q02
     topic: measurement
+    review_label: Positive angles
     difficulty: beginner
     format: short_input
     prompt: In which direction are positive angles measured on the unit circle?
@@ -2104,6 +2196,7 @@ questions:
       - br-2024-04-20-q03
     edition_source_id: br-2024-04-20-q03
     topic: history
+    review_label: Hidden fallacy
     difficulty: intermediate
     format: short_input
     prompt: What do we call an argument that is deliberately misleading but seems valid because it hides a mistake or a substitution?
@@ -2121,6 +2214,7 @@ questions:
       - br-2024-04-27-q01
     edition_source_id: br-2024-04-27-q01
     topic: history
+    review_label: Jar of jam
     difficulty: intermediate
     format: short_input
     prompt: The Kid eats a jar of jam in six minutes. Karlsson eats jam twice as fast. How long would they take to finish
@@ -2137,6 +2231,7 @@ questions:
       - br-2024-04-27-q02
     edition_source_id: br-2024-04-27-q02
     topic: geometry
+    review_label: Fences and areas
     difficulty: beginner
     format: single_choice
     prompt: Two rectangular gardens have fences of the same total length. Must the gardens have the same area?
@@ -2156,6 +2251,7 @@ questions:
       - br-2024-04-27-q03
     edition_source_id: br-2024-04-27-q03
     topic: geometry
+    review_label: Largest garden
     difficulty: beginner
     format: single_choice
     prompt: Among rectangles with a fixed perimeter, does a square have the greatest area?
@@ -2176,6 +2272,7 @@ questions:
       - br-2024-05-04-q01
     edition_source_id: br-2024-05-04-q01
     topic: history
+    review_label: Train speed
     difficulty: intermediate
     format: short_input
     prompt: Two trains travel at the same constant speed. One travels for 7 hours and the other for 13 hours, covering 360 km more. What is their speed?
@@ -2194,6 +2291,7 @@ questions:
       - br-2024-05-04-q02
     edition_source_id: br-2024-05-04-q02
     topic: geometry
+    review_label: Triangle angles
     difficulty: beginner
     format: short_input
     prompt: One angle of a triangle equals the sum of the other two. What kind of triangle is it?
@@ -2212,6 +2310,7 @@ questions:
       - br-2024-05-04-q03
     edition_source_id: br-2024-05-04-q03
     topic: arithmetic
+    review_label: Even digits
     difficulty: beginner
     format: short_input
     prompt: 'Which are more numerous: three-digit numbers with only even digits, or three-digit numbers with only odd digits?'
@@ -2231,6 +2330,7 @@ questions:
       - br-2024-05-11-q01
     edition_source_id: br-2024-05-11-q01
     topic: geometry
+    review_label: Orthogonal projection
     difficulty: beginner
     format: short_input
     prompt: |-
@@ -2250,6 +2350,7 @@ questions:
       - br-2024-05-11-q02
     edition_source_id: br-2024-05-11-q02
     topic: arithmetic
+    review_label: One hundredth
     difficulty: beginner
     format: short_input
     prompt: One hundredth of a metre is a centimetre, and one hundredth of a rouble is a kopeck. What do we call one hundredth of any quantity?
@@ -2269,6 +2370,7 @@ questions:
       - br-2024-05-11-q03
     edition_source_id: br-2024-05-11-q03
     topic: history
+    review_label: Graph at infinity
     difficulty: expert
     format: short_input
     prompt: What do we call a line that a branch of a graph approaches arbitrarily closely as it extends to infinity?
@@ -2284,6 +2386,7 @@ questions:
       - br-2024-05-18-q01
     edition_source_id: br-2024-05-18-q01
     topic: geometry
+    review_label: Points and planes
     difficulty: beginner
     format: single_choice
     prompt: When can more than one plane pass through three distinct points in space?
@@ -2307,6 +2410,7 @@ questions:
       - br-2024-05-18-q02
     edition_source_id: br-2024-05-18-q02
     topic: history
+    review_label: Vasya’s birthday
     difficulty: intermediate
     format: single_choice
     prompt: Vasya says, “The day before yesterday I was ten. Next year I’ll turn thirteen.” When is Vasya’s birthday?
@@ -2335,6 +2439,7 @@ questions:
       - br-2024-05-18-q03
     edition_source_id: br-2024-05-18-q03
     topic: history
+    review_label: Oven and fridge
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -2352,6 +2457,7 @@ questions:
       - br-2024-05-25-q01
     edition_source_id: br-2024-05-25-q01
     topic: measurement
+    review_label: Cats and mice
     difficulty: beginner
     format: short_input
     prompt: Five cats caught five mice in five minutes. How many cats will catch ten mice in ten minutes?
@@ -2368,6 +2474,7 @@ questions:
       - br-2024-05-25-q02
     edition_source_id: br-2024-05-25-q02
     topic: history
+    review_label: Area formula
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -2397,6 +2504,7 @@ questions:
       - br-2024-05-25-q03
     edition_source_id: br-2024-05-25-q03
     topic: history
+    review_label: Al-Khwarizmi’s name
     difficulty: intermediate
     format: short_input
     prompt: The title of a work by al-Khwarizmi gave us the word algebra. What mathematical term comes from a Latin rendering of the author’s own name?
@@ -2415,6 +2523,7 @@ questions:
       - br-2024-06-01-q01
     edition_source_id: br-2024-06-01-q01
     topic: geometry
+    review_label: Side and radius
     difficulty: beginner
     format: short_input
     prompt: In which regular polygon is the side length equal to the radius of its circumcircle?
@@ -2433,6 +2542,7 @@ questions:
       - br-2024-06-01-q02
     edition_source_id: br-2024-06-01-q02
     topic: arithmetic
+    review_label: Root of evil
     difficulty: beginner
     format: single_choice
     prompt: In a joke, 25.8 is called the “root of evil”. Square 25.8 and round to the nearest integer. What number do you get?
@@ -2456,6 +2566,7 @@ questions:
       - br-2024-06-01-q03
     edition_source_id: br-2024-06-01-q03
     topic: geometry
+    review_label: Graph symmetry
     difficulty: beginner
     format: short_input
     prompt: About which axis is the graph of an even function symmetric?
@@ -2476,6 +2587,7 @@ questions:
       - br-2024-06-08-q01
     edition_source_id: br-2024-06-08-q01
     topic: history
+    review_label: Sum of odds
     difficulty: beginner
     format: short_input
     prompt: What is the parity of 1+3+5+...+1001?
@@ -2492,6 +2604,7 @@ questions:
       - br-2024-06-08-q02
     edition_source_id: br-2024-06-08-q02
     topic: history
+    review_label: Catching up
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -2511,6 +2624,7 @@ questions:
       - br-2024-06-08-q03
     edition_source_id: br-2024-06-08-q03
     topic: algebra
+    review_label: Rational inequalities
     difficulty: beginner
     format: short_input
     prompt: Which method solves a rational inequality by locating the zeros and poles and checking the sign on the intervals between them?
@@ -2529,6 +2643,7 @@ questions:
       - br-2024-06-15-q01
     edition_source_id: br-2024-06-15-q01
     topic: history
+    review_label: Beyond Pythagoras
     difficulty: beginner
     format: short_input
     prompt: Which law generalises the Pythagorean theorem to a triangle with any angle between the two known sides?
@@ -2551,6 +2666,7 @@ questions:
       - br-2024-06-15-q02
     edition_source_id: br-2024-06-15-q02
     topic: algebra
+    review_label: Averaging neighbours
     difficulty: beginner
     format: short_input
     prompt: Each term of a sequence that has two neighbours is their arithmetic mean. What kind of sequence is it?
@@ -2566,6 +2682,7 @@ questions:
       - br-2024-06-15-q03
     edition_source_id: br-2024-06-15-q03
     topic: language
+    review_label: Triangle in song
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -2582,6 +2699,7 @@ questions:
       - br-2024-06-22-q02
     edition_source_id: br-2024-06-22-q02
     topic: geometry
+    review_label: Equal triangle areas
     difficulty: beginner
     format: short_input
     prompt: What segment from a vertex divides any triangle into two regions of equal area?
@@ -2598,6 +2716,7 @@ questions:
       - br-2024-06-29-q01
     edition_source_id: br-2024-06-29-q01
     topic: geometry
+    review_label: Shape and scam
     difficulty: beginner
     format: short_input
     prompt: What word names both a solid with triangular faces meeting at an apex and a fraudulent recruitment scheme?
@@ -2614,6 +2733,7 @@ questions:
       - br-2024-06-29-q02
     edition_source_id: br-2024-06-29-q02
     topic: history
+    review_label: Mathematician and devil
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -2637,6 +2757,7 @@ questions:
       - br-2024-06-29-q03
     edition_source_id: br-2024-06-29-q03
     topic: history
+    review_label: Comparing powers
     difficulty: beginner
     format: single_choice
     prompt: Which is greater, (−5)¹⁰ or (−7)⁹?
@@ -2656,6 +2777,7 @@ questions:
       - br-2024-07-06-q01
     edition_source_id: br-2024-07-06-q01
     topic: combinatorics
+    review_label: Chess tournament
     difficulty: beginner
     format: single_choice
     prompt: Seven players enter a chess tournament. Each plays exactly one game against each of the others. How many games are played?
@@ -2680,6 +2802,7 @@ questions:
       - br-2024-12-14-q03
     edition_source_id: br-2024-07-06-q02
     topic: history
+    review_label: Victor Hugo’s keys
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -2697,6 +2820,7 @@ questions:
       - br-2024-07-06-q03
     edition_source_id: br-2024-07-06-q03
     topic: history
+    review_label: Empty bag
     difficulty: beginner
     format: short_input
     prompt: Things are put into an empty briefcase one at a time. How many can be put in while the briefcase is still empty?
@@ -2714,6 +2838,7 @@ questions:
       - br-2024-07-13-q01
     edition_source_id: br-2024-07-13-q01
     topic: history
+    review_label: Smallest nonnegative number
     difficulty: beginner
     format: short_input
     prompt: What is the smallest nonnegative real number?
@@ -2730,6 +2855,7 @@ questions:
       - br-2024-07-13-q03
     edition_source_id: br-2024-07-13-q03
     topic: geometry
+    review_label: Shape on blackboard
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -2747,6 +2873,7 @@ questions:
       - br-2024-07-20-q01
     edition_source_id: br-2024-07-20-q01
     topic: history
+    review_label: Sieve for primes
     difficulty: beginner
     format: single_choice
     prompt: Which ancient Greek mathematician gave his name to a sieve for finding prime numbers?
@@ -2773,6 +2900,7 @@ questions:
       - br-2024-07-20-q02
     edition_source_id: br-2024-07-20-q02
     topic: history
+    review_label: Century begins
     difficulty: beginner
     format: short_input
     prompt: On what date does the twenty-second century begin?
@@ -2788,6 +2916,7 @@ questions:
       - br-2024-07-27-q01
     edition_source_id: br-2024-07-27-q01
     topic: history
+    review_label: Month name
     difficulty: beginner
     format: short_input
     prompt: Which month takes its name from the Latin word for ten?
@@ -2803,6 +2932,7 @@ questions:
       - br-2024-07-27-q02
     edition_source_id: br-2024-07-27-q02
     topic: history
+    review_label: Newton’s logo
     difficulty: beginner
     format: short_input
     prompt: Which company’s first logo showed Isaac Newton beneath an apple tree?
@@ -2821,6 +2951,7 @@ questions:
       - br-2024-07-27-q03
     edition_source_id: br-2024-07-27-q03
     topic: geometry
+    review_label: Angle in film
     difficulty: beginner
     format: short_input
     prompt: |-
@@ -2839,6 +2970,7 @@ questions:
       - br-2024-09-07-q01
     edition_source_id: br-2024-09-07-q01
     topic: history
+    review_label: Grandfather’s age
     difficulty: intermediate
     format: single_choice
     prompt: My grandfather says, “If I live half as long again as I have already lived, plus one year, I’ll reach 100.” How old is he now?
@@ -2862,6 +2994,7 @@ questions:
       - br-2024-09-07-q02
     edition_source_id: br-2024-09-07-q02
     topic: arithmetic
+    review_label: An old numeral
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -2880,6 +3013,7 @@ questions:
       - br-2024-09-07-q03
     edition_source_id: br-2024-09-07-q03
     topic: history
+    review_label: Comparing with double
     difficulty: beginner
     format: short_input
     prompt: Which is greater, x or 2x?
@@ -2898,6 +3032,7 @@ questions:
       - br-2024-09-14-q01
     edition_source_id: br-2024-09-14-q01
     topic: arithmetic
+    review_label: Digit nine
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -2924,6 +3059,7 @@ questions:
       - br-2025-03-01-q03
     edition_source_id: br-2024-09-14-q02
     topic: language
+    review_label: Greek prefixes
     difficulty: beginner
     format: ordering
     prompt: Put the meanings of the Greek prefixes mono-, di-, and poly- in that order.
@@ -2949,6 +3085,7 @@ questions:
       - br-2024-09-14-q03
     edition_source_id: br-2024-09-14-q03
     topic: geometry
+    review_label: Intersecting altitudes
     difficulty: beginner
     format: single_choice
     prompt: Where do the three altitudes of a right triangle meet?
@@ -2973,6 +3110,7 @@ questions:
       - br-2024-09-21-q01
     edition_source_id: br-2024-09-21-q01
     topic: logic
+    review_label: What’s inside?
     difficulty: intermediate
     format: matching
     prompt: |-
@@ -3006,6 +3144,7 @@ questions:
       - br-2024-09-21-q02
     edition_source_id: br-2024-09-21-q02
     topic: history
+    review_label: Fifth daughter
     difficulty: intermediate
     format: short_input
     prompt: Mary’s father has five daughters. The first four are named Macha, Meche, Michi and Mocho. What is the fifth daughter’s name?
@@ -3023,6 +3162,7 @@ questions:
       - br-2024-09-21-q03
     edition_source_id: br-2024-09-21-q03
     topic: history
+    review_label: A writer
     difficulty: intermediate
     format: single_choice
     prompt: Which Russian writer taught elementary mathematics at the school he founded at Yasnaya Polyana and wrote an arithmetic textbook?
@@ -3053,6 +3193,7 @@ questions:
       - br-2024-09-28-q01
     edition_source_id: br-2024-09-28-q01
     topic: history
+    review_label: Age across centuries
     difficulty: intermediate
     format: short_input
     prompt: How old would you turn in 2025 if you had been born in 97 CE?
@@ -3070,6 +3211,7 @@ questions:
       - br-2024-09-28-q02
     edition_source_id: br-2024-09-28-q02
     topic: history
+    review_label: Popov’s book
     difficulty: intermediate
     format: short_input
     prompt: Sergei Popov’s book All the Formulas of the World manages to do without what, despite its title?
@@ -3092,6 +3234,7 @@ questions:
       - br-2024-09-28-q03
     edition_source_id: br-2024-09-28-q03
     topic: language
+    review_label: Euclid’s proofs
     difficulty: beginner
     format: short_input
     prompt: What familiar phrase concludes proofs of propositions in Euclid’s Elements? You may answer with its Latin abbreviation.
@@ -3115,6 +3258,7 @@ questions:
       - br-2024-10-05-q01
     edition_source_id: br-2024-10-05-q01
     topic: history
+    review_label: Name and patronymic
     difficulty: beginner
     format: single_choice
     prompt: A man’s father is Vladimir Petrovich and his son is Alexei Vladimirovich. What are the man’s given name and patronymic?
@@ -3138,6 +3282,7 @@ questions:
       - br-2024-10-05-q02
     edition_source_id: br-2024-10-05-q02
     topic: history
+    review_label: Book thickness
     difficulty: intermediate
     format: short_input
     prompt: A stack of 60 leaves of a book is 1 cm thick. The book has 240 pages. How thick is the text block without the covers?
@@ -3156,6 +3301,7 @@ questions:
       - br-2024-10-05-q03
     edition_source_id: br-2024-10-05-q03
     topic: language
+    review_label: Pizza volume
     difficulty: intermediate
     format: short_input
     prompt: Give a round food a radius z and thickness a. Its volume is π × z × z × a. What food does that formula sound like?
@@ -3172,6 +3318,7 @@ questions:
       - br-2024-10-12-q01
     edition_source_id: br-2024-10-12-q01
     topic: measurement
+    review_label: After the clepsydra
     difficulty: intermediate
     format: short_input
     prompt: A clepsydra uses water. Other instruments of the same kind use a pendulum or an electronic oscillator. What do we call these instruments?
@@ -3190,6 +3337,7 @@ questions:
       - br-2024-10-19-q01
     edition_source_id: br-2024-10-19-q01
     topic: arithmetic
+    review_label: Digit for X
     difficulty: beginner
     format: single_choice
     prompt: The same digit X appears in both two-digit numbers in 9X ÷ 1X = X. What is X?
@@ -3213,6 +3361,7 @@ questions:
       - br-2024-10-19-q02
     edition_source_id: br-2024-10-19-q02
     topic: history
+    review_label: Wonders of antiquity
     difficulty: intermediate
     format: short_input
     prompt: Which famous list includes the Great Pyramid, the Colossus of Rhodes and the Lighthouse of Alexandria?
@@ -3232,6 +3381,7 @@ questions:
       - br-2024-10-26-q01
     edition_source_id: br-2024-10-26-q01
     topic: history
+    review_label: Einstein’s Nobel Prize
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -3248,6 +3398,7 @@ questions:
       - br-2024-10-26-q02
     edition_source_id: br-2024-10-26-q02
     topic: measurement
+    review_label: Weighing instrument
     difficulty: intermediate
     format: short_input
     prompt: Fibonacci’s Liber abaci discusses problems about choosing a set of weights. What instrument are the weights used with?
@@ -3270,6 +3421,7 @@ questions:
       - br-2024-11-02-q01
     edition_source_id: br-2024-11-02-q01
     topic: history
+    review_label: Roman numerals
     difficulty: beginner
     format: short_input
     prompt: 'Which of these numbers is the largest: XXX, XC, XL, LXX?'
@@ -3288,6 +3440,7 @@ questions:
       - br-2024-11-02-q02
     edition_source_id: br-2024-11-02-q02
     topic: history
+    review_label: Clock time
     difficulty: beginner
     format: short_input
     prompt: A 12-hour clock shows 3, but the time in 24-hour notation is 15:00. Is it three in the morning or three in the
@@ -3312,6 +3465,7 @@ questions:
       - br-2024-11-02-q03
     edition_source_id: br-2024-11-02-q03
     topic: history
+    review_label: Curve names
     difficulty: expert
     format: short_input
     prompt: 'Which term is not the name of a curve: cycloid, hyperbola, allegory, tractrix or cardioid?'
@@ -3328,6 +3482,7 @@ questions:
       - br-2024-11-09-q01
     edition_source_id: br-2024-11-09-q01
     topic: history
+    review_label: Dr Aibolit’s patients
     difficulty: intermediate
     format: single_choice
     prompt: Some animals visit Dr Aibolit. All but two are dogs, all but two are cats, and all but two are hares. How many animals visit him?
@@ -3351,6 +3506,7 @@ questions:
       - br-2024-11-09-q02
     edition_source_id: br-2024-11-09-q02
     topic: arithmetic
+    review_label: Harshad numbers
     difficulty: beginner
     format: short_input
     prompt: 2024 and 2025 are both Harshad numbers. Each such positive integer is divisible by what quantity associated with
@@ -3374,6 +3530,7 @@ questions:
       - br-2024-11-16-q01
     edition_source_id: br-2024-11-16-q01
     topic: geometry
+    review_label: Hands at 1:30
     difficulty: beginner
     format: short_input
     prompt: What is the smaller angle between the hands of a clock at 1:30 p.m.?
@@ -3391,6 +3548,7 @@ questions:
       - br-2024-11-16-q03
     edition_source_id: br-2024-11-16-q03
     topic: history
+    review_label: Contest mascot
     difficulty: beginner
     format: short_input
     prompt: Which Australian marsupial gave its name to an international mathematics competition?
@@ -3407,6 +3565,7 @@ questions:
       - br-2024-11-23-q01
     edition_source_id: br-2024-11-23-q01
     topic: geometry
+    review_label: Leg and hypotenuse
     difficulty: beginner
     format: single_choice
     prompt: Is a leg of an isosceles right triangle half as long as its hypotenuse?
@@ -3426,6 +3585,7 @@ questions:
       - br-2024-11-23-q02
     edition_source_id: br-2024-11-23-q02
     topic: geometry
+    review_label: Line intersections
     difficulty: beginner
     format: short_input
     prompt: |-
@@ -3446,6 +3606,7 @@ questions:
       - br-2024-11-23-q03
     edition_source_id: br-2024-11-23-q03
     topic: history
+    review_label: A million objects
     difficulty: beginner
     format: short_input
     prompt: Each object has a mass of 10 grams. What is the mass of one million of them in tonnes?
@@ -3466,6 +3627,7 @@ questions:
       - br-2024-11-30-q01
     edition_source_id: br-2024-11-30-q01
     topic: geometry
+    review_label: Circumcircle centre
     difficulty: beginner
     format: single_choice
     prompt: Is the circumcentre of an isosceles right triangle the midpoint of its hypotenuse?
@@ -3490,6 +3652,7 @@ questions:
       - br-2024-11-30-q02
     edition_source_id: br-2024-11-30-q02
     topic: history
+    review_label: Terms with “in”
     difficulty: intermediate
     format: short_input
     prompt: 'Which of these words is not a standard mathematical term: induction, inversion, injection or infection?'
@@ -3506,6 +3669,7 @@ questions:
       - br-2024-11-30-q03
     edition_source_id: br-2024-11-30-q03
     topic: history
+    review_label: Black box
     difficulty: beginner
     format: short_input
     prompt: Draw a circle and tell me what is in the black box.
@@ -3522,6 +3686,7 @@ questions:
       - br-2024-12-07-q01
     edition_source_id: br-2024-12-07-q01
     topic: history
+    review_label: Testing for primes
     difficulty: beginner
     format: short_input
     prompt: 'Which of these numbers is not prime: 101, 131, 117, 211?'
@@ -3537,6 +3702,7 @@ questions:
       - br-2024-12-07-q02
     edition_source_id: br-2024-12-07-q02
     topic: measurement
+    review_label: Professor’s alarm
     difficulty: beginner
     format: short_input
     prompt: |-
@@ -3563,6 +3729,7 @@ questions:
       - br-2024-12-07-q03
     edition_source_id: br-2024-12-07-q03
     topic: history
+    review_label: Curious equations
     difficulty: intermediate
     format: short_input
     prompt: 'Some other mathematical oddities. Try to interpret the strange equations: 8 + 9 = 5, 3 - 5 = 10.'
@@ -3585,6 +3752,7 @@ questions:
       - br-2024-12-14-q02
     edition_source_id: br-2024-12-14-q02
     topic: history
+    review_label: Budapest monument
     difficulty: intermediate
     format: short_input
     prompt: A monument in Budapest marks the point from which major road distances from the city are measured. What numeral does the monument show?
@@ -3605,6 +3773,7 @@ questions:
       - br-2024-12-21-q01
     edition_source_id: br-2024-12-21-q01
     topic: arithmetic
+    review_label: Roulette numbers
     difficulty: beginner
     format: short_input
     prompt: On a single-zero roulette wheel, the labels add up to 666. What is their product?
@@ -3623,6 +3792,7 @@ questions:
       - br-2025-03-15-q01
     edition_source_id: br-2025-03-15-q01
     topic: measurement
+    review_label: Instrument from Pompeii
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -3645,6 +3815,7 @@ questions:
       - br-2024-12-28-q01
     edition_source_id: br-2024-12-28-q01
     topic: combinatorics
+    review_label: Architect’s invention
     difficulty: beginner
     format: short_input
     prompt: Which three-dimensional puzzle did the Hungarian architect Ernő Rubik invent in 1974?
@@ -3664,6 +3835,7 @@ questions:
       - br-2024-12-28-q02
     edition_source_id: br-2024-12-28-q02
     topic: history
+    review_label: Time and infinity
     difficulty: expert
     format: single_choice
     prompt: |-
@@ -3698,6 +3870,7 @@ questions:
       - br-2024-12-28-q03
     edition_source_id: br-2024-12-28-q03
     topic: history
+    review_label: Triangle onstage
     difficulty: intermediate
     format: short_input
     prompt: In geometry a triangle has three vertices. What kind of triangle do theatre audiences see when three characters are romantically entangled?
@@ -3715,6 +3888,7 @@ questions:
       - br-2025-01-18-q01
     edition_source_id: br-2025-01-18-q01
     topic: history
+    review_label: Luther’s joke
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -3731,6 +3905,7 @@ questions:
       - br-2025-01-18-q02
     edition_source_id: br-2025-01-18-q02
     topic: geometry
+    review_label: Area and perimeter
     difficulty: beginner
     format: short_input
     prompt: Among plane regions with a fixed perimeter, which has the greatest area? Equivalently, which region with a fixed area has the shortest perimeter?
@@ -3752,6 +3927,7 @@ questions:
       - br-2025-01-18-q03
     edition_source_id: br-2025-01-18-q03
     topic: history
+    review_label: Thai 555
     difficulty: beginner
     format: self_check
     prompt: In Thai chat messages, 555 represents laughter. How does it sound when read aloud?
@@ -3766,6 +3942,7 @@ questions:
       - br-2025-01-25-q01
     edition_source_id: br-2025-01-25-q01
     topic: geometry
+    review_label: Square hole
     difficulty: beginner
     format: short_input
     prompt: What curve of constant width is the basis of a device for drilling approximately square holes?
@@ -3783,6 +3960,7 @@ questions:
       - br-2025-01-25-q02
     edition_source_id: br-2025-01-25-q02
     topic: arithmetic
+    review_label: Multiplying by 1443
     difficulty: beginner
     format: single_choice
     prompt: Multiply any two-digit integer by 7 and then by 1,443. How are the digits of the result arranged?
@@ -3808,6 +3986,7 @@ questions:
       - br-2025-01-25-q03
     edition_source_id: br-2025-01-25-q03
     topic: geometry
+    review_label: Leaf spirals
     difficulty: intermediate
     format: short_input
     prompt: In many plants, leaves or seeds form spirals in both directions. The two spiral counts are often consecutive terms of what sequence?
@@ -3827,6 +4006,7 @@ questions:
       - br-2025-02-02-q01
     edition_source_id: br-2025-02-02-q01
     topic: history
+    review_label: Roman numeral sum
     difficulty: intermediate
     format: single_choice
     prompt: Find the value of XCVI + CXLIV.
@@ -3850,6 +4030,7 @@ questions:
       - br-2025-02-02-q02
     edition_source_id: br-2025-02-02-q02
     topic: history
+    review_label: Candle length
     difficulty: intermediate
     format: short_input
     prompt: First one fifth of a candle burned away. Then another 3 cm and the final 9 cm burned. How long was the candle originally?
@@ -3868,6 +4049,7 @@ questions:
       - br-2025-02-02-q03
     edition_source_id: br-2025-02-02-q03
     topic: arithmetic
+    review_label: Swapped square digits
     difficulty: beginner
     format: short_input
     prompt: The squares of two consecutive natural numbers differ only by permutation of the last two digits. Do you know
@@ -3884,6 +4066,7 @@ questions:
       - br-2025-02-08-q01
     edition_source_id: br-2025-02-08-q01
     topic: history
+    review_label: Lotto vocabulary
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -3901,6 +4084,7 @@ questions:
       - br-2025-02-08-q02
     edition_source_id: br-2025-02-08-q02
     topic: geometry
+    review_label: Rolling coin
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -3923,6 +4107,7 @@ questions:
       - br-2025-02-08-q03
     edition_source_id: br-2025-02-08-q03
     topic: history
+    review_label: Northeast bearing
     difficulty: intermediate
     format: short_input
     prompt: Imagine that you keep a constant north-east compass bearing on a spherical Earth. Which pole does your course approach?
@@ -3940,6 +4125,7 @@ questions:
       - br-2025-02-15-q01
     edition_source_id: br-2025-02-15-q01
     topic: geometry
+    review_label: Bees in space
     difficulty: beginner
     format: single_choice
     prompt: Three bees leave a hive and fly off in different directions. Before they return, can they ever be in one plane again?
@@ -3964,6 +4150,7 @@ questions:
       - br-2025-02-15-q02
     edition_source_id: br-2025-02-15-q02
     topic: measurement
+    review_label: Old New Year
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -3982,6 +4169,7 @@ questions:
       - br-2025-02-22-q01
     edition_source_id: br-2025-02-22-q01
     topic: history
+    review_label: Einstein’s phone number
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -3998,6 +4186,7 @@ questions:
       - br-2025-02-22-q02
     edition_source_id: br-2025-02-22-q02
     topic: arithmetic
+    review_label: Palindromic square
     difficulty: beginner
     format: short_input
     prompt: Which positive integer has square 12,345,678,987,654,321?
@@ -4014,6 +4203,7 @@ questions:
       - br-2025-03-01-q01
     edition_source_id: br-2025-03-01-q01
     topic: history
+    review_label: Schumacher’s formula
     difficulty: beginner
     format: short_input
     prompt: François Viète is remembered for his formulas. What “formula” made the driver Michael Schumacher famous?
@@ -4032,6 +4222,7 @@ questions:
       - br-2025-03-01-q02
     edition_source_id: br-2025-03-01-q02
     topic: arithmetic
+    review_label: Divisibility by 12
     difficulty: beginner
     format: single_choice
     prompt: Which digit must be appended to 25771 so that the resulting six-digit number is divisible by 12?
@@ -4056,6 +4247,7 @@ questions:
       - br-2025-03-08-q01
     edition_source_id: br-2025-03-08-q01
     topic: arithmetic
+    review_label: Lock code
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -4075,6 +4267,7 @@ questions:
       - br-2025-03-08-q02
     edition_source_id: br-2025-03-08-q02
     topic: history
+    review_label: Clowns’ outfits
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -4091,6 +4284,7 @@ questions:
       - br-2025-03-08-q03
     edition_source_id: br-2025-03-08-q03
     topic: history
+    review_label: February Tuesdays
     difficulty: beginner
     format: single_choice
     prompt: 2 February 2024 was a Friday. How many Tuesdays fell in February that year?
@@ -4114,6 +4308,7 @@ questions:
       - br-2025-03-15-q02
     edition_source_id: br-2025-03-15-q02
     topic: arithmetic
+    review_label: Multiple of three
     difficulty: beginner
     format: single_choice
     prompt: What is the smallest three-digit multiple of 3 whose first digit is 7?
@@ -4138,6 +4333,7 @@ questions:
       - br-2025-03-15-q03
     edition_source_id: br-2025-03-15-q03
     topic: history
+    review_label: Guitars and balalaika
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -4157,6 +4353,7 @@ questions:
       - br-2025-03-22-q01
     edition_source_id: br-2025-03-22-q01
     topic: language
+    review_label: Origin of “theorem”
     difficulty: intermediate
     format: short_input
     prompt: What did the Greek word theōrēma, from which theorem is derived, mean before it took on its mathematical sense?
@@ -4174,6 +4371,7 @@ questions:
       - br-2025-03-29-q03
     edition_source_id: br-2025-03-29-q03
     topic: logic
+    review_label: Hilbert’s lecture
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -4191,6 +4389,7 @@ questions:
       - br-2025-04-05-q01
     edition_source_id: br-2025-04-05-q01
     topic: arithmetic
+    review_label: Grains on squares
     difficulty: beginner
     format: short_input
     prompt: The number 18,446,744,073,709,551,615 appears in a legend about doubling grains of wheat. What familiar two-coloured board is used in the story?
@@ -4211,6 +4410,7 @@ questions:
       - br-2025-04-05-q02
     edition_source_id: br-2025-04-05-q02
     topic: combinatorics
+    review_label: Kozlovsky’s coinage
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -4229,6 +4429,7 @@ questions:
       - br-2025-04-05-q03
     edition_source_id: br-2025-04-05-q03
     topic: history
+    review_label: 117 copies
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -4246,6 +4447,7 @@ questions:
       - br-2025-04-12-q01
     edition_source_id: br-2025-04-12-q01
     topic: arithmetic
+    review_label: Rotating 666
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -4276,6 +4478,7 @@ questions:
       - br-2025-04-12-q02
     edition_source_id: br-2025-04-12-q02
     topic: history
+    review_label: Geometry in 1826
     difficulty: beginner
     format: self_check
     prompt: What new direction in geometry did Nikolai Lobachevsky present at Kazan University in 1826?
@@ -4292,6 +4495,7 @@ questions:
       - br-2025-04-12-q03
     edition_source_id: br-2025-04-12-q03
     topic: algebra
+    review_label: Number pattern
     difficulty: beginner
     format: short_input
     prompt: 'On the board is written a sequence of numbers: 4, 3, 3, 6, 4, 5, ... Continue and write four more numbers on
@@ -4309,6 +4513,7 @@ questions:
       - br-2025-04-19-q01
     edition_source_id: br-2025-04-19-q01
     topic: history
+    review_label: Newton in 1666
     difficulty: beginner
     format: self_check
     prompt: In 1666 Isaac Newton wrote an early account of a general method for studying quantities that change. What method was it?
@@ -4325,6 +4530,7 @@ questions:
       - br-2025-04-19-q02
     edition_source_id: br-2025-04-19-q02
     topic: history
+    review_label: Pythagoras on happiness
     difficulty: intermediate
     format: short_input
     prompt: A saying attributed to Pythagoras advises against chasing happiness. Where does the saying suggest looking for it instead?
@@ -4342,6 +4548,7 @@ questions:
       - br-2025-04-19-q03
     edition_source_id: br-2025-04-19-q03
     topic: history
+    review_label: Descartes in 1637
     difficulty: beginner
     format: self_check
     prompt: Which work, published as an appendix to René Descartes’s Discourse on Method in 1637, helped establish analytic geometry?
@@ -4356,17 +4563,17 @@ questions:
       - br-2025-04-26-q01
     edition_source_id: br-2025-04-26-q01
     topic: history
+    review_label: Plato’s silent teacher
     difficulty: intermediate
     format: short_input
-    prompt: In an aphorism attributed to Plato in the source quiz, what is described as a silent teacher?
+    prompt: According to tradition, what did Plato call a “silent teacher”?
     answer:
       accepted:
         - A book
         - book
         - books
     answer_text: A book
-    digest: |-
-      A book is the intended answer. In Phaedrus 275d–e, Plato’s Socrates compares writing with a painting that cannot answer questions. The exact aphorism has no source identified in Plato’s works.
+    digest: ''
     links: []
   - id: br-2025-04-26-q02-en
     source_id: br-2025-04-26-q02
@@ -4374,6 +4581,7 @@ questions:
       - br-2025-04-26-q02
     edition_source_id: br-2025-04-26-q02
     topic: language
+    review_label: Plato’s curriculum
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -4395,6 +4603,7 @@ questions:
       - br-2025-04-26-q03
     edition_source_id: br-2025-04-26-q03
     topic: geometry
+    review_label: Union of rectangles
     difficulty: intermediate
     format: short_input
     prompt: Take every rectangle whose four vertices lie on a fixed circle, including the interior of each rectangle. What region does their union form?
@@ -4420,6 +4629,7 @@ questions:
       - br-2025-05-17-q01
     edition_source_id: br-2025-05-17-q01
     topic: geometry
+    review_label: Overlapping rectangles
     difficulty: intermediate
     format: short_input
     prompt: Take every filled rectangle whose vertices lie on a fixed circle. Which points belong to all of these rectangles?
@@ -4438,6 +4648,7 @@ questions:
       - br-2025-05-17-q02
     edition_source_id: br-2025-05-17-q02
     topic: arithmetic
+    review_label: A mystery number
     difficulty: intermediate
     format: single_choice
     prompt: I chose a number, added 5, divided by 5, subtracted 5 and multiplied by 5. The result was 5. What number did I choose?
@@ -4462,6 +4673,7 @@ questions:
       - br-2025-05-17-q03
     edition_source_id: br-2025-05-17-q03
     topic: geometry
+    review_label: Union of triangles
     difficulty: intermediate
     format: short_input
     prompt: Take every equilateral triangle whose vertices lie on a fixed circle, including the interior of each triangle. What region does their union form?
@@ -4487,6 +4699,7 @@ questions:
       - br-2025-05-24-q01
     edition_source_id: br-2025-05-24-q01
     topic: geometry
+    review_label: Overlapping triangles
     difficulty: beginner
     format: short_input
     prompt: Consider all the filled equilateral triangles inscribed in a fixed circle. What is their intersection?
@@ -4513,6 +4726,7 @@ questions:
       - br-2025-05-24-q02
     edition_source_id: br-2025-05-24-q02
     topic: history
+    review_label: Medieval Latin phrase
     difficulty: beginner
     format: self_check
     prompt: What does the Latin phrase Dixit Algorizmi, which opens a medieval text on Hindu–Arabic arithmetic, mean?
@@ -4529,6 +4743,7 @@ questions:
       - br-2025-05-24-q03
     edition_source_id: br-2025-05-24-q03
     topic: arithmetic
+    review_label: Owls and mice
     difficulty: beginner
     format: single_choice
     prompt: |-
@@ -4562,6 +4777,7 @@ questions:
       - br-2025-05-31-q01
     edition_source_id: br-2025-05-31-q01
     topic: history
+    review_label: Exclamation mark
     difficulty: intermediate
     format: self_check
     prompt: In 1808 the French mathematician Christian Kramp used an exclamation mark as mathematical notation. What operation does n! denote?
@@ -4576,6 +4792,7 @@ questions:
       - br-2025-05-31-q03
     edition_source_id: br-2025-05-31-q03
     topic: algebra
+    review_label: Polyhedron equation
     difficulty: intermediate
     format: short_input
     prompt: Which regular polyhedron has the surface |x| + |y| + |z| = 1?
@@ -4595,6 +4812,7 @@ questions:
       - br-2025-06-14-q01
     edition_source_id: br-2025-06-14-q01
     topic: geometry
+    review_label: Constructing polygons
     difficulty: expert
     format: single_choice
     prompt: Which of these regular polygons cannot be constructed using only a straightedge and compass?
@@ -4621,6 +4839,7 @@ questions:
       - br-2025-06-14-q02
     edition_source_id: br-2025-06-14-q02
     topic: measurement
+    review_label: Dividing a circle
     difficulty: expert
     format: single_choice
     prompt: Can you divide a circle into 360 equal arcs using only a straightedge and compass?
@@ -4641,6 +4860,7 @@ questions:
       - br-2025-06-14-q03
     edition_source_id: br-2025-06-14-q03
     topic: arithmetic
+    review_label: Two squares
     difficulty: intermediate
     format: single_choice
     prompt: Can 365 be written as the sum of two perfect squares?
@@ -4671,6 +4891,7 @@ questions:
       - br-2025-06-21-q01
     edition_source_id: br-2025-06-21-q01
     topic: measurement
+    review_label: One-degree angle
     difficulty: intermediate
     format: single_choice
     prompt: Can a 1° angle be constructed using only an unmarked straightedge and compass?
@@ -4699,6 +4920,7 @@ questions:
       - br-2025-06-21-q02
     edition_source_id: br-2025-06-21-q02
     topic: language
+    review_label: Geometric vocabulary
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -4718,6 +4940,7 @@ questions:
       - br-2025-06-21-q03
     edition_source_id: br-2025-06-21-q03
     topic: geometry
+    review_label: Old measurement terms
     difficulty: beginner
     format: self_check
     prompt: |-
@@ -4733,6 +4956,7 @@ questions:
       - br-2025-06-28-q01
     edition_source_id: br-2025-06-28-q01
     topic: history
+    review_label: Cabbage weight
     difficulty: beginner
     format: short_input
     prompt: A cabbage weighs 4/5 kg more than four fifths of its own weight. How much does the cabbage weigh?
@@ -4752,6 +4976,7 @@ questions:
       - br-2025-06-28-q02
     edition_source_id: br-2025-06-28-q02
     topic: arithmetic
+    review_label: Counting on fingers
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -4778,6 +5003,7 @@ questions:
       - br-2025-06-28-q03
     edition_source_id: br-2025-06-28-q03
     topic: arithmetic
+    review_label: Remainders
     difficulty: intermediate
     format: short_input
     prompt: Take any two positive integers. At least one of their sum, difference and product is divisible by 3. Why?
@@ -4797,6 +5023,7 @@ questions:
       - br-2025-07-05-q01
     edition_source_id: br-2025-07-05-q01
     topic: history
+    review_label: Bolyai’s advice
     difficulty: expert
     format: short_input
     prompt: Farkas Bolyai warned his son against trying to prove a particular postulate of Euclid. Which postulate did he mean?
@@ -4819,6 +5046,7 @@ questions:
       - br-2025-07-05-q02
     edition_source_id: br-2025-07-05-q02
     topic: geometry
+    review_label: Folding paper
     difficulty: beginner
     format: short_input
     prompt: |-
@@ -4839,6 +5067,7 @@ questions:
       - br-2025-07-05-q03
     edition_source_id: br-2025-07-05-q03
     topic: history
+    review_label: A0 paper area
     difficulty: intermediate
     format: single_choice
     prompt: An A0 sheet measures 841 × 1189 mm after rounding. What is its target area before rounding?
@@ -4863,6 +5092,7 @@ questions:
       - br-2025-07-12-q01
     edition_source_id: br-2025-07-12-q01
     topic: measurement
+    review_label: Calliper precision
     difficulty: intermediate
     format: single_choice
     prompt: What lets a vernier caliper measure more precisely than an ordinary ruler?
@@ -4893,6 +5123,7 @@ questions:
       - br-2025-07-12-q02
     edition_source_id: br-2025-07-12-q02
     topic: geometry
+    review_label: Reuleaux triangle
     difficulty: intermediate
     format: self_check
     prompt: The Reuleaux triangle is a curve of constant width constructed from an equilateral triangle. What curves form its boundary?
@@ -4909,6 +5140,7 @@ questions:
       - br-2025-07-12-q03
     edition_source_id: br-2025-07-12-q03
     topic: geometry
+    review_label: Bicycle reflector
     difficulty: beginner
     format: single_choice
     prompt: |-
@@ -4935,6 +5167,7 @@ questions:
       - br-2025-07-19-q01
     edition_source_id: br-2025-07-19-q01
     topic: history
+    review_label: Flower geometry
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -4954,6 +5187,7 @@ questions:
       - br-2025-07-19-q02
     edition_source_id: br-2025-07-19-q02
     topic: geometry
+    review_label: Focusing waves
     difficulty: intermediate
     format: self_check
     prompt: Some shock-wave lithotripters concentrate energy at a stone. What property of an ellipsoidal reflector makes this possible?
@@ -4970,6 +5204,7 @@ questions:
       - br-2025-07-19-q03
     edition_source_id: br-2025-07-19-q03
     topic: arithmetic
+    review_label: Ten folds
     difficulty: intermediate
     format: single_choice
     prompt: Suppose you could fold a sheet of paper in half ten times. By what factor would the number of layers increase?
@@ -4994,6 +5229,7 @@ questions:
       - br-2025-07-26-q02
     edition_source_id: br-2025-07-26-q02
     topic: history
+    review_label: Degrees and steps
     difficulty: beginner
     format: short_input
     prompt: The Latin word gradus, related to “degree”, can also mean “step”. What kind of smartphone app measures steps?
@@ -5012,6 +5248,7 @@ questions:
       - br-2025-07-26-q03
     edition_source_id: br-2025-07-26-q03
     topic: history
+    review_label: Dido’s legend
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -5029,6 +5266,7 @@ questions:
       - br-2025-08-02-q01
     edition_source_id: br-2025-08-02-q01
     topic: geometry
+    review_label: Sharpened pencil
     difficulty: beginner
     format: short_input
     prompt: What kind of curves are formed where a plane parallel to the axis of a double cone meets both halves of the cone?
@@ -5049,6 +5287,7 @@ questions:
       - br-2025-08-02-q03
     edition_source_id: br-2025-08-02-q03
     topic: algebra
+    review_label: Area under hyperbola
     difficulty: expert
     format: single_choice
     prompt: What is the area under the hyperbola y = 1/x from x = 1 to x = a, assuming a > 1?
@@ -5082,6 +5321,7 @@ questions:
       - br-2025-08-09-q01
     edition_source_id: br-2025-08-09-q01
     topic: geometry
+    review_label: Lilliput’s scale
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -5104,6 +5344,7 @@ questions:
       - br-2025-08-09-q02
     edition_source_id: br-2025-08-09-q02
     topic: arithmetic
+    review_label: The thirteenth
     difficulty: intermediate
     format: short_input
     prompt: In a complete 400-year cycle of the Gregorian calendar, which day of the week occurs most often on the 13th of a month?
@@ -5124,6 +5365,7 @@ questions:
       - br-2025-08-09-q03
     edition_source_id: br-2025-08-09-q03
     topic: algebra
+    review_label: Fourier and heat
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -5140,6 +5382,7 @@ questions:
       - br-2025-09-20-q01
     edition_source_id: br-2025-09-20-q01
     topic: history
+    review_label: Forty in legends
     difficulty: intermediate
     format: self_check
     prompt: The biblical Flood and the tale of Ali Baba both feature the number forty. What broader idea can forty convey in traditional stories?
@@ -5155,6 +5398,7 @@ questions:
       - br-2025-09-20-q02
     edition_source_id: br-2025-09-20-q02
     topic: logic
+    review_label: A dog’s bark
     difficulty: beginner
     format: single_choice
     prompt: Suppose barking implies that a dog does not bite. Does it follow that a dog that does not bark must bite?
@@ -5179,6 +5423,7 @@ questions:
       - br-2025-09-20-q03
     edition_source_id: br-2025-09-20-q03
     topic: arithmetic
+    review_label: Division by seven
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -5202,6 +5447,7 @@ questions:
       - br-2025-09-27-q01
     edition_source_id: br-2025-09-27-q01
     topic: history
+    review_label: Hilbert’s hotel
     difficulty: expert
     format: single_choice
     prompt: |-
@@ -5235,6 +5481,7 @@ questions:
       - br-2025-09-27-q02
     edition_source_id: br-2025-09-27-q02
     topic: arithmetic
+    review_label: Biblical basin
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -5250,6 +5497,7 @@ questions:
       - br-2025-09-27-q03
     edition_source_id: br-2025-09-27-q03
     topic: history
+    review_label: Forty forties
     difficulty: intermediate
     format: self_check
     prompt: A Russian song uses the idiom sorok sorokov, literally “forty forties”. What does the idiom convey?
@@ -5264,6 +5512,7 @@ questions:
       - br-2025-10-04-q02
     edition_source_id: br-2025-10-04-q02
     topic: arithmetic
+    review_label: Symbol for integers
     difficulty: intermediate
     format: self_check
     prompt: Why is ℤ a common symbol for the set of integers?
@@ -5278,6 +5527,7 @@ questions:
       - br-2025-10-04-q03
     edition_source_id: br-2025-10-04-q03
     topic: logic
+    review_label: Perceptron
     difficulty: intermediate
     format: short_input
     prompt: Frank Rosenblatt’s perceptron is an early model of a trainable artificial neuron. What class of models did it help establish?
@@ -5296,6 +5546,7 @@ questions:
       - br-2025-10-11-q01
     edition_source_id: br-2025-10-11-q01
     topic: arithmetic
+    review_label: Bridge plaque
     difficulty: expert
     format: short_input
     prompt: |-
@@ -5317,6 +5568,7 @@ questions:
       - br-2025-10-11-q02
     edition_source_id: br-2025-10-11-q02
     topic: history
+    review_label: Mathematics in science
     difficulty: intermediate
     format: single_choice
     prompt: Who argued that a natural science contains as much science proper as it contains mathematics?
@@ -5346,6 +5598,7 @@ questions:
       - br-2025-10-11-q03
     edition_source_id: br-2025-10-11-q03
     topic: history
+    review_label: Banknotes and grammar
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -5367,6 +5620,7 @@ questions:
       - br-2025-10-18-q01
     edition_source_id: br-2025-10-18-q01
     topic: history
+    review_label: The symbol ℚ
     difficulty: intermediate
     format: single_choice
     prompt: Why is the set of rational numbers denoted by ℚ?
@@ -5390,6 +5644,7 @@ questions:
       - br-2025-10-18-q02
     edition_source_id: br-2025-10-18-q02
     topic: geometry
+    review_label: Cubing a ball
     difficulty: beginner
     format: self_check
     prompt: Squaring the circle asks for a square with the same area as a given disk. How would you state the analogous problem for a cube and a ball?
@@ -5404,6 +5659,7 @@ questions:
       - br-2025-10-18-q03
     edition_source_id: br-2025-10-18-q03
     topic: algebra
+    review_label: Leaf arrangement
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -5425,6 +5681,7 @@ questions:
       - br-2025-10-25-q01
     edition_source_id: br-2025-10-25-q01
     topic: history
+    review_label: Inscribed right angle
     difficulty: beginner
     format: single_choice
     prompt: Whose name is associated with the theorem that an angle inscribed in a semicircle is a right angle?
@@ -5449,6 +5706,7 @@ questions:
       - br-2025-10-25-q03
     edition_source_id: br-2025-10-25-q03
     topic: geometry
+    review_label: Dalí’s Crucifixion
     difficulty: beginner
     format: short_input
     prompt: Salvador Dalí’s 1954 painting Crucifixion (Corpus Hypercubus) shows a cross assembled from cubes. It is a net of what four-dimensional object?
@@ -5469,6 +5727,7 @@ questions:
       - br-2025-11-08-q01
     edition_source_id: br-2025-11-08-q01
     topic: history
+    review_label: A book genre
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -5487,6 +5746,7 @@ questions:
       - br-2025-11-08-q02
     edition_source_id: br-2025-11-08-q02
     topic: geometry
+    review_label: Rectangle and trapezoid
     difficulty: intermediate
     format: single_choice
     prompt: Why is a rectangle a trapezoid under the inclusive definition?
@@ -5516,6 +5776,7 @@ questions:
       - br-2025-11-08-q03
     edition_source_id: br-2025-11-08-q03
     topic: combinatorics
+    review_label: Dante’s sparks
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -5533,6 +5794,7 @@ questions:
       - br-2025-11-15-q01
     edition_source_id: br-2025-11-15-q01
     topic: geometry
+    review_label: Triangle with 270°
     difficulty: beginner
     format: single_choice
     prompt: On what surface can you draw a triangle with three right angles, giving an angle sum of 270°?
@@ -5556,6 +5818,7 @@ questions:
       - br-2025-11-15-q03
     edition_source_id: br-2025-11-15-q03
     topic: geometry
+    review_label: Galileo’s drawing
     difficulty: beginner
     format: short_input
     prompt: |-
@@ -5574,6 +5837,7 @@ questions:
       - br-2025-11-22-q01
     edition_source_id: br-2025-11-22-q01
     topic: algebra
+    review_label: Roots of words
     difficulty: beginner
     format: short_input
     prompt: Which mathematical term for a root or a root expression comes from the Latin radix, the word for the root of a
@@ -5593,6 +5857,7 @@ questions:
       - br-2025-11-22-q02
     edition_source_id: br-2025-11-22-q02
     topic: history
+    review_label: Paris Academy prize
     difficulty: intermediate
     format: single_choice
     prompt: Who won the Paris Academy of Sciences’ Prix Bordin in 1888 for work on the rotation of a rigid body about a fixed point?
@@ -5623,6 +5888,7 @@ questions:
       - br-2025-11-22-q03
     edition_source_id: br-2025-11-22-q03
     topic: measurement
+    review_label: Poncelet’s counting tool
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -5643,6 +5909,7 @@ questions:
       - br-2025-11-29-q01
     edition_source_id: br-2025-11-29-q01
     topic: algebra
+    review_label: Surgeons and mathematics
     difficulty: beginner
     format: short_input
     prompt: |-
@@ -5662,6 +5929,7 @@ questions:
       - br-2025-11-29-q02
     edition_source_id: br-2025-11-29-q02
     topic: history
+    review_label: Film and Zeno
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -5679,6 +5947,7 @@ questions:
       - br-2025-11-29-q03
     edition_source_id: br-2025-11-29-q03
     topic: geometry
+    review_label: Ostrogradsky’s surveyors
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -5697,6 +5966,7 @@ questions:
       - br-2025-12-06-q01
     edition_source_id: br-2025-12-06-q01
     topic: history
+    review_label: Gateways to learning
     difficulty: intermediate
     format: single_choice
     prompt: Which Russian scientist called Magnitsky’s Arithmetic and Smotritsky’s Grammar the gateways to his education?
@@ -5728,6 +5998,7 @@ questions:
       - br-2025-12-06-q02
     edition_source_id: br-2025-12-06-q02
     topic: geometry
+    review_label: The graduate’s polygon
     difficulty: expert
     format: single_choice
     prompt: |-
@@ -5764,6 +6035,7 @@ questions:
       - br-2025-12-06-q03
     edition_source_id: br-2025-12-06-q03
     topic: history
+    review_label: Tolstoy’s studies
     difficulty: intermediate
     format: self_check
     prompt: Leo Tolstoy was interested in mathematics as a young man. Which department did he initially enter at Kazan University?
@@ -5780,6 +6052,7 @@ questions:
       - br-2025-12-13-q01
     edition_source_id: br-2025-12-13-q01
     topic: history
+    review_label: Bounds on primes
     difficulty: intermediate
     format: single_choice
     prompt: Which nineteenth-century Russian mathematician found early upper and lower bounds for the number of primes up to a given integer?
@@ -5810,6 +6083,7 @@ questions:
       - br-2025-12-13-q02
     edition_source_id: br-2025-12-13-q02
     topic: history
+    review_label: Paper proportions
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -5831,6 +6105,7 @@ questions:
       - br-2025-12-13-q03
     edition_source_id: br-2025-12-13-q03
     topic: geometry
+    review_label: Spinoza’s Ethics
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -5848,6 +6123,7 @@ questions:
       - br-2025-12-20-q01
     edition_source_id: br-2025-12-20-q01
     topic: history
+    review_label: Algebra in symbols
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -5877,6 +6153,7 @@ questions:
       - br-2025-12-20-q02
     edition_source_id: br-2025-12-20-q02
     topic: geometry
+    review_label: Route on sphere
     difficulty: intermediate
     format: short_input
     prompt: What is the shortest path along a sphere between two distinct, non-antipodal points?
@@ -5895,6 +6172,7 @@ questions:
       - br-2025-12-20-q03
     edition_source_id: br-2025-12-20-q03
     topic: history
+    review_label: A book’s counting
     difficulty: intermediate
     format: short_input
     prompt: A book depicts 4,000 people with 600,000 teeth between them. How many teeth does that come to per person on average?
@@ -5911,6 +6189,7 @@ questions:
       - br-2025-12-27-q01
     edition_source_id: br-2025-12-27-q01
     topic: history
+    review_label: Lobachevsky tribute
     difficulty: intermediate
     format: single_choice
     prompt: Which Russian chemist sent a telegram praising Lobachevsky’s contribution to Russian science for the unveiling of a monument in Kazan in 1896?
@@ -5942,6 +6221,7 @@ questions:
       - br-2025-12-27-q02
     edition_source_id: br-2025-12-27-q02
     topic: algebra
+    review_label: Square formations
     difficulty: expert
     format: single_choice
     prompt: |-
@@ -5962,6 +6242,7 @@ questions:
       - br-2025-12-27-q03
     edition_source_id: br-2025-12-27-q03
     topic: history
+    review_label: Squirrels on trees
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -5978,6 +6259,7 @@ questions:
       - br-2026-01-17-q01
     edition_source_id: br-2026-01-17-q01
     topic: history
+    review_label: Mitrofan’s door
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -6007,6 +6289,7 @@ questions:
       - br-2026-01-17-q02
     edition_source_id: br-2026-01-17-q02
     topic: geometry
+    review_label: Cube cross-section
     difficulty: beginner
     format: short_input
     prompt: A plane through the centre of a cube is perpendicular to a space diagonal. What shape is the cross-section?
@@ -6024,6 +6307,7 @@ questions:
       - br-2026-01-17-q03
     edition_source_id: br-2026-01-17-q03
     topic: history
+    review_label: Oblomov’s weight
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -6040,6 +6324,7 @@ questions:
       - br-2026-01-24-q01
     edition_source_id: br-2026-01-24-q01
     topic: history
+    review_label: Don Quixote’s bonesetter
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -6057,6 +6342,7 @@ questions:
       - br-2026-01-24-q02
     edition_source_id: br-2026-01-24-q02
     topic: logic
+    review_label: Solomon’s ring
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -6085,6 +6371,7 @@ questions:
       - br-2026-07-25-q01
     edition_source_id: br-2026-07-25-q01
     topic: geometry
+    review_label: Shapes and equations
     difficulty: intermediate
     format: short_input
     prompt: Descartes used equations to represent geometric figures. What branch of mathematics uses this approach?
@@ -6103,6 +6390,7 @@ questions:
       - br-2026-01-31-q02
     edition_source_id: br-2026-01-31-q02
     topic: history
+    review_label: Gauss’s caution
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -6135,6 +6423,7 @@ questions:
       - br-2026-01-31-q03
     edition_source_id: br-2026-01-31-q03
     topic: geometry
+    review_label: Seven squares
     difficulty: intermediate
     format: single_choice
     prompt: Which construction cuts a square into seven smaller squares? The pieces need not all have the same size.
@@ -6164,6 +6453,7 @@ questions:
       - br-2026-02-07-q01
     edition_source_id: br-2026-02-07-q01
     topic: algebra
+    review_label: Equation in 4D
     difficulty: expert
     format: single_choice
     prompt: What geometric object is described by x² + y² + z² + u² = 1?
@@ -6190,6 +6480,7 @@ questions:
       - br-2026-02-07-q02
     edition_source_id: br-2026-02-07-q02
     topic: history
+    review_label: Lotus-eaters
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -6207,6 +6498,7 @@ questions:
       - br-2026-02-07-q03
     edition_source_id: br-2026-02-07-q03
     topic: history
+    review_label: Reductio ad absurdum
     difficulty: intermediate
     format: short_input
     prompt: What is the usual English name for a proof that assumes the negation of the conclusion and derives a contradiction?
@@ -6225,6 +6517,7 @@ questions:
       - br-2026-02-14-q01
     edition_source_id: br-2026-02-14-q01
     topic: history
+    review_label: Queue rules
     difficulty: intermediate
     format: single_choice
     prompt: In a certain queue, the rule is that no man may stand ahead of any woman. A man is at the front. Can there be a woman anywhere in the queue?
@@ -6253,6 +6546,7 @@ questions:
       - br-2026-02-14-q02
     edition_source_id: br-2026-02-14-q02
     topic: history
+    review_label: Hair and eyes
     difficulty: expert
     format: single_choice
     prompt: |-
@@ -6274,6 +6568,7 @@ questions:
       - br-2026-02-14-q03
     edition_source_id: br-2026-02-14-q03
     topic: history
+    review_label: Compass geometry
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -6304,6 +6599,7 @@ questions:
       - br-2026-02-21-q01
     edition_source_id: br-2026-02-21-q01
     topic: arithmetic
+    review_label: Dancing partners
     difficulty: beginner
     format: single_choice
     prompt: |-
@@ -6330,6 +6626,7 @@ questions:
       - br-2026-02-21-q02
     edition_source_id: br-2026-02-21-q02
     topic: history
+    review_label: Mathematician and tsar
     difficulty: expert
     format: single_choice
     prompt: Which co-founder of calculus met Peter the Great and advised him on plans for a Russian academy of sciences?
@@ -6365,6 +6662,7 @@ questions:
       - br-2026-02-21-q03
     edition_source_id: br-2026-02-21-q03
     topic: arithmetic
+    review_label: Digit product
     difficulty: intermediate
     format: single_choice
     prompt: Can the product of the decimal digits of a positive integer equal 528?
@@ -6384,6 +6682,7 @@ questions:
       - br-2026-02-28-q01
     edition_source_id: br-2026-02-28-q01
     topic: history
+    review_label: Class average
     difficulty: intermediate
     format: single_choice
     prompt: Can every student in a class score above the arithmetic mean of the scores in that same class?
@@ -6413,10 +6712,11 @@ questions:
       - br-2026-02-28-q03
     edition_source_id: br-2026-02-28-q03
     topic: history
+    review_label: Luzin’s problem
     difficulty: expert
     format: single_choice
     prompt: |-
-      In a story told by N. Ya. Vilenkin, Nikolai Luzin set the young Lev Schnirelmann thirty problems. One was a famous open question about the sizes of infinite sets. What was it?
+      In a story told by N. Ya. Vilenkin, Nikolai Luzin set the young Lev Schnirelmann thirty problems. Schnirelmann knew the solutions to twenty-nine. Which problem could he not solve?
     answer:
       options:
         - id: option-1
@@ -6438,7 +6738,7 @@ questions:
       correct: option-1
     answer_text: The continuum problem
     digest: |-
-      It was the continuum problem. The continuum hypothesis asserts that there is no cardinality strictly between those of the natural numbers and the real numbers. Gödel’s and Cohen’s results establish its independence from ZFC, assuming ZFC is consistent. Vilenkin recounts the story in Stories About Sets (Russian edition, 1965, p. 64).
+      The continuum hypothesis asserts that there is no cardinality strictly between those of the natural numbers and the real numbers. Gödel’s and Cohen’s results establish its independence from ZFC, assuming ZFC is consistent. Vilenkin recounts the episode in Stories About Sets (MCCME, 2005, p. 86).
     links: []
     choice_kind: worked_answer
   - id: br-2026-03-07-q02-en
@@ -6447,6 +6747,7 @@ questions:
       - br-2026-03-07-q02
     edition_source_id: br-2026-03-07-q02
     topic: logic
+    review_label: Professor’s family
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -6463,6 +6764,7 @@ questions:
       - br-2026-03-07-q03
     edition_source_id: br-2026-03-07-q03
     topic: arithmetic
+    review_label: Subtracting digit sums
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -6481,6 +6783,7 @@ questions:
       - br-2026-03-14-q01
     edition_source_id: br-2026-03-14-q01
     topic: history
+    review_label: Mathematician and poet
     difficulty: beginner
     format: single_choice
     prompt: Which of these mathematicians is also known as a poet and an astronomer?
@@ -6505,6 +6808,7 @@ questions:
       - br-2026-03-14-q03
     edition_source_id: br-2026-03-14-q03
     topic: arithmetic
+    review_label: Kilometre markers
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -6529,6 +6833,7 @@ questions:
       - br-2026-03-21-q01
     edition_source_id: br-2026-03-21-q01
     topic: history
+    review_label: Symbolic logic
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -6560,6 +6865,7 @@ questions:
       - br-2026-03-21-q02
     edition_source_id: br-2026-03-21-q02
     topic: history
+    review_label: Points on segments
     difficulty: beginner
     format: single_choice
     prompt: 'Which line segment has more points: one 1 mm long or one 1 m long?'
@@ -6583,6 +6889,7 @@ questions:
       - br-2026-03-21-q03
     edition_source_id: br-2026-03-21-q03
     topic: history
+    review_label: Titian’s painting
     difficulty: intermediate
     format: matching
     prompt: |-
@@ -6614,6 +6921,7 @@ questions:
       - br-2026-03-28-q01
     edition_source_id: br-2026-03-28-q01
     topic: history
+    review_label: Swiss mathematician
     difficulty: intermediate
     format: single_choice
     prompt: Which Swiss mathematician worked in both Berlin and St Petersburg and became one of the leading mathematicians of the eighteenth century?
@@ -6645,6 +6953,7 @@ questions:
       - br-2026-03-28-q02
     edition_source_id: br-2026-03-28-q02
     topic: history
+    review_label: Chekhov’s phrase
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -6661,6 +6970,7 @@ questions:
       - br-2026-03-28-q03
     edition_source_id: br-2026-03-28-q03
     topic: history
+    review_label: Bhāskara’s diagram
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -6684,6 +6994,7 @@ questions:
       - br-2026-04-04-q01
     edition_source_id: br-2026-04-04-q01
     topic: arithmetic
+    review_label: The son’s name
     difficulty: intermediate
     format: short_input
     prompt: |-
@@ -6703,6 +7014,7 @@ questions:
       - br-2026-04-04-q02
     edition_source_id: br-2026-04-04-q02
     topic: history
+    review_label: Letter to Dedekind
     difficulty: expert
     format: single_choice
     prompt: |-
@@ -6739,6 +7051,7 @@ questions:
       - br-2026-04-04-q03
     edition_source_id: br-2026-04-04-q03
     topic: history
+    review_label: Indian invention
     difficulty: intermediate
     format: short_input
     prompt: Indian mathematicians developed rules for this number, which also serves as a placeholder in positional notation. What number is it?
@@ -6758,6 +7071,7 @@ questions:
       - br-2026-04-11-q01
     edition_source_id: br-2026-04-11-q01
     topic: logic
+    review_label: Football weights
     difficulty: beginner
     format: single_choice
     prompt: |-
@@ -6783,6 +7097,7 @@ questions:
       - br-2026-04-11-q02
     edition_source_id: br-2026-04-11-q02
     topic: history
+    review_label: Maths and philosophy
     difficulty: beginner
     format: self_check
     prompt: One in ten mathematicians is a philosopher, and one in a hundred philosophers is a mathematician. Which group is larger?
@@ -6800,6 +7115,7 @@ questions:
       - br-2026-04-11-q03
     edition_source_id: br-2026-04-11-q03
     topic: arithmetic
+    review_label: Time of day
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -6815,6 +7131,7 @@ questions:
       - br-2026-04-18-q01
     edition_source_id: br-2026-04-18-q01
     topic: history
+    review_label: Moscow navigation school
     difficulty: intermediate
     format: short_input
     prompt: Which Moscow landmark housed the School of Mathematical and Navigational Sciences founded by Peter the Great in 1701?
@@ -6833,6 +7150,7 @@ questions:
       - br-2026-04-18-q02
     edition_source_id: br-2026-04-18-q02
     topic: measurement
+    review_label: Seafaring pipes
     difficulty: beginner
     format: self_check
     prompt: An account of Estonian seafaring describes the use of a “pipe” as an informal unit of distance. What did one pipe measure?
@@ -6847,6 +7165,7 @@ questions:
       - br-2026-04-18-q03
     edition_source_id: br-2026-04-18-q03
     topic: geometry
+    review_label: Babylonian measures
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -6865,6 +7184,7 @@ questions:
       - br-2026-04-25-q01
     edition_source_id: br-2026-04-25-q01
     topic: history
+    review_label: Livestock and money
     difficulty: intermediate
     format: self_check
     prompt: The Latin word for money, pecunia, is related to pecus, meaning cattle or livestock. What historical use of livestock explains the association?
@@ -6879,6 +7199,7 @@ questions:
       - br-2026-04-25-q03
     edition_source_id: br-2026-04-25-q03
     topic: arithmetic
+    review_label: Swapped digits
     difficulty: intermediate
     format: short_input
     prompt: The equation 742586 + 829430 = 1212016 resulted when two digits were swapped everywhere in a correct addition. Which two digits were swapped?
@@ -6895,6 +7216,7 @@ questions:
       - br-2026-05-02-q01
     edition_source_id: br-2026-05-02-q01
     topic: history
+    review_label: Tunnel-digging moles
     difficulty: intermediate
     format: self_check
     prompt: |-
@@ -6913,6 +7235,7 @@ questions:
       - br-2026-05-02-q02
     edition_source_id: br-2026-05-02-q02
     topic: arithmetic
+    review_label: Self-descriptive number
     difficulty: intermediate
     format: single_choice
     prompt: |-
@@ -6943,6 +7266,7 @@ questions:
       - br-2026-05-02-q03
     edition_source_id: br-2026-05-02-q03
     topic: geometry
+    review_label: Cube face centres
     difficulty: beginner
     format: short_input
     prompt: Connect the centres of every pair of adjacent faces of a cube, meaning faces that share an edge. Which polyhedron do the resulting edges form?
@@ -6962,6 +7286,7 @@ questions:
       - br-2026-05-09-q01
     edition_source_id: br-2026-05-09-q01
     topic: history
+    review_label: Seating order
     difficulty: intermediate
     format: ordering
     prompt: |-
@@ -6990,6 +7315,7 @@ questions:
       - br-2026-05-09-q02
     edition_source_id: br-2026-05-09-q02
     topic: combinatorics
+    review_label: Rubik’s Cube faces
     difficulty: intermediate
     format: single_choice
     prompt: Gosha wants to choose two adjacent faces of a Rubik’s Cube to solve. How many unordered pairs of adjacent faces can he choose?
@@ -7013,6 +7339,7 @@ questions:
       - br-2026-05-09-q03
     edition_source_id: br-2026-05-09-q03
     topic: history
+    review_label: Icosian puzzle
     difficulty: expert
     format: single_choice
     prompt: Who devised the Icosian Game, in which the player visits each vertex of a dodecahedron once and returns to the
@@ -7049,6 +7376,7 @@ questions:
       - br-2026-05-16-q01
     edition_source_id: br-2026-05-16-q01
     topic: arithmetic
+    review_label: Fibonacci’s book
     difficulty: beginner
     format: short_input
     prompt: |-
@@ -7072,6 +7400,7 @@ questions:
       - br-2026-05-16-q02
     edition_source_id: br-2026-05-16-q02
     topic: arithmetic
+    review_label: Factorial trailing zeros
     difficulty: beginner
     format: single_choice
     prompt: Without evaluating 100!, find the number of trailing zeros in its decimal representation.
@@ -7095,6 +7424,7 @@ questions:
       - br-2026-05-16-q03
     edition_source_id: br-2026-05-16-q03
     topic: geometry
+    review_label: Cube diagonals
     difficulty: beginner
     format: single_choice
     prompt: How many space diagonals join opposite vertices of a cube?
@@ -7118,6 +7448,7 @@ questions:
       - br-2026-05-23-q01
     edition_source_id: br-2026-05-23-q01
     topic: history
+    review_label: Mathematics in verse
     difficulty: intermediate
     format: single_choice
     prompt: Which medieval Indian mathematician presented mathematical rules in verse in his Līlāvatī?
@@ -7148,6 +7479,7 @@ questions:
       - br-2026-05-23-q02
     edition_source_id: br-2026-05-23-q02
     topic: arithmetic
+    review_label: Successive percentages
     difficulty: beginner
     format: short_input
     prompt: A number is increased by 20%, then the result is decreased by 20%. What percentage of the original number remains?
@@ -7165,6 +7497,7 @@ questions:
       - br-2026-05-23-q03
     edition_source_id: br-2026-05-23-q03
     topic: geometry
+    review_label: Magic square
     difficulty: beginner
     format: single_choice
     prompt: A 3 × 3 magic square contains the digits 1 to 9, each once. Every row, column and main diagonal has the same sum. What is that sum?
@@ -7188,6 +7521,7 @@ questions:
       - br-2026-05-30-q01
     edition_source_id: br-2026-05-30-q01
     topic: measurement
+    review_label: Baghdad scholars
     difficulty: beginner
     format: short_input
     prompt: Which Abbasid institution in Baghdad is traditionally associated with scholarship and translation under the caliph al-Ma’mun?
@@ -7205,6 +7539,7 @@ questions:
       - br-2026-05-30-q02
     edition_source_id: br-2026-05-30-q02
     topic: history
+    review_label: Counting multiples
     difficulty: intermediate
     format: single_choice
     prompt: How many integers from 1 to 100 inclusive are divisible by 3 or by 5, or both?
@@ -7228,6 +7563,7 @@ questions:
       - br-2026-05-30-q03
     edition_source_id: br-2026-05-30-q03
     topic: geometry
+    review_label: Angles beyond 180°
     difficulty: beginner
     format: short_input
     prompt: |-
@@ -7248,6 +7584,7 @@ questions:
       - br-2026-06-06-q01
     edition_source_id: br-2026-06-06-q01
     topic: history
+    review_label: Early logarithm tables
     difficulty: beginner
     format: single_choice
     prompt: |-
@@ -7276,6 +7613,7 @@ questions:
       - br-2026-06-06-q02
     edition_source_id: br-2026-06-06-q02
     topic: history
+    review_label: Popularising logarithms
     difficulty: intermediate
     format: single_choice
     prompt: Which English mathematician helped develop practical logarithm tables after John Napier introduced logarithms?
@@ -7306,6 +7644,7 @@ questions:
       - br-2026-06-06-q03
     edition_source_id: br-2026-06-06-q03
     topic: arithmetic
+    review_label: Last digit
     difficulty: beginner
     format: single_choice
     prompt: Without evaluating the full power, find the last digit of 7²⁰²⁶.
@@ -7329,6 +7668,7 @@ questions:
       - br-2026-06-13-q01
     edition_source_id: br-2026-06-13-q01
     topic: arithmetic
+    review_label: Ramanujan’s taxi
     difficulty: beginner
     format: short_input
     prompt: |-
@@ -7345,6 +7685,7 @@ questions:
       - br-2026-06-13-q02
     edition_source_id: br-2026-06-13-q02
     topic: arithmetic
+    review_label: Half a third
     difficulty: beginner
     format: single_choice
     prompt: Half of one third of a number is 20. What is the number?
@@ -7368,6 +7709,7 @@ questions:
       - br-2026-06-13-q03
     edition_source_id: br-2026-06-13-q03
     topic: arithmetic
+    review_label: Cyclic digit shifts
     difficulty: beginner
     format: short_input
     prompt: Multiplying this six-digit number by 2, 3, 4, 5 or 6 produces a cyclic permutation of its digits. What is the number?
@@ -7383,6 +7725,7 @@ questions:
       - br-2026-06-20-q01
     edition_source_id: br-2026-06-20-q01
     topic: geometry
+    review_label: Chinese coefficient triangle
     difficulty: beginner
     format: short_input
     prompt: A triangular array of binomial coefficients was known in China long before Pascal. What is this arrangement called in the European tradition?
@@ -7406,6 +7749,7 @@ questions:
       - br-2026-06-20-q02
     edition_source_id: br-2026-06-20-q02
     topic: geometry
+    review_label: Decagon diagonals
     difficulty: beginner
     format: single_choice
     prompt: A convex pentagon has five diagonals. How many diagonals does a convex decagon have?
@@ -7429,6 +7773,7 @@ questions:
       - br-2026-06-20-q03
     edition_source_id: br-2026-06-20-q03
     topic: geometry
+    review_label: Icosahedron vertices
     difficulty: beginner
     format: single_choice
     prompt: How many vertices does a regular icosahedron have?
@@ -7452,6 +7797,7 @@ questions:
       - br-2026-06-27-q01
     edition_source_id: br-2026-06-27-q01
     topic: history
+    review_label: One-sided surface
     difficulty: beginner
     format: short_input
     prompt: What familiar surface has just one side and a single boundary curve?
@@ -7470,6 +7816,7 @@ questions:
       - br-2026-06-27-q02
     edition_source_id: br-2026-06-27-q02
     topic: history
+    review_label: Trail through edges
     difficulty: intermediate
     format: short_input
     prompt: What do graph theorists call a walk that traverses every edge exactly once?
@@ -7488,6 +7835,7 @@ questions:
       - br-2026-06-27-q03
     edition_source_id: br-2026-06-27-q03
     topic: geometry
+    review_label: Perpendicular edges
     difficulty: beginner
     format: short_input
     prompt: How many mutually perpendicular edges can meet at a vertex of a cube? Give all possibilities with at least two edges.
@@ -7507,6 +7855,7 @@ questions:
       - br-2026-07-04-q01
     edition_source_id: br-2026-07-04-q01
     topic: history
+    review_label: Bridge problem
     difficulty: intermediate
     format: short_input
     prompt: What eighteenth-century problem asks for a walk crossing each of the bridges of a city exactly once?
@@ -7525,6 +7874,7 @@ questions:
       - br-2026-07-04-q02
     edition_source_id: br-2026-07-04-q02
     topic: history
+    review_label: Möbius’s contemporary
     difficulty: beginner
     format: single_choice
     prompt: Which German mathematician studied the one-sided strip around the same time as August Ferdinand Möbius?
@@ -7549,6 +7899,7 @@ questions:
       - br-2026-07-04-q03
     edition_source_id: br-2026-07-04-q03
     topic: combinatorics
+    review_label: Handshakes
     difficulty: beginner
     format: single_choice
     prompt: Ten people shake hands, with each pair shaking hands once. How many handshakes are there?
@@ -7572,6 +7923,7 @@ questions:
       - br-2026-07-11-q01
     edition_source_id: br-2026-07-11-q01
     topic: history
+    review_label: Le Blanc pseudonym
     difficulty: intermediate
     format: single_choice
     prompt: Which French mathematician used the name Monsieur Le Blanc in her mathematical correspondence?
@@ -7600,6 +7952,7 @@ questions:
       - br-2026-07-11-q02
     edition_source_id: br-2026-07-11-q02
     topic: arithmetic
+    review_label: Two-digit palindromes
     difficulty: beginner
     format: single_choice
     prompt: How many two-digit numbers are unchanged when their digits are reversed?
@@ -7623,6 +7976,7 @@ questions:
       - br-2026-07-11-q03
     edition_source_id: br-2026-07-11-q03
     topic: geometry
+    review_label: Hands at 3:15
     difficulty: beginner
     format: short_input
     prompt: What is the smaller angle between the hour and minute hands of a clock at 3:15?
@@ -7645,6 +7999,7 @@ questions:
       - br-2026-07-18-q01
     edition_source_id: br-2026-07-18-q01
     topic: algebra
+    review_label: Kovalevskaya’s theorem
     difficulty: expert
     format: single_choice
     prompt: Which theorem about differential equations is named in part for Sofia Kovalevskaya?
@@ -7670,6 +8025,7 @@ questions:
       - br-2026-07-18-q02
     edition_source_id: br-2026-07-18-q02
     topic: arithmetic
+    review_label: Consecutive primes
     difficulty: beginner
     format: short_input
     prompt: Among prime numbers, there is a single pair that differs by 1. What are the numbers?
@@ -7685,6 +8041,7 @@ questions:
       - br-2026-07-18-q03
     edition_source_id: br-2026-07-18-q03
     topic: arithmetic
+    review_label: Equation in space
     difficulty: beginner
     format: short_input
     prompt: What surface in three-dimensional space is given by x² + y² + z² = 25?
@@ -7701,6 +8058,7 @@ questions:
       - br-2026-07-25-q02
     edition_source_id: br-2026-07-25-q02
     topic: geometry
+    review_label: Equation in plane
     difficulty: beginner
     format: short_input
     prompt: What curve in the plane is given by x² + y² = 25?
@@ -7717,6 +8075,7 @@ questions:
       - br-2026-07-25-q03
     edition_source_id: br-2026-07-25-q03
     topic: arithmetic
+    review_label: Birth months
     difficulty: beginner
     format: single_choice
     prompt: What is the smallest number of people that guarantees at least two share a birth month?
@@ -7740,6 +8099,7 @@ questions:
       - br-2026-08-01-q01
     edition_source_id: br-2026-08-01-q01
     topic: history
+    review_label: William Jones’s symbol
     difficulty: intermediate
     format: short_input
     prompt: William Jones used this symbol in 1706 for the ratio of a circle’s circumference to its diameter. Euler later popularised it. What is the symbol?
@@ -7758,6 +8118,7 @@ questions:
       - br-2026-08-01-q02
     edition_source_id: br-2026-08-01-q02
     topic: arithmetic
+    review_label: Counting ones
     difficulty: beginner
     format: single_choice
     prompt: Write the integers from 1 to 100. How many times does the digit 1 appear?
@@ -7781,6 +8142,7 @@ questions:
       - br-2026-08-01-q03
     edition_source_id: br-2026-08-01-q03
     topic: arithmetic
+    review_label: Palindromic multiple
     difficulty: intermediate
     format: single_choice
     prompt: Find the smallest three-digit palindrome divisible by 9.
@@ -7805,6 +8167,7 @@ questions:
       - br-2026-08-08-q01
     edition_source_id: br-2026-08-08-q01
     topic: history
+    review_label: Mathematician in Kazan
     difficulty: beginner
     format: single_choice
     prompt: Which mathematician working in Kazan was one of the founders of non-Euclidean geometry?
@@ -7831,6 +8194,7 @@ questions:
       - br-2026-08-08-q02
     edition_source_id: br-2026-08-08-q02
     topic: history
+    review_label: Even prime
     difficulty: beginner
     format: single_choice
     prompt: What is the only even prime number?
@@ -7854,6 +8218,7 @@ questions:
       - br-2026-08-08-q03
     edition_source_id: br-2026-08-08-q03
     topic: geometry
+    review_label: Three right angles
     difficulty: intermediate
     format: single_choice
     prompt: Three angles of a convex quadrilateral are right angles. Could the fourth angle fail to be right?
@@ -7884,6 +8249,7 @@ questions:
     edition_source_id: br-2026-10-17-q01
     answer_source_id: br-2026-08-15-q01
     topic: history
+    review_label: Algebra of logic
     difficulty: intermediate
     format: single_choice
     prompt: Which nineteenth-century English mathematician gave his name to the algebra used in modern logic circuits?
@@ -7915,6 +8281,7 @@ questions:
       - br-2026-08-15-q02
     edition_source_id: br-2026-08-15-q02
     topic: geometry
+    review_label: Interior angle sum
     difficulty: beginner
     format: single_choice
     prompt: The interior angles of a convex polygon add up to 1,260°. How many sides does it have?
@@ -7938,6 +8305,7 @@ questions:
       - br-2026-08-15-q03
     edition_source_id: br-2026-08-15-q03
     topic: history
+    review_label: Socks in drawer
     difficulty: intermediate
     format: single_choice
     prompt: A box contains a mixture of blue and black socks. How many socks must you draw without looking to guarantee a pair of the same colour?
@@ -7961,6 +8329,7 @@ questions:
       - br-2026-08-22-q01
     edition_source_id: br-2026-08-22-q01
     topic: history
+    review_label: The bombe
     difficulty: intermediate
     format: single_choice
     prompt: Which British mathematician and logician helped break Enigma ciphers at Bletchley Park and contributed to the design of the British bombe?
@@ -7991,6 +8360,7 @@ questions:
       - br-2026-08-22-q02
     edition_source_id: br-2026-08-22-q02
     topic: history
+    review_label: Fathers and sons
     difficulty: intermediate
     format: short_input
     prompt: Two fathers and two sons eat three apples between them, one apple each. How is that possible?
@@ -8006,6 +8376,7 @@ questions:
       - br-2026-08-22-q03
     edition_source_id: br-2026-08-22-q03
     topic: combinatorics
+    review_label: Dice totals
     difficulty: intermediate
     format: single_choice
     prompt: Rolling two six-sided dice gives 36 ordered outcomes. How many different totals can the dice show?
@@ -8029,6 +8400,7 @@ questions:
       - br-2026-08-29-q01
     edition_source_id: br-2026-08-29-q01
     topic: history
+    review_label: Hens and eggs
     difficulty: intermediate
     format: single_choice
     prompt: If three hens lay three eggs in three days, how many eggs would twelve hens lay in twelve days at the same rate?
@@ -8052,6 +8424,7 @@ questions:
       - br-2026-08-29-q02
     edition_source_id: br-2026-08-29-q02
     topic: combinatorics
+    review_label: Hanoi author’s pseudonym
     difficulty: beginner
     format: short_input
     prompt: Édouard Lucas published the Tower of Hanoi under a playful pseudonym. What name did he use?
@@ -8067,6 +8440,7 @@ questions:
       - br-2026-08-29-q03
     edition_source_id: br-2026-08-29-q03
     topic: history
+    review_label: Babylonian tablet
     difficulty: beginner
     format: short_input
     prompt: Which Old Babylonian clay tablet contains a remarkably accurate sexagesimal approximation to √2? Give its catalogue number.
@@ -8086,6 +8460,7 @@ questions:
       - br-2026-09-05-q01
     edition_source_id: br-2026-09-05-q01
     topic: history
+    review_label: Ahmes’s papyrus
     difficulty: intermediate
     format: short_input
     prompt: Which ancient Egyptian mathematical papyrus was copied by the scribe Ahmes?
@@ -8106,6 +8481,7 @@ questions:
       - br-2026-09-05-q02
     edition_source_id: br-2026-09-05-q02
     topic: history
+    review_label: Tower puzzle’s author
     difficulty: beginner
     format: single_choice
     prompt: Who published the Tower of Hanoi, the puzzle played with discs on three pegs?
@@ -8133,6 +8509,7 @@ questions:
       - br-2026-09-05-q03
     edition_source_id: br-2026-09-05-q03
     topic: geometry
+    review_label: Matchsticks in space
     difficulty: beginner
     format: short_input
     prompt: Use six equal matchsticks as edges to form four equilateral triangles in three dimensions. What solid do they outline?
@@ -8154,6 +8531,7 @@ questions:
       - br-2026-09-12-q01
     edition_source_id: br-2026-09-12-q01
     topic: combinatorics
+    review_label: Five Hanoi discs
     difficulty: beginner
     format: single_choice
     prompt: What is the minimum number of moves needed to solve the Tower of Hanoi with five discs?
@@ -8177,6 +8555,7 @@ questions:
       - br-2026-09-12-q02
     edition_source_id: br-2026-09-12-q02
     topic: geometry
+    review_label: Square area
     difficulty: intermediate
     format: single_choice
     prompt: A square has area 72. What is the length of its diagonal?
@@ -8200,6 +8579,7 @@ questions:
       - br-2026-09-12-q03
     edition_source_id: br-2026-09-12-q03
     topic: geometry
+    review_label: Possible triangle sides
     difficulty: beginner
     format: multiple_choice
     prompt: Choose every triple of lengths that can form a nondegenerate triangle.
@@ -8226,6 +8606,7 @@ questions:
       - br-2026-09-19-q01
     edition_source_id: br-2026-09-19-q01
     topic: arithmetic
+    review_label: Smallest perfect number
     difficulty: beginner
     format: single_choice
     prompt: A positive integer is perfect if it equals the sum of its positive divisors other than itself. What is the smallest perfect number?
@@ -8251,6 +8632,7 @@ questions:
       - br-2026-09-19-q02
     edition_source_id: br-2026-09-19-q02
     topic: history
+    review_label: Infinitely many primes
     difficulty: expert
     format: single_choice
     prompt: Which ancient Greek mathematician’s Elements includes the classical proof that there are infinitely many primes?
@@ -8285,6 +8667,7 @@ questions:
       - br-2026-09-19-q03
     edition_source_id: br-2026-09-19-q03
     topic: arithmetic
+    review_label: Common multiples
     difficulty: intermediate
     format: single_choice
     prompt: How many integers from 1 to 50 inclusive are divisible by both 4 and 6?
@@ -8308,6 +8691,7 @@ questions:
       - br-2026-09-26-q01
     edition_source_id: br-2026-09-26-q01
     topic: history
+    review_label: Geometry textbook
     difficulty: beginner
     format: short_input
     prompt: What is the title of the ancient work that served as a standard geometry textbook for centuries?
@@ -8329,6 +8713,7 @@ questions:
       - br-2026-09-26-q02
     edition_source_id: br-2026-09-26-q02
     topic: history
+    review_label: Indian arithmetic rules
     difficulty: beginner
     format: single_choice
     prompt: Which seventh-century Indian mathematician set out rules for arithmetic with zero and negative numbers?
@@ -8355,6 +8740,7 @@ questions:
       - br-2026-09-26-q03
     edition_source_id: br-2026-09-26-q03
     topic: arithmetic
+    review_label: Modular power
     difficulty: intermediate
     format: single_choice
     prompt: What is the remainder when 2¹⁰⁰ is divided by 3?
@@ -8376,6 +8762,7 @@ questions:
       - br-2026-10-03-q01
     edition_source_id: br-2026-10-03-q01
     topic: arithmetic
+    review_label: GCD algorithm
     difficulty: beginner
     format: short_input
     prompt: What algorithm finds the greatest common divisor of two integers by repeated division with remainder?
@@ -8396,6 +8783,7 @@ questions:
       - br-2026-10-03-q02
     edition_source_id: br-2026-10-03-q02
     topic: arithmetic
+    review_label: Sum exceeding 100
     difficulty: beginner
     format: single_choice
     prompt: What is the smallest positive integer n for which 1 + 2 + … + n exceeds 100?
@@ -8419,6 +8807,7 @@ questions:
       - br-2026-10-03-q03
     edition_source_id: br-2026-10-03-q03
     topic: algebra
+    review_label: Two integer variables
     difficulty: intermediate
     format: single_choice
     prompt: How many ordered pairs of positive integers (x, y) satisfy x + y = 10?
@@ -8442,6 +8831,7 @@ questions:
       - br-2026-10-10-q01
     edition_source_id: br-2026-10-10-q01
     topic: language
+    review_label: Counting pebble
     difficulty: beginner
     format: short_input
     prompt: Which branch of mathematics takes its name from a Latin word for a small counting stone?
@@ -8459,6 +8849,7 @@ questions:
       - br-2026-10-10-q02
     edition_source_id: br-2026-10-10-q02
     topic: geometry
+    review_label: Square diagonal
     difficulty: intermediate
     format: short_input
     prompt: A square has a diagonal of length 10. What is its side length?
@@ -8474,6 +8865,7 @@ questions:
       - br-2026-10-10-q03
     edition_source_id: br-2026-10-10-q03
     topic: geometry
+    review_label: Closed curve
     difficulty: beginner
     format: short_input
     prompt: Which closed curve consists of all points in the plane at a fixed positive distance from a given point?
@@ -8490,6 +8882,7 @@ questions:
       - br-2026-10-17-q02
     edition_source_id: br-2026-10-17-q02
     topic: arithmetic
+    review_label: Three odd numbers
     difficulty: intermediate
     format: single_choice
     prompt: Is it possible that the sum of three odd numbers is even?
@@ -8509,6 +8902,7 @@ questions:
       - br-2026-10-17-q03
     edition_source_id: br-2026-10-17-q03
     topic: combinatorics
+    review_label: Rolling a seven
     difficulty: beginner
     format: short_input
     prompt: Two fair dice are rolled independently. What is the probability of a total of 7? Enter an exact fraction.
@@ -8525,6 +8919,7 @@ questions:
       - br-2026-10-24-q01
     edition_source_id: br-2026-10-24-q01
     topic: language
+    review_label: Arabic for empty
     difficulty: beginner
     format: short_input
     prompt: The English word zero ultimately comes from an Arabic word meaning “empty”. What is that Arabic word?
@@ -8542,6 +8937,7 @@ questions:
       - br-2026-10-24-q02
     edition_source_id: br-2026-10-24-q02
     topic: arithmetic
+    review_label: Counting zeros
     difficulty: beginner
     format: single_choice
     prompt: Write the integers from 1 to 1,000 in decimal notation. How many times does the digit 0 appear?
@@ -8565,6 +8961,7 @@ questions:
       - br-2026-10-24-q03
     edition_source_id: br-2026-10-24-q03
     topic: geometry
+    review_label: Octagon diagonals
     difficulty: beginner
     format: single_choice
     prompt: How many diagonals can be drawn from one vertex of a convex octagon?
@@ -8589,6 +8986,7 @@ questions:
       - br-2026-10-31-q01
     edition_source_id: br-2026-10-31-q01
     topic: arithmetic
+    review_label: Sum of primes
     difficulty: expert
     format: single_choice
     prompt: What conjecture states that every even integer greater than 2 is the sum of two primes?
@@ -8623,6 +9021,7 @@ questions:
       - br-2026-10-31-q02
     edition_source_id: br-2026-10-31-q02
     topic: history
+    review_label: Three sisters
     difficulty: beginner
     format: single_choice
     prompt: Each of three sisters has a brother. What is the smallest possible number of children in the family?
@@ -8646,6 +9045,7 @@ questions:
       - br-2026-10-31-q03
     edition_source_id: br-2026-10-31-q03
     topic: geometry
+    review_label: Dodecahedron edges
     difficulty: beginner
     format: single_choice
     prompt: A regular dodecahedron has twelve faces. How many edges does it have?
@@ -8669,6 +9069,7 @@ questions:
       - br-2026-11-07-q01
     edition_source_id: br-2026-11-07-q01
     topic: arithmetic
+    review_label: Sum of divisors
     difficulty: beginner
     format: short_input
     prompt: What name is given to positive integers equal to the sum of their positive divisors other than themselves?
@@ -8686,6 +9087,7 @@ questions:
       - br-2026-11-07-q02
     edition_source_id: br-2026-11-07-q02
     topic: combinatorics
+    review_label: Chessboard squares
     difficulty: beginner
     format: single_choice
     prompt: How many squares with sides along the grid lines are there on an 8 × 8 chessboard?
@@ -8711,6 +9113,7 @@ questions:
       - br-2026-11-07-q03
     edition_source_id: br-2026-11-07-q03
     topic: arithmetic
+    review_label: Vertices, edges, faces
     difficulty: beginner
     format: single_choice
     prompt: For a convex polyhedron with V vertices, E edges and F faces, what is the value of V − E + F?
@@ -8734,6 +9137,7 @@ questions:
       - br-2026-11-14-q01
     edition_source_id: br-2026-11-14-q01
     topic: history
+    review_label: Chinese mathematical classic
     difficulty: intermediate
     format: short_input
     prompt: What is the usual English title of the classical Chinese mathematical work known as Jiuzhang suanshu?
@@ -8752,6 +9156,7 @@ questions:
       - br-2026-11-14-q02
     edition_source_id: br-2026-11-14-q02
     topic: arithmetic
+    review_label: Gauss’s sum
     difficulty: beginner
     format: short_input
     prompt: According to a familiar story, the young Gauss quickly added the integers from 1 to 100. What sum did he obtain?
@@ -8767,6 +9172,7 @@ questions:
       - br-2026-11-14-q03
     edition_source_id: br-2026-11-14-q03
     topic: geometry
+    review_label: Hypotenuse and legs
     difficulty: beginner
     format: single_choice
     prompt: A right triangle has a hypotenuse of length 13. The lengths of its legs differ by 7. Find the length of the longer leg.
@@ -8790,6 +9196,7 @@ questions:
       - br-2026-11-21-q01
     edition_source_id: br-2026-11-21-q01
     topic: algebra
+    review_label: Name the sequence
     difficulty: beginner
     format: short_input
     prompt: A sequence starts 1, 1, and each subsequent term is the sum of the previous two. What is it called?
@@ -8809,6 +9216,7 @@ questions:
       - br-2026-11-21-q02
     edition_source_id: br-2026-11-21-q02
     topic: geometry
+    review_label: Grid rectangles
     difficulty: beginner
     format: single_choice
     prompt: How many rectangles with sides along the grid lines are there in a 2 × 3 grid of cells?
@@ -8832,6 +9240,7 @@ questions:
       - br-2026-11-21-q03
     edition_source_id: br-2026-11-21-q03
     topic: geometry
+    review_label: Rotating a triangle
     difficulty: beginner
     format: short_input
     prompt: What solid is formed by rotating a right triangle about one of its legs?
@@ -8850,6 +9259,7 @@ questions:
       - br-2026-11-28-q01
     edition_source_id: br-2026-11-28-q01
     topic: history
+    review_label: Symbols for unknowns
     difficulty: beginner
     format: single_choice
     prompt: Which mathematician helped establish the convention of using x, y and z for unknown quantities?
@@ -8874,6 +9284,7 @@ questions:
       - br-2026-11-28-q03
     edition_source_id: br-2026-11-28-q03
     topic: combinatorics
+    review_label: Chess knight
     difficulty: beginner
     format: self_check
     prompt: What is the name of the chess puzzle in which a knight visits every square of the board exactly once?
@@ -8890,6 +9301,7 @@ questions:
       - br-2026-12-05-q02
     edition_source_id: br-2026-12-05-q02
     topic: geometry
+    review_label: Pentagon symmetry
     difficulty: beginner
     format: single_choice
     prompt: How many lines of symmetry does a regular pentagon have?
@@ -8913,6 +9325,7 @@ questions:
       - br-2026-12-05-q03
     edition_source_id: br-2026-12-05-q03
     topic: geometry
+    review_label: Slicing a disk
     difficulty: beginner
     format: single_choice
     prompt: What is the greatest number of regions into which five straight cuts can divide a disk?
@@ -8937,6 +9350,7 @@ questions:
       - br-2026-12-12-q01
     edition_source_id: br-2026-12-12-q01
     topic: history
+    review_label: Birch-bark manuscript
     difficulty: intermediate
     format: short_input
     prompt: Which mathematical manuscript on birch bark takes its name from the village where it was found in what is now Pakistan?
@@ -8953,6 +9367,7 @@ questions:
       - br-2026-12-12-q03
     edition_source_id: br-2026-12-12-q03
     topic: geometry
+    review_label: Octahedron counts
     difficulty: beginner
     format: short_input
     prompt: How many faces, edges and vertices does a regular octahedron have?
@@ -8969,6 +9384,7 @@ questions:
       - br-2026-12-19-q01
     edition_source_id: br-2026-12-19-q01
     topic: history
+    review_label: Impossible staircases
     difficulty: intermediate
     format: single_choice
     prompt: Which Dutch artist is known for prints of impossible staircases and tessellations?
@@ -8997,6 +9413,7 @@ questions:
       - br-2026-12-19-q02
     edition_source_id: br-2026-12-19-q02
     topic: geometry
+    review_label: Tetrahedron faces
     difficulty: beginner
     format: single_choice
     prompt: The name tetrahedron contains the Greek prefix tetra-. How many faces does a tetrahedron have?
@@ -9020,6 +9437,7 @@ questions:
       - br-2026-12-19-q03
     edition_source_id: br-2026-12-19-q03
     topic: geometry
+    review_label: Six straight lines
     difficulty: beginner
     format: single_choice
     prompt: What is the maximum number of regions into which six straight lines can divide the plane?
@@ -9043,6 +9461,7 @@ questions:
       - br-2026-12-26-q01
     edition_source_id: br-2026-12-26-q01
     topic: arithmetic
+    review_label: Special primes
     difficulty: beginner
     format: short_input
     prompt: What do we call a prime p for which 2p + 1 is also prime?
@@ -9059,6 +9478,7 @@ questions:
       - br-2026-12-26-q02
     edition_source_id: br-2026-12-26-q02
     topic: history
+    review_label: Nonperiodic tiling
     difficulty: intermediate
     format: single_choice
     prompt: Which British mathematician gave his name to a celebrated set of tiles that cover the plane without a repeating pattern?
@@ -9087,6 +9507,7 @@ questions:
       - br-2026-12-26-q03
     edition_source_id: br-2026-12-26-q03
     topic: combinatorics
+    review_label: Hanoi move count
     difficulty: expert
     format: single_choice
     prompt: What is the fewest number of moves needed to solve the Tower of Hanoi puzzle with n disks?

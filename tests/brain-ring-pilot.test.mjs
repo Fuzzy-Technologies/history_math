@@ -101,6 +101,22 @@ test('each playable source question scores through the game with its saved answe
   }
 });
 
+test('the Plato and Luzin stories are playable in both languages', () => {
+  const plato = 'br-2025-04-26-q01';
+  const luzin = 'br-2026-02-28-q03';
+  assert.ok(pilot.levels.intermediate.includes(plato));
+  assert.ok(pilot.levels.expert.includes(luzin));
+  for (const bank of banks) {
+    const questions = active(bank.questions);
+    const silentTeacher = questions.find(({source_id}) => source_id === plato);
+    const continuum = questions.find(({source_id}) => source_id === luzin);
+    assert.match(silentTeacher.prompt, /по преданию|according to tradition/i);
+    assert.deepEqual(silentTeacher.links, []);
+    assert.match(continuum.digest, /Виленкин|Vilenkin/);
+    assert.match(continuum.digest, /2005, (?:с|p)\. 86/);
+  }
+});
+
 test('the schedule rotates difficulty, balances topics and formats, and varies between games', () => {
   for (const bank of banks) {
     const options = {difficulty: 'progressive', rounds: 3};

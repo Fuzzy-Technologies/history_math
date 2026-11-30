@@ -1,6 +1,6 @@
 # Brain Ring
 
-The journal links to the game at `/ru/brain-ring/` and `/brain-ring/`. The two editions share the same static player. For an offline review, build the normal Jekyll site and run `node scripts/brain-ring-preview.mjs /path/to/preview _site`. Keep the two HTML files in the same folder so the journal language switcher can open the other edition. The review files enable the temporary correct and incorrect shortcuts. A local development run can use `?debug=1`.
+During testing, open the game directly at `/ru/brain-ring/` or `/brain-ring/`. The menu entry is visible only on those pages. The two editions share the same static player. For an offline review, build the normal Jekyll site and run `node scripts/brain-ring-preview.mjs /path/to/preview _site`. Keep the two HTML files in the same folder so the journal language switcher can open the other edition. The review files enable the temporary correct and incorrect shortcuts. A local development run can use `?debug=1`.
 
 ## Editing questions
 
@@ -9,10 +9,11 @@ Edit `site/_data/brain_ring/ru.yaml` and `en.yaml` in a text editor. Keep `sourc
 | Field                                         | Use                                                                                                                                                  |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `prompt`                                      | The question players see.                                                                                                                            |
+| `review_label`                                | A question-specific caption of one to three words in the bank's language, shown on the mistake review button.                                        |
 | `answer`                                      | The answer key for the chosen format. For short input, keep each accepted variant as a separate string. Quote numeric and punctuation-only variants. |
 | `answer.input`                                | Optional normalization for `quantity`, `speed`, `percent` or an exact `fraction`.                                                                    |
 | `answer_text`                                 | The shortest useful canonical answer. Put dates, biographies and proofs in the explanation.                                                          |
-| `digest`, `author_explanation`, `author_note` | Explanation and optional source material, displayed under one explanation heading, open initially. Keep distinct supplementary information only.     |
+| `digest`, `author_explanation`, `author_note` | Explanation and optional source material under one heading, open initially when present. Keep distinct supplementary information only.               |
 | `links`                                       | Optional localized journal publication links with `title` and `url` entries.                                                                         |
 
 Short input ignores capitalization and normalizes grouped digits, apostrophes, dash variants and ё/е. Require a short word, numeral or fraction. Quantities can omit their primary unit. A different unit needs an explicit equivalent answer, such as `5000 m` alongside `5 km`. For exact fractions, equivalent fractions score, and decimal approximations are rejected. Keep word inflections and synonyms as explicit variants. Use `single_choice` for formulas and worked answers. Questions marked `choice_kind: person` or `worked_answer` have 4, 6 or 8 options for beginner, intermediate or expert difficulty.
