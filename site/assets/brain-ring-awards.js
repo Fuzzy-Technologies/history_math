@@ -5,9 +5,10 @@ export const cardStyles = {
 };
 
 const rankOrder = ['player', 'puzzler', 'inventor', 'erudite', 'expert', 'master'];
+const minimumRankPoints = {6: 1, 12: 3, 18: 5};
 
 export function awardFor(points, total, topics) {
-  if (points === 0) return {rank: 'retry', topic: null, illustrationTopic: null};
+  if (points < (minimumRankPoints[total] ?? 1)) return {rank: 'retry', topic: null, illustrationTopic: null};
   const tier = total > 0 ? Math.floor(points * rankOrder.length / total) : 0;
   const rank = rankOrder[Math.max(1, Math.min(rankOrder.length, tier)) - 1];
   const correctTopics = topics.filter(({points}) => points > 0)

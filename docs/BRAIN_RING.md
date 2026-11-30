@@ -22,11 +22,12 @@ Short input ignores capitalization and normalizes grouped digits, apostrophes, d
 
 Each round draws six unused source IDs and favors varied topics and formats. In timed mode, every question starts with the selected 30, 45 or 60 seconds. The default is 45 seconds. The countdown and the dial show the same remaining second and stop when the player submits an answer, skips the question or runs out of time. A skip uses the attempt, shows the correct answer and appears in the mistakes review. Practice uses the same questions without a timer.
 
-A game awards one rank from a positive total score. Each rank increase requires one point per round played. A zero score gets a separate encouragement card.
+The total score determines the result card. Scores in the encouragement range receive the encouragement card alone.
 
-| Rank                          | One round | Two rounds | Three rounds |
+| Result                        | One round | Two rounds | Three rounds |
 | ----------------------------- | --------- | ---------- | ------------ |
-| Brain Ring Player             | 1         | 1–3        | 1–5          |
+| Encouragement card            | 0         | 0–2        | 0–4          |
+| Brain Ring Player             | 1         | 3          | 5            |
 | Puzzle Enthusiast             | 2         | 4–5        | 6–8          |
 | Inventor                      | 3         | 6–7        | 9–11         |
 | Mathematics Scholar           | 4         | 8–9        | 12–14        |
@@ -43,7 +44,7 @@ Run `node --test tests/brain-ring*.test.mjs` to exercise both languages, all mod
 
 ## Award previews
 
-These PNGs were saved through the game in both editions. Together they cover all six ranks, all eight topic distinctions, the zero-score card, and the three card designs.
+These PNGs illustrate all six ranks, all eight topic distinctions, the encouragement card, and the three card designs. The 2/18 example was captured before the current thresholds.
 
 | Topic                    | Score | Design    | Russian PNG                                         | English PNG                                         |
 | ------------------------ | ----- | --------- | --------------------------------------------------- | --------------------------------------------------- |
