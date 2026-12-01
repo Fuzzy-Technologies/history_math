@@ -46,7 +46,6 @@
     "HM_BROWSER": "Browser rendering failed. Inspect the screenshot and repair the overflow, image or formula.",
     "HM_CONTRACT": "The site-owned article schema or its integrity lock is missing or inconsistent. Update schemas/article-v1.schema.json and schemas/contract-lock.json together in history_math.",
     "HM_REQUIRED": "A required check was not executed. Run it successfully before claiming technical success.",
-    "HM_EXTERNAL": "External sources were not fetched. Verify them editorially; this does not imply an invalid source.",
     "HM_EDITOR": "Question for the editor; technical validation does not resolve it.",
     "HM_REVIEW": "Editorial approval is missing, incomplete or stale. Update the article review record.",
     "HM_MARKDOWN": "Markdown tables are not aligned. Run python3 tools/markdown_tables.py --write."
@@ -126,7 +125,6 @@
     "HM_BROWSER": "Ошибка отображения в браузере. Проверьте снимок и исправьте переполнение, рисунок или формулу.",
     "HM_CONTRACT": "Схема статьи сайта или файл её контрольной суммы отсутствуют либо не согласованы. Обновите schemas/article-v1.schema.json и schemas/contract-lock.json вместе в history_math.",
     "HM_REQUIRED": "Обязательная проверка не выполнена. Запустите её успешно перед техническим подтверждением.",
-    "HM_EXTERNAL": "Внешние источники не загружались. Проверьте их редакционно; это не означает ошибку источника.",
     "HM_EDITOR": "Вопрос редактору; техническая проверка его не разрешает.",
     "HM_REVIEW": "Редакторское решение отсутствует, не завершено или относится к старой версии. Обновите запись ревью статьи.",
     "HM_MARKDOWN": "Таблицы Markdown не выровнены. Запустите python3 tools/markdown_tables.py --write."

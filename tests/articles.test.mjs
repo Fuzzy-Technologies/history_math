@@ -95,7 +95,7 @@ test('external links require descriptive text while destinations and code remain
     '\n[^example-note]: [Original publication](https://example.org/article)',
     '\n`https://example.org/article`',
     '\n```text\nhttps://example.org/article\n```'
-  ]) assert.deepEqual(errors(text + body), [], body);
+  ]) assert.deepEqual(checkArticle(text + body, 'article.md', root).findings, [], body);
   const findings = checkArticle(text + '\nSource: https://example.org/article', 'article.md', root).findings;
   assert.match(humanReport({language: 'ru', commit: 'sha', checks: {source: 'fail'}, findings}), /Используйте содержательный текст ссылки/);
 });

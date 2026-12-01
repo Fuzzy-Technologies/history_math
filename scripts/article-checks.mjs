@@ -131,7 +131,6 @@ export function checkArticle(text, file, root, identities = new Set()) {
     }
   }
   if (formulaCount > 0 && data.math !== true) add('HM_MATH', 'math: true is required');
-  if (/https:\/\//.test(body)) add('HM_EXTERNAL', '', 1, 'warning');
   return {...article, findings, formulaCount, figureCount: used.size};
 }
 
