@@ -417,6 +417,7 @@
   color: var(--paper);
 }
 #brain-ring .mistake-detail { margin: 0 0 1rem; }
+#brain-ring .mistake-back { display: none; }
 #brain-ring .mistake-question {
   font: 400 clamp(1.1rem, 2.3vw, 1.5rem)/1.35 var(--serif);
   white-space: pre-line;
@@ -452,7 +453,6 @@
 #brain-ring :is(.award-controls, .share-links, .actions) { display: flex; align-items: center; gap: .4rem .7rem; flex-wrap: wrap; }
 #brain-ring .award-controls { margin-top: .35rem; }
 #brain-ring .share-links { gap: .2rem; }
-#brain-ring .share-link-label { margin-inline-end: .15rem; color: var(--muted); font-size: .85rem; }
 #brain-ring .share-icon {
   display: inline-grid;
   place-items: center;
@@ -461,21 +461,13 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  color: var(--ink);
   background: transparent;
-  text-decoration: none;
   cursor: pointer;
 }
-#brain-ring .share-icon:hover { background: var(--tint); }
+#brain-ring .share-icon:hover:not(:disabled) { background: var(--tint); }
+#brain-ring .share-icon:disabled { opacity: .55; cursor: default; }
 #brain-ring .share-icon img { filter: var(--ring-icon-filter, none); }
 :root[data-theme="dark"] #brain-ring { --ring-icon-filter: invert(91%) sepia(21%); }
-#brain-ring .share-card-fallback:not([hidden]) {
-  display: grid;
-  gap: .6rem;
-  margin-top: .65rem;
-}
-#brain-ring .share-card-fallback p { color: var(--muted); }
-#brain-ring .share-card-fallback textarea { resize: vertical; }
 #brain-ring .share-status { color: var(--muted); font-size: .85rem; }
 #brain-ring .result-actions { justify-content: flex-end; margin-top: 1.3rem; }
 
@@ -486,6 +478,8 @@
   #brain-ring .ring-tools { gap: .15rem .55rem; }
   #brain-ring .ring-tools .ring-debug { min-height: 34px; line-height: 1.15; }
   #brain-ring :is(.award, .result-overview) { grid-template-columns: 1fr; }
+  #brain-ring .mistake-detail { scroll-margin-top: 1rem; }
+  #brain-ring .mistake-back { display: inline-block; }
   #brain-ring :is(.ring-intro, .ring-summary) h1 { font-size: clamp(1.13rem, 3.8vw, 1.55rem); }
   #brain-ring .ring-intro .intro { font-size: .87rem; }
   #brain-ring .ring-cover .image-trigger::after { width: 29px; height: 29px; bottom: 6px; right: 6px; font-size: 18px; }

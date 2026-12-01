@@ -30,6 +30,8 @@ Each round draws six unused source IDs and favors varied topics and formats. If 
 
 The dial window uses separate drums for the minute and each second digit. Only the changing seconds roll. The painted colon stays fixed.
 
+On narrow screens, selecting a mistake scrolls to its review panel. **Back to mistakes** returns to the selected cell.
+
 Between rounds, the results panel shows the score for the completed round and the running total from the second round onward. Continue starts the next round early. In timed mode, the next round also starts automatically after a fresh countdown of the selected duration.
 
 The total score determines the result card. Scores in the encouragement range receive the encouragement card alone.
@@ -46,7 +48,7 @@ The total score determines the result card. Scores in the encouragement range re
 
 The results show individual round scores. A topic distinction requires two or more correct answers in that topic and at least 75% accuracy. The card's comic uses an illustrated character for the rank and a prop from the distinction or the player's strongest correct topic. The card labels the prop with the distinction name or the player's best topic. The portraits are fictional figures drawn in the journal's engraving style.
 
-The card starts with «Игрок» or “Gamer” and inherits the current journal theme. Players can edit the name and choose Parchment, Indigo or Night before saving the PNG. **Share card** passes the PNG and a caption with the score, any earned rank and the direct game URL to compatible system share targets. The receiving app controls how it imports the caption. The manual option provides the same caption and the PNG download. The social links open the services' link-sharing actions.
+The card starts with «Игрок» or “Gamer” and inherits the current journal theme. Players can edit the name and choose Parchment, Indigo or Night. **Download** saves the image as a PNG. **Share card** and the social buttons open the system picker with the current image and a generated caption that includes the score, any rank and topic, and the direct game URL. The receiving app controls how it imports the image and caption.
 
 The Russian banner uses the owner-supplied illustration. The English cover localizes the two title lines and preserves the surrounding artwork. The card renderer loads the original journal PNG in the corresponding language and scales it directly to the canvas. The original cover is available through the journal image viewer. The page loads a local WebP preview. Social icons come from Simple Icons 16.39.0.
 

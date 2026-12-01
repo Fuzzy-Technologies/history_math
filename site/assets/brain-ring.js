@@ -33,16 +33,15 @@ const copy = {
     answer: 'Правильный ответ', explanation: 'Пояснение',
     readMore: 'Почитать по теме', result: 'Игра завершена',
     scoreTotal: (points, total) => `${points} из ${total}`,
-    mistakes: (count) => `Разобрать ошибки (${count})`, perfect: 'Все ответы верны',
+    mistakes: (count) => `Разобрать ошибки (${count})`, mistakeList: 'К списку ошибок', perfect: 'Все ответы верны',
     noAnswer: 'Ответа не было', replay: 'Новая игра', summary: 'К результату', point: '+1 очко',
     quantity: 'Единицы измерения можно опустить.',
     roundScores: 'Очки по раундам', card: 'Карточка результата', appearance: 'Оформление карточки', bestTopic: 'Лучшая тема',
     styles: {parchment: 'Пергамент', indigo: 'Индиго', night: 'Тёмная'},
-    download: 'Сохранить', shareLink: 'Поделиться ссылкой', linkLabel: 'Ссылка', shareImage: 'Поделиться карточкой',
+    download: 'Сохранить', shareImage: 'Поделиться карточкой',
     shareResult: (score) => `Мой результат в игре «Брейн-ринг с Мансур-абый» — ${score}.`,
-    attachCard: 'Сохраните PNG, прикрепите его в чате и вставьте подпись.',
-    captionLabel: 'Подпись со ссылкой', copyCaption: 'Скопировать подпись',
-    captionCopied: 'Подпись скопирована.', captionSelected: 'Подпись выделена. Скопируйте её вручную.',
+    shareUnavailable: 'Отправка изображения недоступна в этом браузере.',
+    shareError: 'Не удалось поделиться карточкой.',
     name: 'Введите своё имя',
     defaultName: 'Игрок', nameInvalid: 'В имени нельзя использовать знаки < и >.',
     congrats: (name) => `Поздравляем, ${name}!`, encourage: (name) => name ? `Не сдавайся, ${name}!` : 'Не сдавайся!',
@@ -88,16 +87,15 @@ const copy = {
     answer: 'Correct answer', explanation: 'Explanation',
     readMore: 'Read more on this topic', result: 'Game complete',
     scoreTotal: (points, total) => `${points} of ${total}`,
-    mistakes: (count) => `Review mistakes (${count})`, perfect: 'Every answer was correct',
+    mistakes: (count) => `Review mistakes (${count})`, mistakeList: 'Back to mistakes', perfect: 'Every answer was correct',
     noAnswer: 'No answer submitted', replay: 'New game', summary: 'Back to results', point: '+1 point',
     quantity: 'Units are optional.',
     roundScores: 'Scores by round', card: 'Result card', appearance: 'Card design', bestTopic: 'Best topic',
     styles: {parchment: 'Parchment', indigo: 'Indigo', night: 'Night'},
-    download: 'Download', shareLink: 'Share link', linkLabel: 'Link', shareImage: 'Share card',
+    download: 'Download', shareImage: 'Share card',
     shareResult: (score) => `My score in Brain Ring with Mansur was ${score}.`,
-    attachCard: 'Save the PNG, attach it in your chat and paste the caption.',
-    captionLabel: 'Caption with link', copyCaption: 'Copy caption',
-    captionCopied: 'Caption copied.', captionSelected: 'The caption is selected. Copy it manually.',
+    shareUnavailable: 'Image sharing is unavailable in this browser.',
+    shareError: 'The card could not be shared.',
     name: 'Enter your name',
     defaultName: 'Gamer', nameInvalid: 'Enter a name without < or >.',
     congrats: (name) => `Congratulations, ${name}!`, encourage: (name) => name ? `Keep going, ${name}!` : 'Keep going!',
@@ -121,6 +119,7 @@ const language = root.dataset.language;
 const t = copy[language];
 const hud = root.querySelector('[data-game-hud]');
 const panel = root.querySelector('[data-game-panel]');
+const compactReview = matchMedia('(max-width: 640px)');
 const debug = root.dataset.debug === 'true' || root.dataset.portable === 'true'
   || (['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('debug') === '1');
 const settings = {mode: 'timed', difficulty: 'progressive', rounds: 3, answerTime: defaultAnswerTime};
@@ -608,16 +607,14 @@ function renderAward(panel, state, {rank, illustrationTopic}, {topicName, topicL
   const mode = t.modes[settings.mode];
   const filename = `brain-ring-${language}-${state.points}-of-${state.total}.png`;
   const url = new URL(language === 'ru' ? '/ru/brain-ring/' : '/brain-ring/', 'https://history-math.org').href;
-  const shareText = [t.shareResult(score), rank === 'retry' ? '' : title, caption].filter(Boolean).join('\n');
+  const distinctions = [rank === 'retry' ? '' : title, topicName].filter(Boolean).join(' · ');
+  const shareText = [t.shareResult(score), distinctions].filter(Boolean).join('\n');
   const shareCaption = `${shareText}\n${url}`;
   const nativeShareAvailable = typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
   canvas.setAttribute('role', 'img');
   awardStyle ??= document.documentElement.dataset.theme === 'dark' ? 'night' : 'parchment';
 
   let logo;
-  let artworkReady = false;
-  let shareFile;
-  let pendingPNG;
   const art = {};
   const rounds = state.rounds.map(({points, total}) => `${points}/${total}`).join(' · ');
   function draw() {
@@ -625,27 +622,13 @@ function renderAward(panel, state, {rank, illustrationTopic}, {topicName, topicL
     canvas.setAttribute('aria-label', [recipient, title, score, caption].filter(Boolean).join(' · '));
     drawAwardCard(canvas, {style: awardStyle, logo, journal: t.journal, game: t.modes.timed, rank: title,
       topic: topicName, topicLabel, score, rounds: `${t.roundScores}  ${rounds}`, mode, recipient, art});
-    if (artworkReady && nativeShareAvailable) prepareShareFile();
-  }
-
-  function prepareShareFile() {
-    // Sharing must start in the click handler. Encode the latest card ahead of that gesture.
-    const request = cardPNG(canvas).then(blob => new File([blob], filename, {type: blob.type}));
-    pendingPNG = request;
-    shareFile = undefined;
-    shareCard.disabled = true;
-    request.catch(() => undefined).then(file => {
-      if (pendingPNG !== request) return;
-      shareFile = file;
-      shareCard.disabled = false;
-    });
   }
 
   const note = element('p', 'share-status');
   note.setAttribute('role', 'status');
   const download = button(t.download, async () => {
     try {
-      const url = URL.createObjectURL(shareFile ?? await cardPNG(canvas));
+      const url = URL.createObjectURL(await cardPNG(canvas));
       const link = element('a');
       link.download = filename;
       link.href = url;
@@ -653,62 +636,46 @@ function renderAward(panel, state, {rank, illustrationTopic}, {topicName, topicL
       setTimeout(() => URL.revokeObjectURL(url), 5000);
     } catch { note.textContent = t.cardError; }
   }, 'ring-link');
-  const share = element('div', 'share-links');
-  share.setAttribute('role', 'group');
-  share.setAttribute('aria-label', t.shareLink);
-  const linkLabel = element('span', 'share-link-label', t.linkLabel);
-  linkLabel.setAttribute('aria-hidden', 'true');
-  share.append(linkLabel);
-  for (const {name, href, icon} of socialShareLinks(url, shareText)) {
-    const link = element('a', 'share-icon');
-    link.href = href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.title = `${t.shareLink} · ${name}`;
-    link.setAttribute('aria-label', link.title);
+  async function sharePhoto() {
+    note.textContent = '';
+    if (!nativeShareAvailable) {
+      note.textContent = t.shareUnavailable;
+      return;
+    }
+    try {
+      // Export the visible card within the click's user activation.
+      const encoded = canvas.toDataURL('image/png').split(',')[1];
+      const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+      const file = new File([bytes], filename, {type: 'image/png'});
+      const data = {files: [file], title: t.title, text: shareCaption};
+      if (!navigator.canShare(data)) {
+        note.textContent = t.shareUnavailable;
+        return;
+      }
+      await navigator.share(data);
+    } catch (error) {
+      if (error.name !== 'AbortError') note.textContent = t.shareError;
+    }
+  }
+  const shareCard = button(t.shareImage, sharePhoto, 'ring-button primary');
+  const shareLinks = element('div', 'share-links');
+  shareLinks.setAttribute('role', 'group');
+  shareLinks.setAttribute('aria-label', t.shareImage);
+  const shareButtons = [shareCard];
+  for (const {name, icon} of socialShareLinks(url, shareText)) {
+    const control = button(undefined, sharePhoto, 'share-icon');
+    control.title = `${t.shareImage} · ${name}`;
+    control.setAttribute('aria-label', control.title);
     const img = element('img');
     img.src = root.dataset[icon.replace('.svg', 'Icon')]
       || new URL(icon, new URL(root.dataset.shareIcons, document.baseURI)).href;
     img.alt = '';
     img.width = 19;
     img.height = 19;
-    link.append(img);
-    share.append(link);
+    control.append(img);
+    shareButtons.push(control);
+    shareLinks.append(control);
   }
-  const fallback = element('div', 'share-card-fallback');
-  fallback.id = 'card-share-fallback';
-  fallback.hidden = true;
-  const captionField = element('textarea', 'text-input');
-  captionField.readOnly = true;
-  captionField.rows = 4;
-  captionField.value = shareCaption;
-  const captionLabel = element('label', 'field');
-  captionLabel.append(element('span', 'field-label', t.captionLabel), captionField);
-  const copyCaption = button(t.copyCaption, async () => {
-    try {
-      await navigator.clipboard.writeText(shareCaption);
-      note.textContent = t.captionCopied;
-    } catch {
-      captionField.focus();
-      captionField.select();
-      note.textContent = t.captionSelected;
-    }
-  });
-  fallback.append(element('p', '', t.attachCard), captionLabel, copyCaption);
-  const shareCard = button(t.shareImage, async () => {
-    try {
-      const data = {files: [shareFile], title: t.title, text: shareCaption};
-      if (shareFile && navigator.canShare(data)) {
-        await navigator.share(data);
-        return;
-      }
-    } catch {
-      // The manual controls also cover devices with no suitable share target.
-    }
-    fallback.hidden = false;
-    copyCaption.focus();
-  }, 'ring-button primary');
-  shareCard.setAttribute('aria-controls', fallback.id);
 
   const name = element('label', 'field');
   const input = element('input', 'text-input');
@@ -732,10 +699,10 @@ function renderAward(panel, state, {rank, illustrationTopic}, {topicName, topicL
   });
   name.append(element('span', 'field-label', t.name), input, nameError);
   download.disabled = true;
-  shareCard.disabled = true;
+  for (const control of shareButtons) control.disabled = true;
   const controls = element('div', 'award-controls');
-  controls.append(shareCard, download, share);
-  picture.append(canvas, controls, fallback, note);
+  controls.append(shareCard, download, shareLinks);
+  picture.append(canvas, controls, note);
   editor.append(name,
     segmentedChoices('card-style', t.appearance, Object.keys(cardStyles).map(key => [key, t.styles[key]]),
       awardStyle, (value) => { awardStyle = value; draw(); }));
@@ -753,10 +720,9 @@ function renderAward(panel, state, {rank, illustrationTopic}, {topicName, topicL
     logo = journalLogo;
     art.portrait = portrait;
     art.prop = prop;
-    artworkReady = true;
     draw();
     download.disabled = false;
-    if (!nativeShareAvailable) shareCard.disabled = false;
+    for (const control of shareButtons) control.disabled = false;
   });
 }
 
@@ -778,11 +744,19 @@ function renderMistakeReview(panel, state) {
       }
       selected = control;
       control.setAttribute('aria-expanded', 'true');
-      const question = element('h2', 'mistake-question', entry.question.prompt);
+      const question = heading('h2', entry.question.prompt, 'mistake-question');
       question.id = 'ring-mistake-question';
       detail.replaceChildren(question);
       renderFeedback(detail, entry, {showStatus: false});
+      detail.append(button(t.mistakeList, () => {
+        focus(control);
+        control.scrollIntoView({block: 'center'});
+      }, 'ring-link mistake-back'));
       detail.hidden = false;
+      if (compactReview.matches) {
+        focus(question);
+        detail.scrollIntoView({block: 'start'});
+      }
     }, 'ring-button mistake-control');
     control.setAttribute('aria-controls', detail.id);
     control.setAttribute('aria-expanded', 'false');
@@ -829,6 +803,7 @@ function renderResult(showMistakes = false) {
     panel.append(actions);
   }
   focus(title);
+  if (showMistakes && compactReview.matches) title.scrollIntoView({block: 'start'});
 }
 
 function advanceGame() {
