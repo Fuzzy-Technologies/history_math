@@ -28,6 +28,8 @@ Short input ignores capitalization and normalizes grouped digits, apostrophes, d
 
 Each round draws six unused source IDs and favors varied topics and formats. If there are too few expert questions for the remaining expert rounds, each expert round can use up to two intermediate questions. In timed mode, every question starts with the selected 30, 45 or 60 seconds. The default is 45 seconds. The countdown and the dial show the same remaining second and stop when the player submits an answer, skips the question or runs out of time. A skip uses the attempt, shows the correct answer and appears in the mistakes review. Practice uses the same questions without a timer.
 
+The dial window uses separate drums for the minute and each second digit. Only the changing seconds roll. The painted colon stays fixed.
+
 Between rounds, the results panel shows the score for the completed round and the running total from the second round onward. Continue starts the next round early. In timed mode, the next round also starts automatically after a fresh countdown of the selected duration.
 
 The total score determines the result card. Scores in the encouragement range receive the encouragement card alone.
@@ -44,7 +46,7 @@ The total score determines the result card. Scores in the encouragement range re
 
 The results show individual round scores. A topic distinction requires two or more correct answers in that topic and at least 75% accuracy. The card's comic uses an illustrated character for the rank and a prop from the distinction or the player's strongest correct topic. The card labels the prop with the distinction name or the player's best topic. The portraits are fictional figures drawn in the journal's engraving style.
 
-The card starts with «Игрок» or “Gamer” and inherits the current journal theme. Players can edit the name and choose Parchment, Indigo or Night before saving the PNG. Social links share the game and, where supported, the score. Device sharing can also attach the PNG.
+The card starts with «Игрок» or “Gamer” and inherits the current journal theme. Players can edit the name and choose Parchment, Indigo or Night before saving the PNG. **Share card** passes the PNG and a caption with the score, any earned rank and the direct game URL to compatible system share targets. The receiving app controls how it imports the caption. The manual option provides the same caption and the PNG download. The social links open the services' link-sharing actions.
 
 The Russian banner uses the owner-supplied illustration. The English cover localizes the two title lines and preserves the surrounding artwork. The card renderer loads the original journal PNG in the corresponding language and scales it directly to the canvas. The original cover is available through the journal image viewer. The page loads a local WebP preview. Social icons come from Simple Icons 16.39.0.
 
