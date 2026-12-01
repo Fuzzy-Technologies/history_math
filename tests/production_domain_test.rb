@@ -114,6 +114,10 @@ class ProductionDomainTest < Minitest::Test
           assert status.success?, error
           bank = site.data.fetch("brain_ring").fetch(lang).slice("questions", "topics", "feedback")
           assert_equal bank, JSON.parse(decoded)
+          bank.fetch("questions").each do |question|
+            next unless question.fetch("format") == "short_input"
+            assert question.dig("answer", "accepted").all? { |answer| answer.is_a?(String) }, question.fetch("id")
+          end
           refute_includes game, bank.fetch("questions").first.fetch("prompt")
         end
         unpaired = File.read(File.join(site.dest, "ru/publications/domain-unpaired-ru/index.html"))

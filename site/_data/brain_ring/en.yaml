@@ -37,7 +37,7 @@ questions:
     answer:
       accepted:
         - '1023456789'
-        - 1,023,456,789
+        - '1,023,456,789'
         - 1 023 456 789
     answer_text: '1023456789'
     digest: Start with 1, the smallest nonzero digit. Next comes 0, then all the remaining digits in increasing order.
@@ -321,7 +321,7 @@ questions:
         - 4.6 km per hour
         - 4.6 kph
         - '4.6'
-        - 4,6
+        - '4,6'
         - four point six
         - four and six tenths
         - four point six kilometres per hour
@@ -3112,7 +3112,7 @@ questions:
     answer:
       accepted:
         - ten thousand
-        - 10,000
+        - '10,000'
         - '10000'
     answer_text: Ten thousand
     digest: The old Russian word t'ma could mean ten thousand, or by extension a vast number.
@@ -7530,8 +7530,8 @@ questions:
     answer:
       accepted:
         - 7:30 a.m.
-        - 7:30
-        - 07:30
+        - '7:30'
+        - '07:30'
         - 7.30 am
         - 7:30 am
         - half past seven
@@ -8125,7 +8125,7 @@ questions:
     answer:
       accepted:
         - '1729'
-        - 1,729
+        - '1,729'
         - one seven two nine
         - one thousand seven hundred twenty nine
         - one thousand seven hundred twenty-nine
@@ -8441,7 +8441,7 @@ questions:
     answer:
       accepted:
         - 7,5°
-        - 7,5
+        - '7,5'
         - '7.5'
         - 7 degrees 30 minutes
         - 7°30′
@@ -9645,7 +9645,7 @@ questions:
     answer:
       accepted:
         - '5050'
-        - 5,050
+        - '5,050'
         - five thousand and fifty
         - five thousand fifty
     answer_text: '5050'
