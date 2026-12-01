@@ -65,6 +65,46 @@ test('skipping records one mistake and each new timed question starts at the cho
   assert.equal(game.state().timeLeft, null);
 });
 
+test('a timed round break has its own countdown and expires into one fresh question', () => {
+  for (const answerTime of answerTimes) {
+    let now = 0;
+    const limit = answerTime * 1000;
+    const game = createGame(banks[0], pilot, {mode: 'timed', rounds: 2, difficulty: 'progressive', answerTime},
+      {clock: () => now, random: seeded(31), debug: true});
+    for (let index = 0; index < pilot.questions_per_round; index += 1) {
+      now += 250;
+      assert.ok(game.debugAnswer(index < 3));
+      if (game.state().nextStartsRound) now += limit * 2;
+      assert.ok(game.advance());
+    }
+    const breakState = game.state();
+    assert.equal(breakState.phase, 'intermission');
+    assert.equal(breakState.round, 1);
+    assert.equal(breakState.rounds[0].points, 3);
+    assert.equal(breakState.timeLeft, limit);
+    assert.equal(breakState.mistakes.length, 3);
+
+    now += limit - 1;
+    assert.equal(game.expire(), false);
+    assert.equal(game.state().timeLeft, 1);
+    now += 1;
+    assert.equal(game.submit(key(breakState.question)), false);
+    assert.equal(game.skip(), false);
+    assert.equal(game.debugAnswer(true), false);
+    assert.equal(game.state().phase, 'intermission');
+    assert.ok(game.expire());
+    assert.equal(game.expire(), false);
+    assert.equal(game.advance(), false);
+    const next = game.state();
+    assert.equal(next.phase, 'answer');
+    assert.equal(next.round, 2);
+    assert.equal(next.position, 1);
+    assert.equal(next.timeLeft, limit);
+    assert.equal(next.points, breakState.points);
+    assert.deepEqual(next.mistakes, breakState.mistakes);
+  }
+});
+
 test('both pilot banks have five automatically scored formats and a full pool for each difficulty', () => {
   const formats = ['matching', 'multiple_choice', 'ordering', 'short_input', 'single_choice'];
   assert.equal(ids.size, Object.values(pilot.levels).flat().length);
@@ -193,6 +233,18 @@ test('full games complete in both languages and modes for every round count and 
             assert.equal(game.state().timeLeft, null);
             assert.equal(game.state().index, n);
             assert.equal(game.advance(), true);
+            if ((n + 1) % pilot.questions_per_round === 0 && n + 1 < total) {
+              const pause = game.state();
+              assert.equal(pause.phase, 'intermission');
+              assert.equal(pause.index, n);
+              if (mode === 'practice') {
+                assert.equal(pause.timeLeft, null);
+                elapsed += 300000;
+                assert.equal(game.expire(), false);
+                assert.equal(game.state().phase, 'intermission');
+              }
+              assert.ok(game.advance());
+            }
           }
           const result = game.state();
           assert.equal(result.phase, 'complete');

@@ -20,7 +20,7 @@
 
 #brain-ring .ring-masthead {
   display: grid;
-  grid-template-columns: minmax(0, min(54%, var(--ring-cover-width))) minmax(0, 1fr);
+  grid-template-columns: minmax(0, min(49%, var(--ring-cover-width))) minmax(0, 1fr);
   align-items: start;
   gap: var(--ring-space);
   margin-bottom: clamp(1rem, 2.4vw, 2rem);
@@ -60,6 +60,7 @@
   flex-wrap: wrap;
 }
 #brain-ring .ring-metrics {
+  container-type: size;
   display: flex;
   align-items: center;
   gap: var(--ring-space);
@@ -74,7 +75,7 @@
 }
 #brain-ring .ring-timer {
   align-self: flex-start;
-  flex: 0 1 clamp(6.5rem, 20vw, 14rem);
+  flex: 0 1 100cqh;
   min-width: 0;
   container-type: inline-size;
 }
@@ -118,6 +119,7 @@
 #brain-ring .tick-3 { inset: 50% auto auto 16%; translate: 0 -50%; }
 #brain-ring .ring-hand {
   position: absolute;
+  z-index: 2;
   inset: 11% auto auto 50%;
   width: clamp(3px, .6vw, 7px);
   height: 39%;
@@ -145,17 +147,20 @@
   box-shadow: 0 0 0 1px #5d3c27bf;
 }
 #brain-ring .ring-time {
+  --ring-window-shadow: #c4a479;
   z-index: 1;
   inset: 63% auto auto 50%;
   translate: -50% -50%;
   display: flex;
   justify-content: center;
-  min-width: 29%;
+  min-width: 30%;
   padding: .75% 3%;
-  border: 1px solid #ad835b;
-  border-radius: 2px;
-  background: linear-gradient(#e6cda3, #f7e9ca 65%);
-  box-shadow: inset 0 1px 3px #69432966, 0 1px #fff8e4;
+  border: clamp(1px, 1cqi, 2.4px) solid transparent;
+  border-radius: .32em;
+  background:
+    linear-gradient(#b8a383, #f6e8cd 24%, #fff3da 50%, #ead4ae 76%, var(--ring-window-shadow)) padding-box,
+    linear-gradient(#604430, #b99569 48%, #fff0c9 94%) border-box;
+  box-shadow: inset 0 1px 3px #624327a8, 0 0 0 1px #5d442c77, 0 1px 1px #fff8e4;
   color: var(--ring-hand-ink);
   font-variant-numeric: lining-nums tabular-nums;
   text-align: center;
@@ -170,7 +175,7 @@
   from { transform: translateY(-1em); }
   to { transform: translateY(0); }
 }
-#brain-ring .urgent .ring-time { border-color: var(--ring-hand-ink); background: #f2c7a6; }
+#brain-ring .urgent .ring-time { --ring-window-shadow: #c48165; }
 @media (min-width: 1000px) {
   #brain-ring .ring-timer { margin-inline-start: clamp(3.25rem, 6vw, 4.75rem); }
   #brain-ring .ring-summary { padding-inline-start: clamp(2rem, 5vw, 4rem); }
@@ -354,7 +359,16 @@
 #brain-ring .compact { min-width: 44px; padding: .4rem; }
 #brain-ring .match-count { margin-top: .6rem; }
 
-#brain-ring .feedback { margin-top: 1.1rem; padding: clamp(.9rem, 2vw, 1.3rem); background: var(--ring-wash); border-radius: .65rem; }
+#brain-ring :is(.feedback, .round-break) {
+  padding: clamp(.9rem, 2vw, 1.3rem);
+  background: var(--ring-wash);
+  border-radius: .65rem;
+}
+#brain-ring .round-break { display: grid; gap: 1rem; }
+#brain-ring .round-break-scores { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin: 0; }
+#brain-ring .round-break-scores dd { margin: .2rem 0 0; font: 400 clamp(1.45rem, 3vw, 2rem)/1.1 var(--serif); }
+#brain-ring .round-break-note { color: var(--muted); font-size: .88rem; }
+#brain-ring .feedback { margin-top: 1.1rem; }
 #brain-ring .feedback > * + * { margin-top: .55rem; }
 #brain-ring .feedback .prose { white-space: pre-line; overflow-wrap: anywhere; }
 #brain-ring .point { font: 650 .83rem/1 var(--sans); color: var(--copper); margin-left: .7rem; }

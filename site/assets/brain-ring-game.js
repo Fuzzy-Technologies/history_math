@@ -126,12 +126,22 @@ export function createGame(bank, pilot, options, {clock = () => performance.now(
   let deadline = null;
   let last = null;
   const currentQuestion = () => schedule[index].question;
+  const nextStartsRound = () => schedule[index + 1]?.position === 1;
+
+  function resetDeadline() {
+    deadline = options.mode === 'timed' ? clock() + timeLimit : null;
+  }
 
   function startQuestion() {
     phase = 'answer';
     attempt = null;
     last = null;
-    deadline = options.mode === 'timed' ? clock() + timeLimit : null;
+    resetDeadline();
+  }
+
+  function nextQuestion() {
+    index += 1;
+    startQuestion();
   }
 
   function resolve(outcome) {
@@ -150,15 +160,16 @@ export function createGame(bank, pilot, options, {clock = () => performance.now(
   }
 
   function expire() {
-    if (phase !== 'answer' || remaining() !== 0) return false;
-    resolve('timeout');
+    if (remaining() !== 0) return false;
+    if (phase === 'intermission') nextQuestion();
+    else resolve('timeout');
     return true;
   }
 
   startQuestion();
   return {
     state: () => ({
-      ...schedule[index], index, phase, last, attempt,
+      ...schedule[index], index, phase, last, attempt, nextStartsRound: nextStartsRound(),
       timeLeft: remaining(),
       timeLimit,
       total: schedule.length,
@@ -168,31 +179,37 @@ export function createGame(bank, pilot, options, {clock = () => performance.now(
       mistakes: results.filter(({outcome}) => outcome !== 'correct'),
     }),
     submit(value) {
-      if (expire() || phase !== 'answer' || !hasAnswer(currentQuestion(), value)) return false;
+      if (phase !== 'answer' || expire() || !hasAnswer(currentQuestion(), value)) return false;
       attempt = value;
       resolve(correctAnswer(currentQuestion(), value) ? 'correct' : 'incorrect');
       return true;
     },
     skip() {
-      if (expire() || phase !== 'answer') return false;
+      if (phase !== 'answer' || expire()) return false;
       resolve('incorrect');
       return true;
     },
     ...(debug ? {
       debugAnswer(correct) {
-        if (expire() || phase !== 'answer' || typeof correct !== 'boolean') return false;
+        if (phase !== 'answer' || expire() || typeof correct !== 'boolean') return false;
         resolve(correct ? 'correct' : 'incorrect');
         return true;
       },
     } : {}),
     expire,
     advance() {
+      if (phase === 'intermission') {
+        nextQuestion();
+        return true;
+      }
       if (phase !== 'feedback') return false;
       if (index === schedule.length - 1) {
         phase = 'complete';
+      } else if (nextStartsRound()) {
+        phase = 'intermission';
+        resetDeadline();
       } else {
-        index += 1;
-        startQuestion();
+        nextQuestion();
       }
       return true;
     },

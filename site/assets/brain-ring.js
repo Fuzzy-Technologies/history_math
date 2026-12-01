@@ -27,6 +27,9 @@ const copy = {
     countPairs: (count, total) => `Собрано пар: ${count} из ${total}`,
     move: {up: (name) => `Поднять «${name}»`, down: (name) => `Опустить «${name}»`},
     submit: 'Ответить', skip: 'Пропустить', time: 'Осталось времени', next: 'Следующий вопрос', finish: 'К результатам',
+    roundComplete: (round) => `Раунд ${round} завершён`, roundResults: 'К итогам раунда',
+    roundScore: 'Очки за раунд', runningScore: 'Всего за игру', continueRound: 'Продолжить',
+    autoRound: 'Следующий раунд начнётся автоматически, когда истечёт время',
     answer: 'Правильный ответ', explanation: 'Пояснение',
     readMore: 'Почитать по теме', result: 'Игра завершена',
     scoreTotal: (points, total) => `${points} из ${total}`,
@@ -74,6 +77,9 @@ const copy = {
     countPairs: (count, total) => `Pairs matched: ${count} of ${total}`,
     move: {up: (name) => `Move “${name}” up`, down: (name) => `Move “${name}” down`},
     submit: 'Submit answer', skip: 'Skip', time: 'Time left', next: 'Next question', finish: 'View results',
+    roundComplete: (round) => `Round ${round} complete`, roundResults: 'View round results',
+    roundScore: 'Round score', runningScore: 'Total so far', continueRound: 'Continue',
+    autoRound: 'The next round starts when the timer runs out',
     answer: 'Correct answer', explanation: 'Explanation',
     readMore: 'Read more on this topic', result: 'Game complete',
     scoreTotal: (points, total) => `${points} of ${total}`,
@@ -314,7 +320,7 @@ function renderHud(state) {
     }
     timer.classList.toggle('urgent', frame.seconds <= 10);
   }
-  if (state.phase !== 'answer') {
+  if (state.phase === 'feedback') {
     display(state.last.timeLeft);
     return;
   }
@@ -322,7 +328,7 @@ function renderHud(state) {
   function tick() {
     const remaining = game.state().timeLeft;
     display(remaining);
-    if (remaining === 0 && game.expire()) renderGame();
+    if (remaining === 0 && game.expire()) renderGame(state.phase === 'intermission');
   }
   countdown = setInterval(tick, 100);
   tick();
@@ -763,6 +769,51 @@ function renderResult(showMistakes = false) {
   focus(title);
 }
 
+function advanceGame() {
+  if (game.advance()) renderGame(true);
+}
+
+function renderRoundBreak(panel, state) {
+  const title = heading('h1', t.roundComplete(state.round));
+  const header = element('div', 'ring-status-row');
+  header.append(title, gameTools(state));
+
+  const round = state.rounds[state.round - 1];
+  const totals = [[t.roundScore, round.points, round.total]];
+  if (state.round > 1) totals.push([t.runningScore, state.points, state.index + 1]);
+  const scores = element('dl', 'round-break-scores');
+  for (const [label, points, total] of totals) {
+    const score = element('div');
+    score.append(element('dt', 'field-label', label), element('dd', '', t.scoreTotal(points, total)));
+    scores.append(score);
+  }
+
+  const controls = element('div', 'actions');
+  controls.append(button(t.continueRound, advanceGame, 'ring-button primary'));
+  if (settings.mode === 'timed') controls.append(element('p', 'round-break-note', t.autoRound));
+  const card = element('section', 'round-break');
+  card.append(header, scores, controls);
+  panel.append(card);
+  return title;
+}
+
+function renderQuestion(panel, state) {
+  renderStatus(panel, state);
+  const title = heading('h1', state.question.prompt, 'question');
+  panel.append(element('p', 'topic', banks[language].topics[state.question.topic]), title);
+  if (state.phase === 'answer') {
+    renderAnswer(panel, state.question);
+    return title;
+  }
+  const feedback = element('section', 'feedback');
+  renderFeedback(feedback, state.last);
+  let label = state.nextStartsRound ? t.roundResults : t.next;
+  if (state.index + 1 === state.total) label = t.finish;
+  feedback.append(button(label, advanceGame, 'ring-button primary'));
+  panel.append(feedback);
+  return feedback.querySelector('h2');
+}
+
 function renderGame(scroll = false) {
   clearInterval(countdown);
   const state = game.state();
@@ -771,26 +822,11 @@ function renderGame(scroll = false) {
     return;
   }
   const panel = page();
-  renderStatus(panel, state);
-  const title = heading('h1', state.question.prompt, 'question');
-  panel.append(element('p', 'topic', banks[language].topics[state.question.topic]), title);
-  if (state.phase === 'answer') {
-    renderAnswer(panel, state.question);
-    renderHud(state);
-    if (scroll) hud.scrollIntoView({block: 'nearest'});
-    focus(title);
-  } else {
-    const feedback = element('section', 'feedback');
-    renderFeedback(feedback, state.last);
-    const label = state.index + 1 === state.total ? t.finish : t.next;
-    feedback.append(button(label, () => {
-      if (game.advance()) renderGame(true);
-    }, 'ring-button primary'));
-    panel.append(feedback);
-    renderHud(state);
-    focus(feedback.querySelector('h2'));
-    feedback.scrollIntoView({block: 'nearest'});
-  }
+  const title = state.phase === 'intermission' ? renderRoundBreak(panel, state) : renderQuestion(panel, state);
+  renderHud(state);
+  focus(title);
+  if (state.phase === 'feedback') title.parentElement.scrollIntoView({block: 'nearest'});
+  else if (scroll) hud.scrollIntoView({block: 'nearest'});
 }
 
 renderSettings();

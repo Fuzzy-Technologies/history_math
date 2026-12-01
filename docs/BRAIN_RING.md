@@ -22,6 +22,8 @@ Short input ignores capitalization and normalizes grouped digits, apostrophes, d
 
 Each round draws six unused source IDs and favors varied topics and formats. In timed mode, every question starts with the selected 30, 45 or 60 seconds. The default is 45 seconds. The countdown and the dial show the same remaining second and stop when the player submits an answer, skips the question or runs out of time. A skip uses the attempt, shows the correct answer and appears in the mistakes review. Practice uses the same questions without a timer.
 
+Between rounds, the results panel shows the score for the completed round and the running total from the second round onward. Continue starts the next round early. In timed mode, the next round also starts automatically after a fresh countdown of the selected duration.
+
 The total score determines the result card. Scores in the encouragement range receive the encouragement card alone.
 
 | Result                        | One round | Two rounds | Three rounds |
