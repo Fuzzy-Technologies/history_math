@@ -42,6 +42,8 @@ jobs:
         run: npm ci
       - name: Validate article sources and reading assets
         timeout-minutes: 5
+        env:
+          IMAGE_BASE_SHA: ${{ github.event.before }}
         run: |
           python3 tools/markdown_tables.py
           python3 tools/image_assets.py

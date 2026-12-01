@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "python3 tools/image_assets.py && python3 tools/pdf_mastheads.py && python3 -m unittest discover -s tests -p '*_test.py' && node --test tests/*.test.js tests/*.test.mjs",
+    "test": "python3 tools/image_assets.py && python3 tools/pdf_mastheads.py && npm run test:source",
+    "test:source": "python3 -m unittest discover -s tests -p '*_test.py' && node --test tests/*.test.js tests/*.test.mjs",
     "check:articles": "node scripts/check-articles.mjs",
     "test:browser": "node -e \"console.log('Browser regression tests are paused.')\"",
     "format:markdown": "python3 tools/markdown_tables.py --write",

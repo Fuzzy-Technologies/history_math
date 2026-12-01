@@ -10,6 +10,7 @@ import hashlib
 import io
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -202,21 +203,28 @@ def generate(article_id=None):
         target.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def validate():
+def validate(changed=None):
+    if changed == set():
+        return
     manifest = inventory()
     external = {path for path, entry in manifest.items() if external_original(entry, path)}
     local = {url(p) for p in originals()}
     assert set(manifest) == local | external, "Image inventory changed; regenerate assets"
     for original, entry in manifest.items():
+        variants = entry["variants"]
+        if changed is not None and original not in changed and not any(item["path"] in changed for item in variants):
+            continue
         target = SITE / original.lstrip("/")
         if original in external:
             validate_external_previews(entry)
-        if target.exists():
+        if target.exists() and (changed is None or original in changed):
             assert target.resolve().is_relative_to(SITE.resolve()), f"Unsafe original: {original}"
             assert digest(target) == entry["sha256"], f"Stale preview: {original}"
             assert target.stat().st_size == entry["bytes"], f"Changed original size: {original}"
-        assert entry["variants"], f"Missing preview: {original}"
-        for variant in entry["variants"]:
+        assert variants, f"Missing preview: {original}"
+        for variant in variants:
+            if changed is not None and original not in changed and variant["path"] not in changed:
+                continue
             target = SITE / variant["path"].lstrip("/")
             assert target.resolve().is_relative_to(SITE.resolve())
             assert digest(target) == variant["sha256"], f"Changed derivative: {target}"
@@ -236,7 +244,10 @@ def validate():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true")
-    if parser.parse_args().write:
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true")
+    mode.add_argument("--paths-from-stdin", action="store_true")
+    args = parser.parse_args()
+    if args.write:
         generate()
-    validate()
+    validate(set(json.load(sys.stdin)) if args.paths_from_stdin else None)

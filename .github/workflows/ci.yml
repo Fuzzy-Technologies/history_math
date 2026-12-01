@@ -40,7 +40,15 @@ jobs:
         env:
           PR_HEAD_REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: node scripts/check-articles.mjs --source-only
+          IMAGE_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          IMAGE_MERGE_SHA: ${{ github.event_name == 'pull_request' && github.sha || '' }}
+          VERIFY_IMAGE_BYTES: 'true'
+        run: |
+          if [[ "$IMAGE_BASE_SHA" =~ ^[a-f0-9]{40}$ && ! "$IMAGE_BASE_SHA" =~ ^0+$ ]]; then
+            git fetch --no-tags --filter=blob:none --depth=2 origin "${IMAGE_MERGE_SHA:-$IMAGE_BASE_SHA}" ||
+              echo "Image comparison fetch failed; the checker will use the complete inventory if needed."
+          fi
+          node scripts/check-articles.mjs --source-only
       - name: Save compact article reports
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -77,10 +85,8 @@ jobs:
             git fetch --no-tags --depth=1 origin "$PLAN_BASE_SHA"
           fi
           node scripts/publication-plan.mjs --base "${PLAN_BASE_SHA:-unavailable}"
-      - name: Validate image assets and PDF mastheads
-        run: |
-          python3 tools/image_assets.py
-          python3 tools/pdf_mastheads.py
+      - name: Validate PDF mastheads
+        run: python3 tools/pdf_mastheads.py
       - uses: ruby/setup-ruby@14594264cd68ce8a2345dd349bc3d138a4ef85c8 # v1.327.0
         if: steps.plan.outputs.full_checks == 'true'
         with:
@@ -92,7 +98,7 @@ jobs:
       - name: Validate source contracts, privacy boundary and workflow guards
         if: steps.plan.outputs.full_checks == 'true'
         run: |
-          npm test
+          npm run test:source
           bundle exec ruby tests/topics_test.rb
           bundle exec ruby tests/catalog_pages_test.rb
           bundle exec ruby tests/article_pdf_names_test.rb

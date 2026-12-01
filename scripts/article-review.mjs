@@ -6,10 +6,9 @@ import {updateAssetDigest, imageInventory} from './external-originals.mjs';
 import {validQuestionLocalizations, hasQuestionTranslation} from './editorial-question-messages.mjs';
 
 // Approval covers the public Markdown and the exact bytes of its selected assets.
-export function packageDigest(text, data, root) {
+export function packageDigest(text, data, root, inventory) {
   const hash = createHash('sha256').update(text.replace(/\r\n/g, '\n'));
   const paths = [...new Set([...(data.figures ?? []).map(x => x.path), ...['preview_image', 'cover_image', 'hero_image'].map(key => data[key]).filter(Boolean)])].sort();
-  let inventory;
   for (const path of paths) {
     if (!/^\/assets\/images\/[a-z0-9-]+\/[A-Za-z0-9._-]+$/.test(path)) throw new Error('Invalid review asset path');
     if (!existsSync(resolve(root, 'site', '.' + path))) inventory ??= imageInventory(root);
@@ -18,7 +17,7 @@ export function packageDigest(text, data, root) {
   return hash.digest('hex');
 }
 
-export function checkReview(text, data, root, language) {
+export function checkReview(text, data, root, language, {verifyBytes = true, inventory} = {}) {
   const file = `reviews/${data.article_id}.json`;
   const findings = [];
   const fail = detail => findings.push({code: 'HM_REVIEW', severity: 'error', file, detail});
@@ -49,8 +48,10 @@ export function checkReview(text, data, root, language) {
     const date = new Date(approval.date);
     if (approval.status !== 'approved' || typeof approval.reviewed_by !== 'string' || !approval.reviewed_by.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(approval.date ?? '') || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== approval.date) fail('Publication requires a named editorial approval and valid date');
     if (review.questions.some(x => x.blocking && x.state === 'open')) fail('Publication has open blocking questions');
-    try { if (approval.package_sha256 !== packageDigest(text, data, root)) fail('Approval does not match the current text and images'); }
-    catch (error) { fail(error.message); }
+    if (verifyBytes) {
+      try { if (approval.package_sha256 !== packageDigest(text, data, root, inventory)) fail('Approval does not match the current text and images'); }
+      catch (error) { fail(error.message); }
+    }
   }
   return findings;
 }
