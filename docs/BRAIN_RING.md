@@ -48,9 +48,9 @@ The total score determines the result card. Scores in the encouragement range re
 
 The results show individual round scores. A topic distinction requires two or more correct answers in that topic and at least 75% accuracy. The card's comic uses an illustrated character for the rank and a prop from the distinction or the player's strongest correct topic. The card labels the prop with the distinction name or the player's best topic. The portraits are fictional figures drawn in the journal's engraving style.
 
-The card starts with «Игрок» or “Gamer” and inherits the current journal theme. Players can edit the name and choose Parchment, Indigo or Night. **Download** saves the image as a PNG. **Share card** and the social buttons open the system picker with the current image and a generated caption that includes the score, any rank and topic, and the direct game URL. The receiving app controls how it imports the image and caption.
+The card starts with «Игрок» or “Gamer” and inherits the current journal theme. Players can edit the name and choose Parchment, Indigo or Night. **Download** saves the image as a PNG. **Share card** opens the system picker with the current image and a generated caption that includes the score, any rank and topic, and the direct game URL. The receiving app controls how it imports the image and caption.
 
-The Russian banner uses the owner-supplied illustration. The English cover localizes the two title lines and preserves the surrounding artwork. The card renderer loads the original journal PNG in the corresponding language and scales it directly to the canvas. The original cover is available through the journal image viewer. The page loads a local WebP preview. Social icons come from Simple Icons 16.39.0.
+The Russian banner uses the owner-supplied illustration. The English cover localizes the two title lines and preserves the surrounding artwork. The card renderer loads the original journal PNG in the corresponding language and scales it directly to the canvas. The original cover is available through the journal image viewer. The page loads a local WebP preview.
 
 Run `node --test tests/brain-ring*.test.mjs` to exercise both languages, all modes and rounds, answer handling and award thresholds.
 

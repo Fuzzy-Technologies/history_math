@@ -31,17 +31,6 @@ export function recipientName(value) {
     .slice(0, 60).join('');
 }
 
-export function socialShareLinks(url, text) {
-  return [
-    ['Telegram', 'telegram.svg', 'https://t.me/share/url', {url, text}],
-    ['ВКонтакте', 'vk.svg', 'https://vk.com/share.php', {url, title: text}],
-    ['WhatsApp', 'whatsapp.svg', 'https://api.whatsapp.com/send', {text: `${text}\n${url}`}],
-    ['Facebook', 'facebook.svg', 'https://www.facebook.com/sharer/sharer.php', {u: url}],
-  ].map(([name, icon, endpoint, fields]) => ({
-    name, icon, href: `${endpoint}?${new URLSearchParams(fields)}`,
-  }));
-}
-
 function fitLine(context, label, x, y, width, maxSize, font = 'Georgia, serif') {
   let size = maxSize;
   context.font = `${size}px ${font}`;

@@ -40,8 +40,7 @@ const assetImages = Object.fromEntries(await Promise.all([
   'brain-ring/logo-small.webp', 'brain-ring/Brain-ring-5.png', 'brain-ring/logo-en-small.webp',
   'brain-ring/Brain-ring-5-en.png', 'brain-ring/journal-ru.webp',
   'brain-ring/journal-en.webp',
-  'images/favicon-m2.svg', 'brain-ring/telegram.svg', 'brain-ring/vk.svg',
-  'brain-ring/whatsapp.svg', 'brain-ring/facebook.svg',
+  'images/favicon-m2.svg',
 ].map(async name => [name, await imageURL(name)])));
 
 const awardFiles = await readdir(new URL('assets/brain-ring/awards/', source));
@@ -83,10 +82,8 @@ for (const locale of ['ru', 'en']) {
     .replace(/data-award-logo="[^"]*"/, () => `data-award-logo="${awardLogo}"`)
     .replace(/((?:src|href|data-original)=")(?:https:\/\/history-math\.org)?(?:\/history_math)?\/assets\/([^"?]+)(?:\?[^"]*)?"/g,
       (whole, start, name) => assetImages[name] ? `${start}${assetImages[name]}"` : whole)
-    .replace('id="brain-ring"', () => {
-      const icons = ['telegram', 'vk', 'whatsapp', 'facebook'].map(icon => `data-${icon}-icon="${assetImages[`brain-ring/${icon}.svg`]}"`);
-      return `id="brain-ring" data-portable="true" data-embedded-award-art='${JSON.stringify(embeddedAwardArt)}' ${icons.join(' ')}`;
-    });
+    .replace('id="brain-ring"', () =>
+      `id="brain-ring" data-portable="true" data-embedded-award-art='${JSON.stringify(embeddedAwardArt)}'`);
   await writeFile(resolve(output, slug), html);
   console.log(resolve(output, slug));
 }

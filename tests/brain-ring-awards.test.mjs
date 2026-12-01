@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {awardFor, clockDisplay, recipientName, socialShareLinks} from '../site/assets/brain-ring-awards.js';
+import {awardFor, clockDisplay, recipientName} from '../site/assets/brain-ring-awards.js';
 import {summarizeRounds, summarizeTopics} from '../site/assets/brain-ring-game.js';
 
 test('the encouragement card and six ranks cover all scores in one, two, and three rounds', () => {
@@ -75,17 +75,10 @@ test('the dial and the countdown share the same rounded second', () => {
   assert.deepEqual(clockDisplay(0), {seconds:0, angle:0, text:'0:00'});
 });
 
-test('recipient names reject markup and social URLs delimit text and link parameters', () => {
+test('recipient names normalize whitespace and reject markup', () => {
   assert.equal(recipientName('  Тим\u202eур  Иванов  '), 'Тимур Иванов');
   assert.equal(recipientName('A'.repeat(65)).length, 60);
   assert.equal(recipientName('Tim & Alina'), 'Tim & Alina');
   assert.equal(recipientName('<script>alert(111);</script>'), null);
   assert.equal(recipientName('<b>Tim</b> & Alina'), null);
-  const url = 'https://history-math.org/ru/brain-ring/';
-  const text = 'Брейн-ринг & 4/6';
-  const [telegram, vk, whatsapp, facebook] = socialShareLinks(url, text).map(({href}) => new URL(href));
-  assert.equal(telegram.searchParams.get('text'), text);
-  assert.equal(vk.searchParams.get('url'), url);
-  assert.equal(whatsapp.searchParams.get('text'), text + '\n' + url);
-  assert.equal(facebook.searchParams.get('u'), url);
 });

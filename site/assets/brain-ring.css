@@ -450,24 +450,8 @@
 #brain-ring .award { margin-top: .6rem; }
 #brain-ring .award-preview { display: block; width: 100%; height: auto; border-radius: .35rem; }
 #brain-ring .award-settings { display: grid; gap: 1rem; }
-#brain-ring :is(.award-controls, .share-links, .actions) { display: flex; align-items: center; gap: .4rem .7rem; flex-wrap: wrap; }
+#brain-ring :is(.award-controls, .actions) { display: flex; align-items: center; gap: .4rem .7rem; flex-wrap: wrap; }
 #brain-ring .award-controls { margin-top: .35rem; }
-#brain-ring .share-links { gap: .2rem; }
-#brain-ring .share-icon {
-  display: inline-grid;
-  place-items: center;
-  min-width: 42px;
-  min-height: 42px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-}
-#brain-ring .share-icon:hover:not(:disabled) { background: var(--tint); }
-#brain-ring .share-icon:disabled { opacity: .55; cursor: default; }
-#brain-ring .share-icon img { filter: var(--ring-icon-filter, none); }
-:root[data-theme="dark"] #brain-ring { --ring-icon-filter: invert(91%) sepia(21%); }
 #brain-ring .share-status { color: var(--muted); font-size: .85rem; }
 #brain-ring .result-actions { justify-content: flex-end; margin-top: 1.3rem; }
 

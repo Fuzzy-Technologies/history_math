@@ -1,5 +1,5 @@
 import {answerTimes, assignPair, createGame, decodeBrainRingData, defaultAnswerTime, hasAnswer, initialOrder, levels, moveItem, questionsPerRound, shuffle} from './brain-ring-game.js';
-import {awardFor, cardPNG, cardStyles, drawAwardCard, clockDisplay, recipientName, socialShareLinks} from './brain-ring-awards.js';
+import {awardFor, cardPNG, cardStyles, drawAwardCard, clockDisplay, recipientName} from './brain-ring-awards.js';
 
 const copy = {
   ru: {
@@ -658,24 +658,6 @@ function renderAward(panel, state, {rank, illustrationTopic}, {topicName, topicL
     }
   }
   const shareCard = button(t.shareImage, sharePhoto, 'ring-button primary');
-  const shareLinks = element('div', 'share-links');
-  shareLinks.setAttribute('role', 'group');
-  shareLinks.setAttribute('aria-label', t.shareImage);
-  const shareButtons = [shareCard];
-  for (const {name, icon} of socialShareLinks(url, shareText)) {
-    const control = button(undefined, sharePhoto, 'share-icon');
-    control.title = `${t.shareImage} · ${name}`;
-    control.setAttribute('aria-label', control.title);
-    const img = element('img');
-    img.src = root.dataset[icon.replace('.svg', 'Icon')]
-      || new URL(icon, new URL(root.dataset.shareIcons, document.baseURI)).href;
-    img.alt = '';
-    img.width = 19;
-    img.height = 19;
-    control.append(img);
-    shareButtons.push(control);
-    shareLinks.append(control);
-  }
 
   const name = element('label', 'field');
   const input = element('input', 'text-input');
@@ -699,9 +681,9 @@ function renderAward(panel, state, {rank, illustrationTopic}, {topicName, topicL
   });
   name.append(element('span', 'field-label', t.name), input, nameError);
   download.disabled = true;
-  for (const control of shareButtons) control.disabled = true;
+  shareCard.disabled = true;
   const controls = element('div', 'award-controls');
-  controls.append(shareCard, download, shareLinks);
+  controls.append(shareCard, download);
   picture.append(canvas, controls, note);
   editor.append(name,
     segmentedChoices('card-style', t.appearance, Object.keys(cardStyles).map(key => [key, t.styles[key]]),
@@ -722,7 +704,7 @@ function renderAward(panel, state, {rank, illustrationTopic}, {topicName, topicL
     art.prop = prop;
     draw();
     download.disabled = false;
-    for (const control of shareButtons) control.disabled = false;
+    shareCard.disabled = false;
   });
 }
 
