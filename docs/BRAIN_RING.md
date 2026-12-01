@@ -50,7 +50,7 @@ The results show individual round scores. A topic distinction requires two or mo
 
 The card starts with «Игрок» or “Gamer” and inherits the current journal theme. Players can edit the name and choose Parchment, Indigo or Night. **Download** saves the image as a PNG. **Share card** opens the system picker with the current image and a generated caption that includes the score, any rank and topic, and the direct game URL. The receiving app controls how it imports the image and caption.
 
-The Russian banner uses the owner-supplied illustration. The English cover localizes the two title lines and preserves the surrounding artwork. The card renderer loads the original journal PNG in the corresponding language and scales it directly to the canvas. The original cover is available through the journal image viewer. The page loads a local WebP preview.
+The Russian banner uses the owner-supplied illustration. The English cover localizes the two title lines and preserves the surrounding artwork. The card renderer uses the published journal logo in the corresponding language. The offline preview embeds the same image. The original cover is available through the journal image viewer. The page loads a local WebP preview.
 
 Run `node --test tests/brain-ring*.test.mjs` to exercise both languages, all modes and rounds, answer handling and award thresholds.
 

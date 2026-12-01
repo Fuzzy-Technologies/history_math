@@ -97,7 +97,7 @@ class ProductionDomainTest < Minitest::Test
           assert_includes game, %(alt="#{cover_title}")
           assert File.exist?(File.join(site.dest, "assets/brain-ring/#{cover}"))
           assert File.exist?(File.join(site.dest, "assets/brain-ring/#{preview}.webp"))
-          logo = lang == "en" ? "Math-with-Mansur-logo.png" : "Math-with-Mansur-logo-ru.png"
+          logo = lang == "en" ? "Math-with-Mansur-logo.svg" : "Math-with-Mansur-logo-ru.svg"
           assert_includes game, %(data-award-logo="#{base}/assets/images/#{logo}")
           assert File.exist?(File.join(site.dest, "assets/images/#{logo}"))
           assert_includes game, %(data-award-art-base="#{base}/assets/brain-ring/awards/")
