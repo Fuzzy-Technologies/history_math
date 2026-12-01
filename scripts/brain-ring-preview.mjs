@@ -61,7 +61,7 @@ for (const [name, locale] of [['Math-with-Mansur-logo-ru.png', 'ru'], ['Math-wit
 await mkdir(output, {recursive: true});
 for (const locale of ['ru', 'en']) {
   const page = locale === 'ru' ? 'ru/brain-ring/index.html' : 'brain-ring/index.html';
-  const awardLogo = await imageURL(locale === 'ru' ? 'images/Math-with-Mansur-logo-ru.png' : 'images/Math-with-Mansur-logo.png');
+  const awardLogo = await imageURL(locale === 'ru' ? 'images/Math-with-Mansur-logo-ru.svg' : 'images/Math-with-Mansur-logo.svg');
   let html = await readFile(resolve(site, page), 'utf8');
   if (!html.includes('id="brain-ring"') || !html.includes('class="theme-toggle"') || !html.includes('id="image-viewer"')) {
     throw new Error(`Missing game or journal shell in ${page}`);

@@ -56,7 +56,7 @@ class PageParser(HTMLParser):
             self.externalAnchors.append((attributes["href"], language))
         if attributes.get("id"):
             self.ids.add(attributes["id"])
-        for name in ("href", "src", "poster", "data-original"):
+        for name in ("href", "src", "poster", "data-original", "data-award-logo"):
             if attributes.get(name):
                 self.links.append(attributes[name])
         if tag == "img" and attributes.get("srcset"):
