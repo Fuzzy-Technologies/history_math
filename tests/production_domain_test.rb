@@ -78,7 +78,8 @@ class ProductionDomainTest < Minitest::Test
           game = File.read(File.join(site.dest, game_route, "index.html"))
           assert_includes game, %(<html lang="#{lang}">)
           assert_includes game, %(<link rel="canonical" href="#{origin}#{base}#{game_route}">)
-          assert_includes game, %(hreflang="#{other_lang}" href="#{origin}#{base}#{other_lang == "ru" ? "/ru/brain-ring/" : "/brain-ring/"}")
+          expected_alternates = [["en", "#{origin}#{base}/brain-ring/"], ["ru", "#{origin}#{base}/ru/brain-ring/"]]
+          assert_equal expected_alternates, game.scan(%r{<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">}).sort
           assert_includes game, %(<meta name="robots" content="noindex, nofollow">)
           assert_includes game, %(<a class="brain-ring-nav-link" href="#{base}#{game_route}" aria-current="page">)
           nav_label = lang == "ru" ? "Брейн-ринг" : "Brain Ring"
