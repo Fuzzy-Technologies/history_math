@@ -1274,12 +1274,18 @@ questions:
     topic: history
     review_label: Round cake
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      Lillebror and Karlsson divide a round cake into four pieces with two perpendicular cuts. Karlsson takes a smallest piece and a largest piece. Who gets at least half the cake? Can you explain why?
+    format: single_choice
+    prompt: Lillebror and Karlsson divide a round cake into four pieces with two perpendicular cuts. Karlsson takes the smallest and largest pieces and gives the other two to Lillebror. Who is guaranteed at least half the cake?
     answer:
-      solution: Carlson. Make two more cuts, centrally symmetrical already made.
-    answer_text: Carlson. Make two more cuts, centrally symmetrical already made.
+      options:
+        - id: option-1
+          text: Karlsson
+        - id: option-2
+          text: Lillebror
+        - id: option-3
+          text: It depends on the positions of the cuts
+      correct: option-1
+    answer_text: Karlsson
     digest: |-
       Draw lines through the centre parallel to the two cuts and pair parts by reflection in those lines. The difference between the sums of the opposite pieces is four times the area in the rectangle between the centre and the cuts' intersection that lies inside the cake. The smallest and largest pieces together therefore make up at least half.
     links: []
@@ -1419,11 +1425,14 @@ questions:
     topic: algebra
     review_label: Number sequence
     difficulty: beginner
-    format: self_check
-    prompt: Continue the sequence of numbers 111, 213, 141, 516, 171, 819, 202, ...
+    format: short_input
+    prompt: What is the next number in the sequence 111, 213, 141, 516, 171, 819, 202, …?
     answer:
-      solution: 122, 232, …
-    answer_text: 122, 232, …
+      accepted:
+        - "122"
+        - one hundred and twenty-two
+        - one hundred twenty-two
+    answer_text: "122"
     digest: Write down the numbers 11, 12, 13, ... and divide the flow of numbers into threes. After 202, we get 122 and 232.
     links: []
   - id: br-2024-01-27-q01-en
@@ -1840,11 +1849,20 @@ questions:
     topic: language
     review_label: December’s name
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: December takes its name from Latin decem, meaning ten. Why is it the twelfth month today?
     answer:
-      solution: The New Year started on March 1st
-    answer_text: The New Year started on March 1st
+      options:
+        - id: option-1
+          text: In the old Roman calendar, March was counted as the first month
+        - id: option-2
+          text: In the old Roman calendar, September was counted as the first month
+        - id: option-3
+          text: December once lasted ten days
+        - id: option-4
+          text: Ten referred to the days until the winter solstice
+      correct: option-1
+    answer_text: In the old Roman calendar, March was counted as the first month
     digest: In the early Roman calendar, the sequence of months began with March, putting December in tenth place.
     links: []
   - id: br-2024-03-16-q01-en
@@ -3482,11 +3500,16 @@ questions:
     topic: history
     review_label: Einstein’s Nobel Prize
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      Einstein’s citation for the 1921 Nobel Prize in Physics singled out the law of the photoelectric effect. Which of his famous theories did the citation leave unmentioned?
+    format: short_input
+    prompt: Einstein’s citation for the 1921 Nobel Prize in Physics singled out the law of the photoelectric effect. Which of his famous theories did the citation leave unmentioned?
     answer:
-      solution: The theory of relativity
+      accepted:
+        - The theory of relativity
+        - Theory of relativity
+        - relativity
+        - special relativity
+        - general relativity
+        - Einstein’s theory of relativity
     answer_text: The theory of relativity
     digest: |-
       The citation mentions general contributions to theoretical physics and singles out the law of the photoelectric effect. It does not name relativity.
@@ -4056,11 +4079,17 @@ questions:
     topic: history
     review_label: Thai 555
     difficulty: beginner
-    format: self_check
+    format: short_input
     prompt: In Thai chat messages, 555 represents laughter. How does it sound when read aloud?
     answer:
-      solution: '"Ha-ha-ha." In Thai, the number 5 is pronounced “ha.”'
-    answer_text: '"Ha-ha-ha." In Thai, the number 5 is pronounced “ha.”'
+      accepted:
+        - Ha-ha-ha
+        - ha ha ha
+        - hahaha
+        - ha-ha
+        - haha
+        - ha, ha, ha
+    answer_text: Ha-ha-ha
     digest: The Thai word for five sounds like “ha”, so reading the three digits gives “ha ha ha”.
     links: []
   - id: br-2025-01-25-q01-en
@@ -4199,11 +4228,13 @@ questions:
     topic: history
     review_label: Lotto vocabulary
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      In Russian lotto, covering four numbers in a row is known as kvartira, also the Russian word for a flat. What Italian lottery term gave rise to this name?
+    format: short_input
+    prompt: In Russian lotto, covering four numbers in a row is known as kvartira, also the Russian word for a flat. What Italian lottery term gave rise to this name?
     answer:
-      solution: Quaterna
+      accepted:
+        - Quaterna
+        - a quaterna
+        - la quaterna
     answer_text: Quaterna
     digest: It comes from quaterna, a set of four numbers in the Italian lotto tradition.
     links:
@@ -4285,14 +4316,20 @@ questions:
     topic: measurement
     review_label: Old New Year
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      After Russia adopted the Gregorian calendar, 25 October in the old calendar corresponded to 7 November in the new one. Why, then, does New Year’s Day by the old calendar fall after New Year’s Day by the new one?
+    format: single_choice
+    prompt: After Russia adopted the Gregorian calendar, 25 October in the old calendar corresponded to 7 November in the new one. Why, then, does New Year’s Day by the old calendar fall after New Year’s Day by the new one?
     answer:
-      solution: |-
-        The postponement of all the current dates of 1918 by 13 days means that the duration of this year has decreased by 13 days. Therefore, in the new chronology, the new year 1919 (and all subsequent ones) came 13 days earlier than it was “in the old way”.
-    answer_text: |-
-      The postponement of all the current dates of 1918 by 13 days means that the duration of this year has decreased by 13 days. Therefore, in the new chronology, the new year 1919 (and all subsequent ones) came 13 days earlier than it was “in the old way”.
+      options:
+        - id: option-1
+          text: The Julian calendar is 13 days behind, so its 1 January falls on Gregorian 14 January
+        - id: option-2
+          text: The Gregorian calendar is 13 days behind, so its 1 January falls on Julian 14 January
+        - id: option-3
+          text: The Julian year begins in December
+        - id: option-4
+          text: The difference occurs only in leap years
+      correct: option-1
+    answer_text: The Julian calendar is 13 days behind, so its 1 January falls on Gregorian 14 January
     digest: |-
       The two calendars label the same day differently. In the twentieth and twenty-first centuries, 1 January in the Julian calendar corresponds to 14 January in the Gregorian calendar.
     links: []
@@ -4402,12 +4439,20 @@ questions:
     topic: history
     review_label: Clowns’ outfits
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      Three clowns, Bim, Bom and Bam, wear red, green and blue shirts, one of each colour. Their shoes also come in those three colours, one pair of each. Bim’s shirt and shoes match. Neither Bom’s shirt nor his shoes are red. Bam has green shoes and a shirt of a different colour. What does each clown wear?
+    format: single_choice
+    prompt: Three clowns, Bim, Bom and Bam, wear red, green and blue shirts, one of each colour. Their shoes also come in those three colours, one pair of each. Bim’s shirt and shoes match. Neither Bom’s shirt nor his shoes are red. Bam has green shoes and a shirt of a different colour. What colour is each clown’s shirt?
     answer:
-      solution: Bim wears red shoes and a red shirt. Bom wears blue shoes and a green shirt. Bam wears green shoes and a blue shirt.
-    answer_text: Bim wears red shoes and a red shirt. Bom wears blue shoes and a green shirt. Bam wears green shoes and a blue shirt.
+      options:
+        - id: option-1
+          text: Bim red, Bom green, Bam blue
+        - id: option-2
+          text: Bim red, Bom blue, Bam green
+        - id: option-3
+          text: Bim blue, Bom green, Bam red
+        - id: option-4
+          text: Bim green, Bom blue, Bam red
+      correct: option-1
+    answer_text: Bim red, Bom green, Bam blue
     digest: |-
       Bam has green shoes. Bohm's shoes aren't red, so they're blue. Bimu is left with red shoes and a red shirt. Of the remaining shirts, Bamu is not allowed to wear green.
     links: []
@@ -4507,14 +4552,20 @@ questions:
     topic: logic
     review_label: Hilbert’s lecture
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      In a story about David Hilbert, he announces a lecture on a proof of Fermat’s Last Theorem, then speaks on something else. What joke does he give as his reason?
+    format: single_choice
+    prompt: In a story about David Hilbert, he announces a lecture on a proof of Fermat’s Last Theorem, then speaks on something else. What joke does he give as his reason?
     answer:
-      solution: “If the plane had crashed, everyone would be sure that I had proved Fermat’s theorem, but I didn’t have time
-        to report it.”
-    answer_text: “If the plane had crashed, everyone would be sure that I had proved Fermat’s theorem, but I didn’t have time
-      to report it.”
+      options:
+        - id: option-1
+          text: If the plane had crashed, everyone would have assumed that the proof had died with him
+        - id: option-2
+          text: He wanted to see who had read his previous lecture
+        - id: option-3
+          text: He claimed another mathematician had been asked to prove it
+        - id: option-4
+          text: He joked that he had accidentally brought someone else’s notes
+      correct: option-1
+    answer_text: If the plane had crashed, everyone would have assumed that the proof had died with him
     digest: In the story, he says that if his plane had crashed, people could have believed he had found a proof and died before sharing it.
     links: []
   - id: br-2025-04-05-q01-en
@@ -4618,10 +4669,15 @@ questions:
     topic: history
     review_label: Geometry in 1826
     difficulty: beginner
-    format: self_check
+    format: short_input
     prompt: What new direction in geometry did Nikolai Lobachevsky present at Kazan University in 1826?
     answer:
-      solution: Non-Euclidean geometry
+      accepted:
+        - Non-Euclidean geometry
+        - non Euclidean geometry
+        - hyperbolic geometry
+        - Lobachevskian geometry
+        - Lobachevsky’s geometry
     answer_text: Non-Euclidean geometry
     digest: He presented work on the theory of parallels that led to his non-Euclidean geometry.
     links:
@@ -4653,10 +4709,15 @@ questions:
     topic: history
     review_label: Newton in 1666
     difficulty: beginner
-    format: self_check
+    format: short_input
     prompt: In 1666 Isaac Newton wrote an early account of a general method for studying quantities that change. What method was it?
     answer:
-      solution: Newton’s method of fluxions
+      accepted:
+        - Newton’s method of fluxions
+        - method of fluxions
+        - the method of fluxions
+        - fluxions
+        - fluxional calculus
     answer_text: Newton’s method of fluxions
     digest: It was Newton’s method of fluxions, an early form of differential calculus.
     links:
@@ -4688,10 +4749,16 @@ questions:
     topic: history
     review_label: Descartes in 1637
     difficulty: beginner
-    format: self_check
+    format: short_input
     prompt: Which work, published as an appendix to René Descartes’s Discourse on Method in 1637, helped establish analytic geometry?
     answer:
-      solution: La Géométrie
+      accepted:
+        - La Géométrie
+        - La Geometrie
+        - Geometry
+        - The Geometry
+        - Géométrie
+        - Geometrie
     answer_text: La Géométrie
     digest: In La Géométrie, Descartes showed how to use algebra to study geometric problems.
     links: []
@@ -4866,10 +4933,15 @@ questions:
     topic: history
     review_label: Medieval Latin phrase
     difficulty: beginner
-    format: self_check
+    format: short_input
     prompt: What does the Latin phrase Dixit Algorizmi, which opens a medieval text on Hindu–Arabic arithmetic, mean?
     answer:
-      solution: Algorizmi said
+      accepted:
+        - Algorizmi said
+        - Thus spoke Algorizmi
+        - Thus said Algorizmi
+        - Al-Khwarizmi said
+        - Al Khwarizmi said
     answer_text: Algorizmi said
     digest: Algorizmi is a Latin form of the name al-Khwarizmi. His name also gave rise to the word algorithm.
     links:
@@ -4936,10 +5008,15 @@ questions:
     topic: history
     review_label: Exclamation mark
     difficulty: intermediate
-    format: self_check
+    format: short_input
     prompt: In 1808 the French mathematician Christian Kramp used an exclamation mark as mathematical notation. What operation does n! denote?
     answer:
-      solution: Factorial
+      accepted:
+        - Factorial
+        - the factorial
+        - n factorial
+        - factorial of n
+        - n!
     answer_text: Factorial
     digest: The factorial n! is the product of the positive integers up to n. By convention, 0! = 1.
     links: []
@@ -5102,12 +5179,20 @@ questions:
     topic: geometry
     review_label: Old measurement terms
     difficulty: beginner
-    format: self_check
-    prompt: |-
-      The early eighteenth-century Russian textbook Geometriya praktika uses the terms distantsiya, superfittsiya and korpulentsiya. What quantities do these terms denote?
+    format: single_choice
+    prompt: The early eighteenth-century Russian textbook Geometriya praktika uses the terms distantsiya, superfittsiya and korpulentsiya. What quantities do these terms denote?
     answer:
-      solution: '"Distance", "area", "volume"'
-    answer_text: '"Distance", "area", "volume"'
+      options:
+        - id: option-1
+          text: Distance, area, volume
+        - id: option-2
+          text: Area, distance, volume
+        - id: option-3
+          text: Distance, volume, area
+        - id: option-4
+          text: Time, area, mass
+      correct: option-1
+    answer_text: Distance, area, volume
     digest: The three terms refer to distance, area and volume, respectively.
     links: []
   - id: br-2025-06-28-q01-en
@@ -5291,13 +5376,20 @@ questions:
     topic: geometry
     review_label: Reuleaux triangle
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: The Reuleaux triangle is a curve of constant width constructed from an equilateral triangle. What curves form its boundary?
     answer:
-      solution: |-
-        Arcs of three circles with centers at the vertices of a regular triangle and identical radii equal to the length of the side of the triangle
-    answer_text: |-
-      Arcs of three circles with centers at the vertices of a regular triangle and identical radii equal to the length of the side of the triangle
+      options:
+        - id: option-1
+          text: Circular arcs centred at the vertices of the original triangle
+        - id: option-2
+          text: Circular arcs centred at the side midpoints
+        - id: option-3
+          text: Elliptical arcs with foci at the vertices
+        - id: option-4
+          text: Straight segments rounded only near the vertices
+      correct: option-1
+    answer_text: Circular arcs centred at the vertices of the original triangle
     digest: The boundary consists of three circular arcs. Each is centred at one vertex of the equilateral triangle and joins the other two vertices.
     links: []
   - id: br-2025-07-12-q03-en
@@ -5356,13 +5448,20 @@ questions:
     topic: geometry
     review_label: Focusing waves
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: Some shock-wave lithotripters concentrate energy at a stone. What property of an ellipsoidal reflector makes this possible?
     answer:
-      solution: |-
-        On the optical-geometric properties of an ellipse, or ellipsoid of rotation. Optical property of the ellipse: if you place a point source of radiation ("bulb") in one of the foci of the ellipse and turn it on, the rays, reflected from the ellipse, will gather in the second focus. At the same time, all the rays will come to the second focus at the same time, since for each ray the length of the path traveled will be the same, by definition of the ellipse.
-    answer_text: |-
-      On the optical-geometric properties of an ellipse, or ellipsoid of rotation. Optical property of the ellipse: if you place a point source of radiation ("bulb") in one of the foci of the ellipse and turn it on, the rays, reflected from the ellipse, will gather in the second focus. At the same time, all the rays will come to the second focus at the same time, since for each ray the length of the path traveled will be the same, by definition of the ellipse.
+      options:
+        - id: option-1
+          text: Rays from one focus of an ellipse reflect towards its other focus
+        - id: option-2
+          text: Rays from the centre of an ellipse emerge parallel after reflection
+        - id: option-3
+          text: Rays from one focus reflect back to the same focus
+        - id: option-4
+          text: An ellipse scatters rays uniformly in all directions
+      correct: option-1
+    answer_text: Rays from one focus of an ellipse reflect towards its other focus
     digest: In the ideal model, waves emitted at one focus reflect to the other focus. The total path length is the same for all such reflected rays.
     links: []
   - id: br-2025-07-19-q03-en
@@ -5418,14 +5517,20 @@ questions:
     topic: history
     review_label: Dido’s legend
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      In the legend of Dido’s founding of Carthage, she was offered as much land as an oxhide could cover. How did she use the hide to claim a large area?
+    format: single_choice
+    prompt: In the legend of Dido’s founding of Carthage, she was offered as much land as an oxhide could cover. How did she use the hide to claim a large area?
     answer:
-      solution: |-
-        The legendary "Didona's Task." According to legend, a princess who fled the city of Tyre stopped on the shores of modern Tunisia and at a meeting with local leaders asked them to sell some land. Those "friendly" replied that Dido could take as much land as could be covered with the skin of the bull on which they were sitting. However, Didona cut the skin into thin straps, tied them and fenced a large area on the beach.
-    answer_text: |-
-      The legendary "Didona's Task." According to legend, a princess who fled the city of Tyre stopped on the shores of modern Tunisia and at a meeting with local leaders asked them to sell some land. Those "friendly" replied that Dido could take as much land as could be covered with the skin of the bull on which they were sitting. However, Didona cut the skin into thin straps, tied them and fenced a large area on the beach.
+      options:
+        - id: option-1
+          text: She cut the hide into narrow strips and used them as a boundary
+        - id: option-2
+          text: She folded the hide repeatedly to mark out a square
+        - id: option-3
+          text: She stretched the intact hide over four poles
+        - id: option-4
+          text: She traded the hide for a surveyor’s rope
+      correct: option-1
+    answer_text: She cut the hide into narrow strips and used them as a boundary
     digest: She cut it into narrow strips, joined them and used the resulting cord to enclose a piece of land.
     links: []
   - id: br-2025-08-02-q01-en
@@ -5552,11 +5657,19 @@ questions:
     topic: history
     review_label: Forty in legends
     difficulty: intermediate
-    format: self_check
+    format: short_input
     prompt: The biblical Flood and the tale of Ali Baba both feature the number forty. What broader idea can forty convey in traditional stories?
     answer:
-      solution: '"Forty" as "many" or "unit of measurement of greater discharge"'
-    answer_text: '"Forty" as "many" or "unit of measurement of greater discharge"'
+      accepted:
+        - Many
+        - a large number
+        - a large quantity
+        - a great many
+        - a lot
+        - a great number
+        - multitude
+        - a multitude
+    answer_text: Many
     digest: |-
       In such expressions, a number may convey the idea of a set or duration. For use in folklore, this is more important than accurate calculation.
     links: []
@@ -5683,11 +5796,19 @@ questions:
     topic: history
     review_label: Forty forties
     difficulty: intermediate
-    format: self_check
+    format: short_input
     prompt: A Russian song uses the idiom sorok sorokov, literally “forty forties”. What does the idiom convey?
     answer:
-      solution: Forty-forty about a very large amount of something.
-    answer_text: Forty-forty about a very large amount of something.
+      accepted:
+        - A very large number
+        - a large number
+        - very many
+        - many
+        - a lot
+        - a multitude
+        - a great many
+        - a huge number
+    answer_text: A very large number
     digest: It means a vast number. The idiom need not be read as the exact product 40 × 40.
     links: []
   - id: br-2025-10-04-q02-en
@@ -5698,11 +5819,17 @@ questions:
     topic: arithmetic
     review_label: Symbol for integers
     difficulty: intermediate
-    format: self_check
-    prompt: Why is ℤ a common symbol for the set of integers?
+    format: short_input
+    prompt: Which German word is the symbol ℤ for the integers associated with?
     answer:
-      solution: Z is the first letter of the German word "Zahl", the number
-    answer_text: Z is the first letter of the German word "Zahl", the number
+      accepted:
+        - Zahlen
+        - Zahl
+        - number
+        - numbers
+        - the German word Zahlen
+        - the German word Zahl
+    answer_text: Zahlen
     digest: The letter is associated with German Zahlen, meaning numbers.
     links: []
   - id: br-2025-10-04-q03-en
@@ -5833,11 +5960,20 @@ questions:
     topic: geometry
     review_label: Cubing a ball
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: Squaring the circle asks for a square with the same area as a given disk. How would you state the analogous problem for a cube and a ball?
     answer:
-      solution: Construct a cube whose volume equals that of a given ball
-    answer_text: Construct a cube whose volume equals that of a given ball
+      options:
+        - id: option-1
+          text: Construct a cube with the same volume as the given ball
+        - id: option-2
+          text: Construct a cube whose edge equals the radius of the ball
+        - id: option-3
+          text: Construct a cube with the same surface area as the sphere
+        - id: option-4
+          text: Construct a cube circumscribed about the sphere
+      correct: option-1
+    answer_text: Construct a cube with the same volume as the given ball
     digest: Find a cube with the same volume as a given ball.
     links: []
   - id: br-2025-10-18-q03-en
@@ -5916,14 +6052,20 @@ questions:
     topic: history
     review_label: A book genre
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      In his book Five-Minute Mathematics, Erhard Behrends describes Euclid’s Elements as a vast mathematical compendium. What is a compendium, and why is the term appropriate here?
+    format: single_choice
+    prompt: In his book Five-Minute Mathematics, Erhard Behrends describes Euclid’s Elements as a vast mathematical compendium. What is a compendium, and why is the term appropriate here?
     answer:
-      solution: |-
-        A compendium is a systematic, concise account of the main results or ideas of a subject. The Elements gathers the core results of classical geometry and arithmetic into a single work.
-    answer_text: |-
-      A compendium is a systematic, concise account of the main results or ideas of a subject. The Elements gathers the core results of classical geometry and arithmetic into a single work.
+      options:
+        - id: option-1
+          text: A concise, systematic account of the essentials of a subject
+        - id: option-2
+          text: A complete log of experiments
+        - id: option-3
+          text: A collection of scientists’ biographies
+        - id: option-4
+          text: A dictionary of synonyms for technical terms
+      correct: option-1
+    answer_text: A concise, systematic account of the essentials of a subject
     digest: |-
       The Compendium collects the main provisions of the subject in one abbreviated presentation. Thus Berends characterized the set of geometric and arithmetic knowledge in Euclid.
     links: []
@@ -5965,12 +6107,20 @@ questions:
     topic: combinatorics
     review_label: Dante’s sparks
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      In the Paradiso, Dante compares the number of sparks he sees to a count obtained by repeated doubling on a chessboard. Which legend is he alluding to?
+    format: single_choice
+    prompt: In the Paradiso, Dante compares the number of sparks he sees to a count obtained by repeated doubling on a chessboard. Which legend is he alluding to?
     answer:
-      solution: 'The Legend of the Chessboard: Rewarding the Inventor of Chess'
-    answer_text: 'The Legend of the Chessboard: Rewarding the Inventor of Chess'
+      options:
+        - id: option-1
+          text: The grains that double from square to square on a chessboard
+        - id: option-2
+          text: A traveller who measures a road in steps
+        - id: option-3
+          text: A king who divides a treasure among his heirs
+        - id: option-4
+          text: A sage who dissects a square into equal parts
+      correct: option-1
+    answer_text: The grains that double from square to square on a chessboard
     digest: In the familiar reward story, the inventor of chess asks for a grain of wheat on the first square, twice as many on the second, and so on.
     links:
       - title: The legend of the chessboard
@@ -6130,11 +6280,17 @@ questions:
     topic: history
     review_label: Film and Zeno
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      Film creates an impression of motion from a sequence of still frames. Which paradox of Zeno makes a similar contrast between motion and a succession of instants?
+    format: short_input
+    prompt: Film creates an impression of motion from a sequence of still frames. Which paradox of Zeno makes a similar contrast between motion and a succession of instants?
     answer:
-      solution: Zeno’s arrow paradox
+      accepted:
+        - Zeno’s arrow paradox
+        - the arrow paradox
+        - arrow paradox
+        - the flying arrow
+        - flying arrow
+        - Zeno’s paradox of the arrow
+        - the arrow
     answer_text: Zeno’s arrow paradox
     digest: It recalls the arrow paradox. Zeno asks how a flying arrow can move if, at each instant, it occupies a fixed position.
     links:
@@ -6236,10 +6392,14 @@ questions:
     topic: history
     review_label: Tolstoy’s studies
     difficulty: intermediate
-    format: self_check
+    format: short_input
     prompt: Leo Tolstoy was interested in mathematics as a young man. Which department did he initially enter at Kazan University?
     answer:
-      solution: Oriental languages
+      accepted:
+        - Oriental languages
+        - Eastern languages
+        - oriental studies
+        - eastern studies
     answer_text: Oriental languages
     digest: He first enrolled in Oriental languages.
     links:
@@ -6309,14 +6469,20 @@ questions:
     topic: geometry
     review_label: Spinoza’s Ethics
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      Spinoza organised his Ethics with definitions, axioms and demonstrations, in the manner of Euclid. What difficulty arises when this method is used to argue for philosophical claims?
+    format: single_choice
+    prompt: How does the structure of Spinoza’s Ethics resemble Euclid’s Elements?
     answer:
-      solution: |-
-        In Ethics there are axioms, theorems, lemmas, proofs, there is not only the spirit of the mathematical method. His axioms contain statements that cannot be called “unquestionable.”
-    answer_text: |-
-      In Ethics there are axioms, theorems, lemmas, proofs, there is not only the spirit of the mathematical method. His axioms contain statements that cannot be called “unquestionable.”
+      options:
+        - id: option-1
+          text: It uses definitions, axioms and propositions in the manner of geometric proofs
+        - id: option-2
+          text: It describes constructions with straightedge and compass
+        - id: option-3
+          text: It recounts the history of Greek mathematicians
+        - id: option-4
+          text: It supplies numerical examples for every claim
+      correct: option-1
+    answer_text: It uses definitions, axioms and propositions in the manner of geometric proofs
     digest: The conclusions depend on what is accepted as an axiom. In philosophy, a reader may dispute the assumptions even if the deductions follow.
     links: []
   - id: br-2025-12-20-q01-en
@@ -6688,14 +6854,17 @@ questions:
     topic: history
     review_label: Lotus-eaters
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      In a comparison sometimes attributed to Aristotle, the pleasures of mathematics are likened to the lotus of the lotus-eaters. Who are the lotus-eaters in Greek mythology?
+    format: short_input
+    prompt: In a comparison sometimes attributed to Aristotle, the pleasures of mathematics are likened to the lotus of the lotus-eaters. Who are the lotus-eaters in Greek mythology?
     answer:
-      solution: |-
-        Lotophagus (Greek: "eating lotuses") In mythology, a people who lived on an island in North Africa and were ruled by a lotus tree. In a figurative sense, “lotophagus” refers to people seeking oblivion.
-    answer_text: |-
-      Lotophagus (Greek: "eating lotuses") In mythology, a people who lived on an island in North Africa and were ruled by a lotus tree. In a figurative sense, “lotophagus” refers to people seeking oblivion.
+      accepted:
+        - Lotus-eaters
+        - the lotus-eaters
+        - lotus eaters
+        - Lotophagi
+        - the Lotophagi
+        - Lotophagoi
+    answer_text: Lotus-eaters
     digest: In the Odyssey, eating the lotus makes some of Odysseus’s companions forget their desire to return home.
     links: []
   - id: br-2026-02-07-q03-en
@@ -6959,12 +7128,20 @@ questions:
     topic: logic
     review_label: Professor’s family
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      The professor’s father’s son is talking to the professor’s son’s father. The professor takes no part in the conversation. Who is the professor, and how are the two speakers related to the professor?
+    format: single_choice
+    prompt: The professor’s father’s son is talking to the professor’s son’s father. The professor takes no part in the conversation. Who is the professor, and how are the two speakers related to the professor?
     answer:
-      solution: The professor is a woman. The first speaker is her brother and the second is the father of her son.
-    answer_text: The professor is a woman. The first speaker is her brother and the second is the father of her son.
+      options:
+        - id: option-1
+          text: A woman, her brother and the father of her son
+        - id: option-2
+          text: A man, his brother and his father
+        - id: option-3
+          text: A woman, her son and her brother
+        - id: option-4
+          text: A man, his son and the father of his son
+      correct: option-1
+    answer_text: A woman, her brother and the father of her son
     digest: |-
       With the supposed kinship in the mystery, the professor is a woman. Her brother and her son's father talk to each other, so she doesn't participate in the conversation herself.
     links: []
@@ -6976,14 +7153,26 @@ questions:
     topic: arithmetic
     review_label: Subtracting digit sums
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      Start with a positive integer and repeatedly subtract the sum of its digits. The result first reaches zero after eleven subtractions. What integers could you have started with?
+    format: short_input
+    prompt: Starting from a positive integer, repeatedly subtract the sum of its digits. The result first reaches zero after eleven subtractions. Give one possible starting number.
     answer:
-      solution: |-
-        Any number from 100 to 109 is suitable. Solution. The difference between the number and the sum of its numbers is divided by 9. So all the numbers we got were divisible by 9 (except maybe the original). Let's go from the end. In principle, zero is obtained from any single natural number after subtracting the sum of the digits from it. Of these, only 9 are divided into 9. So in the penultimate step, we had the number 9. But 9 can be obtained only from one number divisible by 9, from 18. And so on until we get to the number 81. Here the path is bifurcated - 81 can be obtained from both 90 and 99. Let's take the last step back (now divisibility by 9 is no longer important to us!) - 90 of any number can not be obtained, and for 99 there are as many as 10 possible predecessors: 100, 101, 102, ..., 109. Example of a computing chain: 0 < 9 < 18 < 27 < 36 < 45 < 54 < 63 < 72 < 81 < 99 < 100
-    answer_text: |-
-      Any number from 100 to 109 is suitable. Solution. The difference between the number and the sum of its numbers is divided by 9. So all the numbers we got were divisible by 9 (except maybe the original). Let's go from the end. In principle, zero is obtained from any single natural number after subtracting the sum of the digits from it. Of these, only 9 are divided into 9. So in the penultimate step, we had the number 9. But 9 can be obtained only from one number divisible by 9, from 18. And so on until we get to the number 81. Here the path is bifurcated - 81 can be obtained from both 90 and 99. Let's take the last step back (now divisibility by 9 is no longer important to us!) - 90 of any number can not be obtained, and for 99 there are as many as 10 possible predecessors: 100, 101, 102, ..., 109. Example of a computing chain: 0 < 9 < 18 < 27 < 36 < 45 < 54 < 63 < 72 < 81 < 99 < 100
+      accepted:
+        - 100–109
+        - 100-109
+        - 100 to 109
+        - from 100 to 109
+        - 100 through 109
+        - "100"
+        - "101"
+        - "102"
+        - "103"
+        - "104"
+        - "105"
+        - "106"
+        - "107"
+        - "108"
+        - "109"
+    answer_text: 100–109
     digest: |-
       A number and the sum of its digits have the same remainder modulo 9. Their difference is always a multiple of 9, so only the interval between the relevant consecutive multiples can lead to the stated result.
     links: []
@@ -7165,12 +7354,15 @@ questions:
     topic: history
     review_label: Chekhov’s phrase
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      In a satirical story by Anton Chekhov, a correspondent refuses to believe a scientific claim because he considers it impossible. Complete the circular argument: “It cannot be, because …”
+    format: short_input
+    prompt: "Complete the final word of the circular argument in Chekhov’s story: “It cannot be because it can … be.”"
     answer:
-      solution: “It can’t be because it can never be.”
-    answer_text: “It can’t be because it can never be.”
+      accepted:
+        - Never
+        - it can never be
+        - it can’t ever be
+        - it cannot ever be
+    answer_text: Never
     digest: |-
       "Never" completes the phrase of Chekhov's hero. The comic is that instead of an argument, it is a repetition of the statement itself.
     links: []
@@ -7312,13 +7504,16 @@ questions:
     topic: history
     review_label: Maths and philosophy
     difficulty: beginner
-    format: self_check
+    format: short_input
     prompt: One in ten mathematicians is a philosopher, and one in a hundred philosophers is a mathematician. Which group is larger?
     answer:
-      solution: |-
-        There are 10 mathematicians and 100 times more philosophers than people who are both mathematicians and philosophers. There are 10 times more philosophers than mathematicians.
-    answer_text: |-
-      There are 10 mathematicians and 100 times more philosophers than people who are both mathematicians and philosophers. There are 10 times more philosophers than mathematicians.
+      accepted:
+        - Philosophers
+        - more philosophers
+        - there are more philosophers
+        - ten times as many philosophers
+        - 10 times as many philosophers
+    answer_text: Philosophers
     digest: |-
       The same overlap is a tenth of the mathematicians and a hundredth of the philosophers. There are therefore ten times as many philosophers as mathematicians.
     links: []
@@ -7330,11 +7525,18 @@ questions:
     topic: arithmetic
     review_label: Time of day
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      A problem in Yefim Voytyakhovsky’s Course of Pure Mathematics asks for the time when two fifths of the time since midnight equals two thirds of the time remaining until noon. What time is it?
+    format: short_input
+    prompt: A problem in Yefim Voytyakhovsky’s Course of Pure Mathematics asks for the time when two fifths of the time since midnight equals two thirds of the time remaining until noon. What time is it?
     answer:
-      solution: 7:30 a.m.
+      accepted:
+        - 7:30 a.m.
+        - 7:30
+        - 07:30
+        - 7.30 am
+        - 7:30 am
+        - half past seven
+        - half-past seven
+        - seven thirty
     answer_text: 7:30 a.m.
     digest: Let t be the number of hours after midnight. Then (2/5)t = (2/3)(12 − t), giving t = 7.5, or 7:30 a.m.
     links: []
@@ -7366,11 +7568,20 @@ questions:
     topic: measurement
     review_label: Seafaring pipes
     difficulty: beginner
-    format: self_check
+    format: single_choice
     prompt: An account of Estonian seafaring describes the use of a “pipe” as an informal unit of distance. What did one pipe measure?
     answer:
-      solution: That's what they called the way a ship traveled at normal speed while a pipe full of tobacco was smoking.
-    answer_text: That's what they called the way a ship traveled at normal speed while a pipe full of tobacco was smoking.
+      options:
+        - id: option-1
+          text: The distance a ship sailed while one pipeful of tobacco was smoked
+        - id: option-2
+          text: The length of a smoking pipe
+        - id: option-3
+          text: The distance between two masts
+        - id: option-4
+          text: The distance smoke travelled from one pipe
+      correct: option-1
+    answer_text: The distance a ship sailed while one pipeful of tobacco was smoked
     digest: The distance was how far the ship sailed while a pipeful of tobacco burned.
     links: []
   - id: br-2026-04-18-q03-en
@@ -7381,14 +7592,20 @@ questions:
     topic: geometry
     review_label: Babylonian measures
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      An account of Babylonian land measurement gives a unit called a “well”, equivalent to eighteen fields. What practical feature of the land might explain the name?
+    format: single_choice
+    prompt: An account of Babylonian land measurement gives a unit called a “well”, equivalent to eighteen fields. What practical feature of the land might explain the name?
     answer:
-      solution: |-
-        The name of the measure “well” is explained by the fact that such a site was watered from a common well. It is possible that from one well it was possible to water a plot equal to 18 fields.
-    answer_text: |-
-      The name of the measure “well” is explained by the fact that such a site was watered from a common well. It is possible that from one well it was possible to water a plot equal to 18 fields.
+      options:
+        - id: option-1
+          text: Approximately the area that one well could irrigate
+        - id: option-2
+          text: The surface area taken up by one well
+        - id: option-3
+          text: The area measured by the circumference of a well
+        - id: option-4
+          text: An area where digging wells was forbidden
+      correct: option-1
+    answer_text: Approximately the area that one well could irrigate
     digest: |-
       This measure connects the area with a plot that can be irrigated from one well. According to the problem, it is 18 fields, or 1800 beds.
     links: []
@@ -7400,11 +7617,20 @@ questions:
     topic: history
     review_label: Livestock and money
     difficulty: intermediate
-    format: self_check
+    format: single_choice
     prompt: The Latin word for money, pecunia, is related to pecus, meaning cattle or livestock. What historical use of livestock explains the association?
     answer:
-      solution: In many countries, the role of the means of payment was played by livestock.
-    answer_text: In many countries, the role of the means of payment was played by livestock.
+      options:
+        - id: option-1
+          text: Livestock served as a means of exchange and payment
+        - id: option-2
+          text: Coins were typically made from horn
+        - id: option-3
+          text: Roman coins were accepted only at cattle markets
+        - id: option-4
+          text: Money was measured by the weight of one cow
+      correct: option-1
+    answer_text: Livestock served as a means of exchange and payment
     digest: Livestock was a form of wealth and could be used in payment.
     links: []
   - id: br-2026-04-25-q03-en
@@ -7432,14 +7658,18 @@ questions:
     topic: history
     review_label: Tunnel-digging moles
     difficulty: intermediate
-    format: self_check
-    prompt: |-
-      Two moles dig at different constant speeds but eat the same amount of food per hour. Which plan uses less food: have each dig half a tunnel, or start them from opposite ends and let them dig until they meet?
+    format: single_choice
+    prompt: "Two moles dig at different constant speeds but eat the same amount of food per hour. Which plan uses less food: have each dig half a tunnel, or start them from opposite ends and let them dig until they meet?"
     answer:
-      solution: |-
-        It'll be cheaper to work before the meeting. In this case, a fast mole will dig half the tunnel and some more. If a fast mole stops at half of the tunnel, it will be dug by a slow mole, it will have to be fed for longer.
-    answer_text: |-
-      It'll be cheaper to work before the meeting. In this case, a fast mole will dig half the tunnel and some more. If a fast mole stops at half of the tunnel, it will be dug by a slow mole, it will have to be fed for longer.
+      options:
+        - id: option-1
+          text: Start them at opposite ends and let them dig until they meet
+        - id: option-2
+          text: Have each dig an exact half of the tunnel
+        - id: option-3
+          text: Both plans use the same amount of food
+      correct: option-1
+    answer_text: Start them at opposite ends and let them dig until they meet
     digest: |-
       With the second plan, the faster mole digs more than half, and the slower mole stops sooner. The total digging time, and therefore the food required, is smaller.
     links: []
@@ -9542,10 +9772,15 @@ questions:
     topic: combinatorics
     review_label: Chess knight
     difficulty: beginner
-    format: self_check
+    format: short_input
     prompt: What is the name of the chess puzzle in which a knight visits every square of the board exactly once?
     answer:
-      solution: The knight’s tour
+      accepted:
+        - The knight’s tour
+        - knight’s tour
+        - knights tour
+        - knight tour
+        - a knight’s tour
     answer_text: The knight’s tour
     digest: This is the knight’s tour. It can be modelled as a path through the vertices of a graph whose edges are legal knight moves.
     links:

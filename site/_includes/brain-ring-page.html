@@ -34,5 +34,5 @@
     <noscript>{% if page.lang == 'ru' %}Для игры нужен JavaScript.{% else %}JavaScript is required to play.{% endif %}</noscript>
   </section>
 </section>
-<script id="brain-ring-data" type="application/json">{% include brain-ring-pilot-data.html %}</script>
+<script id="brain-ring-data" type="application/octet-stream">{{ site.data.brain_ring[page.lang] | brain_ring_data }}</script>
 <script type="module" src="{{ '/assets/brain-ring.js' | relative_url }}?v={{ asset_version }}"></script>

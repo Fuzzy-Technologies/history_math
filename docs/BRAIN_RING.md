@@ -4,7 +4,9 @@ During testing, open the game directly at `/ru/brain-ring/` or `/brain-ring/`. T
 
 ## Editing questions
 
-Edit `site/_data/brain_ring/ru.yaml` and `en.yaml` in a text editor. Keep `source_id` stable across editions and formulations. Use the same difficulty in both editions for a shared source question. The level lists in `pilot.yaml` select questions and order the tiers. The English edition skips IDs absent from its bank. Questions left out of the pilot remain in YAML for editorial work, including those still awaiting answer choices.
+Edit `site/_data/brain_ring/ru.yaml` and `en.yaml` in a text editor. Keep `source_id` stable across editions and formulations. Use the same difficulty in both editions for a shared source question. Each locale draws from its entire bank using the question's difficulty.
+
+The page embeds the corresponding bank as masked UTF-8 bytes encoded in Base64. The browser decodes it locally for play and feedback. The mask is public and the source YAML remains public.
 
 | Field                                         | Use                                                                                                                                                  |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -20,7 +22,7 @@ Short input ignores capitalization and normalizes grouped digits, apostrophes, d
 
 ## Game and cards
 
-Each round draws six unused source IDs and favors varied topics and formats. In timed mode, every question starts with the selected 30, 45 or 60 seconds. The default is 45 seconds. The countdown and the dial show the same remaining second and stop when the player submits an answer, skips the question or runs out of time. A skip uses the attempt, shows the correct answer and appears in the mistakes review. Practice uses the same questions without a timer.
+Each round draws six unused source IDs and favors varied topics and formats. If there are too few expert questions for the remaining expert rounds, each expert round can use up to two intermediate questions. In timed mode, every question starts with the selected 30, 45 or 60 seconds. The default is 45 seconds. The countdown and the dial show the same remaining second and stop when the player submits an answer, skips the question or runs out of time. A skip uses the attempt, shows the correct answer and appears in the mistakes review. Practice uses the same questions without a timer.
 
 Between rounds, the results panel shows the score for the completed round and the running total from the second round onward. Continue starts the next round early. In timed mode, the next round also starts automatically after a fresh countdown of the selected duration.
 

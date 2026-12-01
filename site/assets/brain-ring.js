@@ -1,4 +1,4 @@
-import {answerTimes, assignPair, createGame, defaultAnswerTime, hasAnswer, initialOrder, levels, moveItem, shuffle} from './brain-ring-game.js';
+import {answerTimes, assignPair, createGame, decodeBrainRingData, defaultAnswerTime, hasAnswer, initialOrder, levels, moveItem, questionsPerRound, shuffle} from './brain-ring-game.js';
 import {awardFor, cardPNG, cardStyles, drawAwardCard, clockDisplay, recipientName, socialShareLinks} from './brain-ring-awards.js';
 
 const copy = {
@@ -105,7 +105,7 @@ const copy = {
 };
 
 const root = document.querySelector('#brain-ring');
-const {banks, pilot} = JSON.parse(document.querySelector('#brain-ring-data').textContent);
+const bank = decodeBrainRingData(document.querySelector('#brain-ring-data').textContent);
 
 const language = root.dataset.language;
 const t = copy[language];
@@ -242,7 +242,7 @@ function renderSettings(shouldFocus = false) {
   fields.append(modes, row, element('p', 'rules', t.rules), start);
   fields.addEventListener('submit', (event) => {
     event.preventDefault();
-    game = createGame(banks[language], pilot, settings, {debug});
+    game = createGame(bank, settings, {debug});
     renderGame(true);
   });
   panel.append(element('p', 'intro setup-intro', t.intro), fields);
@@ -258,9 +258,9 @@ function renderStatus(panel, state) {
   header.append(row, gameTools(state));
   panel.append(header);
 
-  const progress = element('div', 'progress-label', t.question(state.position, pilot.questions_per_round));
+  const progress = element('div', 'progress-label', t.question(state.position, questionsPerRound));
   const bar = element('progress', 'round-progress');
-  bar.max = pilot.questions_per_round;
+  bar.max = questionsPerRound;
   bar.value = state.position - (state.phase === 'answer' ? 1 : 0);
   bar.setAttribute('aria-label', progress.textContent);
   panel.append(progress, bar);
@@ -277,14 +277,14 @@ function gameTools(state) {
   return tools;
 }
 
-function clockDigit(digit, previous) {
-  const text = element('span', '', digit);
-  if (!previous || previous === digit) return text;
+function rollSeconds(slot, digit, previous) {
   const reel = element('span', 'ring-digit-reel');
-  reel.append(text, element('span', '', previous));
-  const slot = element('span', 'ring-digit-slot');
-  slot.append(reel);
-  return slot;
+  reel.append(element('span', '', digit));
+  if (previous !== undefined) {
+    reel.append(element('span', '', previous));
+    reel.classList.add('rolling');
+  }
+  slot.replaceChildren(reel);
 }
 
 function renderHud(state) {
@@ -305,6 +305,11 @@ function renderHud(state) {
   }
   const hand = element('span', 'ring-hand');
   const value = element('span', 'ring-time');
+  const minute = element('span');
+  const seconds = element('span', 'ring-seconds');
+  const drums = [element('span', 'ring-digit-slot'), element('span', 'ring-digit-slot')];
+  seconds.append(...drums);
+  value.append(minute, seconds);
   const timeText = element('span', 'visually-hidden');
   dial.append(hand, value);
   timer.append(dial, timeText);
@@ -315,7 +320,12 @@ function renderHud(state) {
     hand.style.setProperty('--hand-angle', `${frame.angle}deg`);
     const previous = timeText.textContent;
     if (previous !== frame.text) {
-      value.replaceChildren(...Array.from(frame.text, (digit, index) => clockDigit(digit, previous[index])));
+      minute.textContent = frame.text.slice(0, -2);
+      for (const [index, slot] of drums.entries()) {
+        const digit = frame.text.at(index - 2);
+        const oldDigit = previous.at(index - 2);
+        if (digit !== oldDigit) rollSeconds(slot, digit, oldDigit);
+      }
       timeText.textContent = frame.text;
     }
     timer.classList.toggle('urgent', frame.seconds <= 10);
@@ -726,7 +736,7 @@ function renderMistakeReview(panel, state) {
     control.setAttribute('aria-expanded', 'false');
     control.append(
       element('span', 'mistake-position', t.round(entry.round, state.rounds.length)),
-      element('span', 'mistake-position', t.question(entry.position, pilot.questions_per_round)),
+      element('span', 'mistake-position', t.question(entry.position, questionsPerRound)),
       element('span', 'mistake-label', entry.question.review_label),
     );
     grid.append(control);
@@ -745,7 +755,7 @@ function renderResult(showMistakes = false) {
   } else {
     const award = awardFor(state.points, state.total, state.topics);
     const {rank, topic, illustrationTopic} = award;
-    const topicName = topic ? t.topicAwards[topic] : banks[language].topics[illustrationTopic];
+    const topicName = topic ? t.topicAwards[topic] : bank.topics[illustrationTopic];
     const topicLabel = topicName && !topic ? t.bestTopic : '';
     const caption = topicLabel ? `${topicLabel} · ${topicName}` : topicName;
     const score = element('div', 'result-grade');
@@ -800,7 +810,7 @@ function renderRoundBreak(panel, state) {
 function renderQuestion(panel, state) {
   renderStatus(panel, state);
   const title = heading('h1', state.question.prompt, 'question');
-  panel.append(element('p', 'topic', banks[language].topics[state.question.topic]), title);
+  panel.append(element('p', 'topic', bank.topics[state.question.topic]), title);
   if (state.phase === 'answer') {
     renderAnswer(panel, state.question);
     return title;

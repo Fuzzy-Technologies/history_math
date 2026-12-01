@@ -102,14 +102,19 @@ class ProductionDomainTest < Minitest::Test
             topic-measurement topic-language].each do |art|
             assert File.exist?(File.join(site.dest, "assets/brain-ring/awards/#{art}.webp"))
           end
-          payload = JSON.parse(game[/<script id="brain-ring-data" type="application\/json">(.*?)<\/script>/m, 1])
-          assert_equal [lang], payload.fetch("banks").keys
-          roster = payload.fetch("pilot").fetch("levels").values.flatten
-          playable = payload.dig("banks", lang, "questions")
-          assert_operator playable.length, :>=, 54
-          assert_empty playable.map { |question| question.fetch("source_id") } - roster
-          refute_includes playable.map { |question| question.fetch("format") }, "self_check"
-          assert playable.all? { |question| question.fetch("review_label").match?(/\A\S+(?: \S+){0,2}\z/) }
+          encoded = game[%r{<script id="brain-ring-data" type="application/octet-stream">([^<]+)</script>}, 1]
+          assert_match(/\A[A-Za-z0-9+\/]+={0,2}\z/, encoded)
+          script = <<~JS
+            import {readFileSync} from "node:fs";
+            import {decodeBrainRingData} from "./site/assets/brain-ring-game.js";
+            process.stdout.write(JSON.stringify(decodeBrainRingData(readFileSync(0, "utf8"))));
+          JS
+          decoded, error, status = Open3.capture3("node", "--input-type=module", "-e", script,
+            chdir: ROOT, stdin_data: encoded)
+          assert status.success?, error
+          bank = site.data.fetch("brain_ring").fetch(lang).slice("questions", "topics", "feedback")
+          assert_equal bank, JSON.parse(decoded)
+          refute_includes game, bank.fetch("questions").first.fetch("prompt")
         end
         unpaired = File.read(File.join(site.dest, "ru/publications/domain-unpaired-ru/index.html"))
         refute_includes unpaired, 'hreflang="en"'

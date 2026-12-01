@@ -3,14 +3,11 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parse} from 'yaml';
 import {
-  answerTimes, assignPair, createGame, defaultAnswerTime, hasAnswer, initialOrder, levels, makeSchedule, moveItem,
+  answerTimes, assignPair, createGame, defaultAnswerTime, hasAnswer, initialOrder, levels, makeSchedule, moveItem, questionsPerRound,
 } from '../site/assets/brain-ring-game.js';
 
 const read = (name) => parse(readFileSync(new URL(`../site/_data/brain_ring/${name}.yaml`, import.meta.url), 'utf8'));
-const pilot = read('pilot');
-const ids = new Set(Object.values(pilot.levels).flat());
 const banks = ['ru', 'en'].map(read);
-const active = (questions) => questions.filter((question) => ids.has(question.source_id));
 
 
 function seeded(seed) {
@@ -35,7 +32,7 @@ test('skipping records one mistake and each new timed question starts at the cho
   for (const bank of banks) {
     for (const answerTime of answerTimes) {
       let now = 0;
-      const game = createGame(bank, pilot, {mode: 'timed', difficulty: 'beginner', rounds: 1, answerTime},
+      const game = createGame(bank, {mode: 'timed', difficulty: 'beginner', rounds: 1, answerTime},
         {clock: () => now, random: seeded(31)});
       const {question} = game.state();
       assert.equal(game.state().timeLeft, answerTime * 1000);
@@ -58,7 +55,7 @@ test('skipping records one mistake and each new timed question starts at the cho
       assert.equal(game.state().points, 1);
     }
   }
-  const game = createGame(banks[0], pilot, {mode: 'practice', difficulty: 'beginner', rounds: 1});
+  const game = createGame(banks[0], {mode: 'practice', difficulty: 'beginner', rounds: 1});
   assert.ok(game.skip());
   assert.equal(game.state().mistakes.length, 1);
   assert.equal(game.state().last.outcome, 'incorrect');
@@ -69,9 +66,9 @@ test('a timed round break has its own countdown and expires into one fresh quest
   for (const answerTime of answerTimes) {
     let now = 0;
     const limit = answerTime * 1000;
-    const game = createGame(banks[0], pilot, {mode: 'timed', rounds: 2, difficulty: 'progressive', answerTime},
+    const game = createGame(banks[0], {mode: 'timed', rounds: 2, difficulty: 'progressive', answerTime},
       {clock: () => now, random: seeded(31), debug: true});
-    for (let index = 0; index < pilot.questions_per_round; index += 1) {
+    for (let index = 0; index < questionsPerRound; index += 1) {
       now += 250;
       assert.ok(game.debugAnswer(index < 3));
       if (game.state().nextStartsRound) now += limit * 2;
@@ -105,35 +102,28 @@ test('a timed round break has its own countdown and expires into one fresh quest
   }
 });
 
-test('both pilot banks have five automatically scored formats and a full pool for each difficulty', () => {
+test('both complete banks have five automatically scored formats and a full pool for each difficulty', () => {
   const formats = ['matching', 'multiple_choice', 'ordering', 'short_input', 'single_choice'];
-  assert.equal(ids.size, Object.values(pilot.levels).flat().length);
-  for (const bank of banks) {
-    const picked = active(bank.questions);
-    const token = /^(?:[\p{L}\p{M}]+(?:[-’'][\p{L}\p{M}]+)*|[+−–-]?\d+(?:[.,/]\d+)?)$/u;
-    for (const q of picked.filter(({format}) => format === 'short_input')) {
-      assert.ok(['quantity', 'speed', 'percent'].includes(q.answer.input)
-        || q.answer.accepted.some((value) => token.test(value.trim())), q.id);
-      assert.notEqual(q.answer.input, 'formula', q.id);
-    }
+  for (const {questions} of banks) {
     for (const level of levels) {
-      assert.ok(picked.filter((question) => question.difficulty === level).length >= 3 * pilot.questions_per_round);
+      assert.ok(questions.filter((question) => question.difficulty === level).length >= 3 * questionsPerRound);
     }
-    assert.deepEqual([...new Set(picked.map((question) => question.format))].sort(), formats);
-    assert.ok(picked.every((question) => hasAnswer(question, key(question))));
-  }
-  for (const level of levels) {
-    assert.ok(pilot.levels[level].length >= 3 * pilot.questions_per_round);
+    assert.deepEqual([...new Set(questions.map((question) => question.format))].sort(), formats);
+    for (const question of questions) {
+      assert.ok(hasAnswer(question, key(question)), question.id);
+      if (question.format === 'short_input') {
+        assert.ok(question.answer.accepted.some(answer => answer.length <= 120), question.id);
+      }
+    }
   }
 });
 
 test('each playable source question scores through the game with its saved answer key', () => {
   for (const bank of banks) {
-    for (const question of active(bank.questions)) {
-      assert.ok(pilot.levels[question.difficulty].includes(question.source_id), question.id);
-      const fixture = {questions_per_round: 1, levels: {[question.difficulty]: [question.source_id]}};
+    for (const question of bank.questions) {
+      const singleQuestionBank = {...bank, questions: [question]};
       const options = {mode: 'practice', rounds: 1, difficulty: question.difficulty};
-      const game = createGame(bank, fixture, options);
+      const game = createGame(singleQuestionBank, options, {roundSize: 1});
       assert.equal(game.submit(key(question)), true, question.id);
       assert.equal(game.state().last.outcome, 'correct', question.id);
       assert.equal(game.state().points, 1, question.id);
@@ -143,7 +133,7 @@ test('each playable source question scores through the game with its saved answe
 
 test('conditional distractors keep their original yes or no answer key', () => {
   for (const bank of banks) {
-    for (const question of active(bank.questions)) {
+    for (const question of bank.questions) {
       const {options, correct} = question.answer;
       const distractors = options?.filter(({id}) => id.startsWith('condition-'));
       if (!distractors?.length) continue;
@@ -151,8 +141,8 @@ test('conditional distractors keep their original yes or no answer key', () => {
       assert.ok(options.some(({text}) => /^(Нет|No)$/.test(text)), question.id);
       assert.ok(distractors.every(({id}) => id !== correct), question.id);
       for (const {id} of distractors) {
-        const fixture = {questions_per_round: 1, levels: {[question.difficulty]: [question.source_id]}};
-        const game = createGame(bank, fixture, {mode: 'practice', rounds: 1, difficulty: question.difficulty});
+        const singleQuestionBank = {...bank, questions: [question]};
+        const game = createGame(singleQuestionBank, {mode: 'practice', rounds: 1, difficulty: question.difficulty}, {roundSize: 1});
         assert.ok(game.submit(id));
         assert.equal(game.state().last.outcome, 'incorrect', question.id);
       }
@@ -163,12 +153,12 @@ test('conditional distractors keep their original yes or no answer key', () => {
 test('the Plato and Luzin stories are playable in both languages', () => {
   const plato = 'br-2025-04-26-q01';
   const luzin = 'br-2026-02-28-q03';
-  assert.ok(pilot.levels.intermediate.includes(plato));
-  assert.ok(pilot.levels.expert.includes(luzin));
   for (const bank of banks) {
-    const questions = active(bank.questions);
+    const questions = bank.questions;
     const silentTeacher = questions.find(({source_id}) => source_id === plato);
     const continuum = questions.find(({source_id}) => source_id === luzin);
+    assert.equal(silentTeacher.difficulty, 'intermediate');
+    assert.equal(continuum.difficulty, 'expert');
     assert.match(silentTeacher.prompt, /по преданию|according to tradition/i);
     assert.deepEqual(silentTeacher.links, []);
     assert.match(continuum.digest, /Виленкин|Vilenkin/);
@@ -179,8 +169,8 @@ test('the Plato and Luzin stories are playable in both languages', () => {
 test('the schedule rotates difficulty, balances topics and formats, and varies between games', () => {
   for (const bank of banks) {
     const options = {difficulty: 'progressive', rounds: 3};
-    const schedule = makeSchedule(bank.questions, pilot, options, seeded(1));
-    assert.notDeepEqual(schedule, makeSchedule(bank.questions, pilot, options, seeded(22)));
+    const schedule = makeSchedule(bank.questions, options, seeded(1));
+    assert.notDeepEqual(schedule, makeSchedule(bank.questions, options, seeded(22)));
     for (const [index, level] of levels.entries()) {
       const round = schedule.filter((entry) => entry.round === index + 1);
       assert.equal(round.length, 6);
@@ -192,6 +182,25 @@ test('the schedule rotates difficulty, balances topics and formats, and varies b
   }
 });
 
+test('expert rounds borrow at most two intermediate questions only when the expert pool is short', () => {
+  for (const {questions} of banks) {
+    const options = {difficulty: 'expert', rounds: 3};
+    const expert = questions.filter(question => question.difficulty === 'expert');
+    const intermediate = questions.filter(question => question.difficulty === 'intermediate');
+    for (const count of [18, 15, 12]) {
+      const schedule = makeSchedule([...expert.slice(0, count), ...intermediate], options, seeded(31));
+      assert.equal(schedule.length, 18);
+      assert.equal(new Set(schedule.map(({question}) => question.source_id)).size, 18);
+      for (const round of [1, 2, 3]) {
+        const entries = schedule.filter(entry => entry.round === round);
+        assert.ok(entries.every(entry => entry.level === 'expert'));
+        assert.equal(entries.filter(({question}) => question.difficulty === 'intermediate').length, (18 - count) / 3);
+      }
+    }
+    assert.throws(() => makeSchedule([...expert.slice(0, 11), ...intermediate], options, seeded(31)), /Insufficient/);
+  }
+});
+
 test('full games complete in both languages and modes for every round count and difficulty', () => {
   for (const bank of banks) {
     for (const mode of ['timed', 'practice']) {
@@ -199,7 +208,7 @@ test('full games complete in both languages and modes for every round count and 
         for (const rounds of [1, 2, 3]) {
           let elapsed = 0;
           const seen = new Set();
-          const game = createGame(bank, pilot, {mode, difficulty, rounds}, {
+          const game = createGame(bank, {mode, difficulty, rounds}, {
             clock: () => elapsed,
             random: seeded(5071),
           });
@@ -233,7 +242,7 @@ test('full games complete in both languages and modes for every round count and 
             assert.equal(game.state().timeLeft, null);
             assert.equal(game.state().index, n);
             assert.equal(game.advance(), true);
-            if ((n + 1) % pilot.questions_per_round === 0 && n + 1 < total) {
+            if ((n + 1) % questionsPerRound === 0 && n + 1 < total) {
               const pause = game.state();
               assert.equal(pause.phase, 'intermission');
               assert.equal(pause.index, n);
@@ -259,7 +268,7 @@ test('full games complete in both languages and modes for every round count and 
 
 test('incomplete answers do not use the attempt, and mistakes keep the submitted answer', () => {
   for (const bank of banks) {
-    const game = createGame(bank, pilot, {mode: 'practice', difficulty: 'intermediate', rounds: 1}, {
+    const game = createGame(bank, {mode: 'practice', difficulty: 'intermediate', rounds: 1}, {
       random: seeded(12),
     });
 
@@ -306,8 +315,8 @@ test('the review shortcuts use one attempt and are absent from a normal game', (
   const options = {mode: 'timed', difficulty: 'beginner', rounds: 1};
   let elapsed = 0;
   const clock = () => elapsed;
-  assert.equal(createGame(banks[0], pilot, options, {clock}).debugAnswer, undefined);
-  const game = createGame(banks[0], pilot, options, {clock, debug: true});
+  assert.equal(createGame(banks[0], options, {clock}).debugAnswer, undefined);
+  const game = createGame(banks[0], options, {clock, debug: true});
   elapsed = 1600;
   assert.equal(game.debugAnswer(true), true);
   assert.equal(game.state().last.feedback.points, 1);

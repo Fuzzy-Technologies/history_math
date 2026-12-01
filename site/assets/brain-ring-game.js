@@ -3,6 +3,13 @@ import {getBrainRingFeedback, matchesShortAnswer} from './brain-ring-feedback.js
 export const levels = ['beginner', 'intermediate', 'expert'];
 export const answerTimes = [30, 45, 60];
 export const defaultAnswerTime = 45;
+export const questionsPerRound = 6;
+
+export function decodeBrainRingData(encoded) {
+  const mask = [0x93, 0x57, 0xb6, 0x4d, 0xe9, 0x32, 0x7a, 0xc5];
+  const bytes = Uint8Array.from(atob(encoded), (char, index) => char.charCodeAt(0) ^ mask[index % mask.length]);
+  return JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(bytes));
+}
 
 export function shuffle(items, random = Math.random) {
   const result = [...items];
@@ -13,26 +20,31 @@ export function shuffle(items, random = Math.random) {
   return result;
 }
 
-export function makeSchedule(questions, pilot, options, random = Math.random) {
+export function makeSchedule(questions, options, random = Math.random, roundSize = questionsPerRound) {
   const {difficulty, rounds} = options;
   if (!Number.isInteger(rounds) || rounds < 1 || rounds > levels.length
       || (difficulty !== 'progressive' && !levels.includes(difficulty))) {
     throw new RangeError('Invalid Brain Ring game settings');
   }
 
-  const bySource = new Map(questions.map((question) => [question.source_id, question]));
+  const pools = new Map(levels.map(level => [level, questions.filter(question => question.difficulty === level)]));
   const used = new Set();
   return Array.from({length: rounds}, (_, index) => {
     const level = difficulty === 'progressive' ? levels[index] : difficulty;
-    const ids = [...new Set(pilot.levels[level])];
-    const pool = shuffle(ids.map((id) => bySource.get(id)).filter(Boolean), random);
+    const availableAt = tier => pools.get(tier).filter(question => !used.has(question.source_id));
+    const primary = availableAt(level);
+    const remainingRounds = difficulty === 'expert' ? rounds - index : 1;
+    const expertCount = Math.ceil(primary.length / remainingRounds);
+    const fallbackCount = level === 'expert' ? Math.min(Math.floor(roundSize / 3), Math.max(0, roundSize - expertCount)) : 0;
+    const pool = shuffle(primary, random);
+    const fallback = fallbackCount ? shuffle(availableAt('intermediate'), random) : [];
     const topics = new Map();
     const formats = new Map();
-    const count = pilot.questions_per_round;
     const score = (question) => 2 * (topics.get(question.topic) ?? 0) + (formats.get(question.format) ?? 0);
     const selected = [];
-    while (selected.length < count) {
-      const available = pool.filter((question) => !used.has(question.source_id));
+    while (selected.length < roundSize) {
+      const candidatesForTier = selected.length < roundSize - fallbackCount ? pool : fallback;
+      const available = candidatesForTier.filter(question => !used.has(question.source_id));
       if (!available.length) throw new Error(`Insufficient pilot questions at ${level}`);
       const textCount = formats.get('short_input') ?? 0;
       const choices = textCount >= 2 ? available.filter((item) => item.format !== 'short_input') : available;
@@ -41,9 +53,10 @@ export function makeSchedule(questions, pilot, options, random = Math.random) {
       used.add(question.source_id);
       topics.set(question.topic, (topics.get(question.topic) ?? 0) + 1);
       formats.set(question.format, (formats.get(question.format) ?? 0) + 1);
-      selected.push({question, level, round: index + 1, position: selected.length + 1});
+      selected.push(question);
     }
-    return selected;
+    const round = fallbackCount ? shuffle(selected, random) : selected;
+    return round.map((question, offset) => ({question, level, round: index + 1, position: offset + 1}));
   }).flat();
 }
 
@@ -112,13 +125,15 @@ export function assignPair(pairs, left, right) {
   return Object.fromEntries(pairs[left] === right ? entries : [...entries, [left, right]]);
 }
 
-export function createGame(bank, pilot, options, {clock = () => performance.now(), random = Math.random, debug = false} = {}) {
+export function createGame(bank, options, {
+  clock = () => performance.now(), random = Math.random, debug = false, roundSize = questionsPerRound,
+} = {}) {
   if (!['timed', 'practice'].includes(options.mode)) throw new RangeError('Invalid Brain Ring mode');
   const answerTime = options.answerTime ?? defaultAnswerTime;
   if (!answerTimes.includes(answerTime)) throw new RangeError('Invalid Brain Ring answer time');
   const timeLimit = answerTime * 1000;
 
-  const schedule = makeSchedule(bank.questions, pilot, options, random);
+  const schedule = makeSchedule(bank.questions, options, random, roundSize);
   const results = [];
   let index = 0;
   let phase = 'answer';
