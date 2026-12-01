@@ -361,7 +361,12 @@ test('PR and feature CI run source checks without building sites, browsers or PD
   const articleCommands = ci.jobs.articles.steps.filter(step => step.run).map(step => step.run).join('\n');
   assert.match(articleCommands, /node scripts\/check-articles\.mjs --source-only/);
   const commands = Object.values(ci.jobs).flatMap(job => job.steps.filter(step => step.run).map(step => step.run)).join('\n');
-  assert.match(commands, /npm test/);
+  assert.match(commands, /npm run test:source/);
+  assert.doesNotMatch(commands, /python3 tools\/image_assets\.py/);
+  const report = ci.jobs.articles.steps.find(step => step.name === 'Source contracts and article report');
+  assert.equal(report.env.VERIFY_IMAGE_BYTES, 'true');
+  assert.match(report.env.IMAGE_BASE_SHA, /pull_request\.base\.sha \|\| github\.event\.before/);
+  assert.match(report.env.IMAGE_MERGE_SHA, /pull_request.*github\.sha/);
   assert.match(commands, /tests\/image_originals_test\.rb/);
   assert.match(commands, /tests\/external_originals_test\.rb/);
   assert.match(commands, /pip install -r tools\/requirements-images.txt/);
@@ -378,7 +383,7 @@ test('source and publication jobs install pinned image dependencies before their
     const workflow = parse(readFileSync(`.github/workflows/${file}`, 'utf8'));
     const commands = workflow.jobs[job].steps.filter(step => step.run).map(step => step.run).join('\n');
     const install = commands.indexOf('python3 -m pip install -r tools/requirements-images.txt');
-    const tests = commands.indexOf(file === 'ci.yml' ? 'npm test' : 'python3 scripts/publication_jpegs.py');
+    const tests = commands.indexOf(file === 'ci.yml' ? 'npm run test:source' : 'python3 scripts/publication_jpegs.py');
     assert.ok(install >= 0 && tests > install, `${file} must install Pillow before image preparation tests`);
   }
 });

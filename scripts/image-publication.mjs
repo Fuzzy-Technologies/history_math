@@ -1,7 +1,9 @@
-import {existsSync, readFileSync} from 'node:fs';
-import {resolve, basename} from 'node:path';
+import {existsSync, lstatSync, readFileSync, realpathSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {resolve, basename, sep} from 'node:path';
 import {mediaObject} from './s3-media.mjs';
 import {validateExternalOriginal} from './external-originals.mjs';
+import {isImagePath} from './image-changes.mjs';
 
 export const imageBudget = Object.freeze({recommendation: 10_000_000, critical: 13_000_000, hard: 15_000_000});
 export const jpegPolicy = 'jpeg-max15mb-444-pillow-12.3.0-v1';
@@ -72,17 +74,39 @@ export function publicationSizeExceptions(root) {
   return entries;
 }
 
-export function imageSizeFindings(inventory, replacements = {}, exceptions = {}) {
+export function imageSizeFindings(inventory, replacements = {}, exceptions = {}, paths) {
   const findings = [];
   for (const [path, entry] of Object.entries(inventory)) {
     const record = replacements[path];
-    if (record) validateReplacement(path, entry, record);
-    const finding = sizeFinding(path, record || entry, record?.exception || exceptions[path]);
-    if (finding) findings.push(finding);
+    if (!paths || paths.has(path)) {
+      if (record) validateReplacement(path, entry, record);
+      const finding = sizeFinding(path, record || entry, record?.exception || exceptions[path]);
+      if (finding) findings.push(finding);
+    }
     for (const variant of entry.variants || []) {
+      if (paths && !paths.has(variant.path)) continue;
       const warning = sizeFinding(variant.path, variant, exceptions[variant.path]);
       if (warning) findings.push(warning);
     }
+  }
+  return findings;
+}
+
+export function unmanagedImageFindings(root, inventory, exceptions, paths) {
+  const site = realpathSync(resolve(root, 'site'));
+  const managed = new Set(Object.entries(inventory).flatMap(([path, entry]) => [path, ...entry.variants.map(item => item.path)]));
+  const findings = [];
+  for (const path of paths) {
+    if (!isImagePath(path) || managed.has(path)) continue;
+    const file = resolve(site, '.' + path);
+    const stats = lstatSync(file, {throwIfNoEntry: false});
+    if (!stats) continue; // Removed images and remote-only originals have no local bytes.
+    if (!stats.isFile() || !realpathSync(file).startsWith(site + sep)) throw new Error(`Unsafe image: ${path}`);
+    if (stats.size < imageBudget.recommendation) continue;
+    const sha256 = exceptions[path] && stats.size <= imageBudget.hard
+      ? createHash('sha256').update(readFileSync(file)).digest('hex') : undefined;
+    const finding = sizeFinding(path, {bytes: stats.size, sha256}, exceptions[path]);
+    if (finding) findings.push(finding);
   }
   return findings;
 }

@@ -8,7 +8,7 @@ import {parseArticle} from './article-frontmatter.mjs';
 import {hasTitleEmoji} from './article-title.mjs';
 import {articleUrl} from './article-url.mjs';
 import {checkReview} from './article-review.mjs';
-import {externalEntry, imageInventory} from './external-originals.mjs';
+import {externalEntry, imageInventory, validateExternalOriginal} from './external-originals.mjs';
 
 const katexModule = {exports: {}};
 runInNewContext(readFileSync(new URL('../site/assets/vendor/katex/katex.min.js', import.meta.url), 'utf8'), {module: katexModule, exports: katexModule.exports});
@@ -19,7 +19,7 @@ const validate = new Ajv({allErrors: true, strict: false}).compile(schema);
 
 export {parseArticle};
 
-export function checkArticle(text, file, root, identities = new Set()) {
+export function checkArticle(text, file, root, identities = new Set(), {verifyBytes = true, inventory} = {}) {
   const findings = [];
   const add = (code, detail, line = 1, severity = 'error') => findings.push({code, severity, file, line, detail});
   let article;
@@ -42,12 +42,16 @@ export function checkArticle(text, file, root, identities = new Set()) {
     if (identities.has(key)) add('HM_IDENTIFIER', key);
     identities.add(key);
   }
-  let externalInventory;
+  let externalInventory = inventory;
   const safeAsset = (path, line) => {
     if (typeof path !== 'string' || !/^\/assets\/images\/[a-z0-9-]+\/[A-Za-z0-9._-]+$/.test(path) || path.includes('..')) { add('HM_PATH', String(path), line); return; }
     const target = resolve(root, 'site', '.' + path);
     if (!existsSync(target)) {
-      try { externalEntry(root, path, externalInventory ??= imageInventory(root)); }
+      try {
+        externalInventory ??= imageInventory(root);
+        if (verifyBytes) externalEntry(root, path, externalInventory);
+        else if (!validateExternalOriginal(path, externalInventory[path])) throw new Error(`Missing original image: ${path}`);
+      }
       catch (error) { add('HM_IMAGE', `${path}: ${error.message}`, line); }
       return;
     }
@@ -163,10 +167,11 @@ export function articleFiles(root) {
   return files.sort();
 }
 
-export function checkSources(root, files = articleFiles(root), language) {
+export function checkSources(root, files = articleFiles(root), language, scope) {
   const identities = new Set();
   const findings = checkContract(root);
   const articles = [];
+  const inventory = imageInventory(root);
   for (const file of files) {
     const text = readFileSync(resolve(root, file), 'utf8');
     let parsed;
@@ -176,9 +181,16 @@ export function checkSources(root, files = articleFiles(root), language) {
       if (!/^site\/_articles\/demo-(?:abacus|area|geometry|reading|notation)\.md$/.test(file)) findings.push({code: 'HM_METADATA', severity: 'error', file, line: 1, detail: 'schema_version: 1 is required for new article packages'});
       continue;
     }
-    const result = checkArticle(text, file, root, identities);
+    const data = parsed.data;
+    const sources = [...(Array.isArray(data.figures) ? data.figures.map(figure => figure?.path) : []),
+      data.preview_image, data.cover_image, data.hero_image];
+    const verifyBytes = !scope || scope.files.has(file) || scope.files.has(`reviews/${data.article_id}.json`) ||
+      sources.some(path => typeof path === 'string' && (scope.paths.has(path) || scope.owners.has(path) ||
+        inventory[path]?.variants?.some(variant => scope.paths.has(variant.path))));
+    const options = {verifyBytes, inventory};
+    const result = checkArticle(text, file, root, identities, options);
     findings.push(...result.findings);
-    if (result.data) findings.push(...checkReview(text, result.data, root, language));
+    if (result.data) findings.push(...checkReview(text, result.data, root, language, options));
     articles.push({file, id: result.data?.article_id, url: articleUrl(result.data?.permalink, result.data?.lang), formulas: result.formulaCount, figures: result.figureCount});
   }
   return {findings, articles};

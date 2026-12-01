@@ -11,6 +11,8 @@ The owner approved these final thresholds on 2026-10-30. They apply to every ima
 
 A critical exception identifies the exact public image SHA-256, byte count, reason and PR note. It applies only to that immutable object. A different hash or larger size needs a new review note. Never silently turn a critical warning into a general project exemption.
 
+Source CI reports image sizes for files and inventory entries introduced or changed by the PR or push, including changed exceptions and JPEG replacements. It validates affected image bytes from the Git checkout and uses committed byte counts for external originals. Manual runs and unavailable comparisons use the full inventory. Publication still checks the complete output and reuses deployed storage receipts.
+
 ## Normalization
 
 For oversized raster originals, produce a JPEG at the same pixel dimensions. Use quality 100 first, 4:4:4 chroma sampling, and reduce quality only as far as necessary to fit 15,000,000 bytes. Preserve ICC color profiles and orientation. Verify the decoded JPEG dimensions and complete SHA-256 before upload and after public download. Never call JPEG lossless.

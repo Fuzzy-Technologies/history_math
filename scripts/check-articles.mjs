@@ -7,7 +7,8 @@ import {parseArticle} from './article-frontmatter.mjs';
 import {checkBrowser} from './article-browser.mjs';
 import {reportLanguage, overall, humanReport, checksForProfile} from './article-messages.mjs';
 import {imageInventory} from './external-originals.mjs';
-import {imageSizeFindings, publicationReplacements, publicationSizeExceptions} from './image-publication.mjs';
+import {imageSizeFindings, publicationReplacements, publicationSizeExceptions, unmanagedImageFindings} from './image-publication.mjs';
+import {imageChanges, trackedImagePaths} from './image-changes.mjs';
 
 const root = resolve('.');
 const args = process.argv.slice(2);
@@ -18,8 +19,9 @@ const commit = option('--commit', process.env.PR_HEAD_SHA ?? spawnSync('git', ['
 const report = {version: 1, profile, commit, branch, language: reportLanguage(branch), checks: Object.fromEntries(checksForProfile(profile).map(key => [key, 'not_run'])), findings: [], articles: [], pages: []};
 if (process.env.GITHUB_RUN_ID && process.env.GITHUB_REPOSITORY) report.artifact_url = `${process.env.GITHUB_SERVER_URL ?? 'https://github.com'}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
 mkdirSync('test-results', {recursive: true});
-const run = (code, executable, params, timeout = 180000) => {
-  const result = spawnSync(executable, params, {encoding: 'utf8', shell: false, timeout, env: {...process.env, PYTHONIOENCODING: 'utf-8'}});
+const python = option('--python', process.env.PYTHON_EXECUTABLE ?? 'python3');
+const run = (code, executable, params, timeout = 180000, input) => {
+  const result = spawnSync(executable, params, {encoding: 'utf8', shell: false, timeout, input, env: {...process.env, PYTHONIOENCODING: 'utf-8'}});
   if (result.error || result.status !== 0) {
     // Diagnostics contain only the public checkout and its tool output, never editorial source locations.
     report.findings.push({code, severity: 'error', detail: (result.error?.message ?? (result.stderr + result.stdout)).slice(-6000)});
@@ -28,10 +30,31 @@ const run = (code, executable, params, timeout = 180000) => {
   return true;
 };
 try {
-  const source = checkSources(root, undefined, report.language);
-  run('HM_MARKDOWN', option('--python', process.env.PYTHON_EXECUTABLE ?? 'python3'), ['tools/markdown_tables.py']);
+  let scope;
+  if (process.env.IMAGE_BASE_SHA) {
+    try {
+      scope = imageChanges(root, process.env.IMAGE_BASE_SHA, process.env.IMAGE_MERGE_SHA);
+      console.log(`Image checks: ${scope.paths.size} changed image paths`);
+    } catch (error) {
+      console.log(`Image comparison unavailable; checking the full inventory: ${error.message.split('\n')[0]}`);
+    }
+  }
+  const verifyImages = process.env.VERIFY_IMAGE_BYTES === 'true';
+  const source = checkSources(root, undefined, report.language, verifyImages ? scope : undefined);
+  run('HM_MARKDOWN', python, ['tools/markdown_tables.py']);
   report.findings.push(...source.findings);
-  report.findings.push(...imageSizeFindings(imageInventory(root), publicationReplacements(root), publicationSizeExceptions(root)));
+  if (verifyImages) {
+    run('HM_IMAGE', python, scope ? ['tools/image_assets.py', '--paths-from-stdin'] : ['tools/image_assets.py'],
+      120000, scope && JSON.stringify([...scope.paths]));
+  }
+  if (!scope || scope.paths.size) {
+    const inventory = imageInventory(root);
+    const exceptions = publicationSizeExceptions(root);
+    report.findings.push(...imageSizeFindings(inventory, publicationReplacements(root), exceptions, scope?.paths));
+    if (scope || verifyImages) {
+      report.findings.push(...unmanagedImageFindings(root, inventory, exceptions, scope?.paths ?? trackedImagePaths(root)));
+    }
+  }
   report.articles = source.articles;
   for (const article of source.articles) {
     const {data} = parseArticle(readFileSync(resolve(root, article.file), 'utf8'));

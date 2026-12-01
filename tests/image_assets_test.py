@@ -84,6 +84,9 @@ class ImageAssetsTest(unittest.TestCase):
             with patch.object(assets, "SITE", site), patch.object(assets, "MANIFEST", manifest):
                 assets.validate()
                 original.write_bytes(b"changed")
+                assets.validate({"/assets/images/previews/example-480.webp"})
+                with self.assertRaisesRegex(AssertionError, "Stale preview"):
+                    assets.validate({"/assets/images/example.png"})
                 with self.assertRaisesRegex(AssertionError, "Stale preview"):
                     assets.validate()
                 original.write_bytes(b"original")
