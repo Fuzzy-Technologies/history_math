@@ -1,0 +1,37 @@
+{% assign asset_version = site.time | date: '%s' %}
+{% if page.lang == 'en' %}
+  {% assign cover = 'Brain-ring-5-en.png' %}
+  {% assign preview = 'logo-en' %}
+  {% assign cover_bytes = 3523678 %}
+  {% assign cover_sha256 = '8ccc6ad369d225a9239dcd53fadffdc52530bc37b9f726550d32206754c0c82d' %}
+{% else %}
+  {% assign cover = 'Brain-ring-5.png' %}
+  {% assign preview = 'logo' %}
+  {% assign cover_bytes = 4162742 %}
+  {% assign cover_sha256 = 'cf843854f90b42b8c0cdfc5a26806683d0ec7d836217074c26f1ac26f54b4dd9' %}
+{% endif %}
+{% assign cover_path = '/assets/brain-ring/' | append: cover %}
+{% assign preview_path = '/assets/brain-ring/' | append: preview %}
+{% assign award_logo = '/assets/images/Math-with-Mansur-logo.png' %}
+{% if page.lang == 'ru' %}{% assign award_logo = '/assets/images/Math-with-Mansur-logo-ru.png' %}{% endif %}
+<section id="brain-ring" data-language="{{ page.lang }}" data-link-base="{{ site.baseurl | escape }}"{% if page.brain_ring_debug %} data-debug="true"{% endif %}
+         data-award-logo="{{ award_logo | relative_url }}"
+         data-award-art-base="{{ '/assets/brain-ring/awards/' | relative_url }}">
+  <div class="ring-masthead">
+    <figure class="hero-figure ring-cover">
+      <img class="game-logo" src="{{ preview_path | append: '-small.webp' | relative_url }}"
+           srcset="{{ preview_path | append: '-small.webp' | relative_url }} 600w, {{ preview_path | append: '.webp' | relative_url }} 1200w"
+           sizes="(max-width: 640px) 52vw, 22rem" width="1536" height="1024" decoding="async"
+           data-original="{{ cover_path | relative_url }}"
+           data-original-name="{{ cover }}" data-original-bytes="{{ cover_bytes }}"
+           data-original-sha256="{{ cover_sha256 }}"
+           alt="{{ page.title | escape }}">
+    </figure>
+    <div class="ring-hud" data-game-hud></div>
+  </div>
+  <section class="ring-panel" data-game-panel>
+    <noscript>{% if page.lang == 'ru' %}Для игры нужен JavaScript.{% else %}JavaScript is required to play.{% endif %}</noscript>
+  </section>
+</section>
+<script id="brain-ring-data" type="application/octet-stream">{{ site.data.brain_ring[page.lang] | brain_ring_data }}</script>
+<script type="module" src="{{ '/assets/brain-ring.js' | relative_url }}?v={{ asset_version }}"></script>

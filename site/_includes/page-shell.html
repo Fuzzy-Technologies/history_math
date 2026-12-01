@@ -16,6 +16,22 @@
       <a href="{{ '/showcase/' | relative_url }}" {% if page.translation_key == 'showcase' %}aria-current="page"{% endif %}>Showcase</a>
       <a href="{{ '/search/' | relative_url }}" {% if page.translation_key == 'search' %}aria-current="page"{% endif %}>Search</a>
       {% endif %}
+      {% assign brain_ring_path = '/brain-ring/' %}
+      {% if ru %}{% assign brain_ring_path = '/ru/brain-ring/' %}{% endif %}
+      <a class="brain-ring-nav-link"{% if page.translation_key == 'brain-ring' %} href="{{ brain_ring_path | relative_url }}" aria-current="page"{% else %} hidden inert{% endif %}>
+        {% if page.translation_key == 'brain-ring' %}
+        <svg class="brain-ring-nav-icon brain-ring-trophy" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M4.2 1.5h7.6v1.2h2.7v1.6a3.6 3.6 0 0 1-3.6 3.6A4.1 4.1 0 0 1 8.7 10v2.5h2.1v1.7H5.2v-1.7h2.1V10A4.1 4.1 0 0 1 5.1 7.9a3.6 3.6 0 0 1-3.6-3.6V2.7h2.7zm.1 2.5H2.8v.3A2.3 2.3 0 0 0 4.7 6.6 6.6 6.6 0 0 1 4.3 4m7.4 0a6.6 6.6 0 0 1-.4 2.6 2.3 2.3 0 0 0 1.9-2.3V4z"/>
+        </svg>
+        <span class="brain-ring-nav-label">{% if ru %}Брейн-ринг{% else %}Brain Ring{% endif %}</span>
+        <svg class="brain-ring-nav-icon brain-ring-owl" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M3 2.1 5.6 4a6.6 6.6 0 0 1 4.8 0L13 2.1v4.7c.8 1.8.4 4.1-1 5.6-1.1 1.2-2.5 1.7-4 1.7s-2.9-.5-4-1.7c-1.4-1.5-1.8-3.8-1-5.6zM7 9.2l1 1.2 1-1.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="5.7" cy="7.3" r="1.55" fill="none" stroke="currentColor" stroke-width=".85"/>
+          <circle cx="10.3" cy="7.3" r="1.55" fill="none" stroke="currentColor" stroke-width=".85"/>
+          <path d="M5.7 7.3h.01m4.59 0h.01" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+        {% endif %}
+      </a>
     </nav>
     <div class="header-tools"><button class="theme-toggle" type="button" hidden data-light-label="{% if ru %}Светлая тема{% else %}Light theme{% endif %}" data-dark-label="{% if ru %}Тёмная тема{% else %}Dark theme{% endif %}"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">{% if ru %}Тёмная тема{% else %}Dark theme{% endif %}</span></button>
     <nav class="language-nav" aria-label="{% if ru %}Язык{% else %}Language{% endif %}">

@@ -256,6 +256,7 @@ main,
   flex-wrap: wrap;
 }
 .navigation-bar {
+  position: relative;
   grid-column: 1/-1;
   display: flex;
   flex-wrap: wrap;
@@ -284,6 +285,31 @@ main,
   text-decoration: underline;
   text-decoration-color: var(--copper);
   text-underline-offset: 8px;
+}
+.navigation-bar > nav > .brain-ring-nav-link {
+  gap: .35rem;
+  margin-inline-start: .45rem;
+  white-space: nowrap;
+}
+.site-header nav a.brain-ring-nav-link { text-decoration: none; }
+.brain-ring-nav-icon {
+  flex: none;
+  inline-size: .95em;
+  block-size: .95em;
+  color: var(--copper);
+}
+.brain-ring-owl { color: var(--brass); }
+.brain-ring-nav-link[aria-current] .brain-ring-nav-label {
+  text-decoration: underline var(--copper);
+  text-underline-offset: 8px;
+}
+@media (min-width: 1050px) {
+  .navigation-bar > nav > .brain-ring-nav-link {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    margin-inline-start: 0;
+  }
 }
 .site-header .language-nav {
   border-left: 1px solid var(--line);

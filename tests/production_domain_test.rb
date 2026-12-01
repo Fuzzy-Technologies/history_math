@@ -69,6 +69,59 @@ class ProductionDomainTest < Minitest::Test
           refute_includes citation, "fuzzy-technologies.github.io" if base.empty?
           assert_match(/class="print-source"><a href="#{Regexp.escape(expected)}"/, html)
           refute_match(/(?:href|src)="(?:https:\/\/history-math.org)?\/history_math\//, html) if base.empty?
+          locale_prefix = lang == "ru" ? "/ru" : ""
+          game_route = "#{locale_prefix}/brain-ring/"
+          assert_unlisted_game_link(html)
+          ["/", "/publications/", "/showcase/", "/search/"].each do |section|
+            assert_unlisted_game_link(File.read(File.join(site.dest, locale_prefix + section, "index.html")))
+          end
+          game = File.read(File.join(site.dest, game_route, "index.html"))
+          assert_includes game, %(<html lang="#{lang}">)
+          assert_includes game, %(<link rel="canonical" href="#{origin}#{base}#{game_route}">)
+          assert_includes game, %(hreflang="#{other_lang}" href="#{origin}#{base}#{other_lang == "ru" ? "/ru/brain-ring/" : "/brain-ring/"}")
+          assert_includes game, %(<meta name="robots" content="noindex, nofollow">)
+          assert_includes game, %(<a class="brain-ring-nav-link" href="#{base}#{game_route}" aria-current="page">)
+          nav_label = lang == "ru" ? "Брейн-ринг" : "Brain Ring"
+          assert_match(%r{brain-ring-trophy[^>]*aria-hidden="true".*?brain-ring-nav-label">#{nav_label}</span>.*?brain-ring-owl[^>]*aria-hidden="true"}m, game)
+          assert_includes game, 'class="theme-toggle"'
+          assert_includes game, 'id="image-viewer"'
+          assert_match(/<section id="brain-ring"[^>]+data-debug="true"/, game)
+          assert_includes game, %(src="#{base}/assets/brain-ring.js?v=)
+          assert_includes game, %(href="#{base}/assets/brain-ring.css?v=)
+          cover = lang == "en" ? "Brain-ring-5-en.png" : "Brain-ring-5.png"
+          preview = lang == "en" ? "logo-en" : "logo"
+          assert_includes game, %(src="#{base}/assets/brain-ring/#{preview}-small.webp")
+          assert_includes game, %(data-original="#{base}/assets/brain-ring/#{cover}")
+          cover_title = lang == "en" ? "Brain Ring with Mansur" : "Брейн-ринг с Мансур-абый"
+          assert_includes game, %(alt="#{cover_title}")
+          assert File.exist?(File.join(site.dest, "assets/brain-ring/#{cover}"))
+          assert File.exist?(File.join(site.dest, "assets/brain-ring/#{preview}.webp"))
+          logo = lang == "en" ? "Math-with-Mansur-logo.png" : "Math-with-Mansur-logo-ru.png"
+          assert_includes game, %(data-award-logo="#{base}/assets/images/#{logo}")
+          assert File.exist?(File.join(site.dest, "assets/images/#{logo}"))
+          assert_includes game, %(data-award-art-base="#{base}/assets/brain-ring/awards/")
+          %w[rank-retry rank-player rank-puzzler rank-inventor rank-erudite rank-expert rank-master
+            topic-logic topic-history topic-arithmetic topic-algebra topic-geometry topic-combinatorics
+            topic-measurement topic-language].each do |art|
+            assert File.exist?(File.join(site.dest, "assets/brain-ring/awards/#{art}.webp"))
+          end
+          encoded = game[%r{<script id="brain-ring-data" type="application/octet-stream">([^<]+)</script>}, 1]
+          assert_match(/\A[A-Za-z0-9+\/]+={0,2}\z/, encoded)
+          script = <<~JS
+            import {readFileSync} from "node:fs";
+            import {decodeBrainRingData} from "./site/assets/brain-ring-game.js";
+            process.stdout.write(JSON.stringify(decodeBrainRingData(readFileSync(0, "utf8"))));
+          JS
+          decoded, error, status = Open3.capture3("node", "--input-type=module", "-e", script,
+            chdir: ROOT, stdin_data: encoded)
+          assert status.success?, error
+          bank = site.data.fetch("brain_ring").fetch(lang).slice("questions", "topics", "feedback")
+          assert_equal bank, JSON.parse(decoded)
+          bank.fetch("questions").each do |question|
+            next unless question.fetch("format") == "short_input"
+            assert question.dig("answer", "accepted").all? { |answer| answer.is_a?(String) }, question.fetch("id")
+          end
+          refute_includes game, bank.fetch("questions").first.fetch("prompt")
         end
         unpaired = File.read(File.join(site.dest, "ru/publications/domain-unpaired-ru/index.html"))
         refute_includes unpaired, 'hreflang="en"'
@@ -77,6 +130,12 @@ class ProductionDomainTest < Minitest::Test
         locations = sitemap.scan(/<loc>([^<]+)<\/loc>/).flatten
         assert_includes locations, origin + base + "/publications/domain-pair-en/"
         assert_includes locations, origin + base + "/ru/publications/domain-pair-ru/"
+        refute_includes locations, origin + base + "/brain-ring/"
+        refute_includes locations, origin + base + "/ru/brain-ring/"
+        %w[en ru].product(%w[search discovery]).each do |language, index|
+          records = JSON.parse(File.read(File.join(site.dest, "assets/#{index}-#{language}.json")))
+          refute records.any? { |record| record.fetch("url").end_with?("/brain-ring/") }
+        end
         locations.each { |url| assert url.start_with?(origin + base + "/"), url }
         manifest = JSON.parse(File.read(File.join(site.dest, "assets/article-pdfs.json")))
         assert_equal origin, manifest["origin"]
@@ -90,5 +149,16 @@ class ProductionDomainTest < Minitest::Test
         end
       end
     end
+  end
+
+  private
+
+  def assert_unlisted_game_link(html)
+    link = html[/<a\b[^>]*class="brain-ring-nav-link"[^>]*>/]
+    assert link, "The hidden game entry should remain in the header markup"
+    assert_match(/\shidden(?:\s|>)/, link)
+    assert_match(/\sinert(?:\s|>)/, link)
+    refute_match(/\shref=/, link)
+    refute_includes html, "brain-ring-nav-icon"
   end
 end

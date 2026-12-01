@@ -1,0 +1,485 @@
+#brain-ring {
+  --ring-cover-width: 22rem;
+  --ring-space: clamp(1rem, 2.7vw, 2.5rem);
+  --ring-wash: color-mix(in srgb, var(--tint) 58%, transparent);
+  --ring-focus: var(--copper);
+  --ring-clock: #38271d;
+  --ring-hand-ink: #712e22;
+  width: min(100%, 58rem);
+  margin: clamp(1rem, 3vw, 2rem) auto 4rem;
+  font: 1rem/1.5 var(--sans);
+}
+
+#brain-ring :where(h1, h2, h3, p, figure) { margin: 0; }
+#brain-ring :where(button, input, select, textarea) { font: inherit; }
+#brain-ring :where(button, a, input, select, summary, textarea):focus-visible {
+  outline: 2px solid var(--ring-focus);
+  outline-offset: 4px;
+}
+#brain-ring :where(h1, h2)[tabindex]:focus { outline: none; }
+
+#brain-ring .ring-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, min(49%, var(--ring-cover-width))) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ring-space);
+  margin-bottom: clamp(1rem, 2.4vw, 2rem);
+}
+#brain-ring .ring-cover {
+  align-self: start;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+#brain-ring .game-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: .4rem;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--shadow) 35%, transparent);
+  mix-blend-mode: normal;
+}
+#brain-ring .ring-hud { min-width: 0; align-self: stretch; display: grid; }
+#brain-ring :is(.ring-intro, .ring-summary) { align-content: center; }
+#brain-ring .ring-summary .result-grade { margin-top: .6rem; }
+#brain-ring .ring-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
+#brain-ring .ring-tools {
+  display: flex;
+  gap: .5rem 1rem;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#brain-ring .ring-metrics {
+  container-type: size;
+  display: flex;
+  align-items: center;
+  gap: var(--ring-space);
+}
+#brain-ring .ring-score { margin-inline-start: auto; color: var(--muted); font-size: .88rem; text-align: right; }
+#brain-ring .ring-score strong {
+  display: block;
+  min-width: 2ch;
+  font: 400 clamp(1.9rem, 4.4vw, 3.55rem)/1 var(--serif);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+#brain-ring .ring-timer {
+  align-self: flex-start;
+  flex: 0 1 100cqh;
+  min-width: 0;
+  container-type: inline-size;
+}
+#brain-ring .ring-dial {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1;
+  border: clamp(4px, .75vw, 9px) solid transparent;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 38% 30%, #fff8e4 5%, #f8eaca 58%, #d9b786 100%) padding-box,
+    conic-gradient(from 25deg, #9d6d3e, #f4d29a 17%, #68432a 36%, #be9258 50%, #785133 72%, #efd0a0 90%, #9d6d3e) border-box;
+  box-shadow: inset 0 0 0 1px #fff3cc, inset 0 0 0 4px #ad824f70, inset 0 5px 16px #77512e40,
+    0 0 0 1px #71492d, 0 5px 14px color-mix(in srgb, var(--shadow) 48%, transparent);
+  color: var(--ring-clock);
+}
+#brain-ring .ring-dial::before, #brain-ring .ring-dial::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 7%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+#brain-ring .ring-dial::before {
+  background: repeating-conic-gradient(from -.36deg, #805b42 0deg .72deg, transparent .72deg 6deg);
+  mask: radial-gradient(circle, transparent 65%, black 66% 70%, transparent 71%);
+}
+#brain-ring .ring-dial::after {
+  background: repeating-conic-gradient(from -.65deg, #68432a 0deg 1.3deg, transparent 1.3deg 30deg);
+  mask: radial-gradient(circle, transparent 59%, black 60% 70%, transparent 71%);
+}
+#brain-ring :is(.ring-tick, .ring-time) {
+  position: absolute;
+  font: 700 clamp(.5rem, 8.5cqi, 1.08rem)/1 var(--serif);
+}
+#brain-ring .tick-0 { inset: 17% auto auto 50%; translate: -50% 0; }
+#brain-ring .tick-1 { inset: 50% 16% auto auto; translate: 0 -50%; }
+#brain-ring .tick-2 { inset: auto auto 17% 50%; translate: -50% 0; }
+#brain-ring .tick-3 { inset: 50% auto auto 16%; translate: 0 -50%; }
+#brain-ring .ring-hand {
+  position: absolute;
+  z-index: 2;
+  inset: 11% auto auto 50%;
+  width: clamp(3px, .6vw, 7px);
+  height: 39%;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--hand-angle, 0deg));
+}
+#brain-ring .ring-hand::before, #brain-ring .ring-hand::after {
+  content: '';
+  position: absolute;
+}
+#brain-ring .ring-hand::before {
+  inset: 0 0 -23%;
+  background: linear-gradient(90deg, var(--ring-hand-ink), #b95f42 45%, #733b2a);
+  clip-path: polygon(50% 0, 100% 81%, 72% 100%, 28% 100%, 0 81%);
+}
+#brain-ring .ring-hand::after {
+  left: 50%;
+  top: 100%;
+  translate: -50% -50%;
+  width: clamp(7px, 1.25vw, 15px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 29%, #f3d9a8, #bb8852 40%, #65442c 77%);
+  box-shadow: 0 0 0 1px #5d3c27bf;
+}
+#brain-ring .ring-time {
+  --ring-window-shadow: #c4a479;
+  z-index: 1;
+  inset: 63% auto auto 50%;
+  translate: -50% -50%;
+  display: flex;
+  justify-content: center;
+  min-width: 30%;
+  padding: .75% 3%;
+  border: clamp(1px, 1cqi, 2.4px) solid transparent;
+  border-radius: .32em;
+  background:
+    linear-gradient(#b8a383, #f6e8cd 24%, #fff3da 50%, #ead4ae 76%, var(--ring-window-shadow)) padding-box,
+    linear-gradient(#604430, #b99569 48%, #fff0c9 94%) border-box;
+  box-shadow: inset 0 1px 3px #624327a8, 0 0 0 1px #5d442c77, 0 1px 1px #fff8e4;
+  color: var(--ring-hand-ink);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+#brain-ring .ring-time-colon { margin-inline: .16em .08em; }
+#brain-ring .ring-seconds { display: inline-flex; gap: .11em; }
+#brain-ring .ring-digit-slot {
+  position: relative;
+  width: .66em;
+  height: 1em;
+  overflow: hidden;
+  border-radius: .07em;
+  background: #e8d4b0;
+  box-shadow: inset 0 0 0 1px #68442a35;
+}
+#brain-ring .ring-digit-slot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#68442a68, transparent 26% 72%, #68442a6b);
+  pointer-events: none;
+}
+#brain-ring .ring-digit-reel { display: grid; grid-auto-rows: 1em; }
+@media (prefers-reduced-motion: no-preference) {
+  #brain-ring .ring-digit-reel.rolling { animation: ring-digit-roll 360ms cubic-bezier(.4, .08, .28, 1) both; }
+}
+@keyframes ring-digit-roll {
+  from { transform: translateY(-1em); }
+  to { transform: translateY(0); }
+}
+#brain-ring .urgent .ring-time { --ring-window-shadow: #c48165; }
+@media (min-width: 1000px) {
+  #brain-ring .ring-timer { margin-inline-start: clamp(3.25rem, 6vw, 4.75rem); }
+  #brain-ring .ring-summary { padding-inline-start: clamp(2rem, 5vw, 4rem); }
+}
+
+#brain-ring .ring-panel {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(1rem, 2.2vw, 1.85rem);
+}
+#brain-ring h1 {
+  color: var(--ink);
+  font: 400 clamp(1.55rem, 3vw, 2.2rem)/1.22 var(--serif);
+}
+#brain-ring h1.question {
+  font-size: clamp(1.18rem, 2vw, 1.5rem);
+  line-height: 1.38;
+  white-space: pre-line;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+#brain-ring h2 { font: 400 clamp(1.15rem, 2.4vw, 1.55rem)/1.25 var(--serif); }
+#brain-ring :is(.intro, .rules, .instruction, .progress-label, .match-count) { color: var(--muted); }
+#brain-ring .ring-intro { text-align: center; }
+#brain-ring .intro { margin-top: clamp(.65rem, 1.5vw, 1.15rem); }
+#brain-ring .setup-intro { display: none; }
+#brain-ring .settings { display: grid; gap: 1.25rem var(--ring-space); }
+#brain-ring .settings :is(.mode-field, .settings-row) { width: min(100%, var(--ring-cover-width)); }
+#brain-ring .rules { grid-column: 1/-1; font-size: clamp(.75rem, .3rem + 2.1vw, .95rem); }
+#brain-ring .settings > button { grid-column: 1/-1; }
+@media (min-width: 760px) {
+  #brain-ring .settings { grid-template-columns: var(--ring-cover-width) minmax(0, 1fr); align-items: start; }
+}
+#brain-ring :where(.mode-field, .choice-options, .segment-field) { border: 0; min-inline-size: 0; padding: 0; margin: 0; }
+#brain-ring .mode-list, #brain-ring .match-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+}
+#brain-ring .mode-card, #brain-ring .answer-choice {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  min-height: 44px;
+  padding: .48rem .7rem;
+  background: var(--ring-wash);
+  border-radius: .5rem;
+  cursor: pointer;
+}
+#brain-ring :is(.mode-card, .answer-choice):has(input:checked),
+#brain-ring :is(.mode-card, .answer-choice):hover { background: var(--tint); }
+#brain-ring :is(.mode-card, .answer-choice) input {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--copper);
+}
+#brain-ring .mode-card { justify-content: center; font-weight: 600; }
+#brain-ring .answer-choice { justify-content: flex-start; text-align: left; font-size: 1.0625rem; }
+#brain-ring .settings-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; }
+#brain-ring #answer-time { grid-column: 1/-1; width: max-content; }
+@media (min-width: 1000px) {
+  #brain-ring .settings .settings-row {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  #brain-ring #answer-time { grid-column: auto; }
+  /* Keep the timer's grid space in practice mode. */
+  #brain-ring #answer-time[hidden] { display: block !important; visibility: hidden; }
+}
+#brain-ring .settings-row .field { gap: .45rem; }
+#brain-ring .settings-row select { font-size: .9rem; margin: 0; padding-inline: .55rem .15rem; }
+#brain-ring .segments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
+#brain-ring .segment { position: relative; min-width: 0; cursor: pointer; }
+#brain-ring .segment input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  clip-path: inset(50%);
+}
+#brain-ring .segment span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .35rem;
+  border-radius: .45rem;
+  background: var(--tint);
+  color: var(--ink);
+  text-align: center;
+  font-size: .9rem;
+}
+#brain-ring .segment:hover span { background: color-mix(in srgb, var(--ink) 13%, var(--tint)); }
+#brain-ring .segment input:checked + span { color: var(--paper); background: var(--ink); font-weight: 650; }
+#brain-ring .segment input:focus-visible + span { outline: 2px solid var(--ring-focus); outline-offset: 2px; }
+#brain-ring .name-error { font-size: .84rem; color: var(--copper); }
+#brain-ring .field { display: grid; gap: .35rem; align-content: start; min-width: 0; }
+#brain-ring .field-label { color: var(--muted); font-weight: 650; font-size: .87rem; }
+#brain-ring legend.field-label { margin-bottom: .45rem; }
+#brain-ring :is(select, .text-input) {
+  width: 100%;
+  min-height: 44px;
+  padding: .62rem .78rem;
+  color: var(--ink);
+  background-color: var(--tint);
+  border: 0;
+  border-radius: .48rem;
+}
+#brain-ring select { cursor: pointer; }
+#brain-ring .ring-button {
+  min-height: 44px;
+  justify-self: start;
+  border: 0;
+  border-radius: .45rem;
+  background: var(--tint);
+  color: var(--ink);
+  padding: .6rem 1rem;
+  cursor: pointer;
+  font-weight: 620;
+}
+#brain-ring .ring-button:not(.primary):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 13%, var(--tint));
+  color: var(--ink);
+}
+#brain-ring .ring-button.primary { background: var(--ink); color: var(--paper); }
+#brain-ring .ring-button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 86%, var(--paper));
+  color: var(--paper);
+}
+#brain-ring .ring-button:disabled { opacity: .55; cursor: default; }
+#brain-ring :is(.ring-link, .ring-debug) {
+  min-height: 40px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  padding: .35rem .25rem;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+  text-decoration-color: var(--line);
+}
+#brain-ring :is(.ring-link, .ring-debug):hover { text-decoration-color: currentColor; }
+#brain-ring .ring-debug { font-size: .74rem; color: var(--muted); }
+#brain-ring .ring-tools .ring-restart { font-size: .87rem; padding-inline: .85rem; }
+
+#brain-ring .status { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .75rem; color: var(--ink); }
+#brain-ring .round { font-weight: 680; }
+#brain-ring .difficulty { color: var(--muted); }
+#brain-ring .progress-label { margin-top: .35rem; font-size: .84rem; }
+#brain-ring .round-progress {
+  display: block;
+  width: 100%;
+  height: .25rem;
+  margin: .4rem 0 1.3rem;
+  appearance: none;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--tint);
+  accent-color: var(--copper);
+}
+#brain-ring .round-progress::-webkit-progress-bar { background: var(--tint); border-radius: 1rem; }
+#brain-ring .round-progress::-webkit-progress-value { background: var(--copper); border-radius: 1rem; }
+#brain-ring .round-progress::-moz-progress-bar { background: var(--copper); border-radius: 1rem; }
+#brain-ring .topic { color: var(--copper); margin-bottom: .35rem; font-size: .86rem; }
+#brain-ring .answer-form { display: grid; gap: .85rem; margin-top: 1rem; max-width: 46rem; }
+#brain-ring .answer-form .field { max-width: 24rem; }
+#brain-ring .choice-options, #brain-ring .match-column { display: grid; gap: .35rem; }
+#brain-ring .answer-choice, #brain-ring .match { overflow-wrap: anywhere; }
+#brain-ring .match { display: flex; align-items: center; justify-content: space-between; gap: .4rem; width: 100%; text-align: left; }
+#brain-ring .match.paired, #brain-ring .match[aria-pressed='true'] { box-shadow: inset 3px 0 var(--copper); }
+#brain-ring .pair-mark:not(:empty) { color: var(--paper); background: var(--ink); border-radius: 50%; text-align: center; min-width: 1.5rem; }
+#brain-ring .ordering { margin: 0; padding-left: 1.45rem; }
+#brain-ring .ordering li { background: var(--ring-wash); padding: .2rem .45rem .2rem .7rem; margin: .3rem 0; border-radius: .45rem; }
+#brain-ring .order-controls { display: inline-flex; float: right; gap: .25rem; margin-left: .4rem; }
+#brain-ring .ordering li::after { content: ''; display: block; clear: both; }
+#brain-ring .ordering li > span { display: inline-block; padding: .65rem 0; }
+#brain-ring .compact { min-width: 44px; padding: .4rem; }
+#brain-ring .match-count { margin-top: .6rem; }
+
+#brain-ring :is(.feedback, .round-break) {
+  padding: clamp(.9rem, 2vw, 1.3rem);
+  background: var(--ring-wash);
+  border-radius: .65rem;
+}
+#brain-ring .round-break { display: grid; gap: 1rem; }
+#brain-ring .round-break-scores { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin: 0; }
+#brain-ring .round-break-scores dd { margin: .2rem 0 0; font: 400 clamp(1.45rem, 3vw, 2rem)/1.1 var(--serif); }
+#brain-ring .round-break-note { color: var(--muted); font-size: .88rem; }
+#brain-ring .feedback { margin-top: 1.1rem; }
+#brain-ring .feedback > * + * { margin-top: .55rem; }
+#brain-ring .feedback .prose { white-space: pre-line; overflow-wrap: anywhere; }
+#brain-ring .point { font: 650 .83rem/1 var(--sans); color: var(--copper); margin-left: .7rem; }
+#brain-ring .explanation summary { cursor: pointer; font-weight: 650; }
+#brain-ring .explanation > p, #brain-ring .related { margin-top: .4rem; }
+#brain-ring .mistake-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+  grid-auto-rows: 1fr;
+  gap: .65rem;
+  margin: 1rem 0;
+}
+#brain-ring .ring-button.mistake-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-self: stretch;
+  min-width: 0;
+  gap: .15rem;
+  padding: .6rem .75rem;
+  line-height: 1.25;
+  text-align: left;
+}
+#brain-ring .mistake-position { font-size: .8rem; font-weight: 450; }
+#brain-ring .mistake-label { margin-top: .15rem; overflow-wrap: anywhere; }
+#brain-ring .ring-button.mistake-control[aria-expanded="true"],
+#brain-ring .ring-button.mistake-control[aria-expanded="true"]:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+#brain-ring .mistake-detail { margin: 0 0 1rem; }
+#brain-ring .mistake-back { display: none; }
+#brain-ring .mistake-question {
+  font: 400 clamp(1.1rem, 2.3vw, 1.5rem)/1.35 var(--serif);
+  white-space: pre-line;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+#brain-ring .results .award { animation: ring-finish 260ms ease-out both; }
+@keyframes ring-finish { from { opacity: .85; transform: translateY(4px); } }
+#brain-ring .award {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ring-space);
+  margin-top: 1.1rem;
+}
+#brain-ring .result-score { font: 400 clamp(2.5rem, 5vw, 4rem)/1 var(--serif); color: var(--copper); margin-bottom: .3rem; }
+#brain-ring .award-topic, #brain-ring .perfect { color: var(--muted); }
+#brain-ring .result-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: .6rem var(--ring-space);
+}
+#brain-ring .round-scores { max-width: 29rem; }
+#brain-ring .round-scores ul { list-style: none; margin: .4rem 0 0; padding: 0; font-size: .9rem; }
+#brain-ring .round-scores li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .1rem .6rem; padding: .23rem 0; }
+#brain-ring .round-scores li strong { white-space: nowrap; }
+#brain-ring .award-card-label { margin-top: 1.6rem; }
+#brain-ring .award { margin-top: .6rem; }
+#brain-ring .award-preview { display: block; width: 100%; height: auto; border-radius: .35rem; }
+#brain-ring .award-settings { display: grid; gap: 1rem; }
+#brain-ring :is(.award-controls, .actions) { display: flex; align-items: center; gap: .4rem .7rem; flex-wrap: wrap; }
+#brain-ring .award-controls { margin-top: .35rem; }
+#brain-ring .share-status { color: var(--muted); font-size: .85rem; }
+#brain-ring .result-actions { justify-content: flex-end; margin-top: 1.3rem; }
+
+#brain-ring .visually-hidden { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); position: absolute; }
+@media (max-width: 640px) {
+  #brain-ring .ring-masthead { gap: .75rem; }
+  #brain-ring .ring-metrics { gap: .6rem; }
+  #brain-ring .ring-tools { gap: .15rem .55rem; }
+  #brain-ring .ring-tools .ring-debug { min-height: 34px; line-height: 1.15; }
+  #brain-ring :is(.award, .result-overview) { grid-template-columns: 1fr; }
+  #brain-ring .mistake-detail { scroll-margin-top: 1rem; }
+  #brain-ring .mistake-back { display: inline-block; }
+  #brain-ring :is(.ring-intro, .ring-summary) h1 { font-size: clamp(1.13rem, 3.8vw, 1.55rem); }
+  #brain-ring .ring-intro .intro { font-size: .87rem; }
+  #brain-ring .ring-cover .image-trigger::after { width: 29px; height: 29px; bottom: 6px; right: 6px; font-size: 18px; }
+  #brain-ring .award-settings { grid-row: 1; gap: .7rem; }
+  #brain-ring .ring-score { font-size: .76rem; }
+}
+@media (max-width: 480px) {
+  #brain-ring .ring-intro .intro { display: none; }
+  #brain-ring .setup-intro { display: block; margin: 0 0 .85rem; font-size: .87rem; }
+}
+@media (max-width: 375px) {
+  #brain-ring .settings-row { grid-template-columns: 1fr; }
+  #brain-ring #rounds .segments { grid-template-columns: repeat(3, 44px); }
+  #brain-ring .ring-masthead { gap: .55rem; }
+  #brain-ring .ring-metrics { gap: .3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #brain-ring .results .award { animation: none; }
+}
