@@ -5281,17 +5281,28 @@ questions:
     review_label: Bolyai’s advice
     difficulty: expert
     format: short_input
-    prompt: Farkas Bolyai warned his son against trying to prove a particular postulate of Euclid. Which postulate did he mean?
+    prompt: |-
+      In a nineteenth-century letter, a mathematician wrote, “Do not try to tackle … by the method you described to me or by any other. I have tried every path. I went through the darkness of that night and buried every light, every joy in life there. For God's sake, I beg you to leave the subject alone. It can cost you all your time, health, peace of mind and happiness.” What was he warning against tackling?
     answer:
+      input: spelling
       accepted:
-        - Prove Euclid's parallel postulate
-        - Prove Euclid’s parallel postulate
-        - prove the parallel postulate
+        - The theory of parallels
+        - theory of parallel lines
+        - parallel lines
+        - parallels
+        - about parallel lines
+        - the parallel postulate
+        - Euclid's parallel postulate
+        - the fifth postulate
         - Euclid's fifth postulate
-        - Euclid’s fifth postulate
-        - the theory of parallels
-    answer_text: Prove Euclid's parallel postulate
-    digest: Letter from Hungarian mathematician Farkash Boyai to his son Janos Boyai
+        - Euclid's 5th postulate
+        - the axiom of parallels
+        - the parallel axiom
+        - prove Euclid's parallel postulate
+        - prove the parallel postulate
+        - proving the parallel postulate
+    answer_text: The theory of parallels
+    digest: Letter from the Hungarian mathematician Farkas Bolyai to his son János Bolyai
     links:
       - title: The Bolyais and the Bottomless Night of Parallels
         url: /publications/hm-a45d04e3ad39-en/
