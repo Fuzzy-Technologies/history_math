@@ -79,7 +79,7 @@ class ProductionDomainTest < Minitest::Test
           assert_includes game, %(<meta name="robots" content="noindex, nofollow">)
           assert_includes game, %(<a class="brain-ring-nav-link" href="#{base}#{game_route}" aria-current="page">)
           nav_label = lang == "ru" ? "Брейн-ринг" : "Brain Ring"
-          assert_includes game, %(<span aria-hidden="true">🏆</span><span class="brain-ring-nav-label">#{nav_label}</span>)
+          assert_match(%r{brain-ring-trophy[^>]*aria-hidden="true".*?brain-ring-nav-label">#{nav_label}</span>.*?brain-ring-owl[^>]*aria-hidden="true"}m, game)
           assert_includes game, 'class="theme-toggle"'
           assert_includes game, 'id="image-viewer"'
           assert_match(/<section id="brain-ring"[^>]+data-debug="true"/, game)
@@ -129,6 +129,10 @@ class ProductionDomainTest < Minitest::Test
         assert_includes locations, origin + base + "/ru/publications/domain-pair-ru/"
         refute_includes locations, origin + base + "/brain-ring/"
         refute_includes locations, origin + base + "/ru/brain-ring/"
+        %w[en ru].product(%w[search discovery]).each do |language, index|
+          records = JSON.parse(File.read(File.join(site.dest, "assets/#{index}-#{language}.json")))
+          refute records.any? { |record| record.fetch("url").end_with?("/brain-ring/") }
+        end
         locations.each { |url| assert url.start_with?(origin + base + "/"), url }
         manifest = JSON.parse(File.read(File.join(site.dest, "assets/article-pdfs.json")))
         assert_equal origin, manifest["origin"]
@@ -152,5 +156,6 @@ class ProductionDomainTest < Minitest::Test
     assert_match(/\shidden(?:\s|>)/, link)
     assert_match(/\sinert(?:\s|>)/, link)
     refute_match(/\shref=/, link)
+    refute_includes html, "brain-ring-nav-icon"
   end
 end

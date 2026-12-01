@@ -45,7 +45,7 @@ export function makeSchedule(questions, options, random = Math.random, roundSize
     while (selected.length < roundSize) {
       const candidatesForTier = selected.length < roundSize - fallbackCount ? pool : fallback;
       const available = candidatesForTier.filter(question => !used.has(question.source_id));
-      if (!available.length) throw new Error(`Insufficient pilot questions at ${level}`);
+      if (!available.length) throw new Error(`Insufficient questions at ${level}`);
       const textCount = formats.get('short_input') ?? 0;
       const choices = textCount >= 2 ? available.filter((item) => item.format !== 'short_input') : available;
       const candidates = choices.length ? choices : available;

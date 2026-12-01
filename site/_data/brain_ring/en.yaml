@@ -1247,7 +1247,7 @@ questions:
           text: Zero and infinity
       correct: option-1
     answer_text: Minimum and maximum
-    digest: In the question, the minimum and maximum are called - two types of extremes of a function.
+    digest: 'The terms name the minimum and the maximum, the two types of extrema of a function.'
     links: []
     choice_kind: worked_answer
   - id: br-2023-12-30-q02-en
@@ -1259,12 +1259,21 @@ questions:
     review_label: Integer solutions
     difficulty: intermediate
     format: short_input
-    prompt: Find one solution in positive integers to 28x + 30y + 31z = 365.
+    prompt: 'Find any positive integer solution to 28x + 30y + 31z = 365. Enter x, y and z in that order.'
     answer:
       accepted:
-        - 1, 4, 7
-    answer_text: 1, 4, 7
-    digest: The substitution yields 28 × 1 + 30 × 4 + 31 × 7 = 28 + 120 + 217 = 365.
+        - '1, 4, 7'
+        - '1,4,7'
+        - '1 4 7'
+        - '(1, 4, 7)'
+        - '(1,4,7)'
+        - '2, 1, 9'
+        - '2,1,9'
+        - '2 1 9'
+        - '(2, 1, 9)'
+        - '(2,1,9)'
+    answer_text: '1, 4, 7'
+    digest: 'Both (1, 4, 7) and (2, 1, 9) work. The first gives 28 + 120 + 217 = 365 and the second gives 56 + 30 + 279 = 365.'
     links: []
   - id: br-2023-12-30-q03-en
     source_id: br-2023-12-30-q03
@@ -3985,7 +3994,7 @@ questions:
     difficulty: expert
     format: single_choice
     prompt: |-
-      A joke asks about the difference between time and infinity. The reply says there's no time to explain, and infinity wouldn't suffice for the listener to understand. To which physicist is the joke usually attributed?
+      A joke asks about the difference between time and infinity. The reply says there's no time to explain, and infinity wouldn't suffice for the listener to understand. Who is the joke usually attributed to?
     answer:
       options:
         - id: choice-1
@@ -5016,7 +5025,6 @@ questions:
         - the factorial
         - n factorial
         - factorial of n
-        - n!
     answer_text: Factorial
     digest: The factorial n! is the product of the positive integers up to n. By convention, 0! = 1.
     links: []
@@ -5825,8 +5833,6 @@ questions:
       accepted:
         - Zahlen
         - Zahl
-        - number
-        - numbers
         - the German word Zahlen
         - the German word Zahl
     answer_text: Zahlen
@@ -8296,16 +8302,14 @@ questions:
     review_label: Perpendicular edges
     difficulty: beginner
     format: short_input
-    prompt: How many mutually perpendicular edges can meet at a vertex of a cube? Give all possibilities with at least two edges.
+    prompt: 'How many pairwise perpendicular edges of a cube meet at each vertex?'
     answer:
       accepted:
-        - 2 or 3
-        - 2 and 3
-        - 2, 3
-        - two or three
-        - two and three
-    answer_text: 2 or 3
-    digest: Three edges meet at each vertex of a cube, and every pair is perpendicular. You can choose any two of the three edges, or all three.
+        - '3'
+        - 'three'
+        - 'three edges'
+    answer_text: '3'
+    digest: 'Exactly three edges meet at each vertex of a cube. Every pair of those edges forms a right angle.'
     links: []
   - id: br-2026-07-04-q01-en
     source_id: br-2026-07-04-q01

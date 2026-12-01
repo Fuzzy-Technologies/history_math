@@ -27,6 +27,8 @@ async function portableModule(path) {
 }
 
 let css = (await Promise.all(['style', 'catalog', 'brain-ring'].map(name => assets(`assets/${name}.css`)))).join('\n');
+const paperGrain = 'images/paper-grain.svg';
+css = css.replaceAll(`url("${paperGrain}")`, `url("${await imageURL(paperGrain)}")`);
 for (const [whole, path] of new Map([...css.matchAll(/url\(["']?(fonts\/[^)"']+)["']?\)/g)].map(match => match.slice(0, 2)))) {
   css = css.replaceAll(whole, `url("${dataURL('font/woff2', await assets(`assets/${path}`, 'base64'))}")`);
 }

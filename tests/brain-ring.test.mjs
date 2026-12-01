@@ -145,6 +145,19 @@ test("the owl verse accepts pi and listed approximations in either edition", () 
   }
 });
 
+test("the integer equation accepts both positive solutions and the cube vertex has exactly three edges", () => {
+  for (const bank of Object.values(banks)) {
+    const equation = bank.questions.find(({source_id}) => source_id === "br-2023-12-30-q02");
+    for (const answer of ["1, 4, 7", "2, 1, 9", "(2,1,9)", "2 1 9"]) {
+      assert.ok(matchesShortAnswer(answer, equation.answer.accepted), answer);
+    }
+    assert.equal(matchesShortAnswer("1, 2, 3", equation.answer.accepted), false);
+    const vertex = bank.questions.find(({source_id}) => source_id === "br-2026-06-27-q03");
+    assert.ok(matchesShortAnswer("3", vertex.answer.accepted));
+    assert.equal(matchesShortAnswer("2", vertex.answer.accepted), false);
+  }
+});
+
 test("spelling tolerance accepts small typos for selected terms and requires the whole answer", () => {
   const en = banks.en.questions.find(({source_id}) => source_id === "br-2025-11-22-q03").answer;
   for (const value of ["russian abacus", "RU abacus", "rusian abacus", "The Russain abacus", "Russian abacuss",

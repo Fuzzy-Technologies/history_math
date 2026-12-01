@@ -291,6 +291,13 @@ main,
   white-space: nowrap;
 }
 .site-header nav a.brain-ring-nav-link { text-decoration: none; }
+.brain-ring-nav-icon {
+  flex: none;
+  inline-size: .95em;
+  block-size: .95em;
+  color: var(--copper);
+}
+.brain-ring-owl { color: var(--brass); }
 .brain-ring-nav-link[aria-current] .brain-ring-nav-label {
   text-decoration: underline var(--copper);
   text-underline-offset: 8px;

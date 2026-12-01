@@ -1,6 +1,10 @@
 # Brain Ring
 
-During testing, open the game directly at `/ru/brain-ring/` or `/brain-ring/`. The menu entry is visible only on those pages. Both pages enable the correct and incorrect shortcuts with `brain_ring_debug`. Remove that flag from both pages when listing the game in the main menu. For an offline review, build the normal Jekyll site and run `node scripts/brain-ring-preview.mjs /path/to/preview _site`. Keep the two HTML files in the same folder for the language switcher. The review files also enable the shortcuts. A local development run can use `?debug=1`.
+During testing, open the game directly at `/ru/brain-ring/` or `/brain-ring/`. The menu entry with the trophy and owl is visible only on those pages. Both routes use `noindex` and stay out of the sitemap and the journal's discovery indexes.
+
+The correct and incorrect test buttons are enabled on both game pages by `brain_ring_debug`. The offline review also enables them. A local development run can use `?debug=1`. After the direct-link testing period, remove the buttons, their scoring shortcut and all activation paths in a separate PR.
+
+For an offline review, build the Jekyll site and run `node scripts/brain-ring-preview.mjs /path/to/preview _site`. Keep the two generated HTML files together so the language switcher can open either one.
 
 ## Editing questions
 
@@ -13,7 +17,7 @@ The page embeds the corresponding bank as masked UTF-8 bytes encoded in Base64. 
 | `prompt`                                      | The question players see.                                                                                                                            |
 | `review_label`                                | A question-specific caption of one to three words in the bank's language, shown on the mistake review button.                                        |
 | `answer`                                      | The answer key for the chosen format. For short input, keep each accepted variant as a separate string. Quote numeric and punctuation-only variants. |
-| `answer.input`                                | Optional normalization for `quantity`, `speed`, `percent`, `fraction`, or `spelling`.                                                                |
+| `answer.input`                                | Optional normalization for `formula`, `quantity`, `speed`, `percent`, `fraction`, or `spelling`.                                                     |
 | `answer_text`                                 | The shortest useful canonical answer. Put dates, biographies and proofs in the explanation.                                                          |
 | `digest`, `author_explanation`, `author_note` | Explanation and optional source material under one heading, open initially when present. Keep distinct supplementary information only.               |
 | `links`                                       | Optional localized journal publication links with `title` and `url` entries.                                                                         |
@@ -48,7 +52,7 @@ Run `node --test tests/brain-ring*.test.mjs` to exercise both languages, all mod
 
 ## Award previews
 
-These PNGs illustrate all six ranks, all eight topic distinctions, the encouragement card, and the three card designs. The 2/18 example was captured before the current thresholds.
+These PNGs illustrate all six ranks, all eight topic distinctions, the encouragement card, and the three card designs.
 
 | Topic                    | Score | Design    | Russian PNG                                         | English PNG                                         |
 | ------------------------ | ----- | --------- | --------------------------------------------------- | --------------------------------------------------- |
@@ -59,5 +63,5 @@ These PNGs illustrate all six ranks, all eight topic distinctions, the encourage
 | Algebra                  | 6/12  | Night     | [Preview](previews/brain-ring/ru/algebra.png)       | [Preview](previews/brain-ring/en/algebra.png)       |
 | Combinatorics            | 6/6   | Indigo    | [Preview](previews/brain-ring/ru/combinatorics.png) | [Preview](previews/brain-ring/en/combinatorics.png) |
 | Measures and instruments | 5/6   | Parchment | [Preview](previews/brain-ring/ru/measurement.png)   | [Preview](previews/brain-ring/en/measurement.png)   |
-| Mathematical language    | 2/18  | Night     | [Preview](previews/brain-ring/ru/language.png)      | [Preview](previews/brain-ring/en/language.png)      |
+| Mathematical language    | 5/18  | Night     | [Preview](previews/brain-ring/ru/language.png)      | [Preview](previews/brain-ring/en/language.png)      |
 | Encouragement            | 0/6   | Parchment | [Preview](previews/brain-ring/ru/retry.png)         | [Preview](previews/brain-ring/en/retry.png)         |
