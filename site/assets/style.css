@@ -303,6 +303,23 @@ main,
   text-decoration: underline var(--copper);
   text-underline-offset: 8px;
 }
+.brain-ring-nav-preview {
+  position: fixed;
+  z-index: 20;
+  inset: 0 auto auto 0;
+  width: min(11rem, calc(100vw - 1rem), calc(100vh - 1rem));
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: .4rem;
+  box-shadow: 0 6px 24px var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 90ms ease-out;
+}
+.brain-ring-nav-preview.is-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .brain-ring-nav-preview { transition: none; }
+}
 @media (min-width: 1050px) {
   .navigation-bar > nav > .brain-ring-nav-link {
     position: absolute;

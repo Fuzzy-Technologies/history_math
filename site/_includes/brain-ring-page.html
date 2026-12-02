@@ -12,13 +12,24 @@
 {% endif %}
 {% assign cover_path = '/assets/brain-ring/' | append: cover %}
 {% assign preview_path = '/assets/brain-ring/' | append: preview %}
+{% assign setup_cover = site.data.brain_ring_covers[page.lang] %}
+{% assign setup_filename = setup_cover.original | split: '/' | last %}
 {% assign award_logo = '/assets/images/Math-with-Mansur-logo.svg' %}
 {% if page.lang == 'ru' %}{% assign award_logo = '/assets/images/Math-with-Mansur-logo-ru.svg' %}{% endif %}
 <section id="brain-ring" data-language="{{ page.lang }}" data-link-base="{{ site.baseurl | escape }}"{% if page.brain_ring_debug %} data-debug="true"{% endif %}
          data-award-logo="{{ award_logo | relative_url }}"
          data-award-art-base="{{ '/assets/brain-ring/awards/' | relative_url }}">
   <div class="ring-masthead">
-    <figure class="hero-figure ring-cover">
+    <figure class="hero-figure ring-cover ring-setup-cover" data-setup-cover>
+      <img class="game-logo" src="{{ setup_cover.preview | relative_url }}"
+           srcset="{{ setup_cover.thumbnail | relative_url }} 352w, {{ setup_cover.preview | relative_url }} 704w"
+           sizes="(max-width: 640px) 33vw, 20rem" width="1254" height="1254" decoding="async"
+           data-original="{{ setup_cover.original | relative_url }}"
+           data-original-name="{{ setup_filename }}" data-original-bytes="{{ setup_cover.bytes }}"
+           data-original-sha256="{{ setup_cover.sha256 }}"
+           alt="{{ page.title | escape }}">
+    </figure>
+    <figure class="hero-figure ring-cover" data-gameplay-cover hidden>
       <img class="game-logo" src="{{ preview_path | append: '-small.webp' | relative_url }}"
            srcset="{{ preview_path | append: '-small.webp' | relative_url }} 600w, {{ preview_path | append: '.webp' | relative_url }} 1200w"
            sizes="(max-width: 640px) 52vw, 22rem" width="1536" height="1024" decoding="async"

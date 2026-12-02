@@ -8,7 +8,7 @@ const assets = (path, encoding = 'utf8') => readFile(new URL(path, source), enco
 const dataURL = (type, bytes) => `data:${type};base64,${bytes}`;
 const imageURL = async (name) => {
   const extension = name.split('.').at(-1);
-  const type = extension === 'svg' ? 'svg+xml' : extension;
+  const type = {svg: 'svg+xml', jpg: 'jpeg'}[extension] ?? extension;
   return dataURL(`image/${type}`, await assets(`assets/${name}`, 'base64'));
 };
 const questionScripts = ['feedback', 'game', 'awards'].map(name => `assets/brain-ring-${name}.js`);
@@ -40,6 +40,7 @@ const assetImages = Object.fromEntries(await Promise.all([
   'brain-ring/logo-small.webp', 'brain-ring/Brain-ring-5.png', 'brain-ring/logo-en-small.webp',
   'brain-ring/Brain-ring-5-en.png', 'brain-ring/journal-ru.webp',
   'brain-ring/journal-en.webp',
+  ...['ru', 'en'].flatMap(locale => ['.jpg', '.webp', '-small.webp'].map(suffix => `brain-ring/cover-${locale}${suffix}`)),
   'images/favicon-m2.svg',
 ].map(async name => [name, await imageURL(name)])));
 
@@ -80,7 +81,7 @@ for (const locale of ['ru', 'en']) {
       `href="brain-ring-${ru ? 'ru' : 'en'}.html"`)
     .replace(/href="(?:\/history_math)?\//g, 'href="https://history-math.org/')
     .replace(/data-award-logo="[^"]*"/, () => `data-award-logo="${awardLogo}"`)
-    .replace(/((?:src|href|data-original)=")(?:https:\/\/history-math\.org)?(?:\/history_math)?\/assets\/([^"?]+)(?:\?[^"]*)?"/g,
+    .replace(/((?:src|href|data-original|data-brain-ring-preview)=")(?:https:\/\/history-math\.org)?(?:\/history_math)?\/assets\/([^"?]+)(?:\?[^"]*)?"/g,
       (whole, start, name) => assetImages[name] ? `${start}${assetImages[name]}"` : whole)
     .replace('id="brain-ring"', () =>
       `id="brain-ring" data-portable="true" data-embedded-award-art='${JSON.stringify(embeddedAwardArt)}'`);

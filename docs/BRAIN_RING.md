@@ -1,6 +1,6 @@
 # Brain Ring
 
-During testing, open the game directly at `/ru/brain-ring/` or `/brain-ring/`. The menu entry with the trophy and owl is visible only on those pages. Both routes use `noindex` and stay out of the sitemap and the journal's discovery indexes.
+Open the game from the localized journal menu or directly at `/ru/brain-ring/` or `/brain-ring/`. When a mouse passes over the menu entry, a square cover follows the pointer inside the viewport. Both routes use `noindex` and stay out of the sitemap and the journal's discovery indexes.
 
 The correct and incorrect test buttons are enabled on both game pages by `brain_ring_debug`. The offline review also enables them. A local development run can use `?debug=1`. After the direct-link testing period, remove the buttons, their scoring shortcut and all activation paths in a separate PR.
 
@@ -50,7 +50,7 @@ The results show individual round scores. A topic distinction requires two or mo
 
 The card starts with «Игрок» or “Gamer” and inherits the current journal theme. Players can edit the name and choose Parchment, Indigo or Night. **Download** saves the image as a PNG. **Share card** opens the system picker with the current image and a generated caption that includes the score, any rank and topic, and the direct game URL. The receiving app controls how it imports the image and caption.
 
-The Russian banner uses the owner-supplied illustration. The English cover localizes the two title lines and preserves the surrounding artwork. The card renderer uses the published journal logo in the corresponding language. The offline preview embeds the same image. The original cover is available through the journal image viewer. The page loads a local WebP preview.
+The settings screen uses the localized square engravings approved for the announcement. Their WebP derivatives serve the settings screen and menu preview. The full-size JPEGs are available in the image viewer and provide the link preview artwork for sharing, including on Telegram. During play and on the results screen, the Russian banner uses the owner-supplied illustration and the English banner localizes its title. The offline preview embeds the same covers, and the card renderer uses the published journal logo in the corresponding language.
 
 Run `node --test tests/brain-ring*.test.mjs` to exercise both languages, all modes and rounds, answer handling and award thresholds.
 

@@ -119,6 +119,8 @@ const language = root.dataset.language;
 const t = copy[language];
 const hud = root.querySelector('[data-game-hud]');
 const panel = root.querySelector('[data-game-panel]');
+const setupCover = root.querySelector('[data-setup-cover]');
+const gameplayCover = root.querySelector('[data-gameplay-cover]');
 const compactReview = matchMedia('(max-width: 640px)');
 const debug = root.dataset.debug === 'true' || root.dataset.portable === 'true'
   || (['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('debug') === '1');
@@ -197,6 +199,10 @@ function journalURL(path) {
 }
 
 function page() {
+  if (setupCover && gameplayCover) {
+    setupCover.hidden = Boolean(game);
+    gameplayCover.hidden = !game;
+  }
   panel.className = 'ring-panel';
   panel.replaceChildren();
   hud.className = 'ring-hud';
