@@ -207,7 +207,7 @@ questions:
         - 10, 5
         - 10 и 5 рублей
         - 10 + 5
-      input: formula
+      input: unordered_integer_pair
     answer_text: 10 и 5
     digest: 'По условию задачи: не сказано, что ни одна из них 5'
     links: []
@@ -4602,6 +4602,7 @@ questions:
     answer:
       accepted:
         - 13 и 14
+      input: unordered_integer_pair
     answer_text: 13 и 14
     digest: Их квадраты равны 169 и 196
     links: []
@@ -8178,6 +8179,7 @@ questions:
     answer:
       accepted:
         - 2 и 6
+      input: unordered_integer_pair
     answer_text: 2 и 6
     digest: После обмена цифр 2 и 6 запись становится 746582 + 869430 = 1616012. Прямое сложение подтверждает равенство.
     links: []
@@ -9046,6 +9048,7 @@ questions:
     answer:
       accepted:
         - 2 и 3
+      input: unordered_integer_pair
     answer_text: 2 и 3
     digest: Среди соседних чисел одно обязательно чётное, а чётное простое только 2.
     links: []
