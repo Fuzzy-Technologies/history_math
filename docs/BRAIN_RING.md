@@ -26,7 +26,7 @@ Use the literal answer list for punctuation or notation questions. Quantities ca
 
 ## Game and cards
 
-Each round draws six unused source IDs and favors varied topics and formats. If there are too few expert questions for the remaining expert rounds, each expert round can use up to two intermediate questions. In timed mode, every question starts with the selected 30, 45 or 60 seconds. The default is 45 seconds. The countdown and the dial show the same remaining second and stop when the player submits an answer, skips the question or runs out of time. A skip uses the attempt, shows the correct answer and appears in the mistakes review. Practice uses the same questions without a timer.
+Each round draws six unused source IDs and favors varied topics and formats among the first three eligible questions in the shuffled pool. If there are too few expert questions for the remaining expert rounds, each expert round can use up to two intermediate questions. In timed mode, every question starts with the selected 30, 45 or 60 seconds. The default is 45 seconds. The countdown and the dial show the same remaining second and stop when the player submits an answer, skips the question or runs out of time. A skip uses the attempt, shows the correct answer and appears in the mistakes review. Practice uses the same questions without a timer.
 
 The dial window uses separate drums for the minute and each second digit. Only the changing seconds roll. The painted colon stays fixed.
 

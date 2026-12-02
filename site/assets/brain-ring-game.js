@@ -49,7 +49,7 @@ export function makeSchedule(questions, options, random = Math.random, roundSize
       const textCount = formats.get('short_input') ?? 0;
       const choices = textCount >= 2 ? available.filter((item) => item.format !== 'short_input') : available;
       const candidates = choices.length ? choices : available;
-      const question = candidates.reduce((best, item) => score(item) < score(best) ? item : best);
+      const question = candidates.slice(0, 3).reduce((best, item) => score(item) < score(best) ? item : best);
       used.add(question.source_id);
       topics.set(question.topic, (topics.get(question.topic) ?? 0) + 1);
       formats.set(question.format, (formats.get(question.format) ?? 0) + 1);
