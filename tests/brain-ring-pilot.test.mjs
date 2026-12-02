@@ -181,6 +181,20 @@ test('the schedule rotates difficulty, balances topics and formats, and varies b
   }
 });
 
+test('a rare format can earn preference only among the next three shuffled candidates', () => {
+  const options = {difficulty: 'beginner', rounds: 1};
+  const common = Array.from({length: 12}, (_, index) => ({
+    source_id: `common-${index}`, difficulty: 'beginner', topic: 'geometry', format: 'single_choice',
+  }));
+  const rare = {...common[0], source_id: 'rare', format: 'ordering'};
+  const retainInputOrder = () => 0.999999;
+  const late = makeSchedule([...common, rare], options, retainInputOrder);
+  assert.ok(late.every(({question}) => question !== rare));
+  const [first, second, ...rest] = common;
+  const early = makeSchedule([first, second, rare, ...rest], options, retainInputOrder);
+  assert.deepEqual(early.slice(0, 2).map(({question}) => question), [first, rare]);
+});
+
 test('expert rounds borrow at most two intermediate questions only when the expert pool is short', () => {
   for (const {questions} of banks) {
     const options = {difficulty: 'expert', rounds: 3};
