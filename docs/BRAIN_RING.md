@@ -10,17 +10,19 @@ Edit `site/_data/brain_ring/ru.yaml` and `en.yaml` in a text editor. Keep `sourc
 
 The page embeds the corresponding bank as masked UTF-8 bytes encoded in Base64. The browser decodes it locally for play and feedback. The mask is public and the source YAML remains public.
 
-| Field                                         | Use                                                                                                                                                  |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prompt`                                      | The question players see.                                                                                                                            |
-| `review_label`                                | A question-specific caption of one to three words in the bank's language, shown on the mistake review button.                                        |
-| `answer`                                      | The answer key for the chosen format. For short input, keep each accepted variant as a separate string. Quote numeric and punctuation-only variants. |
-| `answer.input`                                | Optional normalization for `words`, `unordered_words`, `spelling`, `formula`, `quantity`, `speed`, `percent`, or `fraction`.                         |
-| `answer_text`                                 | The shortest useful canonical answer. Put dates, biographies and proofs in the explanation.                                                          |
-| `digest`, `author_explanation`, `author_note` | Explanation and optional source material under one heading, open initially when present. Keep distinct supplementary information only.               |
-| `links`                                       | Optional localized journal publication links with `title` and `url` entries.                                                                         |
+| Field                                         | Use                                                                                                                                                    |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `prompt`                                      | The question players see.                                                                                                                              |
+| `review_label`                                | A question-specific caption of one to three words in the bank's language, shown on the mistake review button.                                          |
+| `answer`                                      | The answer key for the chosen format. For short input, keep each accepted variant as a separate string. Quote numeric and punctuation-only variants.   |
+| `answer.input`                                | Optional normalization for `unordered_integer_pair`, `words`, `unordered_words`, `spelling`, `formula`, `quantity`, `speed`, `percent`, or `fraction`. |
+| `answer_text`                                 | The shortest useful canonical answer. Put dates, biographies and proofs in the explanation.                                                            |
+| `digest`, `author_explanation`, `author_note` | Explanation and optional source material under one heading, open initially when present. Keep distinct supplementary information only.                 |
+| `links`                                       | Optional localized journal publication links with `title` and `url` entries.                                                                           |
 
 Short input ignores capitalization and normalizes grouped digits, apostrophes, dash variants and ё/е. Use `words` to match all the words in a textual answer in order, and `unordered_words` when their order carries no meaning. Both treat punctuation and whitespace as separators and require exactly the words of one accepted variant. Keep inflections and synonyms as explicit variants. For selected terms, `spelling` also allows punctuation between words and one typo in a word of at least six letters.
+
+Use `unordered_integer_pair` when either order of two integers is valid. Players can separate them with spaces, a comma, a semicolon, “and” or “и”. Keep ordered sequences on their own scoring rules.
 
 Use the literal answer list for punctuation or notation questions. Quantities can omit their primary unit. A different unit needs an explicit equivalent answer, such as `5000 m` alongside `5 km`. Fraction answers accept equivalent fractions and any explicitly listed decimal values. Use `single_choice` for formulas and worked answers. Questions marked `choice_kind: person` or `worked_answer` have 4, 6 or 8 options for beginner, intermediate or expert difficulty.
 

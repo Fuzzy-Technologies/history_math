@@ -315,3 +315,26 @@ test("the bank uses distinct explanations and scales person choices to the level
   assert.equal(result.explanations.length, 1);
   assert.match(result.explanations[0], /Гаусса/);
 });
+
+test("unordered integer pairs accept common separators and require both values", () => {
+  const pairs = [
+    ["br-2026-07-18-q02", 2, 3], ["br-2025-02-02-q03", 13, 14],
+    ["br-2026-04-25-q03", 2, 6], ["br-2023-09-09-q03", 10, 5],
+  ];
+  for (const bank of Object.values(banks)) {
+    for (const [source, a, b] of pairs) {
+      const {answer} = bank.questions.find(q => q.source_id === source);
+      const match = value => matchesShortAnswer(value, answer.accepted, answer.input);
+      for (const sep of [" ", ",", ", ", "; ", " и ", " and "]) {
+        assert.ok(match(a + sep + b));
+        assert.ok(match(b + sep + a));
+      }
+      for (const value of [String(a), String(a) + b, a + "/" + b, a + " " + a, a + " " + b + " 1"]) {
+        assert.equal(match(value), false, value);
+      }
+      if (source === "br-2023-09-09-q03") assert.ok(match("10+5"));
+      else assert.equal(match(a + "+" + b), false);
+    }
+  }
+  assert.equal(matchesShortAnswer("3 2", ["2, 3"]), false);
+});

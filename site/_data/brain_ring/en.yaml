@@ -205,7 +205,7 @@ questions:
         - 10 and 5
         - 10, 5
         - 10 + 5
-      input: formula
+      input: unordered_integer_pair
     answer_text: 10 and 5
     digest: The 10-rouble coin satisfies the clue. The other coin can be worth 5 roubles.
     links: []
@@ -4312,6 +4312,7 @@ questions:
     answer:
       accepted:
         - 13 and 14
+      input: unordered_integer_pair
     answer_text: 13 and 14
     digest: Their squares are 169 and 196.
     links: []
@@ -7836,6 +7837,7 @@ questions:
     answer:
       accepted:
         - 2 and 6
+      input: unordered_integer_pair
     answer_text: 2 and 6
     digest: After the numbers 2 and 6 are exchanged, the record becomes 746582 + 869430 = 1616012. Direct addition confirms
       equality.
@@ -8698,6 +8700,7 @@ questions:
     answer:
       accepted:
         - 2 and 3
+      input: unordered_integer_pair
     answer_text: 2 and 3
     digest: Among the neighboring numbers, one is necessarily even, and an even prime is only 2.
     links: []
