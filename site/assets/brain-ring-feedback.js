@@ -63,6 +63,22 @@ function exactDecimal(value) {
   return quantity && !quantity.suffix ? quantity.number : null;
 }
 
+function wordTokens(value) {
+  if (/[^\p{L}\p{M}\p{P}\s]/u.test(value)) return [];
+  return value.replace(/(?<=\p{L})'(?=\p{L})/gu, '').match(/\p{L}[\p{L}\p{M}]*/gu) ?? [];
+}
+
+function wordKey(value, unordered) {
+  const words = wordTokens(value);
+  if (unordered) words.sort();
+  return words.join(' ');
+}
+
+function separatedSpellingWords(value) {
+  const words = wordTokens(value);
+  return ['a', 'an', 'the'].includes(words[0]) ? words.slice(1) : words;
+}
+
 function spellingWords(value) {
   const text = value.replace(/^(?:an?|the) /u, '').replace(/[.!?]+$/u, '');
   return /^\p{L}[\p{L}\p{M}]*(?:[ '-]\p{L}[\p{L}\p{M}]*)*$/u.test(text) ? text.split(' ') : [];
@@ -79,11 +95,11 @@ function oneTypo(value, expected) {
       && value.slice(index + 2) === expected.slice(index + 2));
 }
 
-function matchesSpelling(plain, accepted) {
-  const words = spellingWords(plain);
+function matchesSpelling(plain, accepted, tokenize) {
+  const words = tokenize(plain);
   if (!words.length) return false;
   return accepted.some((answer) => {
-    const key = spellingWords(normalizeShortAnswer(answer));
+    const key = tokenize(normalizeShortAnswer(answer));
     if (key.length !== words.length) return false;
     const index = key.findIndex((word, position) => word !== words[position]);
     return index === -1 || (oneTypo(words[index], key[index])
@@ -95,7 +111,14 @@ export function matchesShortAnswer(value, accepted, input = 'plain') {
   const plain = normalizeShortAnswer(value);
   if (!plain) return false;
   if (accepted.some((answer) => normalizeShortAnswer(answer) === plain)) return true;
-  if (input === 'spelling') return matchesSpelling(plain, accepted);
+  if (input === 'words' || input === 'unordered_words') {
+    const unordered = input === 'unordered_words';
+    const key = wordKey(plain, unordered);
+    return Boolean(key) && accepted.some((answer) => wordKey(normalizeShortAnswer(answer), unordered) === key);
+  }
+  if (input === 'spelling') {
+    return matchesSpelling(plain, accepted, spellingWords) || matchesSpelling(plain, accepted, separatedSpellingWords);
+  }
   if (input === 'formula') return accepted.some((answer) => normalizeMath(answer) === normalizeMath(value));
   if (input === 'fraction') {
     const fraction = fractionParts(value);

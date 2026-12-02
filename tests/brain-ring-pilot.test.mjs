@@ -67,10 +67,10 @@ test('a timed round break has its own countdown and expires into one fresh quest
     let now = 0;
     const limit = answerTime * 1000;
     const game = createGame(banks[0], {mode: 'timed', rounds: 2, difficulty: 'progressive', answerTime},
-      {clock: () => now, random: seeded(31), debug: true});
+      {clock: () => now, random: seeded(31)});
     for (let index = 0; index < questionsPerRound; index += 1) {
       now += 250;
-      assert.ok(game.debugAnswer(index < 3));
+      assert.ok(index < 3 ? game.submit(key(game.state().question)) : game.skip());
       if (game.state().nextStartsRound) now += limit * 2;
       assert.ok(game.advance());
     }
@@ -87,7 +87,6 @@ test('a timed round break has its own countdown and expires into one fresh quest
     now += 1;
     assert.equal(game.submit(key(breakState.question)), false);
     assert.equal(game.skip(), false);
-    assert.equal(game.debugAnswer(true), false);
     assert.equal(game.state().phase, 'intermission');
     assert.ok(game.expire());
     assert.equal(game.expire(), false);
@@ -311,22 +310,18 @@ test('tapping pairs and moving order items preserves unique choices', () => {
   assert.deepEqual(moveItem(['a','b','c'], 0, -1), ['a','b','c']);
 });
 
-test('the review shortcuts use one attempt and are absent from a normal game', () => {
+test('a submitted answer uses one attempt and a late answer records a timeout', () => {
   const options = {mode: 'timed', difficulty: 'beginner', rounds: 1};
   let elapsed = 0;
-  const clock = () => elapsed;
-  assert.equal(createGame(banks[0], options, {clock}).debugAnswer, undefined);
-  const game = createGame(banks[0], options, {clock, debug: true});
+  const game = createGame(banks[0], options, {clock: () => elapsed});
   elapsed = 1600;
-  assert.equal(game.debugAnswer(true), true);
+  const answer = key(game.state().question);
+  assert.equal(game.submit(answer), true);
   assert.equal(game.state().last.feedback.points, 1);
   assert.equal(game.state().last.timeLeft, game.state().timeLimit - elapsed);
-  assert.equal(game.debugAnswer(true), false);
-  game.advance();
-  assert.equal(game.debugAnswer(false), true);
-  assert.equal(game.state().mistakes.length, 1);
+  assert.equal(game.submit(answer), false);
   game.advance();
   elapsed += game.state().timeLimit;
-  assert.equal(game.debugAnswer(true), false);
+  assert.equal(game.submit(key(game.state().question)), false);
   assert.equal(game.state().last.outcome, 'timeout');
 });

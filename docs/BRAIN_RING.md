@@ -1,8 +1,6 @@
 # Brain Ring
 
-Open the game from the localized journal menu or directly at `/ru/brain-ring/` or `/brain-ring/`. When a mouse passes over the menu entry, a square cover follows the pointer inside the viewport. Both routes use `noindex` and stay out of the sitemap and the journal's discovery indexes.
-
-The correct and incorrect test buttons are enabled on both game pages by `brain_ring_debug`. The offline review also enables them. A local development run can use `?debug=1`. After the direct-link testing period, remove the buttons, their scoring shortcut and all activation paths in a separate PR.
+Open the game from the localized journal menu or directly at `/ru/brain-ring/` or `/brain-ring/`. When a mouse passes over the menu entry, a square cover follows the pointer inside the viewport. Both editions appear in the sitemap.
 
 For an offline review, build the Jekyll site and run `node scripts/brain-ring-preview.mjs /path/to/preview _site`. Keep the two generated HTML files together so the language switcher can open either one.
 
@@ -17,12 +15,14 @@ The page embeds the corresponding bank as masked UTF-8 bytes encoded in Base64. 
 | `prompt`                                      | The question players see.                                                                                                                            |
 | `review_label`                                | A question-specific caption of one to three words in the bank's language, shown on the mistake review button.                                        |
 | `answer`                                      | The answer key for the chosen format. For short input, keep each accepted variant as a separate string. Quote numeric and punctuation-only variants. |
-| `answer.input`                                | Optional normalization for `formula`, `quantity`, `speed`, `percent`, `fraction`, or `spelling`.                                                     |
+| `answer.input`                                | Optional normalization for `words`, `unordered_words`, `spelling`, `formula`, `quantity`, `speed`, `percent`, or `fraction`.                    |
 | `answer_text`                                 | The shortest useful canonical answer. Put dates, biographies and proofs in the explanation.                                                          |
 | `digest`, `author_explanation`, `author_note` | Explanation and optional source material under one heading, open initially when present. Keep distinct supplementary information only.               |
 | `links`                                       | Optional localized journal publication links with `title` and `url` entries.                                                                         |
 
-Short input ignores capitalization and normalizes grouped digits, apostrophes, dash variants and ё/е. Require a short word, numeral or fraction. Quantities can omit their primary unit. A different unit needs an explicit equivalent answer, such as `5000 m` alongside `5 km`. Fraction answers accept equivalent fractions and any explicitly listed decimal values. Keep word inflections, synonyms and spelled-out numbers as explicit variants. For selected terms, `spelling` allows one typo in a word of at least six letters. Use `single_choice` for formulas and worked answers. Questions marked `choice_kind: person` or `worked_answer` have 4, 6 or 8 options for beginner, intermediate or expert difficulty.
+Short input ignores capitalization and normalizes grouped digits, apostrophes, dash variants and ё/е. Use `words` to match all the words in a textual answer in order, and `unordered_words` when their order carries no meaning. Both treat punctuation and whitespace as separators and require exactly the words of one accepted variant. Keep inflections and synonyms as explicit variants. For selected terms, `spelling` also allows punctuation between words and one typo in a word of at least six letters.
+
+Use the literal answer list for punctuation or notation questions. Quantities can omit their primary unit. A different unit needs an explicit equivalent answer, such as `5000 m` alongside `5 km`. Fraction answers accept equivalent fractions and any explicitly listed decimal values. Use `single_choice` for formulas and worked answers. Questions marked `choice_kind: person` or `worked_answer` have 4, 6 or 8 options for beginner, intermediate or expert difficulty.
 
 ## Game and cards
 

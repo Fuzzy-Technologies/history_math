@@ -16,7 +16,7 @@
 {% assign setup_filename = setup_cover.original | split: '/' | last %}
 {% assign award_logo = '/assets/images/Math-with-Mansur-logo.svg' %}
 {% if page.lang == 'ru' %}{% assign award_logo = '/assets/images/Math-with-Mansur-logo-ru.svg' %}{% endif %}
-<section id="brain-ring" data-language="{{ page.lang }}" data-link-base="{{ site.baseurl | escape }}"{% if page.brain_ring_debug %} data-debug="true"{% endif %}
+<section id="brain-ring" data-language="{{ page.lang }}" data-link-base="{{ site.baseurl | escape }}"
          data-award-logo="{{ award_logo | relative_url }}"
          data-award-art-base="{{ '/assets/brain-ring/awards/' | relative_url }}">
   <div class="ring-masthead">

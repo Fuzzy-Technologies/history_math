@@ -126,7 +126,7 @@ export function assignPair(pairs, left, right) {
 }
 
 export function createGame(bank, options, {
-  clock = () => performance.now(), random = Math.random, debug = false, roundSize = questionsPerRound,
+  clock = () => performance.now(), random = Math.random, roundSize = questionsPerRound,
 } = {}) {
   if (!['timed', 'practice'].includes(options.mode)) throw new RangeError('Invalid Brain Ring mode');
   const answerTime = options.answerTime ?? defaultAnswerTime;
@@ -204,13 +204,6 @@ export function createGame(bank, options, {
       resolve('incorrect');
       return true;
     },
-    ...(debug ? {
-      debugAnswer(correct) {
-        if (phase !== 'answer' || expire() || typeof correct !== 'boolean') return false;
-        resolve(correct ? 'correct' : 'incorrect');
-        return true;
-      },
-    } : {}),
     expire,
     advance() {
       if (phase === 'intermission') {

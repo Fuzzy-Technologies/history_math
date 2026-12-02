@@ -80,13 +80,12 @@ class ProductionDomainTest < Minitest::Test
           assert_includes game, %(<link rel="canonical" href="#{origin}#{base}#{game_route}">)
           expected_alternates = [["en", "#{origin}#{base}/brain-ring/"], ["ru", "#{origin}#{base}/ru/brain-ring/"]]
           assert_equal expected_alternates, game.scan(%r{<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">}).sort
-          assert_includes game, %(<meta name="robots" content="noindex, nofollow">)
+          refute_includes game, %(<meta name="robots" content="noindex, nofollow">)
           assert_game_link(game, base, game_route, lang, active: true)
           nav_label = lang == "ru" ? "Брейн-ринг" : "Brain Ring"
           assert_match(%r{brain-ring-trophy[^>]*aria-hidden="true".*?brain-ring-nav-label">#{nav_label}</span>.*?brain-ring-owl[^>]*aria-hidden="true"}m, game)
           assert_includes game, 'class="theme-toggle"'
           assert_includes game, 'id="image-viewer"'
-          assert_match(/<section id="brain-ring"[^>]+data-debug="true"/, game)
           assert_includes game, %(src="#{base}/assets/brain-ring.js?v=)
           assert_includes game, %(href="#{base}/assets/brain-ring.css?v=)
           cover = lang == "en" ? "Brain-ring-5-en.png" : "Brain-ring-5.png"
@@ -158,8 +157,8 @@ class ProductionDomainTest < Minitest::Test
         locations = sitemap.scan(/<loc>([^<]+)<\/loc>/).flatten
         assert_includes locations, origin + base + "/publications/domain-pair-en/"
         assert_includes locations, origin + base + "/ru/publications/domain-pair-ru/"
-        refute_includes locations, origin + base + "/brain-ring/"
-        refute_includes locations, origin + base + "/ru/brain-ring/"
+        assert_includes locations, origin + base + "/brain-ring/"
+        assert_includes locations, origin + base + "/ru/brain-ring/"
         %w[en ru].product(%w[search discovery]).each do |language, index|
           records = JSON.parse(File.read(File.join(site.dest, "assets/#{index}-#{language}.json")))
           refute records.any? { |record| record.fetch("url").end_with?("/brain-ring/") }

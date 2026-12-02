@@ -207,6 +207,44 @@ test("accepted short answers keep the terms that distinguish the result", () => 
   }
 });
 
+test("the three family roles match in any order with punctuation and whitespace", () => {
+  const roles = {ru: ["дед", "отец", "сын"], en: ["grandfather", "father", "son"]};
+  const extra = {ru: "мать", en: "mother"};
+  const orders = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+  for (const [language, words] of Object.entries(roles)) {
+    const {accepted, input} = banks[language].questions.find(({source_id}) => source_id === "br-2026-08-22-q02").answer;
+    for (const order of orders) {
+      for (const separator of [",", ", ", ";", ".", " , ", " ".repeat(150), " "]) {
+        const answer = order.map(index => words[index]).join(separator).toUpperCase();
+        assert.ok(matchesShortAnswer(answer, accepted, input), `${language}: ${answer}`);
+      }
+    }
+    for (const wrong of [[...words, extra[language]], [...words, words[0]], words.slice(0, 2)]) {
+      assert.equal(matchesShortAnswer(wrong.join(","), accepted, input), false, wrong.join(","));
+    }
+  }
+});
+
+test("word separators are flexible while ordered answers and notation keep their meaning", () => {
+  const cases = [
+    ["ru", "br-2024-02-17-q02", "локоть,фут;дюйм", "дюйм фут локоть"],
+    ["en", "br-2024-02-17-q02", "cubit.foot;inch", "inch foot cubit"],
+    ["ru", "br-2026-11-28-q03", "гамильтона,пути", "эйлеров путь"],
+    ["ru", "br-2026-11-28-q03", "гамильтонов;путь", "гамильтонов граф"],
+    ["en", "br-2026-11-28-q03", "Hamiltonian.path", "Eulerian path"],
+    ["en", "br-2026-08-22-q02", "grandfather, father, and son", "grandfather father son mother"],
+    ["ru", "br-2026-06-27-q02", "путь;Эйлера", "путь Гамильтона"],
+    ["ru", "br-2025-01-25-q03", "Последовательность;Фибоначи", "последовательность Люка"],
+    ["ru", colonSource, ":", "в"],
+    ["ru", "br-2025-05-31-q01", "n!", "n"],
+  ];
+  for (const [language, id, correct, incorrect] of cases) {
+    const {accepted, input} = banks[language].questions.find(({source_id}) => source_id === id).answer;
+    assert.ok(matchesShortAnswer(correct, accepted, input), `${id}: ${correct}`);
+    assert.equal(matchesShortAnswer(incorrect, accepted, input), false, `${id}: ${incorrect}`);
+  }
+});
+
 test("selected quantities and fractions accept written-out values", () => {
   const cases = [
     ["ru", "br-2023-09-16-q03", "четыре целых шесть десятых километра в час"],

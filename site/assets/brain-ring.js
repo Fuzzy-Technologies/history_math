@@ -45,7 +45,7 @@ const copy = {
     name: 'Введите своё имя',
     defaultName: 'Игрок', nameInvalid: 'В имени нельзя использовать знаки < и >.',
     congrats: (name) => `Поздравляем, ${name}!`, encourage: (name) => name ? `Не сдавайся, ${name}!` : 'Не сдавайся!',
-    debug: ['Ответить правильно', 'Ответить неправильно'], cardError: 'Не удалось сохранить карточку. Попробуйте ещё раз.',
+    cardError: 'Не удалось сохранить карточку. Попробуйте ещё раз.',
     award: {
       retry: 'Попробуй ещё раз', player: 'Участник брейн-ринга', puzzler: 'Любитель головоломок', inventor: 'Изобретатель',
       erudite: 'Эрудит', expert: 'Знаток истории математики', master: 'Мастер брейн-ринга',
@@ -99,7 +99,7 @@ const copy = {
     name: 'Enter your name',
     defaultName: 'Gamer', nameInvalid: 'Enter a name without < or >.',
     congrats: (name) => `Congratulations, ${name}!`, encourage: (name) => name ? `Keep going, ${name}!` : 'Keep going!',
-    debug: ['Mark correct', 'Mark incorrect'], cardError: 'The card could not be saved. Please try again.',
+    cardError: 'The card could not be saved. Please try again.',
     award: {
       retry: 'Give it another try', player: 'Brain Ring Player', puzzler: 'Puzzle Enthusiast', inventor: 'Inventor',
       erudite: 'Mathematics Scholar', expert: 'History of Mathematics Expert', master: 'Brain Ring Master',
@@ -122,8 +122,6 @@ const panel = root.querySelector('[data-game-panel]');
 const setupCover = root.querySelector('[data-setup-cover]');
 const gameplayCover = root.querySelector('[data-gameplay-cover]');
 const compactReview = matchMedia('(max-width: 640px)');
-const debug = root.dataset.debug === 'true' || root.dataset.portable === 'true'
-  || (['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('debug') === '1');
 const settings = {mode: 'timed', difficulty: 'progressive', rounds: 3, answerTime: defaultAnswerTime};
 let game;
 let countdown;
@@ -257,7 +255,7 @@ function renderSettings(shouldFocus = false) {
   fields.append(modes, row, element('p', 'rules', t.rules), start);
   fields.addEventListener('submit', (event) => {
     event.preventDefault();
-    game = createGame(bank, settings, {debug});
+    game = createGame(bank, settings);
     renderGame(true);
   });
   panel.append(element('p', 'intro setup-intro', t.intro), fields);
@@ -270,7 +268,7 @@ function renderStatus(panel, state) {
   const stage = element('span', 'round', t.round(state.round, settings.rounds));
   const difficulty = element('span', 'difficulty', t.levels[state.level]);
   row.append(stage, difficulty);
-  header.append(row, gameTools(state));
+  header.append(row, restartButton());
   panel.append(header);
 
   const progress = element('div', 'progress-label', t.question(state.position, questionsPerRound));
@@ -281,15 +279,10 @@ function renderStatus(panel, state) {
   panel.append(progress, bar);
 }
 
-function gameTools(state) {
-  const tools = element('div', 'ring-tools');
-  if (debug && state.phase === 'answer') {
-    t.debug.forEach((label, index) => tools.append(button(label, () => {
-      if (game.debugAnswer(index === 0) || game.state().phase !== 'answer') renderGame();
-    }, 'ring-debug')));
-  }
-  tools.append(button(t.restart, () => { if (confirm(t.confirmRestart)) renderSettings(true); }, 'ring-button ring-restart'));
-  return tools;
+function restartButton() {
+  return button(t.restart, () => {
+    if (confirm(t.confirmRestart)) renderSettings(true);
+  }, 'ring-button ring-restart');
 }
 
 function setDrumDigit(slot, digit, previous) {
@@ -386,7 +379,6 @@ function renderTextEntry(area, update) {
   control.type = 'text';
   control.name = 'answer';
   control.autocomplete = 'off';
-  control.maxLength = 120;
   label.append(element('span', 'field-label', t.input), control);
   control.addEventListener('input', () => update(control.value));
   area.append(label);
@@ -801,7 +793,7 @@ function advanceGame() {
 function renderRoundBreak(panel, state) {
   const title = heading('h1', t.roundComplete(state.round));
   const header = element('div', 'ring-status-row');
-  header.append(title, gameTools(state));
+  header.append(title, restartButton());
 
   const round = state.rounds[state.round - 1];
   const totals = [[t.roundScore, round.points, round.total]];
