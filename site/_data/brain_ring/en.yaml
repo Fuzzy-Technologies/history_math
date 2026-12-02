@@ -410,7 +410,7 @@ questions:
     difficulty: beginner
     format: single_choice
     prompt: |-
-      A clock chimes once for each hour it strikes: once at one o’clock, twice at two, and so on up to twelve. It also chimes once at each half-hour. How many chimes are there in 24 hours?
+      A clock strikes once at one o’clock, twice at two, and so on up to twelve. It also chimes once on the half-hour. How many times does it sound in 24 hours?
     answer:
       options:
         - id: option-1
@@ -1113,7 +1113,7 @@ questions:
     review_label: Aspect ratio
     difficulty: intermediate
     format: single_choice
-    prompt: Which of the following ratios is closest to the longer side of an 8 × 5 rectangle divided by its shorter side?
+    prompt: Which of these ratios is closest to the length-to-width ratio of an 8 × 5 rectangle?
     answer:
       options:
         - id: option-1
@@ -1130,7 +1130,7 @@ questions:
           text: '5:3'
       correct: option-1
     answer_text: The golden ratio
-    digest: For parties 8 and 5, the ratio is 1.6. This is close to the golden ratio (1 + √5)/2 ≈ 1.618.
+    digest: The side lengths give a ratio of 8/5 = 1.6, close to the golden ratio, (1 + √5)/2 ≈ 1.618.
     links: []
     choice_kind: worked_answer
   - id: br-2023-12-16-q03-en
@@ -1143,7 +1143,7 @@ questions:
     difficulty: intermediate
     format: short_input
     prompt: |-
-      Two boys want to buy a book. One is 67 roubles and 10 kopecks short, and the other is 10 kopecks short. Together they still cannot afford it. What price could the book have?
+      Two boys want to buy a book. One is 67 roubles and 10 kopecks short, and the other is 10 kopecks short. Even together they cannot afford it. What is the lowest possible price of the book?
     answer:
       accepted:
         - 67 rubles 10 kopecks
@@ -1154,7 +1154,7 @@ questions:
         - "67 roubles 10 kopecks"
     answer_text: 67 rubles 10 kopecks
     digest: |-
-      The price is at least 67.10 roubles. The two amounts together are less than the price only if it is below 67.20 roubles. The intended answer, 67.10 roubles, is the case in which the first boy has no money.
+      The price must be at least 67.10 roubles. At that price the first boy has no money, so together they are still 10 kopecks short.
     links: []
   - id: br-2023-12-23-q01-en
     source_id: br-2023-12-23-q01
@@ -1634,7 +1634,7 @@ questions:
     difficulty: intermediate
     format: short_input
     prompt: |-
-      In a weighing problem discussed by Fibonacci, weights may go on only one pan of a balance. Choose five weights that can make every whole-number total from 1 to 29.
+      In a weighing problem discussed by Fibonacci, all the weights must go on the same pan of a balance. Choose five weights whose masses are distinct powers of two so that you can weigh any whole number of units from 1 to 29. List them from lightest to heaviest.
     answer:
       accepted:
         - 1, 2, 4, 8, 16
@@ -1652,7 +1652,7 @@ questions:
     review_label: Word root
     difficulty: intermediate
     format: short_input
-    prompt: What word can refer to the core of a noun, part of a plant, or a solution of an equation?
+    prompt: Which word can mean part of a plant, the base of a word or a solution to an equation?
     answer:
       accepted:
         - Root
@@ -1662,7 +1662,7 @@ questions:
         - word root
       input: words
     answer_text: Root
-    digest: The root is called the main part of the word, the organ of the plant and the meaning that satisfies the equation.
+    digest: A root can anchor a plant, carry the basic meaning of a word or satisfy an equation.
     links: []
   - id: br-2024-02-17-q01-en
     source_id: br-2024-02-17-q01
@@ -1673,7 +1673,7 @@ questions:
     review_label: Clock position
     difficulty: beginner
     format: single_choice
-    prompt: We look at a 3 and answer “15”. What question about a clock were we asked?
+    prompt: The minute hand points to 3, but our answer is “15”. What question about the time were we asked?
     answer:
       options:
         - id: option-1
@@ -1720,7 +1720,7 @@ questions:
     difficulty: intermediate
     format: short_input
     prompt: |-
-      Two pockets contain equal amounts of money. Transfer 10 roubles from the first pocket to the second. How much more does the second pocket contain now?
+      Two pockets hold equal amounts of money. Move 10 roubles from the first pocket to the second. How many more roubles does the second pocket now hold than the first?
     answer:
       accepted:
         - 20 rubles
@@ -1884,7 +1884,7 @@ questions:
     review_label: December’s name
     difficulty: intermediate
     format: single_choice
-    prompt: December takes its name from Latin decem, meaning ten. Why is it the twelfth month today?
+    prompt: December takes its name from the Latin word for ten. Why does the twelfth month have a name that means “tenth”?
     answer:
       options:
         - id: option-1
@@ -2107,7 +2107,7 @@ questions:
     review_label: Segment endpoints
     difficulty: beginner
     format: short_input
-    prompt: What is the line consisting of all points equidistant from the endpoints of a given segment?
+    prompt: What is the locus of points in a plane equidistant from the endpoints of a line segment?
     answer:
       accepted:
         - The perpendicular bisector
@@ -2472,7 +2472,7 @@ questions:
       input: words
     answer_text: The Theorem of Three Perpendiculars
     digest: |-
-      Straight on a plane passing through the base of an inclined plane is perpendicular to inclined if and only if it is perpendicular to its orthogonal projection on the plane.
+      The line is perpendicular to the slanting segment exactly when it is perpendicular to its orthogonal projection onto the plane.
     links: []
   - id: br-2024-05-11-q02-en
     source_id: br-2024-05-11-q02
@@ -3375,7 +3375,7 @@ questions:
     review_label: Age across centuries
     difficulty: intermediate
     format: short_input
-    prompt: How old would you turn in 2025 if you had been born in 97 CE?
+    prompt: What age would someone born in 97 CE reach on their birthday in 2025?
     answer:
       accepted:
         - '1928'
@@ -3644,8 +3644,7 @@ questions:
     review_label: Clock time
     difficulty: beginner
     format: short_input
-    prompt: A 12-hour clock shows 3, but the time in 24-hour notation is 15:00. Is it three in the morning or three in the
-      afternoon?
+    prompt: A clock strikes three after lunch. What time is it?
     answer:
       accepted:
         - At 3 p.m.
@@ -3803,7 +3802,7 @@ questions:
     difficulty: beginner
     format: short_input
     prompt: |-
-      Four lines may intersect at one point, and may not intersect at all. What is the greatest number of intersections they can have?
+      What is the greatest number of distinct intersection points four lines can form in a plane?
     answer:
       accepted:
         - Six
@@ -3888,7 +3887,7 @@ questions:
     review_label: Black box
     difficulty: beginner
     format: short_input
-    prompt: Draw a circle and tell me what is in the black box.
+    prompt: A zero on the lid of a black box tells you how many objects it holds. What is inside?
     answer:
       accepted:
         - The drawer is empty
@@ -3898,8 +3897,8 @@ questions:
         - "empty box"
         - "the box is empty"
       input: words
-    answer_text: The drawer is empty
-    digest: In Latin, "zero" means "empty."
+    answer_text: The box is empty
+    digest: The zero counts the objects in the box. It holds none.
     links: []
   - id: br-2024-12-07-q01-en
     source_id: br-2024-12-07-q01
@@ -3956,7 +3955,7 @@ questions:
     review_label: Curious equations
     difficulty: intermediate
     format: short_input
-    prompt: 'Some other mathematical oddities. Try to interpret the strange equations: 8 + 9 = 5, 3 - 5 = 10.'
+    prompt: 'On what everyday device do both equations make sense: 8 + 9 = 5 and 3 − 5 = 10?'
     answer:
       accepted:
         - On a 12-hour clock
@@ -4288,7 +4287,7 @@ questions:
     review_label: Candle length
     difficulty: intermediate
     format: short_input
-    prompt: First one fifth of a candle burned away. Then another 3 cm and the final 9 cm burned. How long was the candle originally?
+    prompt: One fifth of a candle burns away, then another 3 cm. The remaining piece is 9 cm long. How long was the candle to begin with?
     answer:
       accepted:
         - 15cm
@@ -4309,8 +4308,7 @@ questions:
     review_label: Swapped square digits
     difficulty: beginner
     format: short_input
-    prompt: The squares of two consecutive natural numbers differ only by permutation of the last two digits. Do you know
-      those numbers?
+    prompt: The squares of two consecutive positive integers have three digits and differ only in the order of the last two. What are the integers?
     answer:
       accepted:
         - 13 and 14
@@ -5682,7 +5680,7 @@ questions:
     review_label: Sharpened pencil
     difficulty: beginner
     format: short_input
-    prompt: What kind of curves are formed where a plane parallel to the axis of a double cone meets both halves of the cone?
+    prompt: A plane parallel to the axis of a double cone cuts both halves without passing through the apex. What curve does it trace?
     answer:
       accepted:
         - A hyperbola
@@ -6520,7 +6518,7 @@ questions:
     difficulty: expert
     format: single_choice
     prompt: |-
-      According to an anecdote, a graduate student was asked to construct a regular polygon with 65,537 sides. Is such a polygon constructible with an unmarked straightedge and compass?
+      According to one anecdote, a graduate student spent twenty years on this problem. Can a regular polygon with 65,537 sides be constructed using only a compass and an unmarked straightedge?
     answer:
       options:
         - id: option-1
@@ -7038,7 +7036,7 @@ questions:
     review_label: Lotus-eaters
     difficulty: intermediate
     format: short_input
-    prompt: In a comparison sometimes attributed to Aristotle, the pleasures of mathematics are likened to the lotus of the lotus-eaters. Who are the lotus-eaters in Greek mythology?
+    prompt: In a comparison sometimes attributed to Aristotle, the pleasures of mathematics are likened to those of eating lotus fruit. What name did the ancient Greeks give the people who ate it?
     answer:
       accepted:
         - Lotus-eaters
@@ -10243,7 +10241,7 @@ questions:
     review_label: Hanoi move count
     difficulty: expert
     format: single_choice
-    prompt: What is the fewest number of moves needed to solve the Tower of Hanoi puzzle with n disks?
+    prompt: What is the minimum number of moves needed to solve the Tower of Hanoi with n discs?
     answer:
       options:
         - id: option-1
