@@ -653,6 +653,8 @@ questions:
         - equal amounts
         - the same amount
         - the same amount of each
+        - "same"
+        - "equal"
     answer_text: Same thing
     digest: |-
       Both glasses are back to their starting volume. Every millilitre of water staying in the syrup glass replaces a millilitre of syrup that went into the water glass.
@@ -1137,6 +1139,11 @@ questions:
     answer:
       accepted:
         - 67 rubles 10 kopecks
+        - "67.10"
+        - "67.1"
+        - "67.10 rubles"
+        - "67.10 roubles"
+        - "67 roubles 10 kopecks"
     answer_text: 67 rubles 10 kopecks
     digest: |-
       The price is at least 67.10 roubles. The two amounts together are less than the price only if it is below 67.20 roubles. The intended answer, 67.10 roubles, is the case in which the first boy has no money.
@@ -1459,6 +1466,7 @@ questions:
         - A regular pentagon
         - regular pentagon
         - pentagon
+        - "regular"
     answer_text: A regular pentagon
     digest: The diagonals form a pentagram. Rotation by 72° cycles through its five inner vertices, making the inner pentagon
       regular.
@@ -1477,6 +1485,8 @@ questions:
     answer:
       accepted:
         - Any parallel projection of a regular pentagon
+        - "parallel projection of a regular pentagon"
+        - "parallel projections of a regular pentagon"
     answer_text: Any parallel projection of a regular pentagon
     digest: |-
       Take parallel projections of a regular pentagon. Its inner and outer pentagons are homothetic, and a non-degenerate parallel projection preserves that relation.
@@ -1934,6 +1944,8 @@ questions:
         - right triangle
         - right-angled triangle
         - right-angle triangle
+        - "right"
+        - "right-angled"
     answer_text: A right triangle
     digest: Two sides through the meeting vertex are themselves altitudes to one another, so they are perpendicular.
     links: []
@@ -2394,6 +2406,8 @@ questions:
         - right-angle triangle
         - right triangle
         - right-angled triangle
+        - "right"
+        - "right-angled"
     answer_text: A right-angle triangle
     digest: The three angles add up to 180°, and twice the largest angle is therefore 180°. The triangle is right-angled.
     links: []
@@ -2413,6 +2427,7 @@ questions:
         - odd digits
         - all odd digits
         - numbers with odd digits
+        - "odd"
     answer_text: Numbers with only odd digits
     digest: |-
       A three-digit number cannot start with 0. There are 4 × 5 × 5 = 100 numbers with all even digits and 5 × 5 × 5 = 125 with all odd digits.
@@ -2433,6 +2448,8 @@ questions:
         - The Theorem of Three Perpendiculars
         - Theorem of Three Perpendiculars
         - three perpendiculars theorem
+        - "three perpendiculars"
+        - "3 perpendiculars"
     answer_text: The Theorem of Three Perpendiculars
     digest: |-
       Straight on a plane passing through the base of an inclined plane is perpendicular to inclined if and only if it is perpendicular to its orthogonal projection on the plane.
@@ -2683,6 +2700,8 @@ questions:
         - axis of ordinates
         - the vertical axis
         - Oy
+        - "y"
+        - "vertical"
     answer_text: The y-axis
     digest: For an even function, f(−x) = f(x). Points with abscisses x and −x lie at the same height on different sides of
       the y axis.
@@ -2741,6 +2760,8 @@ questions:
         - Method of intervals
         - the sign chart method
         - sign chart method
+        - "interval method"
+        - "sign chart"
       input: spelling
     answer_text: Method of intervals
     digest: |-
@@ -2764,6 +2785,8 @@ questions:
         - cosine rule
         - the law of cosines
         - The law of cosines
+        - "cosines"
+        - "cosine"
       input: spelling
     answer_text: The law of cosines
     digest: In the law of cosines, c² = a² + b² − 2ab cos C. When C is 90°, the last term is zero.
@@ -2783,6 +2806,8 @@ questions:
     answer:
       accepted:
         - Arithmetic progression
+        - "arithmetic"
+        - "arithmetic sequence"
       input: spelling
     answer_text: Arithmetic progression
     digest: Rearranging 2aₙ = aₙ₋₁ + aₙ₊₁ shows that consecutive differences are constant.
@@ -2862,6 +2887,8 @@ questions:
         - Fermat’s Great Theorem
         - Fermat's theorem
         - Fermat’s theorem
+        - "Fermat"
+        - "Fermat's"
     answer_text: Fermat's Last Theorem
     digest: Wiles announced his proof in 1993. He and Taylor repaired a gap, and the completed proof appeared in 1995.
     links:
@@ -3142,6 +3169,8 @@ questions:
         - cannot be determined
         - not enough information
         - depends on x
+        - "depends"
+        - "it depends"
     answer_text: It depends on x
     digest: If x is positive, 2x is greater. If x is negative, x is greater. For x = 0 they are equal.
     links: []
@@ -3497,6 +3526,9 @@ questions:
         - Seven Wonders of the World
         - the seven wonders of the ancient world
         - seven wonders of the ancient world
+        - "Seven Wonders"
+        - "the Seven Wonders"
+        - "7 wonders of the world"
     answer_text: The Seven Wonders of the World
     digest: |-
       The canonical list includes, for example, the Pyramid of Cheops, the Colossus of Rhodes and the Lighthouse of Alexandria. It is known as the Seven Wonders of the Ancient World.
@@ -3822,6 +3854,10 @@ questions:
       accepted:
         - The drawer is empty
         - drawer is empty
+        - "empty"
+        - "nothing"
+        - "empty box"
+        - "the box is empty"
     answer_text: The drawer is empty
     digest: In Latin, "zero" means "empty."
     links: []
@@ -3893,6 +3929,8 @@ questions:
         - '12'
         - twelve
         - twelve hours
+        - "clock"
+        - "clocks"
     answer_text: On a 12-hour clock
     digest: |-
       On a 12-hour clock, nine steps forward from 8 end at 5, and five steps backward from 3 end at 10. This is arithmetic modulo 12.
@@ -4033,6 +4071,8 @@ questions:
       accepted:
         - The love triangle
         - love triangle
+        - "love"
+        - "romantic triangle"
     answer_text: The love triangle
     digest: |-
       In the stage story we are talking about the relationship of three characters. A geometric triangle is also connected to three vertices.
@@ -4115,6 +4155,7 @@ questions:
       accepted:
         - Reuleaux triangle
         - the Reuleaux triangle
+        - "Reuleaux"
       input: spelling
     answer_text: Reuleaux triangle
     digest: |-
@@ -4161,6 +4202,7 @@ questions:
         - Fibonacci sequence
         - Fibonacci numbers
         - the Fibonacci sequence
+        - "Fibonacci"
       input: spelling
     answer_text: Fibonacci sequence
     digest: The pattern is called phyllotaxis. The spiral counts are often consecutive Fibonacci numbers, such as 5 and 8 or 8 and 13.
@@ -4289,6 +4331,8 @@ questions:
         - To the North Pole
         - the North Pole
         - North Pole
+        - "north"
+        - "northern"
     answer_text: To the North Pole
     digest: A north-east course continually increases latitude. The path is a rhumb line that winds around the North Pole.
     links: []
@@ -4635,6 +4679,9 @@ questions:
     answer:
       accepted:
         - Photo studio
+        - "photo shop"
+        - "photography studio"
+        - "photography"
     answer_text: Photo studio
     digest: 'The client asked to print the photos and showed the sample how big it was. He was asked the usual question: "9
       on 13?"'
@@ -4687,6 +4734,10 @@ questions:
         - hyperbolic geometry
         - Lobachevskian geometry
         - Lobachevsky’s geometry
+        - "non-Euclidean"
+        - "non Euclidean"
+        - "hyperbolic"
+        - "Lobachevskian"
     answer_text: Non-Euclidean geometry
     digest: He presented work on the theory of parallels that led to his non-Euclidean geometry.
     links:
@@ -4747,6 +4798,7 @@ questions:
         - Within yourself
         - in yourself
         - inside yourself
+        - "yourself"
     answer_text: Within yourself
     digest: In the above aphorism, the search for happiness outside is contrasted with attention to oneself.
     links: []
@@ -4853,6 +4905,10 @@ questions:
         - centre of the circle
         - the center of the circle
         - the centre of the circle
+        - "center"
+        - "centre"
+        - "the center"
+        - "the centre"
     answer_text: Center of the circle
     digest: Every such rectangle contains the centre. By making a rectangle sufficiently thin and choosing its orientation, we can avoid any other point.
     links: []
@@ -4930,6 +4986,8 @@ questions:
         - a disc
         - disk
         - disc
+        - "the disk"
+        - "the disc"
     answer_text: The disk bounded by their common incircle
     digest: |-
       They share the same centre and inradius, half the radius of the given circle. Rotating a side towards any point outside this common incircle excludes the point.
@@ -5665,6 +5723,8 @@ questions:
     answer:
       accepted:
         - Periodic functions, trigonometric functions
+        - "trigonometric functions"
+        - "trigonometric"
     answer_text: Periodic functions, trigonometric functions
     digest: Sines and cosines represent periodic variations. A Fourier series expresses more complicated periodic patterns as sums of such terms.
     links: []
@@ -5864,6 +5924,8 @@ questions:
         - Neural networks, neurocomputers
         - neural networks
         - artificial neural networks
+        - "neural network"
+        - "artificial neural network"
       input: spelling
     answer_text: Neural networks, neurocomputers
     digest: |-
@@ -5940,6 +6002,7 @@ questions:
         - distributivity
         - distributive property
         - the distributive property
+        - "distributive"
       input: spelling
     answer_text: The distributive law
     digest: |-
@@ -6009,6 +6072,8 @@ questions:
         - Fibonacci numbers
         - Fibonacci sequence
         - the Fibonacci sequence
+        - "Fibonacci"
+      input: spelling
     answer_text: Fibonacci numbers
     digest: |-
       In many plants, the numbers of visible spirals in two directions form adjacent Fibonacci numbers. This pattern is common, although there are other layouts.
@@ -6056,6 +6121,10 @@ questions:
         - tesseract net
         - a hypercube net
         - net of a four-dimensional cube
+        - "tesseract"
+        - "hypercube"
+        - "four-dimensional cube"
+        - "4D cube"
     answer_text: A net of a tesseract
     digest: The eight cubes form a net of a tesseract, the four-dimensional analogue of a cube.
     links:
@@ -6181,6 +6250,8 @@ questions:
       accepted:
         - A hyperbola and its asymptotes
         - hyperbola and its asymptotes
+        - "hyperbola"
+        - "a hyperbola"
     answer_text: A hyperbola and its asymptotes
     digest: |-
       In hyperbola and its asymptote, the distance can tend to zero. For example, the graph y = 1/x approaches the x-axis at large x.
@@ -6308,6 +6379,7 @@ questions:
         - flying arrow
         - Zeno’s paradox of the arrow
         - the arrow
+        - "arrow"
     answer_text: Zeno’s arrow paradox
     digest: It recalls the arrow paradox. Zeno asks how a flying arrow can move if, at each instant, it occupies a fixed position.
     links:
@@ -6564,6 +6636,8 @@ questions:
     answer:
       accepted:
         - 150 teeth per person
+        - "150"
+        - "150 teeth"
     answer_text: 150 teeth per person
     digest: |-
       600,000 divided by 4,000 is 150. The arithmetic is straightforward, but this result exposes the implausible numbers in the story.
@@ -6637,6 +6711,12 @@ questions:
     answer:
       accepted:
         - Helical lines
+        - "helix"
+        - "a helix"
+        - "helices"
+        - "helical"
+        - "helical path"
+        - "a helical path"
     answer_text: Helical lines
     digest: Unroll the cylinder to a plane. A shortest route becomes a straight line, which wraps back onto the cylinder as a helical arc.
     links: []
@@ -6703,6 +6783,11 @@ questions:
     answer:
       accepted:
         - Lost 2.8 percent
+        - "-2.8%"
+        - "2.8% loss"
+        - "2.8% decrease"
+        - "decreased by 2.8%"
+        - "lost 2.8%"
     answer_text: Lost 2.8 percent
     digest: Each percentage is taken from the current weight. The overall factor is 0.75 × 1.20 × 0.90 × 1.20 = 0.972, so he loses 2.8%.
     links: []
@@ -6769,6 +6854,9 @@ questions:
         - coordinate geometry
         - Cartesian geometry
         - Analytic geometry
+        - "analytic"
+        - "analytical"
+        - "Cartesian"
       input: spelling
     answer_text: Analytic geometry
     digest: It connects algebra and geometry through coordinates.
@@ -7572,6 +7660,8 @@ questions:
         - Sukharev Tower
         - the Sukharev Tower
         - the Sukhareva Tower
+        - "Sukharev"
+        - "Sukhareva"
       input: spelling
     answer_text: Sukharev Tower
     digest: |-
@@ -8280,6 +8370,9 @@ questions:
         - Mobius strip
         - Moebius strip
         - Möbius band
+        - "Möbius"
+        - "Mobius"
+        - "Moebius"
       input: spelling
     answer_text: Möbius strip
     digest: If you walk on such a surface, you can “bypass” both sides without crossing the edge.
@@ -8300,6 +8393,7 @@ questions:
         - Eulerian path
         - Euler path
         - Euler trail
+        - "Eulerian"
       input: spelling
     answer_text: Eulerian trail
     digest: An Eulerian trail uses every edge exactly once. It may visit a vertex more than once.
@@ -8338,6 +8432,10 @@ questions:
         - Seven Bridges of Königsberg
         - Seven Bridges of Konigsberg
         - Königsberg bridge problem
+        - "Königsberg"
+        - "Konigsberg"
+        - "Königsberg bridges"
+        - "Konigsberg bridges"
     answer_text: The Seven Bridges of Königsberg
     digest: Euler’s decision was an important step towards graph theory.
     links: []
@@ -8527,6 +8625,8 @@ questions:
       accepted:
         - A sphere of radius 5
         - sphere of radius 5
+        - "sphere"
+        - "a sphere"
     answer_text: A sphere of radius 5
     digest: The equation x² + y² + z² = 25 describes the points at distance 5 from the origin.
     links: []
@@ -8544,6 +8644,8 @@ questions:
       accepted:
         - A circle of radius 5
         - circle of radius 5
+        - "circle"
+        - "a circle"
     answer_text: A circle of radius 5
     digest: The equation x² + y² = 25 describes the points at distance 5 from the origin.
     links: []
@@ -8849,6 +8951,9 @@ questions:
     answer:
       accepted:
         - It was grandfather, father and son
+        - "grandfather, father and son"
+        - "grandfather, father, son"
+        - "three generations"
     answer_text: It was grandfather, father and son
     digest: There are three people, and the roles of “father” and “son” are two.
     links: []
@@ -8952,6 +9057,7 @@ questions:
         - Rhind Papyrus
         - Rhind Mathematical Papyrus
         - Ahmes Papyrus
+        - "Rhind"
       input: spelling
     answer_text: The Rhind Mathematical Papyrus
     digest: This is one of the main sources of mathematics in ancient Egypt.
@@ -9256,6 +9362,9 @@ questions:
         - Euclid’s algorithm
         - Euclidean algorithm
         - the Euclidean algorithm
+        - "Euclid"
+        - "Euclid's"
+        - "Euclidean"
       input: spelling
     answer_text: Euclid's algorithm
     digest: It is based on a sequential division with the remainder.
@@ -9573,6 +9682,7 @@ questions:
     answer:
       accepted:
         - Perfect numbers
+        - "perfect"
     answer_text: Perfect numbers
     digest: For example, 6 = 1 + 2 + 3.
     links:
@@ -9643,6 +9753,8 @@ questions:
         - Mathematics in Nine Books
         - The Nine Chapters on the Mathematical Art
         - Nine Chapters on the Mathematical Art
+        - "Nine Chapters"
+        - "The Nine Chapters"
     answer_text: The Nine Chapters on the Mathematical Art
     digest: |-
       The Nine Chapters on the Mathematical Art contains problems and procedures on topics including land measurement, fractions and systems of linear equations.
@@ -9705,6 +9817,7 @@ questions:
         - Fibonacci sequence
         - Fibonacci numbers
         - the Fibonacci sequence
+        - "Fibonacci"
       input: spelling
     answer_text: Fibonacci sequence
     digest: Each new member is equal to the sum of the previous two.
@@ -9864,6 +9977,7 @@ questions:
       accepted:
         - The Bakhshali manuscript
         - Bakhshali manuscript
+        - "Bakhshali"
       input: spelling
     answer_text: The Bakhshali manuscript
     digest: It is an important source on the history of Indian mathematics.
@@ -9976,6 +10090,8 @@ questions:
       accepted:
         - Sophie Germain primes
         - Sophie Germain prime numbers
+        - "Sophie Germain"
+        - "Germain"
     answer_text: Sophie Germain primes
     digest: They are named after the famous French mathematician.
     links: []

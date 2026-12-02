@@ -173,6 +173,40 @@ test("spelling tolerance accepts small typos for selected terms and requires the
   assert.equal(matchesShortAnswer("rusian abacus", en.accepted), false);
 });
 
+test("both editions accept Fibonacci by itself and a missing doubled consonant", () => {
+  const sourceIds = ["br-2025-01-25-q03", "br-2025-10-18-q03", "br-2026-11-21-q01"];
+  const cases = {
+    ru: [["Фибоначчи", "фибоначчи", "ФИБОНАЧИ", "последовательность Фибоначи"], ["Люка", "ряд", "Фибоначчи и Люка"]],
+    en: [["Fibonacci", "fibonacci", "FIBONACI", "the Fibonaci sequence"], ["Lucas", "sequence", "Fibonacci and Lucas"]],
+  };
+  for (const [language, [correct, incorrect]] of Object.entries(cases)) {
+    for (const sourceId of sourceIds) {
+      const {accepted, input} = banks[language].questions.find(({source_id}) => source_id === sourceId).answer;
+      for (const value of correct) assert.ok(matchesShortAnswer(value, accepted, input), `${sourceId}: ${value}`);
+      for (const value of incorrect) assert.equal(matchesShortAnswer(value, accepted, input), false, value);
+    }
+  }
+});
+
+test("accepted short answers keep the terms that distinguish the result", () => {
+  const cases = [
+    ["ru", "br-2024-06-15-q02", "арифметическая", "прогрессия"],
+    ["en", "br-2024-06-15-q02", "arithmetic", "progression"],
+    ["ru", "br-2025-05-31-q01", "факториал", "восклицание"],
+    ["ru", "br-2026-07-25-q02", "окружность", "круг"],
+    ["en", "br-2026-07-25-q02", "circle", "disk"],
+    ["ru", "br-2026-06-27-q01", "Мёбиуса", "поверхность"],
+    ["en", "br-2026-06-27-q01", "Möbius", "strip"],
+    ["ru", "br-2026-03-07-q03", "109", "110"],
+    ["en", "br-2026-01-17-q03", "-2.8%", "+2.8%"],
+  ];
+  for (const [language, sourceId, correct, incorrect] of cases) {
+    const {accepted, input} = banks[language].questions.find(({source_id}) => source_id === sourceId).answer;
+    assert.ok(matchesShortAnswer(correct, accepted, input), correct);
+    assert.equal(matchesShortAnswer(incorrect, accepted, input), false, incorrect);
+  }
+});
+
 test("selected quantities and fractions accept written-out values", () => {
   const cases = [
     ["ru", "br-2023-09-16-q03", "четыре целых шесть десятых километра в час"],
