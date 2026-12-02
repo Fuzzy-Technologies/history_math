@@ -9,6 +9,9 @@ from urllib.parse import unquote, urlsplit, parse_qs
 from xml.etree import ElementTree
 
 
+BRAIN_RING_ROUTES = {"en": "/brain-ring/", "ru": "/ru/brain-ring/"}
+
+
 class PageParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -27,6 +30,8 @@ class PageParser(HTMLParser):
         self.catalogLinks = []
         self.catalogDepth = 0
         self.catalogHeading = False
+        self.journalHeaders = set()
+        self.brainRingLinks = []
 
     def handle_starttag(self, tag, attributes):
         attributes = dict(attributes)
@@ -51,12 +56,16 @@ class PageParser(HTMLParser):
             self.language = attributes.get("lang")
         if tag == "template":
             self.templateLanguages.append("ru" if attributes.get("id") == "russian-error-page" else self.language)
+        language = self.templateLanguages[-1] if self.templateLanguages else self.language
+        if tag == "header" and "site-header" in classes:
+            self.journalHeaders.add(language)
+        if tag == "a" and "brain-ring-nav-link" in classes:
+            self.brainRingLinks.append((language, attributes))
         if tag == "a" and attributes.get("href"):
-            language = self.templateLanguages[-1] if self.templateLanguages else self.language
             self.externalAnchors.append((attributes["href"], language))
         if attributes.get("id"):
             self.ids.add(attributes["id"])
-        for name in ("href", "src", "poster", "data-original", "data-award-logo"):
+        for name in ("href", "src", "poster", "data-original", "data-award-logo", "data-brain-ring-preview"):
             if attributes.get(name):
                 self.links.append(attributes[name])
         if tag == "img" and attributes.get("srcset"):
@@ -89,6 +98,19 @@ def ExternalLocaleError(url, language):
     if parts.hostname == "creativecommons.org" and re.fullmatch(r"/licenses/[^/]+/\d+(?:\.\d+)?/(?:deed(?:\.[a-z-]+)?)?", parts.path):
         return not parts.path.endswith("/deed." + language)
     return False
+
+
+def CheckBrainRingMenu(page, basePath):
+    errors = []
+    for language in page.journalHeaders:
+        route = BRAIN_RING_ROUTES.get(language)
+        links = [link for locale, link in page.brainRingLinks if locale == language]
+        preview = f"{basePath}/assets/brain-ring/cover-{language}-small.webp"
+        if (not route or len(links) != 1 or links[0].get("href") != basePath + route or
+                links[0].get("data-brain-ring-preview") != preview or
+                "hidden" in links[0] or "inert" in links[0] or links[0].get("aria-hidden") == "true"):
+            errors.append(f"Missing, hidden or wrong-language Brain Ring menu entry ({language})")
+    return errors
 
 
 def CheckSite(sitePath, basePath, site_origin="https://history-math.org"):
@@ -154,6 +176,10 @@ def CheckSite(sitePath, basePath, site_origin="https://history-math.org"):
             errors.append(f"{path}: wrong canonical {page.canonical}")
         if page.article and not re.fullmatch(r"/(?:ru/)?publications/[a-z0-9-]+/", publicPath):
             errors.append(f"{path}: stale publication route")
+        for error in CheckBrainRingMenu(page, basePath):
+            errors.append(f"{path}: {error}")
+        if publicPath in BRAIN_RING_ROUTES.values() and "noindex" in (page.robots or "").lower():
+            errors.append(f"{path}: published Brain Ring page blocks indexing")
         for url, language in page.externalAnchors:
             if ExternalLocaleError(url, language):
                 errors.append(f"{path}: wrong external link language ({language}): {url}")
@@ -208,15 +234,22 @@ def CheckSite(sitePath, basePath, site_origin="https://history-math.org"):
             if any(len(page.catalogLinks) > 20 for _path, page in catalogs):
                 errors.append(f"Static catalog page exceeds 20 cards ({language})")
     sitemap = ElementTree.parse(sitePath / "sitemap.xml")
-    for loc in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc"):
-        target = Resolve(loc.text, sitePath / "index.html")
+    locations = [loc.text for loc in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+    for location in locations:
+        target = Resolve(location, sitePath / "index.html")
         if target in parsed and parsed[target].redirect:
-            errors.append(f"Redirect in sitemap: {loc.text}")
+            errors.append(f"Redirect in sitemap: {location}")
+    journal_pages = sum(bool(page.journalHeaders) for page in parsed.values())
+    if journal_pages:
+        for route in BRAIN_RING_ROUTES.values():
+            if site_origin + basePath + route not in locations:
+                errors.append(f"Published Brain Ring page missing from sitemap: {route}")
     forbidden = [path for path in sitePath.rglob("*") if path.suffix in (".md", ".rb", ".py", ".sqlite3") or
                  path.name in ("Gemfile", "package.json", "AGENTS.md", ".felab.json")]
     errors.extend(f"Unexpected output file: {path}" for path in forbidden)
     if errors:
         raise SystemExit("\n".join(errors))
+    print(f"PASS: localized Brain Ring navigation on {journal_pages} journal pages")
     print(f"PASS: {len(parsed)} HTML pages, local URLs/assets/anchors, canonical/hreflang, language indexes and sitemap ({basePath or 'root domain'})")
 
 

@@ -348,6 +348,7 @@ questions:
         - on Tuesday
         - Tue
         - Tue.
+      input: words
     answer_text: Tuesday
     digest: |-
       Sundays are seven days apart, so the even-numbered Sundays must be 2, 16 and 30 January. The 25th is five days before Sunday the 30th, so it is a Tuesday.
@@ -395,6 +396,7 @@ questions:
         - solve problems
         - start solving problems
         - solve them yourself
+      input: words
     answer_text: Solve them
     digest: Work on problems yourself. The comparison is about learning by doing.
     links: []
@@ -606,6 +608,7 @@ questions:
         - SENT
         - s,e,n,t
         - s-e-n-t
+      input: words
     answer_text: S, E, N, T
     digest: These are the initials of seven, eight, nine and ten.
     links: []
@@ -655,6 +658,7 @@ questions:
         - the same amount of each
         - "same"
         - "equal"
+      input: words
     answer_text: Same thing
     digest: |-
       Both glasses are back to their starting volume. Every millilitre of water staying in the syrup glass replaces a millilitre of syrup that went into the water glass.
@@ -757,6 +761,7 @@ questions:
         - It’s impossible
         - 'no'
         - impossible
+      input: words
     answer_text: It's impossible
     digest: Five odd numbers add up to an odd number. The total is 20, which is even.
     links: []
@@ -890,6 +895,7 @@ questions:
         - the reddish-brown cows
         - reddish-brown cows
         - the brown cows
+      input: words
     answer_text: The red cows
     digest: |-
       Five days of milk from four black cows and three red cows equals four days from three black cows and five red cows. If the daily yields are x and y, the equation is 5(4x + 3y) = 4(3x + 5y), hence 8x = 5y. The red cows produce more milk per cow.
@@ -1029,6 +1035,7 @@ questions:
         - An inch
         - inch
         - one inch
+      input: words
     answer_text: An inch
     digest: |-
       An old English definition represented an inch by three barleycorns placed end to end. The modern international inch is exactly 25.4 mm.
@@ -1091,6 +1098,7 @@ questions:
         - the same
         - neither
         - neither is greater
+      input: words
     answer_text: They are equal
     digest: Both values are written with the same product eπ/100.
     links:
@@ -1467,6 +1475,7 @@ questions:
         - regular pentagon
         - pentagon
         - "regular"
+      input: unordered_words
     answer_text: A regular pentagon
     digest: The diagonals form a pentagram. Rotation by 72° cycles through its five inner vertices, making the inner pentagon
       regular.
@@ -1487,6 +1496,7 @@ questions:
         - Any parallel projection of a regular pentagon
         - "parallel projection of a regular pentagon"
         - "parallel projections of a regular pentagon"
+      input: words
     answer_text: Any parallel projection of a regular pentagon
     digest: |-
       Take parallel projections of a regular pentagon. Its inner and outer pentagons are homothetic, and a non-degenerate parallel projection preserves that relation.
@@ -1650,6 +1660,7 @@ questions:
         - the root
         - roots
         - word root
+      input: words
     answer_text: Root
     digest: The root is called the main part of the word, the organ of the plant and the meaning that satisfies the equation.
     links: []
@@ -1694,6 +1705,7 @@ questions:
         - cubit foot inch
         - cubit > foot > inch
         - cubit, ft, in
+      input: words
     answer_text: Cubit, foot, inch
     digest: A cubit was typically longer than a foot. There are exactly 12 inches in a foot, while historical cubits varied
       in length.
@@ -1799,6 +1811,7 @@ questions:
         - 1 L
         - 1 litre
         - 1 liter
+      input: words
     answer_text: One litre
     digest: A liter is equal to one cubic decimeter. A cube with a side of 10 cm holds exactly a liter.
     links: []
@@ -1819,6 +1832,7 @@ questions:
         - '0'
         - nought
         - naught
+      input: words
     answer_text: Zero
     digest: Sanskrit śūnya means “empty” and Arabic ṣifr means “empty, zero”. Both forms refer to the history of zero.
     links:
@@ -1840,6 +1854,7 @@ questions:
       accepted:
         - Sine
         - sin
+      input: words
     answer_text: Sine
     digest: The term went through Sanskrit and Arabic before Latin translators used sinus. “Sine” comes from that Latin name.
     links: []
@@ -1946,6 +1961,7 @@ questions:
         - right-angle triangle
         - "right"
         - "right-angled"
+      input: unordered_words
     answer_text: A right triangle
     digest: Two sides through the meeting vertex are themselves altitudes to one another, so they are perpendicular.
     links: []
@@ -2301,6 +2317,7 @@ questions:
         - sophisms
         - a sophism
         - sophistry
+      input: words
     answer_text: sophism
     digest: |-
       In sophistry, a false conclusion is convincing through a hidden substitution or mistranslation. For example, you can discreetly divide the expression by zero.
@@ -2408,6 +2425,7 @@ questions:
         - right-angled triangle
         - "right"
         - "right-angled"
+      input: unordered_words
     answer_text: A right-angle triangle
     digest: The three angles add up to 180°, and twice the largest angle is therefore 180°. The triangle is right-angled.
     links: []
@@ -2428,6 +2446,7 @@ questions:
         - all odd digits
         - numbers with odd digits
         - "odd"
+      input: words
     answer_text: Numbers with only odd digits
     digest: |-
       A three-digit number cannot start with 0. There are 4 × 5 × 5 = 100 numbers with all even digits and 5 × 5 × 5 = 125 with all odd digits.
@@ -2450,6 +2469,7 @@ questions:
         - three perpendiculars theorem
         - "three perpendiculars"
         - "3 perpendiculars"
+      input: words
     answer_text: The Theorem of Three Perpendiculars
     digest: |-
       Straight on a plane passing through the base of an inclined plane is perpendicular to inclined if and only if it is perpendicular to its orthogonal projection on the plane.
@@ -2474,6 +2494,7 @@ questions:
         - 1/100
         - one hundredth
         - one one-hundredth
+      input: words
     answer_text: One percent
     digest: One percent means one-hundredth. Therefore, 1% of x is equal to x/100.
     links: []
@@ -2702,6 +2723,7 @@ questions:
         - Oy
         - "y"
         - "vertical"
+      input: words
     answer_text: The y-axis
     digest: For an even function, f(−x) = f(x). Points with abscisses x and −x lie at the same height on different sides of
       the y axis.
@@ -2720,6 +2742,7 @@ questions:
       accepted:
         - Odd
         - an odd number
+      input: words
     answer_text: Odd
     digest: Numbers from 1 to 1001 in 2 increments are exactly 501. The sum of an odd number of odd terms is odd.
     links: []
@@ -2847,6 +2870,7 @@ questions:
         - median
         - the median
         - a triangle median
+      input: words
     answer_text: A median
     digest: The median divides the opposite side in half. Two triangles have equal bases and the same height.
     links: []
@@ -2889,6 +2913,7 @@ questions:
         - Fermat’s theorem
         - "Fermat"
         - "Fermat's"
+      input: unordered_words
     answer_text: Fermat's Last Theorem
     digest: Wiles announced his proof in 1993. He and Taylor repaired a gap, and the completed proof appeared in 1995.
     links:
@@ -2954,6 +2979,7 @@ questions:
       accepted:
         - The digit
         - digit
+      input: words
     answer_text: The digit
     digest: In this aphorism, a number, a letter, and a note are signs through which numbers, words, and music are written.
     links: []
@@ -3009,6 +3035,7 @@ questions:
       accepted:
         - Square
         - a square
+      input: words
     answer_text: Square
     digest: A rectangle has right angles, and a rhombus has four equal sides. A figure with both properties is a square.
     links: []
@@ -3087,6 +3114,7 @@ questions:
         - Apple
         - Apple Computer
         - Apple Inc.
+      input: words
     answer_text: Apple
     digest: |-
       In an early Apple emblem, Newton sat under an apple tree. The drawing played up the well-known legend about the Newtonian apple.
@@ -3106,6 +3134,7 @@ questions:
       accepted:
         - Dumb and Dumber
         - Dumb & Dumber
+      input: words
     answer_text: Dumb and Dumber
     digest: |-
       The English word “obtuse” can mean slow to understand. In geometry, an obtuse angle measures more than 90° and less than 180°.
@@ -3171,6 +3200,7 @@ questions:
         - depends on x
         - "depends"
         - "it depends"
+      input: words
     answer_text: It depends on x
     digest: If x is positive, 2x is greater. If x is negative, x is greater. For x = 0 they are equal.
     links: []
@@ -3301,6 +3331,7 @@ questions:
         - Mary
         - It is Mary
         - It's Mary
+      input: words
     answer_text: Mary
     digest: The opening words identify the father as Mary’s father.
     links: []
@@ -3376,6 +3407,7 @@ questions:
         - without formulas
         - without formulae
         - mathematical formulas
+      input: words
     answer_text: No formulas.
     digest: |-
       The title sets the context of the joke. The answer is reconstructed from the contrast between the promise of a book about all formulas and the story of a book without formulas.
@@ -3399,6 +3431,7 @@ questions:
         - as required
         - what was to be proved
         - which was what had to be shown
+      input: words
     answer_text: Quod erat demonstrandum
     digest: The Latin phrase quod erat demonstrandum, often abbreviated QED, means “which was to be proved”.
     links:
@@ -3462,6 +3495,7 @@ questions:
     answer:
       accepted:
         - Pizza
+      input: words
     answer_text: Pizza
     digest: |-
       The joke models a pizza as a cylinder of radius z and thickness a. Its volume is π × z × z × a, which spells the ingredients of the word “pizza”.
@@ -3483,6 +3517,7 @@ questions:
         - a clock
         - clocks
         - a timepiece
+      input: words
     answer_text: The clock
     digest: They are clocks. A clepsydra measures time by the flow of water.
     links: []
@@ -3529,6 +3564,7 @@ questions:
         - "Seven Wonders"
         - "the Seven Wonders"
         - "7 wonders of the world"
+      input: words
     answer_text: The Seven Wonders of the World
     digest: |-
       The canonical list includes, for example, the Pyramid of Cheops, the Colossus of Rhodes and the Lighthouse of Alexandria. It is known as the Seven Wonders of the Ancient World.
@@ -3551,6 +3587,7 @@ questions:
         - special relativity
         - general relativity
         - Einstein’s theory of relativity
+      input: unordered_words
     answer_text: The theory of relativity
     digest: |-
       The citation mentions general contributions to theoretical physics and singles out the law of the photoelectric effect. It does not name relativity.
@@ -3683,6 +3720,7 @@ questions:
         - sum of their digits
         - digit sum
         - the digit sum
+      input: words
     answer_text: The sum of their digits
     digest: 'The digits of 2024 add up to 8, and those of 2025 add up to 9. Both quotients are integers: 2024/8 = 253 and
       2025/9 = 225.'
@@ -3837,6 +3875,7 @@ questions:
       accepted:
         - The infection
         - infection
+      input: words
     answer_text: The infection
     digest: Induction, inversion and injection have mathematical meanings. The infection belongs to medicine.
     links: []
@@ -3858,6 +3897,7 @@ questions:
         - "nothing"
         - "empty box"
         - "the box is empty"
+      input: words
     answer_text: The drawer is empty
     digest: In Latin, "zero" means "empty."
     links: []
@@ -3931,6 +3971,7 @@ questions:
         - twelve hours
         - "clock"
         - "clocks"
+      input: words
     answer_text: On a 12-hour clock
     digest: |-
       On a 12-hour clock, nine steps forward from 8 end at 5, and five steps backward from 3 end at 10. This is arithmetic modulo 12.
@@ -3953,6 +3994,7 @@ questions:
         - zero kilometer
         - the zero kilometre stone
         - the zero kilometer stone
+      input: words
     answer_text: '0'
     digest: The Zero Kilometre Stone is a sculpture in the shape of a 0.
     links: []
@@ -4073,6 +4115,7 @@ questions:
         - love triangle
         - "love"
         - "romantic triangle"
+      input: unordered_words
     answer_text: The love triangle
     digest: |-
       In the stage story we are talking about the relationship of three characters. A geometric triangle is also connected to three vertices.
@@ -4091,6 +4134,7 @@ questions:
     answer:
       accepted:
         - Mathematics
+      input: words
     answer_text: Mathematics
     digest: The punchline names mathematics.
     links: []
@@ -4117,6 +4161,7 @@ questions:
         - the disk
         - the disc
         - circular disk
+      input: words
     answer_text: A disk
     digest: The isoperimetric inequality 4πA ≤ P² relates area A to perimeter P. Equality holds for a disk.
     links: []
@@ -4138,6 +4183,7 @@ questions:
         - ha-ha
         - haha
         - ha, ha, ha
+      input: words
     answer_text: Ha-ha-ha
     digest: The Thai word for five sounds like “ha”, so reading the three digits gives “ha ha ha”.
     links: []
@@ -4286,6 +4332,7 @@ questions:
         - Quaterna
         - a quaterna
         - la quaterna
+      input: words
     answer_text: Quaterna
     digest: It comes from quaterna, a set of four numbers in the Italian lotto tradition.
     links:
@@ -4333,6 +4380,7 @@ questions:
         - North Pole
         - "north"
         - "northern"
+      input: words
     answer_text: To the North Pole
     digest: A north-east course continually increases latitude. The path is a rhumb line that winds around the North Pole.
     links: []
@@ -4594,6 +4642,7 @@ questions:
         - Spectacle
         - a spectacle
         - a sight
+      input: words
     answer_text: Spectacle
     digest: The Greek word can mean a sight or a spectacle. In mathematics it came to denote a proposition to be proved.
     links: []
@@ -4637,6 +4686,7 @@ questions:
         - chess board
         - a chessboard
         - a chess board
+      input: words
     answer_text: Chessboard
     digest: Start with one grain on the first square of a chessboard and double the number on each successive square. The total over 64 squares is 2⁶⁴ − 1.
     links:
@@ -4682,6 +4732,7 @@ questions:
         - "photo shop"
         - "photography studio"
         - "photography"
+      input: words
     answer_text: Photo studio
     digest: 'The client asked to print the photos and showed the sample how big it was. He was asked the usual question: "9
       on 13?"'
@@ -4738,6 +4789,7 @@ questions:
         - "non Euclidean"
         - "hyperbolic"
         - "Lobachevskian"
+      input: unordered_words
     answer_text: Non-Euclidean geometry
     digest: He presented work on the theory of parallels that led to his non-Euclidean geometry.
     links:
@@ -4778,6 +4830,7 @@ questions:
         - the method of fluxions
         - fluxions
         - fluxional calculus
+      input: words
     answer_text: Newton’s method of fluxions
     digest: It was Newton’s method of fluxions, an early form of differential calculus.
     links:
@@ -4799,6 +4852,7 @@ questions:
         - in yourself
         - inside yourself
         - "yourself"
+      input: words
     answer_text: Within yourself
     digest: In the above aphorism, the search for happiness outside is contrasted with attention to oneself.
     links: []
@@ -4820,6 +4874,7 @@ questions:
         - The Geometry
         - Géométrie
         - Geometrie
+      input: words
     answer_text: La Géométrie
     digest: In La Géométrie, Descartes showed how to use algebra to study geometric problems.
     links: []
@@ -4838,6 +4893,7 @@ questions:
         - A book
         - book
         - books
+      input: words
     answer_text: A book
     digest: ''
     links: []
@@ -4859,6 +4915,7 @@ questions:
         - harmony
         - harmonics
         - musical harmony
+      input: unordered_words
     answer_text: Music, harmony
     digest: |-
       The fourth discipline is music as the doctrine of numerical relations in harmony. Together with arithmetic, geometry, and astronomy, these disciplines are known as quadrivium.
@@ -4885,6 +4942,7 @@ questions:
         - closed disc
         - filled circle
         - a filled circle
+      input: words
     answer_text: A closed disk
     digest: |-
       Each rectangle lies within the disk. Any point in the disk lies on some diameter, which can be taken as the diagonal of an inscribed rectangle. The union fills the closed disk.
@@ -4909,6 +4967,7 @@ questions:
         - "centre"
         - "the center"
         - "the centre"
+      input: words
     answer_text: Center of the circle
     digest: Every such rectangle contains the centre. By making a rectangle sufficiently thin and choosing its orientation, we can avoid any other point.
     links: []
@@ -4959,6 +5018,7 @@ questions:
         - closed disc
         - filled circle
         - a filled circle
+      input: words
     answer_text: A closed disk
     digest: |-
       Every triangle lies inside the disk. Rotate an inscribed equilateral triangle so that one vertex is on the ray from the centre through a given point. The segment from the centre to that vertex lies inside the triangle, so the point is covered.
@@ -4988,6 +5048,7 @@ questions:
         - disc
         - "the disk"
         - "the disc"
+      input: words
     answer_text: The disk bounded by their common incircle
     digest: |-
       They share the same centre and inradius, half the radius of the given circle. Rotating a side towards any point outside this common incircle excludes the point.
@@ -5009,6 +5070,7 @@ questions:
         - Thus said Algorizmi
         - Al-Khwarizmi said
         - Al Khwarizmi said
+      input: words
     answer_text: Algorizmi said
     digest: Algorizmi is a Latin form of the name al-Khwarizmi. His name also gave rise to the word algorithm.
     links:
@@ -5233,6 +5295,7 @@ questions:
         - A solid
         - solid
         - geometric solid
+      input: words
     answer_text: A solid
     digest: |-
       The Russian translation used netoshchee where modern geometry uses the term solid.
@@ -5625,6 +5688,7 @@ questions:
         - A hyperbola
         - hyperbola
         - hyperbolas
+      input: words
     answer_text: A hyperbola
     digest: |-
       This follows from the definition of hyperbola as a conical section - the intersection of a straight circular cone (bilateral, symmetrical with respect to the top) with a plane parallel to two forming, for example, a parallel axis of the cone.
@@ -5684,6 +5748,7 @@ questions:
         - scaling
         - a dilation
         - dilation
+      input: words
     answer_text: A similarity transformation
     digest: |-
       All lengths are multiplied by the same factor of 1/12. Therefore, the proportions and angles are preserved – this is how similarity works.
@@ -5703,6 +5768,7 @@ questions:
         - Friday the thirteenth
         - Friday the 13th
         - Friday
+      input: words
     answer_text: Friday the thirteenth
     digest: |-
       The 400-year Gregorian cycle has 146,097 days, which is a multiple of 7. If you go through all 4,800 months of one cycle, the 13th falls on Friday 688 times, more often than on other days.
@@ -5725,6 +5791,7 @@ questions:
         - Periodic functions, trigonometric functions
         - "trigonometric functions"
         - "trigonometric"
+      input: unordered_words
     answer_text: Periodic functions, trigonometric functions
     digest: Sines and cosines represent periodic variations. A Fourier series expresses more complicated periodic patterns as sums of such terms.
     links: []
@@ -5748,6 +5815,7 @@ questions:
         - a great number
         - multitude
         - a multitude
+      input: words
     answer_text: Many
     digest: |-
       In such expressions, a number may convey the idea of a set or duration. For use in folklore, this is more important than accurate calculation.
@@ -5887,6 +5955,7 @@ questions:
         - a multitude
         - a great many
         - a huge number
+      input: words
     answer_text: A very large number
     digest: It means a vast number. The idiom need not be read as the exact product 40 × 40.
     links: []
@@ -5906,6 +5975,7 @@ questions:
         - Zahl
         - the German word Zahlen
         - the German word Zahl
+      input: words
     answer_text: Zahlen
     digest: The letter is associated with German Zahlen, meaning numbers.
     links: []
@@ -6252,6 +6322,7 @@ questions:
         - hyperbola and its asymptotes
         - "hyperbola"
         - "a hyperbola"
+      input: unordered_words
     answer_text: A hyperbola and its asymptotes
     digest: |-
       In hyperbola and its asymptote, the distance can tend to zero. For example, the graph y = 1/x approaches the x-axis at large x.
@@ -6273,6 +6344,7 @@ questions:
         - radical sign
         - radical symbol
         - root sign
+      input: words
     answer_text: Radical
     digest: The Latin radix means “root”. It became the source of the word “radical” in algebraic terminology.
     links: []
@@ -6380,6 +6452,7 @@ questions:
         - Zeno’s paradox of the arrow
         - the arrow
         - "arrow"
+      input: words
     answer_text: Zeno’s arrow paradox
     digest: It recalls the arrow paradox. Zeno asks how a flying arrow can move if, at each instant, it occupies a fixed position.
     links:
@@ -6399,6 +6472,7 @@ questions:
     answer:
       accepted:
         - '"Geometers"'
+      input: words
     answer_text: '"Geometers"'
     digest: He calls them geometers. The word ultimately combines roots for earth and measurement.
     links:
@@ -6489,6 +6563,7 @@ questions:
         - Eastern languages
         - oriental studies
         - eastern studies
+      input: words
     answer_text: Oriental languages
     digest: He first enrolled in Oriental languages.
     links:
@@ -6620,6 +6695,7 @@ questions:
         - great circle arc
         - a great circle
         - great circle
+      input: words
     answer_text: Along an arc of a great circle
     digest: It is the shorter arc of the great circle through the two points.
     links: []
@@ -6717,6 +6793,7 @@ questions:
         - "helical"
         - "helical path"
         - "a helical path"
+      input: unordered_words
     answer_text: Helical lines
     digest: Unroll the cylinder to a plane. A shortest route becomes a straight line, which wraps back onto the cylinder as a helical arc.
     links: []
@@ -6806,6 +6883,7 @@ questions:
       accepted:
         - An algebraist
         - algebraist
+      input: words
     answer_text: An algebraist
     digest: The English word is algebraist. Older Spanish used algebrista for a bonesetter as well as someone who worked with algebra.
     links: []
@@ -6969,6 +7047,7 @@ questions:
         - Lotophagi
         - the Lotophagi
         - Lotophagoi
+      input: words
     answer_text: Lotus-eaters
     digest: In the Odyssey, eating the lotus makes some of Odysseus’s companions forget their desire to return home.
     links: []
@@ -6987,6 +7066,7 @@ questions:
         - Proof by contradiction
         - reductio ad absurdum
         - indirect proof
+      input: words
     answer_text: Proof by contradiction
     digest: |-
       The evidence to the contrary suggests the denial of the necessary assertion. If a contradiction is obtained from an assumption, this denial is rejected.
@@ -7467,6 +7547,7 @@ questions:
         - it can never be
         - it can’t ever be
         - it cannot ever be
+      input: words
     answer_text: Never
     digest: |-
       "Never" completes the phrase of Chekhov's hero. The comic is that instead of an argument, it is a repetition of the statement itself.
@@ -7489,6 +7570,7 @@ questions:
         - Behold!
         - Behold
         - See!
+      input: words
     answer_text: Look!
     digest: |-
       The diagram shows how equal right triangles can be removed from two area counts, leaving the equality of the areas of the squares. The single word invites the reader to see the proof in the drawing.
@@ -7509,6 +7591,7 @@ questions:
     answer:
       accepted:
         - Peter
+      input: words
     answer_text: Peter
     digest: |-
       If there were four fishermen, their combined catch would end in 2. No square ends in 2, so one of the fathers is also the other's son. Nicholas cannot be Peter’s son because their catches end in 2 and 4, respectively. That makes Peter Nicholas’s son.
@@ -7570,6 +7653,7 @@ questions:
         - the number zero
         - the digit zero
         - nought
+      input: words
     answer_text: Zero
     digest: Zero marks an empty place in positional notation, and it is also a number in its own right.
     links:
@@ -7618,6 +7702,7 @@ questions:
         - there are more philosophers
         - ten times as many philosophers
         - 10 times as many philosophers
+      input: words
     answer_text: Philosophers
     digest: |-
       The same overlap is a tenth of the mathematicians and a hundredth of the philosophers. There are therefore ten times as many philosophers as mathematicians.
@@ -7940,6 +8025,7 @@ questions:
         - The Book of Calculation
         - Book of the Abacus
         - The Book of the Abacus
+      input: words
     answer_text: Liber abaci
     digest: |-
       Fibonacci's Liber abaci helped introduce Hindu–Arabic numerals and methods for calculating with them to a wider European audience.
@@ -8086,6 +8172,7 @@ questions:
         - House of wisdom
         - the House of Wisdom
         - Bayt al-Hikma
+      input: words
     answer_text: House of wisdom
     digest: This is one of the main symbols of the scientific rise of Baghdad.
     links: []
@@ -8131,6 +8218,7 @@ questions:
         - on a sphere
         - spherical surface
         - the surface of a sphere
+      input: words
     answer_text: Sphere
     digest: On a sphere, great-circle arcs can form a triangle with three right angles, so the angle sum can exceed 180°.
     links: []
@@ -8394,6 +8482,9 @@ questions:
         - Euler path
         - Euler trail
         - "Eulerian"
+        - "Euler's trail"
+        - "Euler's path"
+        - "Eulerian walk"
       input: spelling
     answer_text: Eulerian trail
     digest: An Eulerian trail uses every edge exactly once. It may visit a vertex more than once.
@@ -8436,6 +8527,7 @@ questions:
         - "Konigsberg"
         - "Königsberg bridges"
         - "Konigsberg bridges"
+      input: unordered_words
     answer_text: The Seven Bridges of Königsberg
     digest: Euler’s decision was an important step towards graph theory.
     links: []
@@ -8627,6 +8719,7 @@ questions:
         - sphere of radius 5
         - "sphere"
         - "a sphere"
+      input: words
     answer_text: A sphere of radius 5
     digest: The equation x² + y² + z² = 25 describes the points at distance 5 from the origin.
     links: []
@@ -8646,6 +8739,7 @@ questions:
         - circle of radius 5
         - "circle"
         - "a circle"
+      input: words
     answer_text: A circle of radius 5
     digest: The equation x² + y² = 25 describes the points at distance 5 from the origin.
     links: []
@@ -8954,6 +9048,9 @@ questions:
         - "grandfather, father and son"
         - "grandfather, father, son"
         - "three generations"
+        - "granddad, dad, son"
+        - "grandfather, dad, son"
+      input: unordered_words
     answer_text: It was grandfather, father and son
     digest: There are three people, and the roles of “father” and “son” are two.
     links: []
@@ -9018,6 +9115,7 @@ questions:
     answer:
       accepted:
         - N. Claus de Siam
+      input: words
     answer_text: N. Claus de Siam
     digest: It is an anagrammatic and playful pseudonym associated with the legend of the task.
     links: []
@@ -9292,6 +9390,7 @@ questions:
         - Euclid's Elements
         - Euclid’s Elements
         - Euclid Elements
+      input: words
     answer_text: Elements
     digest: It is one of the most influential mathematical books in history.
     links:
@@ -9471,6 +9570,7 @@ questions:
       accepted:
         - A circle
         - circle
+      input: words
     answer_text: A circle
     digest: This is the set of all points of the plane, equidistant at the same distance from a given point.
     links: []
@@ -9534,6 +9634,7 @@ questions:
         - Sifr
         - ṣifr
         - صفر
+      input: words
     answer_text: Sifr
     digest: That word meant "empty," "zero."
     links: []
@@ -9683,6 +9784,7 @@ questions:
       accepted:
         - Perfect numbers
         - "perfect"
+      input: unordered_words
     answer_text: Perfect numbers
     digest: For example, 6 = 1 + 2 + 3.
     links:
@@ -9755,6 +9857,7 @@ questions:
         - Nine Chapters on the Mathematical Art
         - "Nine Chapters"
         - "The Nine Chapters"
+      input: words
     answer_text: The Nine Chapters on the Mathematical Art
     digest: |-
       The Nine Chapters on the Mathematical Art contains problems and procedures on topics including land measurement, fractions and systems of linear equations.
@@ -9864,6 +9967,7 @@ questions:
         - a cone
         - right circular cone
         - a right circular cone
+      input: words
     answer_text: Cone
     digest: The leg becomes the axis, and the hypotenuse describes the lateral surface.
     links: []
@@ -9909,6 +10013,11 @@ questions:
         - knights tour
         - knight tour
         - a knight’s tour
+        - "Hamiltonian path"
+        - "a Hamiltonian path"
+        - "Hamiltonian path problem"
+        - "Hamiltonian path on the knight graph"
+      input: unordered_words
     answer_text: The knight’s tour
     digest: This is the knight’s tour. It can be modelled as a path through the vertices of a graph whose edges are legal knight moves.
     links:
@@ -10092,6 +10201,7 @@ questions:
         - Sophie Germain prime numbers
         - "Sophie Germain"
         - "Germain"
+      input: unordered_words
     answer_text: Sophie Germain primes
     digest: They are named after the famous French mathematician.
     links: []
