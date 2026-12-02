@@ -57,6 +57,43 @@ window.addEventListener('storage', event => {
   applyTheme(explicitTheme ? event.newValue : (systemTheme.matches ? 'dark' : 'light'));
 });
 
+const brainRingLink = document.querySelector('[data-brain-ring-preview]');
+if (brainRingLink && matchMedia('(any-hover: hover) and (any-pointer: fine)').matches) {
+  const preview = new Image(352, 352);
+  preview.alt = '';
+  preview.decoding = 'async';
+  preview.fetchPriority = 'low';
+  preview.className = 'brain-ring-nav-preview';
+  preview.src = brainRingLink.dataset.brainRingPreview;
+  document.body.append(preview);
+
+  function previewPosition(position, size, viewport) {
+    const gap = 14;
+    const margin = 8;
+    const farEdge = viewport - size - margin;
+    const afterPointer = position + gap;
+    return Math.max(margin, Math.min(farEdge, afterPointer <= farEdge ? afterPointer : position - size - gap));
+  }
+
+  function followPointer(event) {
+    if (event.pointerType !== 'mouse') return;
+    const {clientWidth, clientHeight} = document.documentElement;
+    const size = preview.offsetWidth;
+    const left = previewPosition(event.clientX, size, clientWidth);
+    const top = previewPosition(event.clientY, size, clientHeight);
+    preview.style.translate = `${left}px ${top}px`;
+    preview.classList.add('is-visible');
+  }
+
+  const hidePreview = () => preview.classList.remove('is-visible');
+  brainRingLink.addEventListener('pointerenter', followPointer);
+  brainRingLink.addEventListener('pointermove', followPointer);
+  brainRingLink.addEventListener('pointerleave', hidePreview);
+  brainRingLink.addEventListener('pointercancel', hidePreview);
+  brainRingLink.addEventListener('click', hidePreview);
+  window.addEventListener('blur', hidePreview);
+}
+
 const viewer = document.querySelector('#image-viewer');
 if (viewer && typeof viewer.showModal === 'function') {
   const stage = viewer.querySelector('.viewer-stage');

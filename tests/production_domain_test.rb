@@ -71,9 +71,9 @@ class ProductionDomainTest < Minitest::Test
           refute_match(/(?:href|src)="(?:https:\/\/history-math.org)?\/history_math\//, html) if base.empty?
           locale_prefix = lang == "ru" ? "/ru" : ""
           game_route = "#{locale_prefix}/brain-ring/"
-          assert_unlisted_game_link(html)
+          assert_game_link(html, base, game_route, lang)
           ["/", "/publications/", "/showcase/", "/search/"].each do |section|
-            assert_unlisted_game_link(File.read(File.join(site.dest, locale_prefix + section, "index.html")))
+            assert_game_link(File.read(File.join(site.dest, locale_prefix + section, "index.html")), base, game_route, lang)
           end
           game = File.read(File.join(site.dest, game_route, "index.html"))
           assert_includes game, %(<html lang="#{lang}">)
@@ -81,7 +81,7 @@ class ProductionDomainTest < Minitest::Test
           expected_alternates = [["en", "#{origin}#{base}/brain-ring/"], ["ru", "#{origin}#{base}/ru/brain-ring/"]]
           assert_equal expected_alternates, game.scan(%r{<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">}).sort
           assert_includes game, %(<meta name="robots" content="noindex, nofollow">)
-          assert_includes game, %(<a class="brain-ring-nav-link" href="#{base}#{game_route}" aria-current="page">)
+          assert_game_link(game, base, game_route, lang, active: true)
           nav_label = lang == "ru" ? "Брейн-ринг" : "Brain Ring"
           assert_match(%r{brain-ring-trophy[^>]*aria-hidden="true".*?brain-ring-nav-label">#{nav_label}</span>.*?brain-ring-owl[^>]*aria-hidden="true"}m, game)
           assert_includes game, 'class="theme-toggle"'
@@ -97,6 +97,19 @@ class ProductionDomainTest < Minitest::Test
           assert_includes game, %(alt="#{cover_title}")
           assert File.exist?(File.join(site.dest, "assets/brain-ring/#{cover}"))
           assert File.exist?(File.join(site.dest, "assets/brain-ring/#{preview}.webp"))
+          setup_cover = game[%r{<figure\b[^>]*data-setup-cover>.*?</figure>}m]
+          assert setup_cover, "The square cover should be visible before play"
+          assert_includes setup_cover, %(src="#{base}/assets/brain-ring/cover-#{lang}.webp")
+          assert_includes setup_cover, %(width="1254" height="1254")
+          assert_match(/data-gameplay-cover hidden>/, game)
+          social_cover = "/assets/brain-ring/cover-#{lang}.jpg"
+          original = File.join(site.dest, social_cover.delete_prefix("/"))
+          assert_includes game, %(<meta property="og:image" content="#{origin}#{base}#{social_cover}">)
+          assert_includes setup_cover, %(data-original="#{base}#{social_cover}")
+          assert_includes setup_cover, %(data-original-bytes="#{File.size(original)}")
+          assert_includes setup_cover, %(data-original-sha256="#{Digest::SHA256.file(original).hexdigest}")
+          assert File.exist?(File.join(site.dest, "assets/brain-ring/cover-#{lang}-small.webp"))
+          assert File.exist?(File.join(site.dest, "assets/brain-ring/cover-#{lang}.webp"))
           logo = lang == "en" ? "Math-with-Mansur-logo.svg" : "Math-with-Mansur-logo-ru.svg"
           assert_includes game, %(data-award-logo="#{base}/assets/images/#{logo}")
           assert File.exist?(File.join(site.dest, "assets/images/#{logo}"))
@@ -123,6 +136,20 @@ class ProductionDomainTest < Minitest::Test
             assert question.dig("answer", "accepted").all? { |answer| answer.is_a?(String) }, question.fetch("id")
           end
           refute_includes game, bank.fetch("questions").first.fetch("prompt")
+        end
+        if name == "reference"
+          offline_dir = File.join(root, "offline")
+          _, error, status = Open3.capture3("node", File.join(ROOT, "scripts/brain-ring-preview.mjs"), offline_dir, site.dest)
+          assert status.success?, error
+          %w[en ru].each do |lang|
+            offline = File.read(File.join(offline_dir, "brain-ring-#{lang}.html"))
+            assert offline.include?(%(href="brain-ring-#{lang}.html" data-brain-ring-preview="data:image/webp;base64,)),
+              "Offline menu should embed the localized hover cover"
+            assert offline.match?(/data-setup-cover>\s+<img[^>]+src="data:image\/webp;base64,[^"]+"/),
+              "Offline settings should embed the square cover"
+            assert offline.match?(/data-original="data:image\/jpeg;base64,[^"]+"/),
+              "Offline viewer should embed the downloadable JPEG"
+          end
         end
         unpaired = File.read(File.join(site.dest, "ru/publications/domain-unpaired-ru/index.html"))
         refute_includes unpaired, 'hreflang="en"'
@@ -154,12 +181,12 @@ class ProductionDomainTest < Minitest::Test
 
   private
 
-  def assert_unlisted_game_link(html)
+  def assert_game_link(html, base, route, language, active: false)
     link = html[/<a\b[^>]*class="brain-ring-nav-link"[^>]*>/]
-    assert link, "The hidden game entry should remain in the header markup"
-    assert_match(/\shidden(?:\s|>)/, link)
-    assert_match(/\sinert(?:\s|>)/, link)
-    refute_match(/\shref=/, link)
-    refute_includes html, "brain-ring-nav-icon"
+    assert link, "The game entry should be available from the journal navigation"
+    assert_includes link, %(href="#{base}#{route}")
+    assert_includes link, %(data-brain-ring-preview="#{base}/assets/brain-ring/cover-#{language}-small.webp")
+    assert_equal active, link.include?(%(aria-current="page"))
+    refute_match(/\s(?:hidden|inert)(?:\s|>)/, link)
   end
 end
