@@ -15,7 +15,7 @@ The page embeds the corresponding bank as masked UTF-8 bytes encoded in Base64. 
 | `prompt`                                      | The question players see.                                                                                                                            |
 | `review_label`                                | A question-specific caption of one to three words in the bank's language, shown on the mistake review button.                                        |
 | `answer`                                      | The answer key for the chosen format. For short input, keep each accepted variant as a separate string. Quote numeric and punctuation-only variants. |
-| `answer.input`                                | Optional normalization for `words`, `unordered_words`, `spelling`, `formula`, `quantity`, `speed`, `percent`, or `fraction`.                    |
+| `answer.input`                                | Optional normalization for `words`, `unordered_words`, `spelling`, `formula`, `quantity`, `speed`, `percent`, or `fraction`.                         |
 | `answer_text`                                 | The shortest useful canonical answer. Put dates, biographies and proofs in the explanation.                                                          |
 | `digest`, `author_explanation`, `author_note` | Explanation and optional source material under one heading, open initially when present. Keep distinct supplementary information only.               |
 | `links`                                       | Optional localized journal publication links with `title` and `url` entries.                                                                         |
