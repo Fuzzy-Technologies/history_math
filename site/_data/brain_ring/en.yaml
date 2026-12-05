@@ -4445,10 +4445,11 @@ questions:
     prompt: |-
       In an anecdote, a friend gives Einstein a phone number she thinks is hard to remember. He remembers it as “two dozen and nineteen squared”. What was the number?
     answer:
+      input: digit_sequence
       accepted:
         - 24-361
     answer_text: 24-361
-    digest: Two dozen is 24, and 19² is 361. The two parts give 24-361.
+    digest: Two dozen is 24, and 19² = 361. Together they give 24-361.
     links: []
   - id: br-2025-02-22-q02-en
     source_id: br-2025-02-22-q02
@@ -4523,10 +4524,9 @@ questions:
     prompt: |-
       A four-digit lock code has these rules: the third digit is four more than the first, the fourth is three more than the second, the digits add up to 23, and the second digit is 3. What is the code?
     answer:
+      input: digit_sequence
       accepted:
         - '5396'
-        - 5 3 9 6
-        - 5-3-9-6
     answer_text: '5396'
     digest: |-
       The second number is 3, so the fourth number is 6. The first is x, the third is x + 4. From x + 3 + (x + 4) + 6 = 23 we get x = 5.

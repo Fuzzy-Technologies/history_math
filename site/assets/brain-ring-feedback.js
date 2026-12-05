@@ -63,6 +63,11 @@ function exactDecimal(value) {
   return quantity && !quantity.suffix ? quantity.number : null;
 }
 
+function digitSequenceKey(value) {
+  if (!/^\d+(?:[ ,;/-]+\d+)*$/u.test(value)) return null;
+  return value.replace(/[ ,;/-]+/gu, '');
+}
+
 function integerPairKey(value) {
   const match = value.trim().toLowerCase().match(/^(-?\d+)(?:\s*[,;]\s*|\s+(?:(?:и|and)\s+)?)(-?\d+)$/u);
   if (match) return match.slice(1).sort().join(';');
@@ -118,6 +123,10 @@ export function matchesShortAnswer(value, accepted, input = 'plain') {
   const plain = normalizeShortAnswer(value);
   if (!plain) return false;
   if (accepted.some((answer) => normalizeShortAnswer(answer) === plain)) return true;
+  if (input === 'digit_sequence') {
+    const key = digitSequenceKey(plain);
+    return key !== null && accepted.some((answer) => digitSequenceKey(normalizeShortAnswer(answer)) === key);
+  }
   if (input === 'unordered_integer_pair') {
     const key = integerPairKey(value);
     return accepted.some((answer) => integerPairKey(answer) === key);
