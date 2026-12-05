@@ -130,6 +130,28 @@ test('each playable source question scores through the game with its saved answe
   }
 });
 
+test('phone numbers and lock codes accept common separators in the correct digit order', () => {
+  const cases = [
+    ['br-2025-02-22-q01', [
+      '24-361', '24 361', '24361', '2 4 3 6 1',
+      '2, 4, 3, 6, 1', '2/4/3/6/1', '2-4-3-6-1', '2;4;3;6;1',
+    ], '2/4/3/1/6'],
+    ['br-2025-03-08-q01', ['5396', '5 3 9 6', '5-3-9-6', '5/3/9/6', '5;3;9;6', '5, 3, 9, 6'], '5369'],
+  ];
+  for (const bank of banks) {
+    for (const [id, correct, wrong] of cases) {
+      const question = bank.questions.find(({source_id}) => source_id === id);
+      const singleQuestionBank = {...bank, questions: [question]};
+      const options = {mode: 'practice', rounds: 1, difficulty: question.difficulty};
+      for (const [value, points] of [...correct.map(value => [value, 1]), [wrong, 0]]) {
+        const game = createGame(singleQuestionBank, options, {roundSize: 1});
+        assert.ok(game.submit(value), `${question.id}: ${value}`);
+        assert.equal(game.state().points, points, `${question.id}: ${value}`);
+      }
+    }
+  }
+});
+
 test('conditional distractors keep their original yes or no answer key', () => {
   for (const bank of banks) {
     for (const question of bank.questions) {
