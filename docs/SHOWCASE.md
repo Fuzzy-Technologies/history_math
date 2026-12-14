@@ -2,7 +2,7 @@
 
 Both public routes, /showcase/ and /ru/showcase/, are static Jekyll pages.
 The unchanged journal CSS and image viewer belong here. Product data comes
-from the [company catalog](https://github.com/Fuzzy-Technologies/fuzzy-technologies.github.io/tree/11792892f19677fc53c8032a76ae9765ae51c1b6/store)
+from the [company catalog](https://github.com/Fuzzy-Technologies/fuzzy-technologies.github.io/tree/a695e178e2f9d0170799df95d763581ded3406db/store)
 at the exact commit in [store.lock.json](../store.lock.json).
 
 ## Build
@@ -12,9 +12,12 @@ The Showcase generator calls `node scripts/store.mjs` once per build. It reads
 only the public JSON and Draft 7 schema from raw.githubusercontent.com, checks
 the full commit ID, SHA-256 digests, version, shape, IDs, orders and preview
 mapping, then selects the union of the local category and item ID allowlists.
-The journal initially opts into five specific IDs. New company products
-therefore require an explicit selection change. Only enabled formats and
-external links are rendered. Direct offers cannot be enabled in v1.
+The journal opts into five IDs. Catalog 1.1.0 publishes four of them.
+The item field `sale_status: "withdrawn"` takes precedence over both lists.
+The 2026 calendar keeps its ID, images and offers in the company catalog.
+An omitted status means `active`. To restore a product, mark it active in
+the company catalog, check its offers and update the pin below. Only enabled
+formats and external links are rendered. Direct offers remain disabled in v1.
 
 The build aborts on a download or validation error, a missing selection, an
 empty result, or a mismatch in rendered product IDs and seller URLs. No
@@ -39,6 +42,8 @@ A failed build leaves the last Pages deployment serving readers.
 Restore the last working lock on a feature branch with
 `git restore --source=<good-journal-commit> -- store.lock.json`, test and
 merge via PR. This works even if a newer company catalog is already published.
+The adapter accepts both reviewed schema digests. Rolling back to 1.0.0
+also restores the calendar because that revision predates withdrawal.
 If GitHub raw delivery is unavailable, the current Pages site stays live.
 Retry the build after recovery. For a full rollback of this initial migration,
 revert the journal migration squash commit in a PR. The original

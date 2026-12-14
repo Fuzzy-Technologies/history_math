@@ -7,11 +7,14 @@ import Ajv from 'ajv';
 const lockPath = new URL('../store.lock.json', import.meta.url);
 const source = 'https://raw.githubusercontent.com/Fuzzy-Technologies/fuzzy-technologies.github.io/';
 // A pin update must never silently change the rules used to accept catalog data.
-const schemaDigest = 'aac4a328c2c2c627e5231fbbfe80e38945300359addfb4e70f185f7ede06172c';
+const schemaDigests = new Set([
+  'aac4a328c2c2c627e5231fbbfe80e38945300359addfb4e70f185f7ede06172c', // Original v1 for rollback
+  '897f8d99e00833a0bff85b0d9fb7e6fa87ca842c968d47481ed23d323fb394dc'  // Optional sale_status
+]);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const byOrder = (a, b) => a.order - b.order;
 
-async function download(url) {
+export async function download(url) {
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
       const response = await fetch(url, {redirect: 'error', signal: AbortSignal.timeout(15000)});
@@ -63,7 +66,9 @@ export function select(data, schema, {categories, ids}) {
   for (const category of categories) {
     if (!data.items.some(item => item.category === category)) throw Error('Missing category ' + category);
   }
-  const items = data.items.filter(item => ids.includes(item.id) || categories.includes(item.category)).sort(byOrder);
+  const items = data.items.filter(item =>
+    (item.sale_status === undefined || item.sale_status === 'active') &&
+    (ids.includes(item.id) || categories.includes(item.category))).sort(byOrder);
   if (!items.length) throw Error('Empty Showcase selection');
   return {shop: data.shop, items: items.map(item => {
     const formats = item.formats.filter(f => f.enabled).sort(byOrder);
@@ -81,7 +86,7 @@ export async function loadStore(lock, {pin, read = download} = {}) {
   if (!/^[a-f0-9]{40}$/.test(revision)) throw Error('A full company commit SHA is required');
   const [catalog, schema] = await Promise.all(['catalog.v1.json', 'schema.v1.json']
     .map(name => read(source + revision + '/store/' + name)));
-  if (digest(schema) !== schemaDigest) throw Error('Incompatible v1 schema. Review the consumer before upgrading.');
+  if (!schemaDigests.has(digest(schema))) throw Error('Incompatible v1 schema. Review the consumer before upgrading.');
   const sha256 = digest(catalog);
   if (!pin && lock.sha256 !== sha256) throw Error('Catalog SHA-256 mismatch at ' + revision);
   const data = JSON.parse(catalog);

@@ -1,17 +1,26 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import {loadStore, select} from '../scripts/store.mjs';
+import {download, loadStore, select} from '../scripts/store.mjs';
 
 const lock = JSON.parse(readFileSync('store.lock.json'));
-const {data, schema, view} = await loadStore(lock);
+// Preserve the reviewed bytes. Re-serializing JSON can change a valid schema digest.
+const files = new Map();
+const {data, schema, view} = await loadStore(lock, {read: async url => {
+  const bytes = await download(url);
+  files.set(url, bytes);
+  return bytes;
+}});
 const original = '11792892f19677fc53c8032a76ae9765ae51c1b6';
-const replay = async url => Buffer.from(JSON.stringify(url.endsWith('/schema.v1.json') ? schema : data));
+const withdrawal = 'a695e178e2f9d0170799df95d763581ded3406db';
 
 test('The migration preserves every localized field, edition, seller and image in order', {
-  skip: lock.revision !== original
+  skip: ![original, withdrawal].includes(lock.revision)
 }, () => {
-  // Frozen migration fixture only. Never read by the store adapter.
+  // Compare all products, including the archived calendar, with the frozen migration fixture.
+  const restored = structuredClone(data);
+  for (const item of restored.items) delete item.sale_status;
+  const view = select(restored, schema, {ids: restored.items.map(i => i.id), categories: []});
   const baseline = JSON.parse(readFileSync('site/_data/publications.json'));
   assert.equal(view.shop.url, baseline.shop_url);
   for (const lang of ['en', 'ru']) assert.equal(view.shop.label[lang], baseline.ui[lang].shop_label);
@@ -41,6 +50,40 @@ test('The migration preserves every localized field, edition, seller and image i
   });
   assert.equal(buttons, 12);
   assert.equal(previews, 20);
+});
+
+test('Withdrawal overrides explicit IDs and categories without losing the product or its sellers', {
+  skip: lock.revision === original
+}, () => {
+  const copy = structuredClone(data);
+  const [book, other] = copy.items;
+  book.category = 'fixture';
+  book.sale_status = 'withdrawn';
+  other.sale_status = 'active';
+  const selection = {ids: [book.id, other.id], categories: ['fixture']};
+  assert.deepEqual(select(copy, schema, selection).items.map(i => i.id), [other.id]);
+  assert.throws(() => select(copy, schema, {ids: [book.id], categories: []}), /Empty/);
+  assert.throws(() => select(copy, schema, {ids: [], categories: ['fixture']}), /Empty/);
+  book.sale_status = 'active';
+  const restored = select(copy, schema, selection);
+  assert.ok(restored.items.some(i => i.id === book.id));
+  book.sale_status = 'unknown';
+  assert.throws(() => select(copy, schema, selection), /Invalid v1 data/);
+});
+
+test('The 2026 calendar remains selected and can return in its original position', {
+  skip: lock.revision !== withdrawal
+}, () => {
+  const copy = structuredClone(data);
+  const calendar = copy.items.find(i => i.id === 'calendar-2026');
+  assert.equal(calendar.sale_status, 'withdrawn');
+  assert.ok(lock.ids.includes(calendar.id));
+  assert.deepEqual(view.items.map(i => i.id), ['algebra', 'history', 'equations', 'road-of-life']);
+  assert.doesNotMatch(JSON.stringify(view), /calendar-2026|tribute\.tg\/p\/zvp/);
+  calendar.sale_status = 'active';
+  const restored = select(copy, schema, lock);
+  assert.deepEqual(restored.items.map(i => i.id), ['algebra', 'history', 'equations', 'calendar-2026', 'road-of-life']);
+  assert.equal(restored.items[3].formats[0].links[0].url, 'https://web.tribute.tg/p/zvp');
 });
 
 test('The lock selects real items and the build has no runtime catalog dependency', () => {
@@ -99,7 +142,7 @@ test('Invalid, empty, incomplete and unsafe catalogs fail closed', () => {
 test('A failed or incompatible download never falls back to local cards or a moving ref', async () => {
   await assert.rejects(loadStore({...lock, revision: 'master'}), /full company commit/);
   await assert.rejects(loadStore(lock, {read: async () => { throw Error('unavailable'); }}), /unavailable/);
-  await assert.rejects(loadStore(lock, {read: replay}), /Incompatible v1 schema/);
-  const read = async url => Buffer.from(JSON.stringify(url.endsWith('/schema.v1.json') ? schema : {}, null, 2) + '\n');
-  await assert.rejects(loadStore(lock, {read}), /SHA-256 mismatch/);
+  const corrupt = name => async url => url.endsWith(name) ? Buffer.from('{}') : files.get(url);
+  await assert.rejects(loadStore(lock, {read: corrupt('schema.v1.json')}), /Incompatible v1 schema/);
+  await assert.rejects(loadStore(lock, {read: corrupt('catalog.v1.json')}), /SHA-256 mismatch/);
 });
