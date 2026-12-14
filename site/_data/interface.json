@@ -1,6 +1,8 @@
 {
   "ru": {
     "history": "История математики",
+    "cover_label": "Обложка: ",
+    "editions_label": "Где купить",
     "journal": "Электронный журнал",
     "hero_start": "Поговорим",
     "hero_end": "о математике",
@@ -55,6 +57,8 @@
   },
   "en": {
     "history": "The history of mathematics",
+    "cover_label": "Cover: ",
+    "editions_label": "Where to buy",
     "journal": "Online journal",
     "hero_start": "Let’s talk",
     "hero_end": "mathematics",
