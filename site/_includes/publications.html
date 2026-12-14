@@ -1,21 +1,21 @@
-{% assign labels = site.data.publications.ui[page.lang] %}
-<section class="page-heading"><p class="eyebrow">{{ page.eyebrow }}</p><h1>{{ page.title }}</h1><p class="lead">{{ page.description }}</p><div class="showcase-intro"><a href="{{ site.data.publications.shop_url | external_url: page.lang | escape }}">{{ labels.shop_label }} <span aria-hidden="true">↗</span></a></div></section>
+{% assign labels = site.data.interface[page.lang] %}
+<section class="page-heading"><p class="eyebrow">{{ page.eyebrow }}</p><h1>{{ page.title }}</h1><p class="lead">{{ page.description }}</p><div class="showcase-intro"><a href="{{ site.data.store.shop.url | external_url: page.lang | escape }}">{{ site.data.store.shop.label[page.lang] | escape }} <span aria-hidden="true">↗</span></a></div></section>
 <div class="publication-list">
-{% for book in site.data.publications.items %}
+{% for book in site.data.store.items %}
   <article class="showcase-book" id="book-{{ book.id }}" aria-labelledby="title-{{ book.id }}">
     <div class="book-gallery">
-      <figure class="book-cover">{% assign cover_path = '/assets/images/publications/' | append: book.cover %}{% assign cover_alt = labels.cover_label | append: book.title[page.lang] %}{% include reading-image.html src=cover_path alt=cover_alt width=book.cover_width height=book.cover_height sizes='(max-width: 760px) 85vw, 440px' %}</figure>
-      {% if book.gallery %}<div class="book-variants">{% for image in book.gallery %}<figure>{% assign gallery_path = '/assets/images/publications/' | append: image.image %}{% assign gallery_alt = image.caption[page.lang] | append: ': ' | append: book.title[page.lang] %}{% include reading-image.html src=gallery_path alt=gallery_alt width=image.width height=image.height sizes='(max-width: 760px) 40vw, 220px' %}<figcaption>{{ image.caption[page.lang] }}</figcaption></figure>{% endfor %}</div>{% endif %}
+      <figure class="book-cover">{% assign cover_alt = labels.cover_label | append: book.title[page.lang] %}{% include store-image.html asset=book.cover alt=cover_alt sizes='(max-width: 760px) 85vw, 440px' %}</figure>
+      {% if book.gallery %}<div class="book-variants">{% for image in book.gallery %}<figure>{% assign gallery_alt = image.caption[page.lang] | append: ': ' | append: book.title[page.lang] %}{% include store-image.html asset=image alt=gallery_alt sizes='(max-width: 760px) 40vw, 220px' %}<figcaption>{{ image.caption[page.lang] | escape }}</figcaption></figure>{% endfor %}</div>{% endif %}
     </div>
     <div class="book-copy">
-      <p class="eyebrow">{{ book.kind[page.lang] }}</p><h2 id="title-{{ book.id }}">{{ book.title[page.lang] }}</h2>
-      <p class="book-subtitle">{{ book.subtitle[page.lang] }}</p><p class="book-author">{{ book.author[page.lang] }}</p><p>{{ book.description[page.lang] }}</p>
+      <p class="eyebrow">{{ book.kind[page.lang] | escape }}</p><h2 id="title-{{ book.id }}">{{ book.title[page.lang] | escape }}</h2>
+      <p class="book-subtitle">{{ book.subtitle[page.lang] | escape }}</p><p class="book-author">{{ book.author[page.lang] | escape }}</p><p>{{ book.description[page.lang] | escape }}</p>
       <div class="book-offers" role="group" aria-label="{{ labels.editions_label }}">
-      {% assign offers = book.offers | where: 'enabled', true %}{% for offer in offers %}
+      {% for offer in book.formats %}
         <section class="book-offer" data-edition="{{ offer.id }}" aria-labelledby="offer-{{ book.id }}-{{ offer.id }}">
-          <h3 id="offer-{{ book.id }}-{{ offer.id }}">{{ offer.title[page.lang] }}</h3>
-          <div class="book-links">{% for link in offer.links %}<a class="button{% unless forloop.first %} button-secondary{% endunless %}" href="{{ link.url | external_url: page.lang | escape }}">{{ link.label[page.lang] }} <span aria-hidden="true">↗</span></a>{% endfor %}</div>
-          {% if offer.note %}<p class="quiet">{{ offer.note[page.lang] }}</p>{% endif %}
+          <h3 id="offer-{{ book.id }}-{{ offer.id }}">{{ offer.title[page.lang] | escape }}</h3>
+          <div class="book-links">{% for link in offer.links %}<a class="button{% unless forloop.first %} button-secondary{% endunless %}" href="{{ link.url | external_url: page.lang | escape }}">{{ link.label[page.lang] | escape }} <span aria-hidden="true">↗</span></a>{% endfor %}</div>
+          {% if offer.note %}<p class="quiet">{{ offer.note[page.lang] | escape }}</p>{% endif %}
         </section>
       {% endfor %}
       </div>
